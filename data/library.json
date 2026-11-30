@@ -3806,17 +3806,17 @@
       "attachments": [
         {
           "kind": "file",
-          "path": "assets/g1-strategy/moat-คูเมือง/v1-Five_Mountains_Six_Castles_Many_Streams_18_Nov.png",
-          "name": "Five Mountains, Six Castles, Many Streams 18 Nov.png",
+          "path": "assets/g1-strategy/moat-คูเมือง/v2-แผนผังอาณาจักรภูเขาเขียวและปราสาท.png",
+          "name": "แผนผังอาณาจักรภูเขาเขียวและปราสาท.png",
           "type": "png",
-          "size": 2687383
+          "size": 2524288
         }
       ],
-      "version": 1,
+      "version": 2,
       "createdAt": "2026-11-18T09:35:19.207Z",
       "createdBy": "JPP",
-      "updatedAt": "2026-11-18T09:35:19.207Z",
-      "updatedBy": "JPP",
+      "updatedAt": "2026-11-30T06:03:22.978Z",
+      "updatedBy": "MPP",
       "history": [
         {
           "version": 1,
@@ -3830,6 +3830,19 @@
           "updatedAt": "2026-11-18T09:35:19.207Z",
           "updatedBy": "JPP",
           "note": "เวอร์ชันแรก"
+        },
+        {
+          "version": 2,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g1-strategy/moat-คูเมือง/v2-แผนผังอาณาจักรภูเขาเขียวและปราสาท.png",
+              "name": "แผนผังอาณาจักรภูเขาเขียวและปราสาท.png"
+            }
+          ],
+          "updatedAt": "2026-11-30T06:03:22.978Z",
+          "updatedBy": "MPP",
+          "note": "อัพเดตข้อมูล"
         }
       ]
     },

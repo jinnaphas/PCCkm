@@ -11,6 +11,7 @@ Webapp สำหรับเก็บองค์ความรู้ (Paradigm
 | หน้าเว็บ | Static site (HTML/CSS/JS ล้วน ไม่มี build step) host บน GitHub Pages |
 | ไฟล์เอกสาร | เก็บใน `assets/<หมวด>/<เอกสาร>/v<เวอร์ชัน>-<ชื่อไฟล์>` |
 | Catalog (หมวดหมู่ + metadata) | ไฟล์เดียว: `data/library.json` |
+| Knowledge Context (หลักการ Paradigm + A·P·C·S + Job Family) | `data/paradigm-knowledge.json` — ใช้เป็น Context ให้คนหรือ AI วิเคราะห์ Use Case และออกแบบ Business Scenario Solution |
 | อัพโหลด/แก้ไขผ่านเว็บ | Browser เรียก GitHub Contents API โดยตรง → ทุกการแก้ไขคือ git commit |
 | ค้นหา | ฝั่ง client ค้นจาก ชื่อ + Tag + คำอธิบาย ทันทีที่พิมพ์ |
 | ประวัติเวอร์ชัน | ไฟล์แต่ละเวอร์ชันเก็บแยกกัน ย้อนดูเวอร์ชันเก่าได้จากหน้าเอกสาร |

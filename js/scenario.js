@@ -369,8 +369,21 @@ function renderScenarioPage(app) {
           <h3>ข้อมูลที่ควรตรวจสอบ / ยืนยันก่อนลงมือ</h3>
           <ul id="sc-rverify"></ul>
         </div>
+        <div class="sc-actions" style="margin-top:16px">
+          <button class="btn btn-primary" id="sc-print">🖨 รายงาน A4 / พิมพ์เป็น PDF</button>
+          <button class="btn btn-ghost" id="sc-save">💾 บันทึกเข้า Library</button>
+        </div>
+        <div class="sc-keybox" id="sc-savebox" hidden>
+          <p>เก็บผลวิเคราะห์นี้เป็น Knowledge ในคลัง (รายงาน A4 .html + ไฟล์ .md สำหรับ LLM) — เลือกหมวดหมู่แล้วกด "บันทึกเข้า Library" อีกครั้ง</p>
+          <div class="sc-keyrow">
+            <select id="sc-save-cat" style="flex:1 1 260px"></select>
+            <input type="text" id="sc-save-note" placeholder="บันทึกเพิ่มเติม (ไม่บังคับ)" style="flex:1 1 200px">
+          </div>
+        </div>
         <p class="sc-note">ผลวิเคราะห์เป็นข้อเสนอจาก AI อ้างอิง Paradigm Library — ตรวจสอบกับข้อมูลจริงก่อนตัดสินใจ</p>
       </div>
+
+      <div id="sc-saved"></div>
     </div>`;
 
   // โหลดองค์ความรู้แล้วเติม job family (ถ้ายังไม่เคยโหลด)
@@ -414,6 +427,23 @@ function renderScenarioPage(app) {
     scAddFiles(Array.from(e.target.files || []));
     e.target.value = '';
   };
+
+  /* -- save / print -- */
+  document.getElementById('sc-save-cat').innerHTML = scCategoryOptions(SC_CAT_ID);
+  document.getElementById('sc-save').onclick = scSaveToLibrary;
+  document.getElementById('sc-print').onclick = () => {
+    if (!scLastResult || !scKnowledge) return;
+    const w = window.open('', '_blank');
+    if (!w) { toast('เบราว์เซอร์บล็อกหน้าต่างใหม่ — อนุญาต popup ของเว็บนี้แล้วลองอีกครั้ง', true); return; }
+    const dateStr = new Date().toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
+    w.document.write(scReportHtml(scKnowledge, scLastResult, {
+      dateStr,
+      by: state.session ? state.session.name : '',
+      problem: document.getElementById('sc-problem').value.trim()
+    }));
+    w.document.close();
+  };
+  scRenderSaved();
 
   /* -- run -- */
   document.getElementById('sc-run').onclick = scRun;
@@ -597,6 +627,204 @@ function scRenderResult(K, d) {
   const result = document.getElementById('sc-result');
   result.hidden = false;
   result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* ---------- A4 report (print → PDF) ---------- */
+
+function scReportHtml(K, d, meta) {
+  const esc = escapeHtml;
+  const docUrl = (id) => `https://jinnaphas.github.io/PCCkm/#/doc/${encodeURIComponent(id)}`;
+  const ul = (items) => (Array.isArray(items) && items.length)
+    ? `<ul>${items.map((x) => `<li>${esc(String(x))}</li>`).join('')}</ul>` : '';
+  const levelCls = (lv) => {
+    const s = String(lv || '').toLowerCase();
+    return s.startsWith('soft') ? 'soft' : s.startsWith('agg') ? 'agg' : 'med';
+  };
+  const opt = (o) => `
+    <section class="opt ${levelCls(o.level)}">
+      <div class="opt-top"><span class="lv">${esc(String(o.level || ''))}</span>
+        <span class="meta">${o.timeframe ? '⏱ ' + esc(String(o.timeframe)) : ''}${o.investment ? ' · 💰 ' + esc(String(o.investment)) : ''}</span></div>
+      <h3>${esc(String(o.name || ''))}</h3>
+      <p class="sum">${esc(String(o.summary || ''))}</p>
+      ${(o.operationScenario || []).length ? `<h4>Operation Scenario</h4>${ul(o.operationScenario)}` : ''}
+      ${(o.businessScenario || []).length ? `<h4>Business Scenario</h4>${ul(o.businessScenario)}` : ''}
+      ${(o.paradigms || []).length ? `<h4>Paradigm ที่ใช้</h4><ul>${o.paradigms.map((p) =>
+        `<li><b>${esc(scParadigmTitle(K, p.id))}</b>${p.how ? ' — ' + esc(String(p.how)) : ''}<br><span class="url">${esc(docUrl(p.id))}</span></li>`).join('')}</ul>` : ''}
+      ${o.kpis ? `<h4>KPI</h4><ul>${[['output', 'Output'], ['outcome', 'Outcome'], ['impact', 'Impact']].map(([k, lbl]) =>
+        (Array.isArray(o.kpis[k]) && o.kpis[k].length) ? `<li><b>${lbl}:</b> ${esc(o.kpis[k].map(String).join(' · '))}</li>` : '').join('')}</ul>` : ''}
+      ${(o.risks || []).length ? `<h4>ความเสี่ยงที่ต้องระวัง</h4>${ul(o.risks)}` : ''}
+    </section>`;
+
+  const an = d.analysis || {};
+  return `<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(String(d.title || 'Scenario Report'))}</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 16mm 14mm; }
+  * { box-sizing: border-box; }
+  body { font-family: 'Noto Sans Thai', system-ui, sans-serif; font-size: 10.5pt; line-height: 1.6;
+         color: #1c2b27; margin: 0; padding: 24px; max-width: 860px; margin-inline: auto; background: #fff; }
+  h1, h2, h3 { font-family: 'IBM Plex Sans Thai', 'Noto Sans Thai', sans-serif; }
+  .bar { display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+         border-bottom: 3px solid #0e6e63; padding-bottom: 8px; }
+  .bar .brand { font-weight: 700; color: #0e6e63; font-size: 10pt; letter-spacing: .08em; }
+  .bar .when { color: #5d6f6a; font-size: 9pt; }
+  h1 { font-size: 17pt; margin: 14px 0 2px; }
+  .byline { color: #5d6f6a; font-size: 9.5pt; margin: 0 0 14px; }
+  h2 { font-size: 12.5pt; color: #0e6e63; border-left: 4px solid #0e6e63; padding-left: 8px; margin: 22px 0 8px; }
+  h3 { font-size: 12pt; margin: 6px 0 2px; }
+  h4 { font-size: 10pt; color: #0e6e63; margin: 10px 0 3px; }
+  ul { margin: 2px 0; padding-left: 18px; }
+  li { margin: 2px 0; }
+  .case { background: #f2f6f5; border-radius: 8px; padding: 10px 14px; white-space: pre-wrap; }
+  .cause { border-left: 3px solid #0e6e63; padding: 4px 10px; margin: 6px 0; }
+  .cause .p { color: #0e6e63; font-size: 9pt; font-weight: 600; }
+  .cause .n { color: #5d6f6a; font-size: 9.5pt; }
+  .think td { vertical-align: top; padding: 3px 8px 3px 0; font-size: 9.5pt; }
+  .think .no { font-weight: 700; color: #0e6e63; white-space: nowrap; }
+  .opt { border: 1px solid #d8e0dd; border-top: 4px solid #999; border-radius: 8px;
+         padding: 10px 14px; margin: 10px 0; break-inside: avoid; }
+  .opt.soft { border-top-color: #2e7d32; } .opt.med { border-top-color: #b26a00; } .opt.agg { border-top-color: #b3362b; }
+  .opt .lv { font-weight: 700; font-size: 9pt; padding: 1px 10px; border-radius: 99px; }
+  .opt.soft .lv { background: #e8f3e9; color: #2e7d32; } .opt.med .lv { background: #fdf3e3; color: #b26a00; } .opt.agg .lv { background: #fbe9e7; color: #b3362b; }
+  .opt-top { display: flex; justify-content: space-between; gap: 8px; }
+  .opt .meta { color: #5d6f6a; font-size: 9pt; }
+  .opt .sum { color: #444; margin: 2px 0 0; }
+  .url { color: #777; font-size: 8pt; word-break: break-all; }
+  .verify { background: #fdf3e3; border-radius: 8px; padding: 8px 14px; }
+  .foot { margin-top: 20px; border-top: 1px solid #d8e0dd; padding-top: 6px;
+          color: #889; font-size: 8.5pt; }
+  .no-print { position: fixed; top: 14px; right: 14px; }
+  .no-print button { background: #0e6e63; color: #fff; border: 0; border-radius: 8px;
+          padding: 10px 18px; font: inherit; font-weight: 700; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+  @media print { .no-print { display: none; } body { padding: 0; } }
+</style></head><body>
+<div class="no-print"><button onclick="window.print()">🖨 พิมพ์ / บันทึกเป็น PDF</button></div>
+<div class="bar"><span class="brand">PCC · SCENARIO STUDIO REPORT</span><span class="when">${esc(meta.dateStr || '')}</span></div>
+<h1>${esc(String(d.title || 'ผลการวิเคราะห์ Scenario'))}</h1>
+<p class="byline">${meta.by ? 'จัดทำโดย: ' + esc(meta.by) + ' · ' : ''}วิเคราะห์ด้วย Paradigm Knowledge จาก PCC Paradigm Library</p>
+${meta.problem ? `<h2>โจทย์ / Use Case</h2><div class="case">${esc(meta.problem)}</div>` : ''}
+<h2>การวิเคราะห์ปัญหา</h2>
+<p>${esc(String(an.summary || ''))}</p>
+${(an.rootCauses || []).map((c) => `<div class="cause"><b>${esc(String(c.cause || ''))}</b>
+  ${c.paradigmId ? `<div class="p">${esc(scParadigmTitle(K, c.paradigmId))}</div>` : ''}
+  ${c.note ? `<div class="n">${esc(String(c.note))}</div>` : ''}</div>`).join('')}
+${(d.thinking || []).length ? `<h2>กระบวนการคิด (5 ขั้น)</h2><table class="think">${d.thinking.map((s, i) =>
+  `<tr><td class="no">${esc(String(s.step || i + 1))}. ${esc(String(s.name || ''))}</td><td>${esc(String(s.detail || ''))}</td></tr>`).join('')}</table>` : ''}
+<h2>Scenario Solutions — 3 ระดับ</h2>
+${(d.options || []).map(opt).join('')}
+${(d.verification || []).length ? `<h2>ข้อมูลที่ควรตรวจสอบก่อนตัดสินใจ</h2><div class="verify">${ul(d.verification)}</div>` : ''}
+<div class="foot">สร้างจาก Scenario Studio · PCC Knowledge Management · อ้างอิงองค์ความรู้ 72 Paradigms —
+ผลวิเคราะห์เป็นข้อเสนอจาก AI โปรดตรวจสอบกับข้อมูลจริงก่อนตัดสินใจ</div>
+</body></html>`;
+}
+
+/* ---------- save to Library (อ่านย้อนหลัง + จัดหมวดหมู่) ---------- */
+
+const SC_CAT_ID = 'scenario-solutions';
+
+function scCategoryOptions(selected) {
+  const opts = [`<option value="${SC_CAT_ID}" ${selected === SC_CAT_ID ? 'selected' : ''}>🧭 Scenario Solutions (หมวดหลักของผลวิเคราะห์)</option>`];
+  const walk = (parentId, depth) => {
+    (state.library.categories || []).filter((c) => (c.parentId || null) === parentId && c.id !== SC_CAT_ID)
+      .forEach((c) => {
+        opts.push(`<option value="${escapeHtml(c.id)}" ${selected === c.id ? 'selected' : ''}>${'&nbsp;'.repeat(depth * 3)}${escapeHtml(c.name)}</option>`);
+        walk(c.id, depth + 1);
+      });
+  };
+  walk(null, 0);
+  return opts.join('');
+}
+
+async function scSaveToLibrary() {
+  if (!scLastResult || !scKnowledge) return;
+  if (!state.session) { toast('เข้าสู่ระบบ GitHub ก่อน (ปุ่ม "เข้าสู่ระบบ" มุมขวาบน) จึงจะบันทึกเข้า Library ได้', true); return; }
+  const box = document.getElementById('sc-savebox');
+  if (box.hidden) { box.hidden = false; return; }
+
+  const catId = document.getElementById('sc-save-cat').value || SC_CAT_ID;
+  const note = document.getElementById('sc-save-note').value.trim();
+  const btn = document.getElementById('sc-save');
+  btn.disabled = true;
+  try {
+    const K = scKnowledge;
+    const d = scLastResult;
+    const { token, name } = state.session;
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
+    const title = String(d.title || 'ผลการวิเคราะห์ Scenario');
+    const problem = document.getElementById('sc-problem').value.trim();
+    const id = 'sc-' + now.toISOString().slice(0, 10) + '-' + Math.random().toString(36).slice(2, 6);
+
+    const html = scReportHtml(K, d, { dateStr, by: name, problem });
+    const md = scResultAsText(K, d);
+    const htmlPath = `assets/${catId}/${id}/v1-report.html`;
+    const mdPath = `assets/${catId}/${id}/v1-report.md`;
+
+    toast('กำลังบันทึกรายงาน (1/3)…');
+    await GitHub.putFile(htmlPath, encodeBase64Utf8(html), `Scenario Studio: ${title} — รายงาน A4`, token);
+    toast('กำลังบันทึกไฟล์ .md (2/3)…');
+    await GitHub.putFile(mdPath, encodeBase64Utf8(md), `Scenario Studio: ${title} — markdown`, token);
+
+    toast('กำลังลงทะเบียนในคลัง (3/3)…');
+    const nowIso = now.toISOString();
+    const jfSel = document.getElementById('sc-jf');
+    const jfName = jfSel.value && K.jobFamilies[jfSel.value] ? K.jobFamilies[jfSel.value].name : '';
+    const tags = ['Scenario Studio', ...(jfName ? [jfName] : [])];
+    const mdRole = (typeof isKnowledgeCategory === 'function' && isKnowledgeCategory(catId)) ? { role: 'llm-md' } : {};
+    state.library = await GitHub.updateLibrary((lib) => {
+      if (!lib.categories.some((c) => c.id === SC_CAT_ID) && catId === SC_CAT_ID) {
+        lib.categories.push({
+          id: SC_CAT_ID,
+          name: 'Scenario Solutions',
+          description: 'Knowledge จากการวิเคราะห์ Use Case/ปัญหา ด้วย Scenario Studio — เก็บไว้อ่านย้อนหลังและต่อยอด',
+          icon: '🧭'
+        });
+      }
+      lib.documents.push({
+        id, title,
+        description: String((d.analysis && d.analysis.summary) || '').slice(0, 300),
+        categoryId: catId, tags,
+        attachments: [
+          { kind: 'file', path: htmlPath, name: 'report.html', type: 'html', size: html.length },
+          { kind: 'file', path: mdPath, name: 'report.md', type: 'md', size: md.length, ...mdRole }
+        ],
+        version: 1, createdAt: nowIso, createdBy: name, updatedAt: nowIso, updatedBy: name,
+        history: [{
+          version: 1,
+          attachments: [
+            { kind: 'file', path: htmlPath, name: 'report.html' },
+            { kind: 'file', path: mdPath, name: 'report.md', ...mdRole }
+          ],
+          updatedAt: nowIso, updatedBy: name,
+          note: note || 'บันทึกจาก Scenario Studio'
+        }]
+      });
+    }, `บันทึกผลวิเคราะห์ Scenario: ${title}`, token);
+    box.hidden = true;
+    renderSidebar();
+    scRenderSaved();
+    toast(`บันทึกแล้ว — เปิดอ่านย้อนหลังได้ที่เอกสาร "${title}"`);
+    navigate(`#/doc/${encodeURIComponent(id)}`);
+  } catch (e) {
+    toast(`บันทึกไม่สำเร็จ: ${e.message || e}`, true);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+/* รายการผลวิเคราะห์ที่บันทึกไว้ (tag "Scenario Studio") */
+function scRenderSaved() {
+  const box = document.getElementById('sc-saved');
+  if (!box || !state.loaded) return;
+  const docs = state.library.documents
+    .filter((doc) => (doc.tags || []).includes('Scenario Studio'))
+    .sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+  box.innerHTML = docs.length
+    ? `<div class="sc-label">ผลวิเคราะห์ที่บันทึกไว้ (${docs.length})</div><div class="doc-list">${docs.slice(0, 12).map(docCard).join('')}</div>`
+    : '';
 }
 
 /* ---------- export as text ---------- */

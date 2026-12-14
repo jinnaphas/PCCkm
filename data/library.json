@@ -4107,6 +4107,1004 @@
           "note": "เวอร์ชันแรก"
         }
       ]
+    },
+    {
+      "id": "corporate-governance-charter",
+      "title": "Corporate Governance Charter",
+      "description": "กฎบัตรการกำกับดูแลกิจการ 4 ด้าน: Defining Governance Roles (บทบาทคณะกรรมการ ประธาน กรรมการ เลขานุการบริษัท CEO), Improving Board Processes (การประชุม วาระ เอกสาร รายงานการประชุม ปฏิทิน คณะกรรมการชุดย่อย), Key Board Functions และ Continuing Improvement",
+      "categoryId": "g4-paradigm",
+      "tags": [
+        "CS",
+        "Governance"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g4-paradigm/corporate-governance-charter/v1-cs-corporate-governance-charter.jpg",
+          "name": "cs-corporate-governance-charter.jpg",
+          "type": "jpg",
+          "size": 112466
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-14T12:00:00.000Z",
+      "createdBy": "JPP",
+      "updatedAt": "2026-12-14T12:00:00.000Z",
+      "updatedBy": "JPP",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g4-paradigm/corporate-governance-charter/v1-cs-corporate-governance-charter.jpg",
+              "name": "cs-corporate-governance-charter.jpg"
+            }
+          ],
+          "updatedAt": "2026-12-14T12:00:00.000Z",
+          "updatedBy": "JPP",
+          "note": "นำเข้าจาก LMS–KMS Artifact (จัดตามสายงาน)"
+        }
+      ]
+    },
+    {
+      "id": "price-differentiation-segments",
+      "title": "Price Differentiation across Segments (Fig 8.2)",
+      "description": "การเปรียบเทียบการตั้งราคาเดียวทั้งตลาดกับการแบ่งราคาตามกลุ่มลูกค้า (Segment 1–5): รายได้และกำไรที่ตกหล่นเมื่อราคาต่ำกว่าที่กลุ่มลูกค้ายอมจ่าย และรายได้ที่เสียไปเมื่อราคาสูงเกินกลุ่มลูกค้า",
+      "categoryId": "g4-pd-business-generation",
+      "tags": [
+        "COO",
+        "Pricing"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g4-pd-business-generation/price-differentiation-segments/v1-coo-price-differentiation.png",
+          "name": "coo-price-differentiation.png",
+          "type": "png",
+          "size": 187110
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-14T12:00:00.000Z",
+      "createdBy": "JPP",
+      "updatedAt": "2026-12-14T12:00:00.000Z",
+      "updatedBy": "JPP",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g4-pd-business-generation/price-differentiation-segments/v1-coo-price-differentiation.png",
+              "name": "coo-price-differentiation.png"
+            }
+          ],
+          "updatedAt": "2026-12-14T12:00:00.000Z",
+          "updatedBy": "JPP",
+          "note": "นำเข้าจาก LMS–KMS Artifact (จัดตามสายงาน)"
+        }
+      ]
+    },
+    {
+      "id": "core-competency-tree",
+      "title": "Core Competency (Tree Model) — Hamel & Prahalad",
+      "description": "โมเดลต้นไม้ของสมรรถนะหลัก: ใบ = End products, กิ่ง = Core products, ลำต้น = Core business, ราก = Core competency",
+      "categoryId": "g1-paradigm",
+      "tags": [
+        "COO",
+        "President"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g1-paradigm/core-competency-tree/v1-coo-core-competency-tree.png",
+          "name": "coo-core-competency-tree.png",
+          "type": "png",
+          "size": 50787
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-14T12:00:00.000Z",
+      "createdBy": "JPP",
+      "updatedAt": "2026-12-14T12:00:00.000Z",
+      "updatedBy": "JPP",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g1-paradigm/core-competency-tree/v1-coo-core-competency-tree.png",
+              "name": "coo-core-competency-tree.png"
+            }
+          ],
+          "updatedAt": "2026-12-14T12:00:00.000Z",
+          "updatedBy": "JPP",
+          "note": "นำเข้าจาก LMS–KMS Artifact (จัดตามสายงาน)"
+        }
+      ]
+    },
+    {
+      "id": "core-product-end-product",
+      "title": "Core Products, End Products",
+      "description": "ความสัมพันธ์ของ Core competence (ราก) → Core product (ลำต้น) → End product (ใบ)",
+      "categoryId": "g1-paradigm",
+      "tags": [
+        "COO",
+        "President"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g1-paradigm/core-product-end-product/v1-coo-core-product-end-product.jpg",
+          "name": "coo-core-product-end-product.jpg",
+          "type": "jpg",
+          "size": 80934
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-14T12:00:00.000Z",
+      "createdBy": "JPP",
+      "updatedAt": "2026-12-14T12:00:00.000Z",
+      "updatedBy": "JPP",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g1-paradigm/core-product-end-product/v1-coo-core-product-end-product.jpg",
+              "name": "coo-core-product-end-product.jpg"
+            }
+          ],
+          "updatedAt": "2026-12-14T12:00:00.000Z",
+          "updatedBy": "JPP",
+          "note": "นำเข้าจาก LMS–KMS Artifact (จัดตามสายงาน)"
+        }
+      ]
+    },
+    {
+      "id": "industry-value-chain",
+      "title": "Extended Value Chain with Inputs (Fig 1)",
+      "description": "ห่วงโซ่คุณค่าขยาย (Value Chain X) ตั้งแต่ Raw Materials ถึง Disposal/Recycling พร้อม Inputs ด้านบุคลากร บริการ โครงสร้างพื้นฐาน และทุน/อุปกรณ์",
+      "categoryId": "g1-paradigm",
+      "tags": [
+        "COO",
+        "Value Chain"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g1-paradigm/industry-value-chain/v1-coo-industry-value-chain.jpg",
+          "name": "coo-industry-value-chain.jpg",
+          "type": "jpg",
+          "size": 188544
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-14T12:00:00.000Z",
+      "createdBy": "JPP",
+      "updatedAt": "2026-12-14T12:00:00.000Z",
+      "updatedBy": "JPP",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g1-paradigm/industry-value-chain/v1-coo-industry-value-chain.jpg",
+              "name": "coo-industry-value-chain.jpg"
+            }
+          ],
+          "updatedAt": "2026-12-14T12:00:00.000Z",
+          "updatedBy": "JPP",
+          "note": "นำเข้าจาก LMS–KMS Artifact (จัดตามสายงาน)"
+        }
+      ]
+    },
+    {
+      "id": "value-creation-per-unit",
+      "title": "Value Creation per Unit (Slide 3-11)",
+      "description": "แผนภาพการสร้างมูลค่าต่อหน่วย: V = Value to consumer, P = Price, C = Costs of production (รวม cost of capital per unit) โดย V − P = Consumer surplus, P − C = Profit margin และ V − C = Value created",
+      "categoryId": "g4-pd-business-generation",
+      "tags": [
+        "COO"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g4-pd-business-generation/value-creation-per-unit/v1-coo-value-creation.png",
+          "name": "coo-value-creation.png",
+          "type": "png",
+          "size": 174113
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-14T12:00:00.000Z",
+      "createdBy": "JPP",
+      "updatedAt": "2026-12-14T12:00:00.000Z",
+      "updatedBy": "JPP",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g4-pd-business-generation/value-creation-per-unit/v1-coo-value-creation.png",
+              "name": "coo-value-creation.png"
+            }
+          ],
+          "updatedAt": "2026-12-14T12:00:00.000Z",
+          "updatedBy": "JPP",
+          "note": "นำเข้าจาก LMS–KMS Artifact (จัดตามสายงาน)"
+        }
+      ]
+    },
+    {
+      "id": "generic-value-chain",
+      "title": "The Generic Value Chain (Fig 2-2)",
+      "description": "ห่วงโซ่คุณค่าทั่วไป: กิจกรรมสนับสนุน (Firm infrastructure, Human resource management, Technology development, Procurement) และกิจกรรมหลัก (Inbound logistics, Operations, Outbound logistics, Marketing & sales, Service) นำไปสู่ Margin",
+      "categoryId": "g4-pd-business-generation",
+      "tags": [
+        "COO",
+        "Value Chain"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g4-pd-business-generation/generic-value-chain/v1-coo-generic-value-chain.png",
+          "name": "coo-generic-value-chain.png",
+          "type": "png",
+          "size": 120215
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-14T12:00:00.000Z",
+      "createdBy": "JPP",
+      "updatedAt": "2026-12-14T12:00:00.000Z",
+      "updatedBy": "JPP",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g4-pd-business-generation/generic-value-chain/v1-coo-generic-value-chain.png",
+              "name": "coo-generic-value-chain.png"
+            }
+          ],
+          "updatedAt": "2026-12-14T12:00:00.000Z",
+          "updatedBy": "JPP",
+          "note": "นำเข้าจาก LMS–KMS Artifact (จัดตามสายงาน)"
+        }
+      ]
+    },
+    {
+      "id": "devcs",
+      "title": "Digital Employee Value Creation System (DEVCS)",
+      "description": "ผังระบบ DEVCS 3 ชั้นรายงาน: Executive Strategy Layer (กระจาย · เกลี่ย), Business Strategy Layer (เก็บ · กอง) และ Operation Strategy Layer (กวาด: Existing Product–Buyer, New Route, New Market Segment) ที่ดึงข้อมูลจาก Database เช่น RRC, CTR/PO, QTN, ENQ-IN, OQ, OI",
+      "categoryId": "g4-pd-business-generation",
+      "tags": [
+        "COO",
+        "CFO",
+        "DEVCS"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g4-pd-business-generation/devcs/v1-coo-devcs.png",
+          "name": "coo-devcs.png",
+          "type": "png",
+          "size": 1147025
+        },
+        {
+          "kind": "file",
+          "path": "assets/g4-pd-business-generation/devcs/v1-devcs-report-layers.jpg",
+          "name": "devcs-report-layers.jpg",
+          "type": "jpg",
+          "size": 280092
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-14T12:00:00.000Z",
+      "createdBy": "JPP",
+      "updatedAt": "2026-12-14T12:00:00.000Z",
+      "updatedBy": "JPP",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g4-pd-business-generation/devcs/v1-coo-devcs.png",
+              "name": "coo-devcs.png"
+            },
+            {
+              "kind": "file",
+              "path": "assets/g4-pd-business-generation/devcs/v1-devcs-report-layers.jpg",
+              "name": "devcs-report-layers.jpg"
+            }
+          ],
+          "updatedAt": "2026-12-14T12:00:00.000Z",
+          "updatedBy": "JPP",
+          "note": "นำเข้าจาก LMS–KMS Artifact (จัดตามสายงาน)"
+        }
+      ]
+    },
+    {
+      "id": "corporate-strategy-ten-tasks",
+      "title": "Corporate Strategy — The Ten Tasks (Fig 2-1)",
+      "description": "องค์ประกอบพื้นฐานของนิยาม Corporate Strategy (10 งาน): Corporate Internal Scrutiny และ Environmental Scan → Strategic Posture of the Firm → Resource Allocation → Managerial Infrastructure → Human Resources",
+      "categoryId": "g1-paradigm",
+      "tags": [
+        "CSO·HR",
+        "President",
+        "Strategy"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g1-paradigm/corporate-strategy-ten-tasks/v1-strategy-corporate.png",
+          "name": "strategy-corporate.png",
+          "type": "png",
+          "size": 133923
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-14T12:00:00.000Z",
+      "createdBy": "JPP",
+      "updatedAt": "2026-12-14T12:00:00.000Z",
+      "updatedBy": "JPP",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g1-paradigm/corporate-strategy-ten-tasks/v1-strategy-corporate.png",
+              "name": "strategy-corporate.png"
+            }
+          ],
+          "updatedAt": "2026-12-14T12:00:00.000Z",
+          "updatedBy": "JPP",
+          "note": "นำเข้าจาก LMS–KMS Artifact (จัดตามสายงาน)"
+        }
+      ]
+    },
+    {
+      "id": "business-strategy-definition",
+      "title": "Business Strategy (Fig 2-2)",
+      "description": "องค์ประกอบพื้นฐานของนิยาม Business Strategy: Mission of the Business, Internal Scrutiny, Environmental Scan → Formulation of the Business Strategy → Strategic Programming → Budgeting",
+      "categoryId": "g1-paradigm",
+      "tags": [
+        "CSO·HR",
+        "COO",
+        "CTO",
+        "President",
+        "Strategy"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g1-paradigm/business-strategy-definition/v1-strategy-business.png",
+          "name": "strategy-business.png",
+          "type": "png",
+          "size": 144114
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-14T12:00:00.000Z",
+      "createdBy": "JPP",
+      "updatedAt": "2026-12-14T12:00:00.000Z",
+      "updatedBy": "JPP",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g1-paradigm/business-strategy-definition/v1-strategy-business.png",
+              "name": "strategy-business.png"
+            }
+          ],
+          "updatedAt": "2026-12-14T12:00:00.000Z",
+          "updatedBy": "JPP",
+          "note": "นำเข้าจาก LMS–KMS Artifact (จัดตามสายงาน)"
+        }
+      ]
+    },
+    {
+      "id": "functional-strategy-definition",
+      "title": "Functional Strategy (Fig 2-3)",
+      "description": "องค์ประกอบพื้นฐานของนิยาม Functional Strategy: ต่อจาก Corporate และ Business Strategy ผ่าน Functional Internal Scrutiny และ Environmental Scan → Formulation → Strategic Programming → Budgeting",
+      "categoryId": "g1-paradigm",
+      "tags": [
+        "CSO·HR",
+        "COO",
+        "CTO",
+        "President",
+        "Strategy"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g1-paradigm/functional-strategy-definition/v1-strategy-functional.png",
+          "name": "strategy-functional.png",
+          "type": "png",
+          "size": 123082
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-14T12:00:00.000Z",
+      "createdBy": "JPP",
+      "updatedAt": "2026-12-14T12:00:00.000Z",
+      "updatedBy": "JPP",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g1-paradigm/functional-strategy-definition/v1-strategy-functional.png",
+              "name": "strategy-functional.png"
+            }
+          ],
+          "updatedAt": "2026-12-14T12:00:00.000Z",
+          "updatedBy": "JPP",
+          "note": "นำเข้าจาก LMS–KMS Artifact (จัดตามสายงาน)"
+        }
+      ]
+    },
+    {
+      "id": "financial-management-8-elements",
+      "title": "Financial Management",
+      "description": "8 องค์ประกอบของการบริหารการเงิน: Cash Flow, Investment decision, Analysis, Scenario planning, Key drivers, Drive profitability, Actionable reports, Monitoring",
+      "categoryId": "g4-paradigm",
+      "tags": [
+        "CFO",
+        "Financial"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g4-paradigm/financial-management-8-elements/v1-financial-management.jpg",
+          "name": "financial-management.jpg",
+          "type": "jpg",
+          "size": 73528
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-14T12:00:00.000Z",
+      "createdBy": "JPP",
+      "updatedAt": "2026-12-14T12:00:00.000Z",
+      "updatedBy": "JPP",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g4-paradigm/financial-management-8-elements/v1-financial-management.jpg",
+              "name": "financial-management.jpg"
+            }
+          ],
+          "updatedAt": "2026-12-14T12:00:00.000Z",
+          "updatedBy": "JPP",
+          "note": "นำเข้าจาก LMS–KMS Artifact (จัดตามสายงาน)"
+        }
+      ]
+    },
+    {
+      "id": "operating-budget-flow",
+      "title": "Operating Budget (Fig 5-1)",
+      "description": "แผนผังงบประมาณดำเนินงาน: Sales Budget → Production Plan → Manufacturing Costs / Other Costs → Cost of Sales และ Marketing, Sales, R&D, Administration → Operating Expenses เชื่อมสู่ Budgeted Income Statement",
+      "categoryId": "g4-paradigm",
+      "tags": [
+        "CFO",
+        "Financial",
+        "Budgeting"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g4-paradigm/operating-budget-flow/v1-operating-budget.png",
+          "name": "operating-budget.png",
+          "type": "png",
+          "size": 1183965
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-14T12:00:00.000Z",
+      "createdBy": "JPP",
+      "updatedAt": "2026-12-14T12:00:00.000Z",
+      "updatedBy": "JPP",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g4-paradigm/operating-budget-flow/v1-operating-budget.png",
+              "name": "operating-budget.png"
+            }
+          ],
+          "updatedAt": "2026-12-14T12:00:00.000Z",
+          "updatedBy": "JPP",
+          "note": "นำเข้าจาก LMS–KMS Artifact (จัดตามสายงาน)"
+        }
+      ]
+    },
+    {
+      "id": "common-cost-classifications",
+      "title": "Common Cost Classifications (Fig 2-1)",
+      "description": "การจำแนกต้นทุนตามมุมมองต่าง ๆ: Cost Behavior Pattern, Relationship to the Item Measured, Timing of Recognition, By Functional Area, Service Costs, Manufacturing Costs และ Decision Analysis",
+      "categoryId": "g4-paradigm",
+      "tags": [
+        "CFO",
+        "Financial"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g4-paradigm/common-cost-classifications/v1-cost-classifications.png",
+          "name": "cost-classifications.png",
+          "type": "png",
+          "size": 1368994
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-14T12:00:00.000Z",
+      "createdBy": "JPP",
+      "updatedAt": "2026-12-14T12:00:00.000Z",
+      "updatedBy": "JPP",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g4-paradigm/common-cost-classifications/v1-cost-classifications.png",
+              "name": "cost-classifications.png"
+            }
+          ],
+          "updatedAt": "2026-12-14T12:00:00.000Z",
+          "updatedBy": "JPP",
+          "note": "นำเข้าจาก LMS–KMS Artifact (จัดตามสายงาน)"
+        }
+      ]
+    },
+    {
+      "id": "primary-functions-of-accounting",
+      "title": "Primary Functions of Accounting (Fig 1-1)",
+      "description": "หน้าที่หลักของระบบบัญชี 5 ด้าน: Facilitating operations, Management control reports, Management decision-making reports, External financial reports และ Tax returns",
+      "categoryId": "g4-paradigm",
+      "tags": [
+        "CFO",
+        "Account"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g4-paradigm/primary-functions-of-accounting/v1-accounting-functions.png",
+          "name": "accounting-functions.png",
+          "type": "png",
+          "size": 175759
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-14T12:00:00.000Z",
+      "createdBy": "JPP",
+      "updatedAt": "2026-12-14T12:00:00.000Z",
+      "updatedBy": "JPP",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g4-paradigm/primary-functions-of-accounting/v1-accounting-functions.png",
+              "name": "accounting-functions.png"
+            }
+          ],
+          "updatedAt": "2026-12-14T12:00:00.000Z",
+          "updatedBy": "JPP",
+          "note": "นำเข้าจาก LMS–KMS Artifact (จัดตามสายงาน)"
+        }
+      ]
+    },
+    {
+      "id": "precise-budgeting-master-data-flow",
+      "title": "Precise Budgeting Master Data Flow (Option 3)",
+      "description": "ผังการไหลของข้อมูลการทำงบประมาณ: จาก PMIS (QTN/ENQ/OQ/OI → CTR) สู่ Cost, Balance Sheet, Income Statement พร้อมผังบัญชีของรายได้ ต้นทุนขาย ค่าใช้จ่ายขายและบริหาร ต้นทุนทางการเงิน และตัวชี้วัด Business KPI / Company KPI",
+      "categoryId": "g4-paradigm",
+      "tags": [
+        "CFO",
+        "Account",
+        "Budgeting"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g4-paradigm/precise-budgeting-master-data-flow/v1-budgeting-master-data-flow.png",
+          "name": "budgeting-master-data-flow.png",
+          "type": "png",
+          "size": 1898354
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-14T12:00:00.000Z",
+      "createdBy": "JPP",
+      "updatedAt": "2026-12-14T12:00:00.000Z",
+      "updatedBy": "JPP",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g4-paradigm/precise-budgeting-master-data-flow/v1-budgeting-master-data-flow.png",
+              "name": "budgeting-master-data-flow.png"
+            }
+          ],
+          "updatedAt": "2026-12-14T12:00:00.000Z",
+          "updatedBy": "JPP",
+          "note": "นำเข้าจาก LMS–KMS Artifact (จัดตามสายงาน)"
+        }
+      ]
+    },
+    {
+      "id": "psp-flow-project",
+      "title": "PSP Flow Project",
+      "description": "ผังการไหลของข้อมูลงบประมาณของโครงการ (PSP): จากกระบวนการโครงการผ่าน EPICOR และ Excel สู่ต้นทุน งบกำไรขาดทุน และประมาณการ Worst case / Best case พร้อมผังบัญชีรายได้ ต้นทุน และค่าใช้จ่าย",
+      "categoryId": "g4-paradigm",
+      "tags": [
+        "CFO",
+        "Account",
+        "Budgeting"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g4-paradigm/psp-flow-project/v1-psp-flow-project.png",
+          "name": "psp-flow-project.png",
+          "type": "png",
+          "size": 1342034
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-14T12:00:00.000Z",
+      "createdBy": "JPP",
+      "updatedAt": "2026-12-14T12:00:00.000Z",
+      "updatedBy": "JPP",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g4-paradigm/psp-flow-project/v1-psp-flow-project.png",
+              "name": "psp-flow-project.png"
+            }
+          ],
+          "updatedAt": "2026-12-14T12:00:00.000Z",
+          "updatedBy": "JPP",
+          "note": "นำเข้าจาก LMS–KMS Artifact (จัดตามสายงาน)"
+        }
+      ]
+    },
+    {
+      "id": "pcc-financial-corporate-objective",
+      "title": "Financial Corporate Objective No.2 (PCC Conso)",
+      "description": "สไลด์ BOD วาระ 4.3: เป้าหมายทางการเงินรวม PCC ปี 2027 ได้แก่ %NPAT Growth, อัตรากำไรขั้นต้น (GP), %SG&A, D/E Ratio และ %Growth Equity พร้อมประมาณการรายได้และ NPAT ปี 2026–2034",
+      "categoryId": "g4-paradigm",
+      "tags": [
+        "CFO",
+        "President"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g4-paradigm/pcc-financial-corporate-objective/v1-pcc-financial-objective.png",
+          "name": "pcc-financial-objective.png",
+          "type": "png",
+          "size": 539021
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-14T12:00:00.000Z",
+      "createdBy": "JPP",
+      "updatedAt": "2026-12-14T12:00:00.000Z",
+      "updatedBy": "JPP",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g4-paradigm/pcc-financial-corporate-objective/v1-pcc-financial-objective.png",
+              "name": "pcc-financial-objective.png"
+            }
+          ],
+          "updatedAt": "2026-12-14T12:00:00.000Z",
+          "updatedBy": "JPP",
+          "note": "นำเข้าจาก LMS–KMS Artifact (จัดตามสายงาน)"
+        }
+      ]
+    },
+    {
+      "id": "economy-trend-npat-growth",
+      "title": "Economy Trend / NPAT Growth (ปี 2566–2574)",
+      "description": "กราฟเปรียบเทียบแนวโน้มเศรษฐกิจ (Boom / Bust) กับการเติบโตของกำไรสุทธิ (NPAT Target/Actual) และค่าเฉลี่ยการเติบโตทางเศรษฐกิจ รายปี 2566–2574",
+      "categoryId": "g4-paradigm",
+      "tags": [
+        "CFO"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g4-paradigm/economy-trend-npat-growth/v1-economy-trend-npat.png",
+          "name": "economy-trend-npat.png",
+          "type": "png",
+          "size": 98746
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-14T12:00:00.000Z",
+      "createdBy": "JPP",
+      "updatedAt": "2026-12-14T12:00:00.000Z",
+      "updatedBy": "JPP",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g4-paradigm/economy-trend-npat-growth/v1-economy-trend-npat.png",
+              "name": "economy-trend-npat.png"
+            }
+          ],
+          "updatedAt": "2026-12-14T12:00:00.000Z",
+          "updatedBy": "JPP",
+          "note": "นำเข้าจาก LMS–KMS Artifact (จัดตามสายงาน)"
+        }
+      ]
+    },
+    {
+      "id": "pcc-strategy-mapping",
+      "title": "PCC Strategy Mapping (12-11-69)",
+      "description": "แผนพัฒนาธุรกิจก้าวกระโดดจาก Industrial Capitalism ไปสู่ Ecosystem Capitalism ปี 2570–2578 ครอบคลุม Strategy, Business Model > Business Process, Business Plan & Execution และ Financial Budgeting / Target",
+      "categoryId": "g1-paradigm",
+      "tags": [
+        "CFO",
+        "President",
+        "Strategy"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g1-paradigm/pcc-strategy-mapping/v1-pcc-strategy-mapping.jpg",
+          "name": "pcc-strategy-mapping.jpg",
+          "type": "jpg",
+          "size": 1271634
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-14T12:00:00.000Z",
+      "createdBy": "JPP",
+      "updatedAt": "2026-12-14T12:00:00.000Z",
+      "updatedBy": "JPP",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g1-paradigm/pcc-strategy-mapping/v1-pcc-strategy-mapping.jpg",
+              "name": "pcc-strategy-mapping.jpg"
+            }
+          ],
+          "updatedAt": "2026-12-14T12:00:00.000Z",
+          "updatedBy": "JPP",
+          "note": "นำเข้าจาก LMS–KMS Artifact (จัดตามสายงาน)"
+        }
+      ]
+    },
+    {
+      "id": "executive-summary-po-received",
+      "title": "Executive Summary: PO Received · Business Generation (ปี 2026)",
+      "description": "ตารางสรุป PO Received, GP และ %GP รายไตรมาส (Q1–Q4 Actual + Projection) แยกตามบริษัท/BU เทียบเป้าหมายรายปี — แผนระยะที่ 1 การวางแผนงบการเงินขั้นพื้นฐาน (PDEM)",
+      "categoryId": "g4-paradigm",
+      "tags": [
+        "CFO",
+        "Account",
+        "DEVCS"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g4-paradigm/executive-summary-po-received/v1-po-receive.png",
+          "name": "po-receive.png",
+          "type": "png",
+          "size": 86796
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-14T12:00:00.000Z",
+      "createdBy": "JPP",
+      "updatedAt": "2026-12-14T12:00:00.000Z",
+      "updatedBy": "JPP",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g4-paradigm/executive-summary-po-received/v1-po-receive.png",
+              "name": "po-receive.png"
+            }
+          ],
+          "updatedAt": "2026-12-14T12:00:00.000Z",
+          "updatedBy": "JPP",
+          "note": "นำเข้าจาก LMS–KMS Artifact (จัดตามสายงาน)"
+        }
+      ]
+    },
+    {
+      "id": "executive-summary-revenue-recognition",
+      "title": "Executive Summary: Revenue Recognition · Demand Satisfaction (ปี 2026)",
+      "description": "ตารางสรุป Revenue, GP และ %GP รายไตรมาส (Q1–Q4 Actual + Projection) แยกตามบริษัท/BU เทียบเป้าหมายรายปี — แผนระยะที่ 1 การวางแผนงบการเงินขั้นพื้นฐาน (PDEM)",
+      "categoryId": "g4-paradigm",
+      "tags": [
+        "CFO",
+        "Account",
+        "DEVCS"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g4-paradigm/executive-summary-revenue-recognition/v1-rrc.png",
+          "name": "rrc.png",
+          "type": "png",
+          "size": 88029
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-14T12:00:00.000Z",
+      "createdBy": "JPP",
+      "updatedAt": "2026-12-14T12:00:00.000Z",
+      "updatedBy": "JPP",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g4-paradigm/executive-summary-revenue-recognition/v1-rrc.png",
+              "name": "rrc.png"
+            }
+          ],
+          "updatedAt": "2026-12-14T12:00:00.000Z",
+          "updatedBy": "JPP",
+          "note": "นำเข้าจาก LMS–KMS Artifact (จัดตามสายงาน)"
+        }
+      ]
+    },
+    {
+      "id": "income-statement-conso",
+      "title": "Income Statement (PCC Conso 2027–2030)",
+      "description": "งบกำไรขาดทุนรวม ปี 2027–2030 เปรียบเทียบ Base case (Projection) กับ Contingency target plan พร้อมสัดส่วน % ของรายได้รวม — รายได้, ต้นทุน, ค่าใช้จ่าย, กำไรขั้นต้น, กำไรสำหรับปี และส่วนที่เป็นของผู้ถือหุ้นบริษัทใหญ่",
+      "categoryId": "g4-paradigm",
+      "tags": [
+        "CFO",
+        "Account"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g4-paradigm/income-statement-conso/v1-income-statement.png",
+          "name": "income-statement.png",
+          "type": "png",
+          "size": 483798
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-14T12:00:00.000Z",
+      "createdBy": "JPP",
+      "updatedAt": "2026-12-14T12:00:00.000Z",
+      "updatedBy": "JPP",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g4-paradigm/income-statement-conso/v1-income-statement.png",
+              "name": "income-statement.png"
+            }
+          ],
+          "updatedAt": "2026-12-14T12:00:00.000Z",
+          "updatedBy": "JPP",
+          "note": "นำเข้าจาก LMS–KMS Artifact (จัดตามสายงาน)"
+        }
+      ]
+    },
+    {
+      "id": "integrated-org-hr-framework",
+      "title": "Integrated Organization & HR Framework",
+      "description": "กรอบการเชื่อมโยง 13 องค์ประกอบ ตั้งแต่ Vision/Mission, Corporate Strategies, HR Strategy & Integration, Core Values ไปจนถึง Organization/Functional Structure, Workforce Planning, Competency Model, Performance Management, Learning & Development, Recruitment & Selection, Remuneration, Career Management, HR Information System และ Employee Relations (ภาพที่ 2.1 จาก TPQI, มปพ.)",
+      "categoryId": "g4-pd-ic-human-capital",
+      "tags": [
+        "CSO·HR"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g4-pd-ic-human-capital/integrated-org-hr-framework/v1-integrated-org-hr-framework.png",
+          "name": "integrated-org-hr-framework.png",
+          "type": "png",
+          "size": 288233
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-14T12:00:00.000Z",
+      "createdBy": "JPP",
+      "updatedAt": "2026-12-14T12:00:00.000Z",
+      "updatedBy": "JPP",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g4-pd-ic-human-capital/integrated-org-hr-framework/v1-integrated-org-hr-framework.png",
+              "name": "integrated-org-hr-framework.png"
+            }
+          ],
+          "updatedAt": "2026-12-14T12:00:00.000Z",
+          "updatedBy": "JPP",
+          "note": "นำเข้าจาก LMS–KMS Artifact (จัดตามสายงาน)"
+        }
+      ]
+    },
+    {
+      "id": "apqc-13-categories",
+      "title": "APQC Process Classification Framework (13 Categories)",
+      "description": "กรอบกระบวนการ 13 หมวดของ APQC: Operating Processes 6 หมวด (Develop Vision and Strategy ถึง Manage Customer Service) และ Management and Support Services 7 หมวด (Human Capital, IT, Financial Resources, Assets, Risk & Compliance, External Relationships, Business Capabilities)",
+      "categoryId": "g1-paradigm",
+      "tags": [
+        "President",
+        "PCF"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g1-paradigm/apqc-13-categories/v1-apqc-13-categories.jpg",
+          "name": "apqc-13-categories.jpg",
+          "type": "jpg",
+          "size": 309825
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-14T12:00:00.000Z",
+      "createdBy": "JPP",
+      "updatedAt": "2026-12-14T12:00:00.000Z",
+      "updatedBy": "JPP",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g1-paradigm/apqc-13-categories/v1-apqc-13-categories.jpg",
+              "name": "apqc-13-categories.jpg"
+            }
+          ],
+          "updatedAt": "2026-12-14T12:00:00.000Z",
+          "updatedBy": "JPP",
+          "note": "นำเข้าจาก LMS–KMS Artifact (จัดตามสายงาน)"
+        }
+      ]
     }
   ]
 }

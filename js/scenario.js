@@ -181,7 +181,7 @@ function scBuildPrompt(K, problem, scope, jfId, context, docsText, extraNote) {
     },
     thinking: [{ step: 1, name: 'ชื่อขั้น', detail: 'ทำอะไร คิดอย่างไร ได้ข้อสรุปอะไร' }],
     options: [{
-      level: 'Soft', name: 'ชื่อ option', summary: 'แนวคิดหลัก 1-2 ประโยค',
+      level: 'Conservative', name: 'ชื่อ option', summary: 'แนวคิดหลัก 1-2 ประโยค',
       operationScenario: ['ขั้นตอนปฏิบัติ...'],
       businessScenario: ['การเคลื่อนไหวเชิงธุรกิจ...'],
       paradigms: [{ id: 'id จากรายการ', how: 'ใช้หลักการนี้อย่างไรใน option นี้' }],
@@ -217,7 +217,7 @@ function scBuildPrompt(K, problem, scope, jfId, context, docsText, extraNote) {
     JSON.stringify(schema, null, 1),
     '',
     'ข้อกำหนด:',
-    '- options ต้องมีอย่างน้อย 3 ระดับ: Soft (ปรับน้อย เสี่ยงต่ำ), Medium (ปรับโครงสร้างบางส่วน), Aggressive (เปลี่ยนเกม ลงทุนสูง) — level ใช้คำว่า Soft, Medium, Aggressive เท่านั้น',
+    '- options ต้องมีอย่างน้อย 3 ระดับ: Conservative (ปรับน้อย เสี่ยงต่ำ), Medium (ปรับโครงสร้างบางส่วน), Aggressive (เปลี่ยนเกม ลงทุนสูง) — level ใช้คำว่า Conservative, Medium, Aggressive เท่านั้น',
     '- ทุก option ต้องอ้าง paradigms ด้วย id ที่มีจริงในรายการด้านบนเท่านั้น อย่างน้อย option ละ 3 paradigm และอธิบาย how ให้เห็นว่าหลักการถูกใช้จริง ไม่ใช่แค่ติดป้าย',
     '- thinking ต้องครบ 5 ขั้นตามวิธีวิเคราะห์มาตรฐาน และอ้างว่าแต่ละขั้นใช้ paradigm ใด',
     '- KPI แยก Output (สิ่งที่ส่งมอบ) / Outcome (การเปลี่ยนแปลงที่วัดได้) / Impact (ผลระยะยาว) ตามหลัก output-outcome-impact',
@@ -295,6 +295,96 @@ function scExtractJson(text) {
   return JSON.parse(t.slice(start, end + 1));
 }
 
+/* ---------- Paradigm Information Flow (conceptual view) ---------- */
+
+const SC_FLOW_SVG = `
+<svg class="pf-svg" viewBox="0 0 1080 430" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="ผังการไหลของข้อมูล: แหล่งองค์ความรู้ PCCkm และ Paradigm จาก CEO รวมเป็น Pool กลาง ส่งเข้า AI วิเคราะห์ร่วมกับปัญหาที่ผู้ใช้ใส่ ออกเป็น Report 3 Options แล้วบันทึกกลับเป็น Knowledge">
+  <defs>
+    <marker id="pf-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" style="fill:var(--pf-accent)"/>
+    </marker>
+    <marker id="pf-ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" style="fill:var(--pf-amber)"/>
+    </marker>
+    <radialGradient id="pf-g-ai" cx="50%" cy="35%" r="80%">
+      <stop offset="0%" style="stop-color:var(--pf-ai-1,#1a9d8b)"/>
+      <stop offset="100%" style="stop-color:var(--pf-ai-2,#0a5248)"/>
+    </radialGradient>
+  </defs>
+
+  <text class="pf-zone" x="127" y="26" text-anchor="middle">① แหล่งองค์ความรู้</text>
+  <text class="pf-zone" x="600" y="26" text-anchor="middle">② AI ประมวลผล</text>
+  <text class="pf-zone" x="900" y="26" text-anchor="middle">③ REPORT ANALYSIS</text>
+
+  <path id="pf-p1" class="pf-flow" d="M225 79 C262 79, 250 118, 281 118" marker-end="url(#pf-ar)"/>
+  <path id="pf-p2" class="pf-flow" d="M225 183 C262 183, 250 161, 281 159" marker-end="url(#pf-ar)"/>
+  <text class="pf-lbl" x="243" y="143" text-anchor="middle">รวม Pool</text>
+  <path id="pf-p3" class="pf-flow" d="M449 140 L528 140" marker-end="url(#pf-ar)"/>
+  <text class="pf-lbl" x="489" y="126" text-anchor="middle">องค์ความรู้</text>
+  <path id="pf-p4" class="pf-flow" d="M600 292 L600 202" marker-end="url(#pf-ar)"/>
+  <text class="pf-lbl" x="612" y="252" text-anchor="start">โจทย์</text>
+  <path id="pf-p5" class="pf-flow" d="M660 140 L742 140" marker-end="url(#pf-ar)"/>
+  <path id="pf-p6" class="pf-loop" d="M903 284 L903 388 Q903 402 889 402 L346 402 Q332 402 332 388 L332 202" marker-end="url(#pf-ar2)"/>
+  <text class="pf-lbl-loop" x="165" y="346" text-anchor="middle">💾 Knowledge วนกลับเข้าคลัง</text>
+  <text class="pf-lbl-loop" x="165" y="366" text-anchor="middle">ใช้อ้างอิงการวิเคราะห์รอบถัดไป</text>
+
+  <a href="https://jinnaphas.github.io/PCCkm/" target="_blank" rel="noopener">
+    <rect class="pf-node" x="30" y="46" width="195" height="66" rx="10"/>
+    <text class="pf-t" x="127" y="74" text-anchor="middle">📚 PCCkm Library</text>
+    <text class="pf-s" x="127" y="95" text-anchor="middle">jinnaphas.github.io/PCCkm</text>
+  </a>
+  <a href="https://claude.ai/artifact/RrWL1j6hSXa8fSH1ZiCQ6Q?sk=LEKvlfaqoGLKXtN_K43KJg" target="_blank" rel="noopener">
+    <rect class="pf-node" x="30" y="150" width="195" height="66" rx="10"/>
+    <text class="pf-t" x="127" y="178" text-anchor="middle">👑 Paradigm จาก CEO</text>
+    <text class="pf-s" x="127" y="199" text-anchor="middle">LMS–KMS · Textbook อ้างอิง</text>
+  </a>
+
+  <rect class="pf-pool" x="285" y="88" width="160" height="104" rx="14"/>
+  <text class="pf-t" x="365" y="120" text-anchor="middle">PCCkm Pool</text>
+  <text class="pf-s" x="365" y="142" text-anchor="middle" style="font-size:12.5px">72 Paradigms</text>
+  <text class="pf-s" x="365" y="162" text-anchor="middle">มาตรฐานอ้างอิง (Standard)</text>
+
+  <circle class="pf-halo" cx="600" cy="140" r="66" stroke-width="9"/>
+  <circle cx="600" cy="140" r="56" fill="url(#pf-g-ai)"/>
+  <text class="pf-ai-text" x="600" y="126" text-anchor="middle" style="font-size:20px">🤖</text>
+  <text class="pf-ai-text" x="600" y="150" text-anchor="middle" style="font-size:15px;font-weight:700">AI วิเคราะห์</text>
+  <text class="pf-ai-text" x="600" y="169" text-anchor="middle" style="font-size:11px">ตามวิธีคิด 5 ขั้น</text>
+
+  <rect class="pf-node" x="488" y="296" width="224" height="86" rx="12"/>
+  <text class="pf-t" x="600" y="321" text-anchor="middle">ปัญหา / Use Case</text>
+  <text class="pf-s" x="600" y="340" text-anchor="middle">จากพนักงาน · ผู้บริหาร</text>
+  <a href="#/scenario">
+    <rect class="pf-link" x="500" y="350" width="108" height="22" rx="11"/>
+    <text class="pf-link-t" x="554" y="365" text-anchor="middle">เว็บ PCCkm · API</text>
+  </a>
+  <a href="https://claude.ai/artifact/HMnTNgriXRG61ZMotzYMbg" target="_blank" rel="noopener">
+    <rect class="pf-link" x="616" y="350" width="84" height="22" rx="11"/>
+    <text class="pf-link-t" x="658" y="365" text-anchor="middle">claude.ai</text>
+  </a>
+
+  <rect class="pf-node" x="748" y="46" width="305" height="236" rx="14"/>
+  <text class="pf-t" x="765" y="78">① Paradigm ที่ใช้ + กระบวนคิด 5 ขั้น</text>
+  <text class="pf-t" x="765" y="108">② Business · Operation Scenario</text>
+  <text class="pf-t" x="765" y="138">③ 3 Options</text>
+  <rect class="pf-chip-soft" x="765" y="150" width="96" height="24" rx="12"/>
+  <text class="pf-chip-soft-t" x="813" y="166" text-anchor="middle">Conservative</text>
+  <rect class="pf-chip-med" x="869" y="150" width="70" height="24" rx="12"/>
+  <text class="pf-chip-med-t" x="904" y="166" text-anchor="middle">Medium</text>
+  <rect class="pf-chip-agg" x="947" y="150" width="88" height="24" rx="12"/>
+  <text class="pf-chip-agg-t" x="991" y="166" text-anchor="middle">Aggressive</text>
+  <text class="pf-t" x="765" y="210">④ 💾 บันทึกเป็น Knowledge</text>
+  <text class="pf-s" x="765" y="232">อ่านย้อนหลัง · จัดหมวดหมู่ · รายงาน A4/PDF</text>
+
+  <circle class="pf-dot" r="4"><animateMotion dur="2s" repeatCount="indefinite"><mpath xlink:href="#pf-p1" href="#pf-p1"/></animateMotion></circle>
+  <circle class="pf-dot" r="4"><animateMotion dur="2s" begin="-1s" repeatCount="indefinite"><mpath xlink:href="#pf-p2" href="#pf-p2"/></animateMotion></circle>
+  <circle class="pf-dot" r="4.5"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath xlink:href="#pf-p3" href="#pf-p3"/></animateMotion></circle>
+  <circle class="pf-dot" r="4.5"><animateMotion dur="1.6s" begin="-0.8s" repeatCount="indefinite"><mpath xlink:href="#pf-p3" href="#pf-p3"/></animateMotion></circle>
+  <circle class="pf-dot" r="4.5"><animateMotion dur="1.5s" repeatCount="indefinite"><mpath xlink:href="#pf-p4" href="#pf-p4"/></animateMotion></circle>
+  <circle class="pf-dot" r="4.5"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath xlink:href="#pf-p5" href="#pf-p5"/></animateMotion></circle>
+  <circle class="pf-dot-amb" r="4.5"><animateMotion dur="5.5s" repeatCount="indefinite"><mpath xlink:href="#pf-p6" href="#pf-p6"/></animateMotion></circle>
+  <circle class="pf-dot-amb" r="4.5"><animateMotion dur="5.5s" begin="-2.7s" repeatCount="indefinite"><mpath xlink:href="#pf-p6" href="#pf-p6"/></animateMotion></circle>
+</svg>`;
+
 /* ---------- view ---------- */
 
 function renderScenarioPage(app) {
@@ -310,11 +400,21 @@ function renderScenarioPage(app) {
       <div class="page-head">
         <h1>🧭 Scenario Studio</h1>
         <p class="page-sub">ใส่ Use Case / ปัญหา แล้วให้ AI วิเคราะห์ด้วยองค์ความรู้ Paradigm ของ PCC
-          — ออกแบบ Operation + Business Scenario Solution 3 ระดับ (Soft · Medium · Aggressive)
+          — ออกแบบ Operation + Business Scenario Solution 3 ระดับ (Conservative · Medium · Aggressive)
           · <a href="${SC_ARTIFACT_URL}" target="_blank" rel="noopener">หรือใช้ผ่าน claude.ai โดยไม่ต้องมี API key →</a></p>
       </div>
 
-      <div class="sc-panel">
+      <details class="sc-panel pf-wrap" open>
+        <summary>🔄 Paradigm Information Flow <span class="pf-sub">— ระบบทำงานอย่างไร (กดเพื่อย่อ/ขยาย)</span></summary>
+        <figure style="margin:0">
+          <div class="pf-scroll">${SC_FLOW_SVG}</div>
+          <figcaption class="pf-cap">องค์ความรู้จาก PCCkm Library และ Paradigm จาก CEO รวมเป็น Pool กลางที่ PCCkm →
+            AI วิเคราะห์ร่วมกับโจทย์ที่ใส่เข้ามา (ผ่านหน้านี้แบบเรียก API — พร้อมต่อยอด AI ตัวอื่นเมื่อ Scale
+            หรือผ่าน claude.ai) → ได้ Scenario Solution 3 ระดับ แล้วบันทึกกลับเป็น Knowledge ครบวงจร</figcaption>
+        </figure>
+      </details>
+
+      <div class="sc-panel" style="margin-top:16px">
         <label class="sc-field">ปัญหา / Use Case
           <textarea id="sc-problem" rows="5" placeholder="เล่าสถานการณ์ อาการ ตัวเลขที่รู้ และสิ่งที่อยากได้ เช่น โรงงานผลิตได้ 120 จาก 200 กก./ชม. …"></textarea>
         </label>
@@ -585,7 +685,7 @@ function scRenderResult(K, d) {
   const arr = Array.isArray(d.options) ? d.options : [];
   document.getElementById('sc-roptions').innerHTML = arr.map((o) => {
     const lv = String((o && o.level) || '').toLowerCase();
-    const cls = lv.startsWith('soft') ? 'soft' : lv.startsWith('agg') ? 'agg' : 'med';
+    const cls = (lv.startsWith('soft') || lv.startsWith('conservative')) ? 'soft' : lv.startsWith('agg') ? 'agg' : 'med';
     const sec = (title, inner) => inner ? `<div class="sc-sec"><h4>${title}</h4>${inner}</div>` : '';
     const ul = (items) => (Array.isArray(items) && items.length)
       ? `<ul>${items.map((x) => `<li>${escapeHtml(String(x))}</li>`).join('')}</ul>` : '';
@@ -638,7 +738,7 @@ function scReportHtml(K, d, meta) {
     ? `<ul>${items.map((x) => `<li>${esc(String(x))}</li>`).join('')}</ul>` : '';
   const levelCls = (lv) => {
     const s = String(lv || '').toLowerCase();
-    return s.startsWith('soft') ? 'soft' : s.startsWith('agg') ? 'agg' : 'med';
+    return (s.startsWith('soft') || s.startsWith('conservative')) ? 'soft' : s.startsWith('agg') ? 'agg' : 'med';
   };
   const opt = (o) => `
     <section class="opt ${levelCls(o.level)}">

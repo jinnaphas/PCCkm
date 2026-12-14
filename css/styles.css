@@ -731,3 +731,43 @@ video.preview-frame { height: auto; max-height: 70vh; }
 .att-row .att-status { color: var(--text-dim); flex: 1; min-width: 0; }
 .att-row .att-status.err { color: var(--danger); }
 .att-row button { background: none; border: 0; color: var(--text-dim); cursor: pointer; font-size: 1rem; flex: 0 0 auto; }
+
+/* ---------- Paradigm Information Flow ---------- */
+
+details.pf-wrap { padding: 4px 20px 14px; }
+details.pf-wrap summary { cursor: pointer; font-weight: 700; padding: 12px 0; font-size: 1rem; }
+details.pf-wrap summary .pf-sub { font-weight: 400; color: var(--text-dim); font-size: .85rem; }
+.pf-scroll { overflow-x: auto; }
+.pf-svg {
+  min-width: 780px; width: 100%; height: auto; display: block;
+  --pf-accent: var(--primary); --pf-amber: #b26a00;
+  --pf-ai-1: #3b82f6; --pf-ai-2: #1a5fd0;
+}
+.pf-dot { fill: var(--pf-accent); }
+.pf-dot-amb { fill: var(--pf-amber); }
+.pf-svg text { fill: var(--text); font-family: 'Noto Sans Thai', system-ui, sans-serif; }
+.pf-svg .pf-zone { fill: var(--text-dim); font-size: 11px; font-weight: 700; letter-spacing: .12em; }
+.pf-svg .pf-t { font-size: 14px; font-weight: 600; }
+.pf-svg .pf-s { font-size: 11px; fill: var(--text-dim); }
+.pf-svg .pf-node { fill: var(--surface); stroke: var(--border); stroke-width: 1.4; }
+.pf-svg .pf-pool { fill: #e8f0fe; stroke: var(--primary); stroke-width: 1.6; }
+.pf-svg .pf-ai { fill: var(--primary); }
+.pf-svg .pf-ai-text { fill: #fff; }
+.pf-svg .pf-halo { fill: none; stroke: var(--primary); opacity: .45; animation: pf-pulse 2.4s ease-in-out infinite; transform-origin: 600px 140px; }
+.pf-svg .pf-chip-soft { fill: #e8f3e9; } .pf-svg .pf-chip-soft-t { fill: #2e7d32; font-size: 12px; font-weight: 700; }
+.pf-svg .pf-chip-med { fill: #fdf3e3; } .pf-svg .pf-chip-med-t { fill: #b26a00; font-size: 12px; font-weight: 700; }
+.pf-svg .pf-chip-agg { fill: #fbe9e7; } .pf-svg .pf-chip-agg-t { fill: #b3362b; font-size: 12px; font-weight: 700; }
+.pf-svg .pf-link { fill: var(--bg); stroke: var(--border); }
+.pf-svg .pf-link-t { fill: var(--primary); font-size: 11px; font-weight: 600; }
+.pf-svg a:hover .pf-link, .pf-svg a:hover .pf-node { stroke: var(--primary); }
+.pf-flow { stroke: var(--pf-accent); stroke-width: 2.2; fill: none; stroke-dasharray: 7 5; animation: pf-dash .9s linear infinite; }
+.pf-loop { stroke: var(--pf-amber); stroke-width: 2; fill: none; stroke-dasharray: 7 6; animation: pf-dash 1.6s linear infinite; }
+.pf-lbl { font-size: 11.5px; fill: var(--pf-accent); font-weight: 600; }
+.pf-lbl-loop { font-size: 11.5px; fill: var(--pf-amber); font-weight: 600; }
+@keyframes pf-dash { to { stroke-dashoffset: -12; } }
+@keyframes pf-pulse { 0%, 100% { opacity: .1; transform: scale(1); } 50% { opacity: .5; transform: scale(1.07); } }
+@media (prefers-reduced-motion: reduce) {
+  .pf-flow, .pf-loop, .pf-halo { animation: none; }
+  .pf-dot, .pf-dot-amb { display: none; }
+}
+.pf-cap { color: var(--text-dim); font-size: .82rem; margin: 8px 0 0; }

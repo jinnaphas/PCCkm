@@ -30,7 +30,7 @@ const ul = (items) => (Array.isArray(items) && items.length)
   ? `<ul>${items.map((x) => `<li>${esc(String(x))}</li>`).join('')}</ul>` : '';
 const lvCls = (lv) => {
   const s = String(lv || '').toLowerCase();
-  return s.startsWith('soft') ? 'soft' : s.startsWith('agg') ? 'agg' : 'med';
+  return (s.startsWith('soft') || s.startsWith('conservative')) ? 'soft' : s.startsWith('agg') ? 'agg' : 'med';
 };
 
 const dateStr = entry.createdAt

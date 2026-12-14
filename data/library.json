@@ -321,6 +321,12 @@
       "description": "การตอบสนองความต้องการของลูกค้า",
       "icon": "✅",
       "parentId": "g4-paradigm"
+    },
+    {
+      "id": "scenario-solutions",
+      "name": "Scenario Solutions",
+      "description": "Knowledge จากการวิเคราะห์ Use Case/ปัญหา ด้วย Scenario Studio — เก็บไว้อ่านย้อนหลังและต่อยอด",
+      "icon": "🧭"
     }
   ],
   "documents": [
@@ -5103,6 +5109,58 @@
           "updatedAt": "2026-12-14T12:00:00.000Z",
           "updatedBy": "JPP",
           "note": "นำเข้าจาก LMS–KMS Artifact (จัดตามสายงาน)"
+        }
+      ]
+    },
+    {
+      "id": "sc-ai-amxmsfghybqbh",
+      "title": "PBI101 Recovery & Commercialization: จากโรงงานทดลองสู่หน่วยธุรกิจที่ผลิตได้ 200 kg/hr อย่างมีมาตรฐาน",
+      "description": "ปัญหาของ PBI101 ไม่ได้อยู่ที่เครื่องจักรหรือคนเพียงอย่างเดียว ปัญหาเป็นห่วงโซ่เชิงระบบ ต้นทางคือเป้าหมาย (End) ที่ยังไม่ชัดระหว่างเชิงพาณิชย์กับงานวิจัย จึงไม่มีลูกค้านำร่องและสเปกผลิตภัณฑ์ที่เป็นเอกสาร เมื่อไม่มีสเปก การคัดเลือกและตรวจรับเครื่องจักรจึงไม่มีเกณฑ์อ้างอิง ทำให้ไม่มีเครื่องใดได้ตามกำลั",
+      "categoryId": "scenario-solutions",
+      "tags": [
+        "Scenario Studio",
+        "จาก claude.ai",
+        "Operation"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/scenario-solutions/sc-ai-amxmsfghybqbh/v1-report.html",
+          "name": "report.html",
+          "type": "html",
+          "size": 54480
+        },
+        {
+          "kind": "file",
+          "path": "assets/scenario-solutions/sc-ai-amxmsfghybqbh/v1-report.md",
+          "name": "report.md",
+          "type": "md",
+          "size": 47796
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-14T04:43:53.543Z",
+      "createdBy": "Scenario Studio (claude.ai)",
+      "updatedAt": "2026-12-14T05:12:00.000Z",
+      "updatedBy": "Scenario Studio (claude.ai)",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/scenario-solutions/sc-ai-amxmsfghybqbh/v1-report.html",
+              "name": "report.html"
+            },
+            {
+              "kind": "file",
+              "path": "assets/scenario-solutions/sc-ai-amxmsfghybqbh/v1-report.md",
+              "name": "report.md"
+            }
+          ],
+          "updatedAt": "2026-12-14T05:12:00.000Z",
+          "updatedBy": "Scenario Studio (claude.ai)",
+          "note": "sync จากคลัง Scenario Studio บน claude.ai"
         }
       ]
     }

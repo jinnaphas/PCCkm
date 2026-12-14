@@ -741,7 +741,10 @@ details.pf-wrap summary .pf-sub { font-weight: 400; color: var(--text-dim); font
 .pf-svg {
   min-width: 780px; width: 100%; height: auto; display: block;
   --pf-accent: var(--primary); --pf-amber: #b26a00;
+  --pf-ai-1: #3b82f6; --pf-ai-2: #1a5fd0;
 }
+.pf-dot { fill: var(--pf-accent); }
+.pf-dot-amb { fill: var(--pf-amber); }
 .pf-svg text { fill: var(--text); font-family: 'Noto Sans Thai', system-ui, sans-serif; }
 .pf-svg .pf-zone { fill: var(--text-dim); font-size: 11px; font-weight: 700; letter-spacing: .12em; }
 .pf-svg .pf-t { font-size: 14px; font-weight: 600; }
@@ -763,5 +766,8 @@ details.pf-wrap summary .pf-sub { font-weight: 400; color: var(--text-dim); font
 .pf-lbl-loop { font-size: 11.5px; fill: var(--pf-amber); font-weight: 600; }
 @keyframes pf-dash { to { stroke-dashoffset: -12; } }
 @keyframes pf-pulse { 0%, 100% { opacity: .1; transform: scale(1); } 50% { opacity: .5; transform: scale(1.07); } }
-@media (prefers-reduced-motion: reduce) { .pf-flow, .pf-loop, .pf-halo { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .pf-flow, .pf-loop, .pf-halo { animation: none; }
+  .pf-dot, .pf-dot-amb { display: none; }
+}
 .pf-cap { color: var(--text-dim); font-size: .82rem; margin: 8px 0 0; }

@@ -298,7 +298,7 @@ function scExtractJson(text) {
 /* ---------- Paradigm Information Flow (conceptual view) ---------- */
 
 const SC_FLOW_SVG = `
-<svg class="pf-svg" viewBox="0 0 1080 415" role="img" aria-label="ผังการไหลของข้อมูล: แหล่งองค์ความรู้ PCCkm และ Paradigm จาก CEO รวมเป็น Pool กลาง ส่งเข้า AI วิเคราะห์ร่วมกับปัญหาที่ผู้ใช้ใส่ ออกเป็น Report 3 Options แล้วบันทึกกลับเป็น Knowledge">
+<svg class="pf-svg" viewBox="0 0 1080 430" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="ผังการไหลของข้อมูล: แหล่งองค์ความรู้ PCCkm และ Paradigm จาก CEO รวมเป็น Pool กลาง ส่งเข้า AI วิเคราะห์ร่วมกับปัญหาที่ผู้ใช้ใส่ ออกเป็น Report 3 Options แล้วบันทึกกลับเป็น Knowledge">
   <defs>
     <marker id="pf-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0 0 L10 5 L0 10 z" style="fill:var(--pf-accent)"/>
@@ -306,10 +306,28 @@ const SC_FLOW_SVG = `
     <marker id="pf-ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0 0 L10 5 L0 10 z" style="fill:var(--pf-amber)"/>
     </marker>
+    <radialGradient id="pf-g-ai" cx="50%" cy="35%" r="80%">
+      <stop offset="0%" style="stop-color:var(--pf-ai-1,#1a9d8b)"/>
+      <stop offset="100%" style="stop-color:var(--pf-ai-2,#0a5248)"/>
+    </radialGradient>
   </defs>
+
   <text class="pf-zone" x="127" y="26" text-anchor="middle">① แหล่งองค์ความรู้</text>
   <text class="pf-zone" x="600" y="26" text-anchor="middle">② AI ประมวลผล</text>
   <text class="pf-zone" x="900" y="26" text-anchor="middle">③ REPORT ANALYSIS</text>
+
+  <path id="pf-p1" class="pf-flow" d="M225 79 C262 79, 250 118, 281 118" marker-end="url(#pf-ar)"/>
+  <path id="pf-p2" class="pf-flow" d="M225 183 C262 183, 250 161, 281 159" marker-end="url(#pf-ar)"/>
+  <text class="pf-lbl" x="243" y="143" text-anchor="middle">รวม Pool</text>
+  <path id="pf-p3" class="pf-flow" d="M449 140 L528 140" marker-end="url(#pf-ar)"/>
+  <text class="pf-lbl" x="489" y="126" text-anchor="middle">องค์ความรู้</text>
+  <path id="pf-p4" class="pf-flow" d="M600 292 L600 202" marker-end="url(#pf-ar)"/>
+  <text class="pf-lbl" x="612" y="252" text-anchor="start">โจทย์</text>
+  <path id="pf-p5" class="pf-flow" d="M660 140 L742 140" marker-end="url(#pf-ar)"/>
+  <path id="pf-p6" class="pf-loop" d="M903 284 L903 388 Q903 402 889 402 L346 402 Q332 402 332 388 L332 202" marker-end="url(#pf-ar2)"/>
+  <text class="pf-lbl-loop" x="165" y="346" text-anchor="middle">💾 Knowledge วนกลับเข้าคลัง</text>
+  <text class="pf-lbl-loop" x="165" y="366" text-anchor="middle">ใช้อ้างอิงการวิเคราะห์รอบถัดไป</text>
+
   <a href="https://jinnaphas.github.io/PCCkm/" target="_blank" rel="noopener">
     <rect class="pf-node" x="30" y="46" width="195" height="66" rx="10"/>
     <text class="pf-t" x="127" y="74" text-anchor="middle">📚 PCCkm Library</text>
@@ -320,20 +338,18 @@ const SC_FLOW_SVG = `
     <text class="pf-t" x="127" y="178" text-anchor="middle">👑 Paradigm จาก CEO</text>
     <text class="pf-s" x="127" y="199" text-anchor="middle">LMS–KMS · Textbook อ้างอิง</text>
   </a>
-  <path class="pf-flow" d="M225 79 L280 116" marker-end="url(#pf-ar)"/>
-  <path class="pf-flow" d="M225 183 L280 160" marker-end="url(#pf-ar)"/>
-  <text class="pf-lbl" x="243" y="140" text-anchor="middle">รวม Pool</text>
+
   <rect class="pf-pool" x="285" y="88" width="160" height="104" rx="14"/>
   <text class="pf-t" x="365" y="120" text-anchor="middle">PCCkm Pool</text>
   <text class="pf-s" x="365" y="142" text-anchor="middle" style="font-size:12.5px">72 Paradigms</text>
   <text class="pf-s" x="365" y="162" text-anchor="middle">มาตรฐานอ้างอิง (Standard)</text>
-  <path class="pf-flow" d="M450 140 L528 140" marker-end="url(#pf-ar)"/>
-  <text class="pf-lbl" x="489" y="126" text-anchor="middle">องค์ความรู้</text>
+
   <circle class="pf-halo" cx="600" cy="140" r="66" stroke-width="9"/>
-  <circle class="pf-ai" cx="600" cy="140" r="56"/>
+  <circle cx="600" cy="140" r="56" fill="url(#pf-g-ai)"/>
   <text class="pf-ai-text" x="600" y="126" text-anchor="middle" style="font-size:20px">🤖</text>
   <text class="pf-ai-text" x="600" y="150" text-anchor="middle" style="font-size:15px;font-weight:700">AI วิเคราะห์</text>
   <text class="pf-ai-text" x="600" y="169" text-anchor="middle" style="font-size:11px">ตามวิธีคิด 5 ขั้น</text>
+
   <rect class="pf-node" x="488" y="296" width="224" height="86" rx="12"/>
   <text class="pf-t" x="600" y="321" text-anchor="middle">ปัญหา / Use Case</text>
   <text class="pf-s" x="600" y="340" text-anchor="middle">จากพนักงาน · ผู้บริหาร</text>
@@ -345,9 +361,7 @@ const SC_FLOW_SVG = `
     <rect class="pf-link" x="616" y="350" width="84" height="22" rx="11"/>
     <text class="pf-link-t" x="658" y="365" text-anchor="middle">claude.ai</text>
   </a>
-  <path class="pf-flow" d="M600 294 L600 204" marker-end="url(#pf-ar)"/>
-  <text class="pf-lbl" x="612" y="254" text-anchor="start">โจทย์</text>
-  <path class="pf-flow" d="M658 140 L740 140" marker-end="url(#pf-ar)"/>
+
   <rect class="pf-node" x="748" y="46" width="305" height="236" rx="14"/>
   <text class="pf-t" x="765" y="78">① Paradigm ที่ใช้ + กระบวนคิด 5 ขั้น</text>
   <text class="pf-t" x="765" y="108">② Business · Operation Scenario</text>
@@ -360,9 +374,15 @@ const SC_FLOW_SVG = `
   <text class="pf-chip-agg-t" x="981" y="166" text-anchor="middle">Aggressive</text>
   <text class="pf-t" x="765" y="210">④ 💾 บันทึกเป็น Knowledge</text>
   <text class="pf-s" x="765" y="232">อ่านย้อนหลัง · จัดหมวดหมู่ · รายงาน A4/PDF</text>
-  <path class="pf-loop" d="M900 282 C900 392, 400 405, 364 202" marker-end="url(#pf-ar2)"/>
-  <text class="pf-lbl-loop" x="180" y="310" text-anchor="middle">💾 Knowledge วนกลับเข้าคลัง</text>
-  <text class="pf-lbl-loop" x="180" y="330" text-anchor="middle">ใช้อ้างอิงการวิเคราะห์รอบถัดไป</text>
+
+  <circle class="pf-dot" r="4"><animateMotion dur="2s" repeatCount="indefinite"><mpath xlink:href="#pf-p1" href="#pf-p1"/></animateMotion></circle>
+  <circle class="pf-dot" r="4"><animateMotion dur="2s" begin="-1s" repeatCount="indefinite"><mpath xlink:href="#pf-p2" href="#pf-p2"/></animateMotion></circle>
+  <circle class="pf-dot" r="4.5"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath xlink:href="#pf-p3" href="#pf-p3"/></animateMotion></circle>
+  <circle class="pf-dot" r="4.5"><animateMotion dur="1.6s" begin="-0.8s" repeatCount="indefinite"><mpath xlink:href="#pf-p3" href="#pf-p3"/></animateMotion></circle>
+  <circle class="pf-dot" r="4.5"><animateMotion dur="1.5s" repeatCount="indefinite"><mpath xlink:href="#pf-p4" href="#pf-p4"/></animateMotion></circle>
+  <circle class="pf-dot" r="4.5"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath xlink:href="#pf-p5" href="#pf-p5"/></animateMotion></circle>
+  <circle class="pf-dot-amb" r="4.5"><animateMotion dur="5.5s" repeatCount="indefinite"><mpath xlink:href="#pf-p6" href="#pf-p6"/></animateMotion></circle>
+  <circle class="pf-dot-amb" r="4.5"><animateMotion dur="5.5s" begin="-2.7s" repeatCount="indefinite"><mpath xlink:href="#pf-p6" href="#pf-p6"/></animateMotion></circle>
 </svg>`;
 
 /* ---------- view ---------- */

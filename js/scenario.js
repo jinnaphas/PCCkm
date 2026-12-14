@@ -181,7 +181,7 @@ function scBuildPrompt(K, problem, scope, jfId, context, docsText, extraNote) {
     },
     thinking: [{ step: 1, name: 'ชื่อขั้น', detail: 'ทำอะไร คิดอย่างไร ได้ข้อสรุปอะไร' }],
     options: [{
-      level: 'Soft', name: 'ชื่อ option', summary: 'แนวคิดหลัก 1-2 ประโยค',
+      level: 'Conservative', name: 'ชื่อ option', summary: 'แนวคิดหลัก 1-2 ประโยค',
       operationScenario: ['ขั้นตอนปฏิบัติ...'],
       businessScenario: ['การเคลื่อนไหวเชิงธุรกิจ...'],
       paradigms: [{ id: 'id จากรายการ', how: 'ใช้หลักการนี้อย่างไรใน option นี้' }],
@@ -217,7 +217,7 @@ function scBuildPrompt(K, problem, scope, jfId, context, docsText, extraNote) {
     JSON.stringify(schema, null, 1),
     '',
     'ข้อกำหนด:',
-    '- options ต้องมีอย่างน้อย 3 ระดับ: Soft (ปรับน้อย เสี่ยงต่ำ), Medium (ปรับโครงสร้างบางส่วน), Aggressive (เปลี่ยนเกม ลงทุนสูง) — level ใช้คำว่า Soft, Medium, Aggressive เท่านั้น',
+    '- options ต้องมีอย่างน้อย 3 ระดับ: Conservative (ปรับน้อย เสี่ยงต่ำ), Medium (ปรับโครงสร้างบางส่วน), Aggressive (เปลี่ยนเกม ลงทุนสูง) — level ใช้คำว่า Conservative, Medium, Aggressive เท่านั้น',
     '- ทุก option ต้องอ้าง paradigms ด้วย id ที่มีจริงในรายการด้านบนเท่านั้น อย่างน้อย option ละ 3 paradigm และอธิบาย how ให้เห็นว่าหลักการถูกใช้จริง ไม่ใช่แค่ติดป้าย',
     '- thinking ต้องครบ 5 ขั้นตามวิธีวิเคราะห์มาตรฐาน และอ้างว่าแต่ละขั้นใช้ paradigm ใด',
     '- KPI แยก Output (สิ่งที่ส่งมอบ) / Outcome (การเปลี่ยนแปลงที่วัดได้) / Impact (ผลระยะยาว) ตามหลัก output-outcome-impact',
@@ -366,12 +366,12 @@ const SC_FLOW_SVG = `
   <text class="pf-t" x="765" y="78">① Paradigm ที่ใช้ + กระบวนคิด 5 ขั้น</text>
   <text class="pf-t" x="765" y="108">② Business · Operation Scenario</text>
   <text class="pf-t" x="765" y="138">③ 3 Options</text>
-  <rect class="pf-chip-soft" x="765" y="150" width="62" height="24" rx="12"/>
-  <text class="pf-chip-soft-t" x="796" y="166" text-anchor="middle">Soft</text>
-  <rect class="pf-chip-med" x="837" y="150" width="82" height="24" rx="12"/>
-  <text class="pf-chip-med-t" x="878" y="166" text-anchor="middle">Medium</text>
-  <rect class="pf-chip-agg" x="929" y="150" width="104" height="24" rx="12"/>
-  <text class="pf-chip-agg-t" x="981" y="166" text-anchor="middle">Aggressive</text>
+  <rect class="pf-chip-soft" x="765" y="150" width="96" height="24" rx="12"/>
+  <text class="pf-chip-soft-t" x="813" y="166" text-anchor="middle">Conservative</text>
+  <rect class="pf-chip-med" x="869" y="150" width="70" height="24" rx="12"/>
+  <text class="pf-chip-med-t" x="904" y="166" text-anchor="middle">Medium</text>
+  <rect class="pf-chip-agg" x="947" y="150" width="88" height="24" rx="12"/>
+  <text class="pf-chip-agg-t" x="991" y="166" text-anchor="middle">Aggressive</text>
   <text class="pf-t" x="765" y="210">④ 💾 บันทึกเป็น Knowledge</text>
   <text class="pf-s" x="765" y="232">อ่านย้อนหลัง · จัดหมวดหมู่ · รายงาน A4/PDF</text>
 
@@ -400,7 +400,7 @@ function renderScenarioPage(app) {
       <div class="page-head">
         <h1>🧭 Scenario Studio</h1>
         <p class="page-sub">ใส่ Use Case / ปัญหา แล้วให้ AI วิเคราะห์ด้วยองค์ความรู้ Paradigm ของ PCC
-          — ออกแบบ Operation + Business Scenario Solution 3 ระดับ (Soft · Medium · Aggressive)
+          — ออกแบบ Operation + Business Scenario Solution 3 ระดับ (Conservative · Medium · Aggressive)
           · <a href="${SC_ARTIFACT_URL}" target="_blank" rel="noopener">หรือใช้ผ่าน claude.ai โดยไม่ต้องมี API key →</a></p>
       </div>
 
@@ -685,7 +685,7 @@ function scRenderResult(K, d) {
   const arr = Array.isArray(d.options) ? d.options : [];
   document.getElementById('sc-roptions').innerHTML = arr.map((o) => {
     const lv = String((o && o.level) || '').toLowerCase();
-    const cls = lv.startsWith('soft') ? 'soft' : lv.startsWith('agg') ? 'agg' : 'med';
+    const cls = (lv.startsWith('soft') || lv.startsWith('conservative')) ? 'soft' : lv.startsWith('agg') ? 'agg' : 'med';
     const sec = (title, inner) => inner ? `<div class="sc-sec"><h4>${title}</h4>${inner}</div>` : '';
     const ul = (items) => (Array.isArray(items) && items.length)
       ? `<ul>${items.map((x) => `<li>${escapeHtml(String(x))}</li>`).join('')}</ul>` : '';
@@ -738,7 +738,7 @@ function scReportHtml(K, d, meta) {
     ? `<ul>${items.map((x) => `<li>${esc(String(x))}</li>`).join('')}</ul>` : '';
   const levelCls = (lv) => {
     const s = String(lv || '').toLowerCase();
-    return s.startsWith('soft') ? 'soft' : s.startsWith('agg') ? 'agg' : 'med';
+    return (s.startsWith('soft') || s.startsWith('conservative')) ? 'soft' : s.startsWith('agg') ? 'agg' : 'med';
   };
   const opt = (o) => `
     <section class="opt ${levelCls(o.level)}">

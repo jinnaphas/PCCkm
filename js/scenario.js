@@ -415,8 +415,11 @@ function renderScenarioPage(app) {
       </details>
 
       <div class="sc-panel" style="margin-top:16px">
-        <label class="sc-field">ปัญหา / Use Case
-          <textarea id="sc-problem" rows="5" placeholder="เล่าสถานการณ์ อาการ ตัวเลขที่รู้ และสิ่งที่อยากได้ เช่น โรงงานผลิตได้ 120 จาก 200 กก./ชม. …"></textarea>
+        <label class="sc-field">ปัญหา / Use Case <span class="sc-hint">— พิมพ์ หรือกดไมค์แล้วเล่าปากเปล่าได้เลย</span>
+          <div class="sc-ta-wrap">
+            <textarea id="sc-problem" rows="5" placeholder="เล่าสถานการณ์ อาการ ตัวเลขที่รู้ และสิ่งที่อยากได้ เช่น โรงงานผลิตได้ 120 จาก 200 กก./ชม. …"></textarea>
+            <button type="button" class="sc-mic" id="sc-mic" title="พูดแทนการพิมพ์" aria-label="พูดแทนการพิมพ์">🎙</button>
+          </div>
         </label>
         <label class="sc-field">เอกสาร / รูปแนบ <span class="sc-hint">— PDF, Word (.docx), Excel (.xlsx/.csv), TXT หรือรูปภาพ แนบได้หลายไฟล์</span>
           <input type="file" id="sc-files" multiple accept=".pdf,.docx,.xlsx,.xls,.csv,.txt,image/png,image/jpeg,image/webp,image/gif">
@@ -470,6 +473,7 @@ function renderScenarioPage(app) {
           <ul id="sc-rverify"></ul>
         </div>
         <div class="sc-actions" style="margin-top:16px">
+          <button class="btn btn-ghost" id="sc-speak">🔊 ฟังสรุปผล</button>
           <button class="btn btn-primary" id="sc-print">🖨 รายงาน A4 / พิมพ์เป็น PDF</button>
           <button class="btn btn-ghost" id="sc-save">💾 บันทึกเข้า Library</button>
         </div>
@@ -527,6 +531,12 @@ function renderScenarioPage(app) {
     scAddFiles(Array.from(e.target.files || []));
     e.target.value = '';
   };
+
+  /* -- voice: mic + speak -- */
+  scInitMic();
+  const speakBtn = document.getElementById('sc-speak');
+  speakBtn.hidden = true; // โชว์เมื่อมีผลวิเคราะห์
+  speakBtn.onclick = scToggleSpeak;
 
   /* -- save / print -- */
   document.getElementById('sc-save-cat').innerHTML = scCategoryOptions(SC_CAT_ID);
@@ -628,6 +638,7 @@ async function scRun() {
     scRenderResult(K, data);
     status.textContent = `เสร็จแล้ว — ใช้เวลา ${Math.round((Date.now() - t0) / 1000)} วินาที`;
     btnCopy.hidden = false;
+    document.getElementById('sc-speak').hidden = !('speechSynthesis' in window);
   } catch (e) {
     status.textContent = '';
     if (e.name === 'AbortError') {
@@ -925,6 +936,91 @@ function scRenderSaved() {
   box.innerHTML = docs.length
     ? `<div class="sc-label">ผลวิเคราะห์ที่บันทึกไว้ (${docs.length})</div><div class="doc-list">${docs.slice(0, 12).map(docCard).join('')}</div>`
     : '';
+}
+
+/* ---------- voice: พูดแทนพิมพ์ (Web Speech API) + ฟังสรุปผล (speechSynthesis) ---------- */
+
+let scRec = null;
+let scRecOn = false;
+
+function scInitMic() {
+  const btn = document.getElementById('sc-mic');
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { btn.hidden = true; return; }
+  btn.onclick = () => {
+    if (scRecOn && scRec) { scRec.stop(); return; }
+    const ta = document.getElementById('sc-problem');
+    const base = ta.value ? ta.value.replace(/\s+$/, '') + ' ' : '';
+    let finals = '';
+    scRec = new SR();
+    scRec.lang = 'th-TH';
+    scRec.continuous = true;
+    scRec.interimResults = true;
+    scRec.onresult = (e) => {
+      let interim = '';
+      for (let i = e.resultIndex; i < e.results.length; i += 1) {
+        const t = e.results[i][0].transcript;
+        if (e.results[i].isFinal) finals += t;
+        else interim += t;
+      }
+      ta.value = base + finals + interim;
+    };
+    const done = () => {
+      scRecOn = false;
+      btn.textContent = '🎙';
+      btn.classList.remove('rec');
+      btn.title = 'พูดแทนการพิมพ์';
+    };
+    scRec.onend = done;
+    scRec.onerror = (e) => {
+      done();
+      if (e.error === 'not-allowed') toast('ไม่ได้รับอนุญาตใช้ไมค์ — เปิดสิทธิ์ไมโครโฟนให้เว็บนี้ก่อน', true);
+    };
+    try { scRec.start(); } catch (_) { done(); return; }
+    scRecOn = true;
+    btn.textContent = '⏹';
+    btn.classList.add('rec');
+    btn.title = 'หยุดฟัง';
+  };
+}
+
+function scSpeechChunks(d) {
+  const cut = (s) => String(s || '').slice(0, 900);
+  const L = [];
+  L.push(cut(`ผลการวิเคราะห์ ${d.title || ''}`));
+  const an = d.analysis || {};
+  if (an.summary) L.push(cut(an.summary));
+  const opts = Array.isArray(d.options) ? d.options : [];
+  if (opts.length) L.push(`มีทางเลือก ${opts.length} ระดับ`);
+  opts.forEach((o) => {
+    let t = `ทางเลือกระดับ ${o.level || ''}: ${o.name || ''}. ${o.summary || ''}`;
+    if (o.timeframe) t += ` กรอบเวลา ${o.timeframe}`;
+    L.push(cut(t));
+  });
+  const ver = Array.isArray(d.verification) ? d.verification.slice(0, 2) : [];
+  if (ver.length) L.push(cut(`ก่อนตัดสินใจ ควรตรวจสอบ: ${ver.join(' และ ')}`));
+  return L.filter(Boolean);
+}
+
+function scToggleSpeak() {
+  const btn = document.getElementById('sc-speak');
+  if (!('speechSynthesis' in window)) { toast('เบราว์เซอร์นี้ไม่รองรับการอ่านออกเสียง', true); return; }
+  if (speechSynthesis.speaking) {
+    speechSynthesis.cancel();
+    btn.textContent = '🔊 ฟังสรุปผล';
+    return;
+  }
+  if (!scLastResult) return;
+  const chunks = scSpeechChunks(scLastResult);
+  const thaiVoice = speechSynthesis.getVoices().find((v) => /^th/i.test(v.lang));
+  chunks.forEach((c, i) => {
+    const u = new SpeechSynthesisUtterance(c);
+    u.lang = 'th-TH';
+    if (thaiVoice) u.voice = thaiVoice;
+    if (i === chunks.length - 1) u.onend = () => { btn.textContent = '🔊 ฟังสรุปผล'; };
+    speechSynthesis.speak(u);
+  });
+  btn.textContent = '⏹ หยุดอ่าน';
 }
 
 /* ---------- export as text ---------- */

@@ -329,6 +329,9 @@ function renderSidebar(autoExpand = false) {
     <div class="side-item side-home">
       <a class="side-link" href="https://claude.ai/artifact/HMnTNgriXRG61ZMotzYMbg#warroom" target="_blank" rel="noopener" title="เปิด War Room บน claude.ai (เสียงเสถียร ไม่ต้องมี API key)"><span class="side-icon">🛰</span><span class="side-name">War Room Assistant ↗</span></a>
     </div>
+    <div class="side-item side-home">
+      <a class="side-link" href="https://claude.ai/artifact/J4jbRiuUnHysaz5xots3SD" target="_blank" rel="noopener" title="แผนที่เกมการเรียนรู้ Common Paradigms (LMS)"><span class="side-icon">🎓</span><span class="side-name">LMS Learning Quest ↗</span></a>
+    </div>
     <div class="side-label">หมวดหมู่</div>
     ${groups || '<div class="side-empty">ยังไม่มีหมวดหมู่</div>'}`;
 

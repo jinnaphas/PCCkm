@@ -99,6 +99,7 @@ function renderWarroomPage(app) {
         <span class="wr-chip">องค์ความรู้ <b id="wr-chip-k">กำลังโหลด…</b></span>
         <span class="wr-chip" id="wr-chip-mic">ไมค์ <b>—</b></span>
         <button class="wr-chip wr-chip-btn" id="wr-btn-present" type="button">🗺 แผนภาพ</button>
+        <a class="wr-chip" href="https://claude.ai/artifact/HMnTNgriXRG61ZMotzYMbg#warroom" target="_blank" rel="noopener" title="เวอร์ชัน claude.ai — เสียงเสถียรกว่า ไม่ต้องมี API key">☁️ เปิดบน claude.ai</a>
       </div>
     </div>
 
@@ -148,7 +149,7 @@ function renderWarroomPage(app) {
       <button class="wr-mic" id="wr-btn-mic" title="พูด (Space)" aria-label="พูดกับผู้ช่วย">🎙</button>
       <input id="wr-ask" type="text" placeholder="หรือพิมพ์คำถามที่นี่…" autocomplete="off">
       <button class="wr-send" id="wr-btn-send" type="button">ถาม</button>
-      <a class="wr-deep" href="#/scenario">วิเคราะห์เต็มรูปแบบ → Scenario Studio</a>
+      <a class="wr-deep" href="#/scenario" id="wr-deep">วิเคราะห์เต็มรูปแบบ → Scenario Studio</a>
     </div>
   </div>`;
 
@@ -199,6 +200,10 @@ function renderWarroomPage(app) {
     wrPinned = false;
     document.getElementById('wr-btn-present').classList.remove('pinned');
     document.getElementById('wr-present').hidden = true;
+  };
+  // ส่งต่อบทสนทนาไปวิเคราะห์เต็มที่ Scenario Studio
+  document.getElementById('wr-deep').onclick = () => {
+    if (wrTurns.length) scPrefillProblem = wrComposeProblem();
   };
 }
 
@@ -304,6 +309,8 @@ function wrSpeak(text) {
   });
 }
 
+let wrMicTimer = null;
+
 function wrToggleMic() {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) { document.getElementById('wr-ask').focus(); return; }
@@ -311,6 +318,8 @@ function wrToggleMic() {
   if (wrState === 'thinking') return;
   speechSynthesis.cancel();
   let finals = '';
+  let lastInterim = '';
+  let errored = false;
   wrRec = new SR();
   wrRec.lang = 'th-TH';
   wrRec.continuous = false;        // หยุดเองเมื่อเงียบ แล้วส่งคำถามทันที
@@ -321,17 +330,50 @@ function wrToggleMic() {
       const t = e.results[i][0].transcript;
       if (e.results[i].isFinal) finals += t; else interim += t;
     }
+    if (interim) lastInterim = interim;
     const st = document.getElementById('wr-orb-state');
     if (st) st.textContent = '“' + (finals + interim).slice(-60) + '”';
   };
   wrRec.onend = () => {
-    const q = finals.trim();
-    if (q) wrAsk(q);
-    else if (wrState === 'listening') wrSetState('idle');
+    clearTimeout(wrMicTimer);
+    // บางครั้งระบบถอดเสียงไม่ส่งผล final — ใช้ผลชั่วคราวล่าสุดแทน
+    const q = (finals || lastInterim).trim();
+    if (q && !errored) wrAsk(q);
+    else if (wrState === 'listening') {
+      wrSetState('idle');
+      if (!errored) wrAddMsg('ai', 'ไม่ได้ยินเสียงพูด — กดไมค์แล้วลองพูดอีกครั้ง หรือพิมพ์คำถามแทนได้ครับ');
+    }
   };
-  wrRec.onerror = () => { if (wrState === 'listening') wrSetState('idle'); };
+  wrRec.onerror = (e) => {
+    errored = true;
+    clearTimeout(wrMicTimer);
+    if (wrState === 'listening') wrSetState('idle');
+    const code = (e && e.error) || '';
+    if (code === 'aborted') return;
+    wrAddMsg('ai',
+      code === 'not-allowed' ? 'เบราว์เซอร์ยังไม่อนุญาตใช้ไมโครโฟน — กดไอคอนรูปกุญแจ/ไมค์ข้างช่อง URL แล้วเลือก อนุญาต (Allow) จากนั้นลองใหม่'
+      : code === 'network' ? 'บริการถอดเสียงของเบราว์เซอร์ขัดข้อง (ฟีเจอร์นี้ต้องใช้ Chrome หรือ Edge และเชื่อมเน็ตปกติ) — พิมพ์คำถามแทนได้ หรือใช้เวอร์ชันบน claude.ai ซึ่งถอดเสียงเสถียรกว่า (ปุ่ม ☁️ มุมขวาบน)'
+      : code === 'no-speech' ? 'ไม่ได้ยินเสียงพูด — ลองพูดให้ใกล้ไมค์ขึ้น หรือตรวจว่าเลือกไมค์ถูกตัว'
+      : code === 'audio-capture' ? 'ไม่พบไมโครโฟนในเครื่องนี้ — เสียบไมค์หรือพิมพ์คำถามแทน'
+      : 'ไมค์ขัดข้อง (' + code + ') — ลองใหม่อีกครั้ง หรือพิมพ์คำถามแทน');
+  };
   try { wrRec.start(); } catch (_) { return; }
   wrSetState('listening');
+  // กันค้างสถานะฟัง: ตัดอัตโนมัติที่ 20 วินาที
+  clearTimeout(wrMicTimer);
+  wrMicTimer = setTimeout(() => { try { if (wrRec) wrRec.stop(); } catch (_) {} }, 20000);
+}
+
+/* รวมบทสนทนาเป็นโจทย์ ส่งต่อให้ Scenario Studio วิเคราะห์เต็มรูปแบบ */
+function wrComposeProblem() {
+  const L = ['[โจทย์สรุปจากบทสนทนาใน War Room Assistant]', ''];
+  wrTurns.forEach((t) => {
+    if (t.role === 'user') L.push('คำถาม: ' + t.content);
+    else L.push('ข้อสังเกตเบื้องต้นจากผู้ช่วย: ' + t.content);
+    L.push('');
+  });
+  L.push('โปรดวิเคราะห์เชิงลึกเต็มรูปแบบจากประเด็นข้างต้น');
+  return L.join('\n');
 }
 
 /* Space = พูด (เฉพาะตอนอยู่หน้า warroom และไม่ได้พิมพ์อยู่) */

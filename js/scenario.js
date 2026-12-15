@@ -9,6 +9,7 @@ const SC_MODEL = 'claude-opus-5-5';
 const SC_ARTIFACT_URL = 'https://claude.ai/artifact/HMnTNgriXRG61ZMotzYMbg';
 
 let scKnowledge = null;   // paradigm-knowledge.json (โหลดครั้งเดียว)
+let scPrefillProblem = ''; // โจทย์ที่ส่งต่อมาจาก War Room (เติมให้ครั้งเดียวตอนเปิดหน้า)
 let scAbort = null;       // AbortController ของการเรียกที่กำลังทำงาน
 let scLastResult = null;
 
@@ -489,6 +490,13 @@ function renderScenarioPage(app) {
 
       <div id="sc-saved"></div>
     </div>`;
+
+  // โจทย์ที่ส่งต่อมาจาก War Room
+  if (scPrefillProblem) {
+    document.getElementById('sc-problem').value = scPrefillProblem;
+    scPrefillProblem = '';
+    toast('นำบทสนทนาจาก War Room มาใส่เป็นโจทย์แล้ว — กด "วิเคราะห์และออกแบบ Scenario" ได้เลย');
+  }
 
   // โหลดองค์ความรู้แล้วเติม job family (ถ้ายังไม่เคยโหลด)
   if (!scKnowledge) {

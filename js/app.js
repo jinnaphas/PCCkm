@@ -279,6 +279,7 @@ function render() {
   else if (page === 'doc' && param) renderDoc(app, param);
   else if (page === 'search') renderSearchPage(app, param);
   else if (page === 'scenario') renderScenarioPage(app);
+  else if (page === 'warroom') renderWarroomPage(app);
   else renderHome(app);
   window.scrollTo(0, 0);
 }
@@ -324,6 +325,9 @@ function renderSidebar(autoExpand = false) {
     </div>
     <div class="side-item side-home ${page === 'scenario' ? 'active' : ''}">
       <a class="side-link" href="#/scenario"><span class="side-icon">🧭</span><span class="side-name">Scenario Studio</span></a>
+    </div>
+    <div class="side-item side-home ${page === 'warroom' ? 'active' : ''}">
+      <a class="side-link" href="#/warroom"><span class="side-icon">🛰</span><span class="side-name">War Room Assistant</span></a>
     </div>
     <div class="side-label">หมวดหมู่</div>
     ${groups || '<div class="side-empty">ยังไม่มีหมวดหมู่</div>'}`;

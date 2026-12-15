@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PCC Academy — LMS Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f3efe4; --surface: #fff; --fg: #22312d; --muted: #6d7a74; --line: #e2dcc8;
+    --teal: #0e6e63; --teal-soft: #d9ece8; --gold: #d99a06; --gold-soft: #fdf1d4;
+    --good: #2e7d32; --good-bg: #e6f3e7; --blue: #1f5f8b; --blue-bg: #e3eef6;
+    --bad: #b3362b; --bad-bg: #fbe9e7;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font-family: "Noto Sans Thai", system-ui, sans-serif; font-size: 15.5px; line-height: 1.65;
+    padding: 0 max(16px, env(safe-area-inset-left)) 56px;
+    background-image: radial-gradient(rgba(14,110,99,.05) 1.5px, transparent 1.5px);
+    background-size: 26px 26px;
+  }
+  .wrap { max-width: 1020px; margin: 0 auto; }
+  h1, h2, h3 { font-family: "IBM Plex Sans Thai", "Noto Sans Thai", sans-serif; text-wrap: balance; }
+  a { color: var(--teal); }
+
+  .topbar { display: flex; align-items: center; gap: 10px; padding: 14px 0 0; font-size: 13.5px; }
+  .topbar a { text-decoration: none; font-weight: 600; }
+  .hero { text-align: center; padding: 30px 0 8px; }
+  .hero .kicker { font-size: 12px; letter-spacing: .2em; color: var(--teal); font-weight: 700; }
+  .hero h1 { font-size: clamp(30px, 5.6vw, 44px); margin: 10px 0 6px; }
+  .hero p { color: var(--muted); max-width: 64ch; margin: 0 auto; }
+
+  /* มาตรฐาน 3 ระดับ (จากเอกสาร Gamification Framework) */
+  .fw { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin: 26px 0 8px; }
+  .fw-card { background: var(--surface); border: 2px solid var(--line); border-radius: 16px; padding: 14px 16px; }
+  .fw-card .tag { font-size: 11px; font-weight: 700; letter-spacing: .1em; border-radius: 6px; padding: 2px 9px; display: inline-block; }
+  .fw-card.good .tag { background: var(--good-bg); color: var(--good); }
+  .fw-card.blue .tag { background: var(--blue-bg); color: var(--blue); }
+  .fw-card.bad  .tag { background: var(--bad-bg); color: var(--bad); }
+  .fw-card b { display: block; margin: 6px 0 2px; font-size: 16.5px; }
+  .fw-card .fmt { font-size: 13px; color: var(--fg); }
+  .fw-card .gl { font-size: 11.5px; color: var(--muted); margin-top: 4px; display: block; }
+  .fw-note { text-align: center; color: var(--muted); font-size: 12px; margin: 6px 0 0; }
+
+  .sect { margin-top: 42px; }
+  .sect-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; border-left: 5px solid var(--teal); padding-left: 14px; }
+  .sect-head h2 { margin: 0; font-size: 22px; }
+  .sect-head .sd { color: var(--muted); font-size: 13.5px; }
+  .sect.pl .sect-head { border-color: var(--gold); }
+  .sect.fn .sect-head { border-color: var(--blue); }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-top: 16px; }
+  .card {
+    background: var(--surface); border: 2px solid var(--line); border-radius: 16px; padding: 16px 18px 14px;
+    display: flex; flex-direction: column; transition: transform .14s, border-color .14s, box-shadow .14s;
+  }
+  .card.live { border-color: var(--gold); }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(34,49,45,.1); }
+  .card .ci { font-size: 30px; }
+  .card h3 { margin: 6px 0 2px; font-size: 16.5px; }
+  .card .cd { color: var(--muted); font-size: 13px; flex: 1; }
+  .st { font-size: 11px; font-weight: 700; letter-spacing: .08em; border-radius: 6px; padding: 2px 9px; display: inline-block; margin-bottom: 6px; align-self: flex-start; }
+  .st.live { background: var(--gold-soft); color: #7a5600; }
+  .st.soon { background: #edeadf; color: var(--muted); }
+  .acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; border-radius: 10px;
+    padding: 8px 14px; font-size: 13px; font-weight: 700; border: 0; cursor: pointer; }
+  .btn.play { background: var(--teal); color: #fff; box-shadow: 0 3px 0 #09463f; }
+  .btn.play:active { transform: translateY(2px); box-shadow: 0 1px 0 #09463f; }
+  .btn.read { border: 1.5px solid var(--line); color: var(--teal); background: var(--surface); }
+  .btn.dis { border: 1.5px dashed var(--line); color: var(--muted); background: transparent; cursor: default; }
+
+  /* Leadership Pipeline: บันได */
+  .ladder { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+  .layer { background: var(--surface); border: 2px solid var(--line); border-radius: 16px; padding: 14px 18px;
+    display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+  .layer .lno {
+    flex: 0 0 auto; width: 52px; height: 52px; border-radius: 14px; background: var(--gold-soft);
+    border: 2px solid var(--gold); display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-weight: 700; color: #7a5600; font-size: 11px;
+  }
+  .layer .lno span { font-size: 19px; }
+  .layer .lmain { flex: 1 1 240px; min-width: 220px; }
+  .layer h3 { margin: 0; font-size: 16.5px; }
+  .layer .lth { color: var(--muted); font-size: 13px; }
+  .layer ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .layer li a, .layer li span.pill {
+    display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-size: 12.5px; font-weight: 600;
+    border: 1.5px solid var(--line); border-radius: 999px; padding: 5px 12px; background: var(--bg); color: var(--fg);
+  }
+  .layer li a:hover { border-color: var(--teal); }
+  .layer li a.golive { border-color: var(--gold); background: var(--gold-soft); color: #7a5600; }
+  .ladder-note { color: var(--muted); font-size: 12px; margin-top: 8px; }
+
+  footer { margin-top: 48px; text-align: center; color: var(--muted); font-size: 12.5px; }
+  .err { background: var(--bad-bg); color: var(--bad); border-radius: 12px; padding: 12px 16px; margin-top: 16px; font-weight: 600; }
+  @media (prefers-reduced-motion: reduce) { .card:hover { transform: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topbar">
+    <a href="index.html">← Paradigm Library</a>
+    <span style="color:var(--line)">|</span>
+    <span style="color:var(--muted)">PCC Knowledge Management System</span>
+  </nav>
+
+  <header class="hero">
+    <div class="kicker">PCC ACADEMY · LEARNING MANAGEMENT SYSTEM</div>
+    <h1>🎓 LMS Portal</h1>
+    <p>ศูนย์กลางการเรียนรู้ของ PCC — ทุกหลักสูตรเรียนผ่าน <b>Gamification 3 ระดับ</b>
+      ตามมาตรฐานการแปลงองค์ความรู้เป็นเกมขององค์กร: ดึงให้สนใจตั้งแต่ First Impression แล้วพาไปจนใช้งานได้ผลจริง</p>
+  </header>
+
+  <div class="fw" id="fw"></div>
+  <p class="fw-note">อ้างอิง: รูปแบบการแปลงองค์ความรู้ Textbook เป็น Gamification (Karl Kapp / Octalysis) — มาตรฐานกลางของ PCC LMS</p>
+
+  <section class="sect" id="sec-common">
+    <div class="sect-head"><h2>1 · Common ทั้งองค์กร</h2><span class="sd" id="common-desc"></span></div>
+    <div class="cards" id="common-cards"></div>
+  </section>
+
+  <section class="sect pl" id="sec-pipeline">
+    <div class="sect-head"><h2>2 · Common ตาม Leadership Pipeline</h2><span class="sd" id="pl-desc"></span></div>
+    <div class="ladder" id="pl-ladder"></div>
+    <p class="ladder-note">💡 ไต่จากชั้น 1 ขึ้นไป — เกมของแต่ละชั้นจะทยอยเปิดตามแผน Pilot (ปรับผังหลักสูตรได้ที่ <code>data/lms.json</code>)</p>
+  </section>
+
+  <section class="sect fn" id="sec-functional">
+    <div class="sect-head"><h2>3 · Functional ตามสายงาน</h2><span class="sd" id="fn-desc"></span></div>
+    <div class="cards" id="fn-cards"></div>
+  </section>
+
+  <footer>
+    PCC Academy · ส่วนหนึ่งของ <a href="index.html">PCC Paradigm Library</a> ·
+    เกมเปิดเล่นบน claude.ai (กระดานคะแนนสำหรับผู้ใช้ที่เข้าสู่ระบบ)
+  </footer>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const mk = (cls, txt, tag) => {
+    const e = document.createElement(tag || 'div');
+    if (cls) e.className = cls;
+    if (txt !== undefined) e.textContent = txt;
+    return e;
+  };
+  function statusChip(status) {
+    return mk('st ' + (status === 'live' ? 'live' : 'soon'),
+      status === 'live' ? '🎮 เปิดเล่นแล้ว' : 'เร็วๆ นี้', 'span');
+  }
+  function actBtns(item) {
+    const acts = mk('acts');
+    if (item.status === 'live' && item.play) {
+      const p = mk('btn play', '▶ เข้าเล่น', 'a');
+      p.href = item.play; p.target = '_blank'; p.rel = 'noopener';
+      acts.appendChild(p);
+      if (item.board) {
+        const b = mk('btn read', '🏅 ลีดเดอร์บอร์ด', 'a');
+        b.href = item.board; b.target = '_blank'; b.rel = 'noopener';
+        acts.appendChild(b);
+      }
+    } else {
+      acts.appendChild(mk('btn dis', '🔒 กำลังพัฒนา', 'span'));
+    }
+    if (item.read) {
+      const r = mk('btn read', '📚 อ่านเนื้อหา', 'a');
+      r.href = item.read.startsWith('#') ? 'index.html' + item.read : item.read;
+      acts.appendChild(r);
+    }
+    return acts;
+  }
+  function render(d) {
+    /* มาตรฐาน 3 ระดับ */
+    (d.framework || []).forEach((f) => {
+      const c = mk('fw-card ' + f.color);
+      c.appendChild(mk('tag', f.level.toUpperCase(), 'span'));
+      c.appendChild(mk('', f.th, 'b'));
+      c.appendChild(mk('fmt', 'รูปแบบเกม: ' + f.formats));
+      c.appendChild(mk('gl', f.gamiLevel, 'span'));
+      $('fw').appendChild(c);
+    });
+    /* Common */
+    $('common-desc').textContent = d.common.desc;
+    d.common.items.forEach((it) => {
+      const c = mk('card' + (it.status === 'live' ? ' live' : ''));
+      c.appendChild(statusChip(it.status));
+      c.appendChild(mk('ci', it.icon, 'div'));
+      c.appendChild(mk('', it.name + (it.en ? ' — ' + it.en : ''), 'h3'));
+      c.appendChild(mk('cd', it.desc));
+      c.appendChild(actBtns(it));
+      $('common-cards').appendChild(c);
+    });
+    /* Leadership Pipeline */
+    $('pl-desc').textContent = d.pipeline.desc;
+    d.pipeline.layers.forEach((ly) => {
+      const row = mk('layer');
+      const no = mk('lno');
+      no.appendChild(mk('', ly.icon, 'span'));
+      no.append('ชั้น ' + ly.no);
+      const main = mk('lmain');
+      main.appendChild(mk('', 'Layer ' + ly.no + ' · ' + ly.name, 'h3'));
+      main.appendChild(mk('lth', ly.th));
+      const ul = mk('', undefined, 'ul');
+      ly.items.forEach((it) => {
+        const li = mk('', undefined, 'li');
+        if (it.status === 'live' && it.play) {
+          const a = mk('golive', '🎮 ' + it.name, 'a');
+          a.href = it.play; a.target = '_blank'; a.rel = 'noopener';
+          li.appendChild(a);
+        } else {
+          const a = mk('', '📚 ' + it.name, 'a');
+          a.href = it.read ? 'index.html' + it.read : '#';
+          li.appendChild(a);
+        }
+        ul.appendChild(li);
+      });
+      main.appendChild(ul);
+      row.append(no, main);
+      $('pl-ladder').appendChild(row);
+    });
+    /* Functional */
+    $('fn-desc').textContent = d.functional.desc;
+    d.functional.groups.forEach((g) => {
+      const c = mk('card');
+      c.appendChild(statusChip(g.status));
+      c.appendChild(mk('ci', g.icon, 'div'));
+      c.appendChild(mk('', g.name, 'h3'));
+      c.appendChild(mk('cd', g.desc));
+      const acts = mk('acts');
+      const r = mk('btn read', '📚 คลังความรู้สายงาน', 'a');
+      r.href = 'index.html' + g.cat;
+      acts.appendChild(r);
+      acts.appendChild(mk('btn dis', '🔒 เกมกำลังพัฒนา', 'span'));
+      c.appendChild(acts);
+      $('fn-cards').appendChild(c);
+    });
+  }
+  fetch('data/lms.json', { cache: 'no-cache' })
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(render)
+    .catch(() => {
+      document.querySelector('.wrap').appendChild(
+        mk('err', 'โหลดผังหลักสูตร (data/lms.json) ไม่สำเร็จ — ลองรีเฟรชอีกครั้ง'));
+    });
+})();
+</script>
+</body>
+</html>

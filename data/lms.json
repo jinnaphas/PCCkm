@@ -1,0 +1,77 @@
+{
+  "updated": "2026-12-15",
+  "note": "ผังหลักสูตร LMS ของ PCC — แก้ไฟล์นี้เพื่อเพิ่ม/ย้ายหลักสูตร โดยไม่ต้องแก้ lms.html",
+  "framework": [
+    { "level": "Basic", "th": "เรียนเพื่อรู้", "formats": "Micro-challenge · Quiz Battle · Collection & Badge", "gamiLevel": "Gamification ระดับ 1 (Structural)", "color": "good" },
+    { "level": "Intermediate", "th": "รู้แล้วนำไปใช้งาน", "formats": "Branching Scenario · Escape Room · Card Game", "gamiLevel": "Gamification ระดับ 2 (Content)", "color": "blue" },
+    { "level": "Advance", "th": "ใช้งานให้ได้ผล", "formats": "Business Simulation · Team League", "gamiLevel": "Gamification ระดับ 2–3 (Serious Game)", "color": "bad" }
+  ],
+  "common": {
+    "title": "หมวด Common — ทุกคนใน PCC ต้องรู้และจดจำได้",
+    "desc": "Paradigm แกนกลางขององค์กร เรียนผ่านเกม 3 ระดับ สะสมดาวและ Badge",
+    "items": [
+      { "id": "business-philosophy", "icon": "🏆", "name": "ปรัชญาธุรกิจ 8 ขั้น", "en": "Business Philosophy",
+        "desc": "วงจร พัฒนา→ขาย→ผลิต→ส่ง→เก็บเงิน→พิสูจน์กำไร→บริการ→ซื้อซ้ำ ภายใต้ Positive Cashflow · No Risk",
+        "status": "live", "play": "https://claude.ai/artifact/HunBUWW5KijQnyjZ6y58hA",
+        "board": "https://claude.ai/artifact/HunBUWW5KijQnyjZ6y58hA#board", "read": "#/doc/business-philosophy" },
+      { "id": "output-outcome-impact", "icon": "🎯", "name": "Output · Outcome · Impact",
+        "desc": "แยกให้ออกว่าสิ่งที่ทำคือผลผลิต ผลลัพธ์ หรือผลกระทบ", "status": "soon", "read": "#/doc/output-outcome-impact" },
+      { "id": "end-way-mean", "icon": "🧭", "name": "End · Way · Mean",
+        "desc": "เป้าหมาย–วิธีการ–ทรัพยากร ต้องสอดคล้องกันทั้งสามชั้น", "status": "soon", "read": "#/doc/end-way-mean" },
+      { "id": "scientific-problem-solving", "icon": "🔍", "name": "Scientific Problem Solving",
+        "desc": "แก้ปัญหาหน้างานด้วยการตั้งสมมุติฐานและพิสูจน์", "status": "soon", "read": "#/doc/scientific-problem-solving" },
+      { "id": "power-of-change", "icon": "⚡", "name": "Power of Change",
+        "desc": "ปรับตัวก่อนถูกบังคับให้เปลี่ยน", "status": "soon", "read": "#/doc/power-of-change" }
+    ]
+  },
+  "pipeline": {
+    "title": "หมวด Common ตาม Leadership Pipeline",
+    "desc": "องค์ความรู้บังคับที่ลึกขึ้นตามบทบาท — เลื่อนขั้นเมื่อผ่านเกมของชั้นตัวเอง (ฉบับตั้งต้น ปรับผังได้ใน data/lms.json)",
+    "layers": [
+      { "no": 1, "icon": "🙋", "name": "Manage Self", "th": "ดูแลงานของตนเอง (พนักงานทุกคน)",
+        "items": [
+          { "name": "ปรัชญาธุรกิจ 8 ขั้น", "read": "#/doc/business-philosophy", "status": "live", "play": "https://claude.ai/artifact/HunBUWW5KijQnyjZ6y58hA" },
+          { "name": "Output · Outcome · Impact", "read": "#/doc/output-outcome-impact", "status": "soon" },
+          { "name": "Scientific Problem Solving", "read": "#/doc/scientific-problem-solving", "status": "soon" } ] },
+      { "no": 2, "icon": "🤝", "name": "Manage Others", "th": "ดูแลผู้อื่น (หัวหน้างาน)",
+        "items": [
+          { "name": "End · Way · Mean", "read": "#/doc/end-way-mean", "status": "soon" },
+          { "name": "COT Model", "read": "#/doc/cot-model", "status": "soon" },
+          { "name": "Power of Change", "read": "#/doc/power-of-change", "status": "soon" } ] },
+      { "no": 3, "icon": "🧑‍💼", "name": "Manage Managers", "th": "ดูแลผู้จัดการ (ผู้จัดการฝ่าย)",
+        "items": [
+          { "name": "Level of Strategy", "read": "#/doc/level-of-strategy", "status": "soon" },
+          { "name": "Strategy Cycle Flow", "read": "#/doc/strategy-cycle-flow", "status": "soon" },
+          { "name": "Fifth Discipline", "read": "#/doc/fifth-discipline", "status": "soon" } ] },
+      { "no": 4, "icon": "🏗", "name": "Functional Manager", "th": "ผู้บริหารสายงาน",
+        "items": [
+          { "name": "Business Model Canvas", "read": "#/doc/business-model-canvas", "status": "soon" },
+          { "name": "Supply Chain Management", "read": "#/doc/supply-chain-management", "status": "soon" },
+          { "name": "TQM Concept", "read": "#/doc/total-quality-management-concept-tqm", "status": "soon" } ] },
+      { "no": 5, "icon": "🏢", "name": "Business Manager", "th": "ผู้บริหารธุรกิจ",
+        "items": [
+          { "name": "Delta Model", "read": "#/doc/delta-model", "status": "soon" },
+          { "name": "Market Type", "read": "#/doc/market-type", "status": "soon" },
+          { "name": "The New Price/Profit/Cost Equation", "read": "#/doc/the-new-price-profit-cost-equation", "status": "soon" } ] },
+      { "no": 6, "icon": "🌐", "name": "Enterprise Manager", "th": "ผู้บริหารกลุ่ม/องค์กร",
+        "items": [
+          { "name": "Capitalism Transformation", "read": "#/doc/capitalism-transformation", "status": "soon" },
+          { "name": "PCC Platform to Ecosystem", "read": "#/doc/pcc-platform-to-ecosystem", "status": "soon" },
+          { "name": "Tricker Model", "read": "#/doc/tricker-model", "status": "soon" } ] }
+    ]
+  },
+  "functional": {
+    "title": "หมวด Functional ตาม Function Category",
+    "desc": "องค์ความรู้เฉพาะสายงาน อิงโครงสร้างคลังความรู้ 4 กลุ่มของ PCCkm",
+    "groups": [
+      { "id": "g1-strategy", "icon": "🎯", "name": "Strategy & Business Model Development",
+        "desc": "กลยุทธ์ โมเดลธุรกิจ และการพัฒนาธุรกิจ", "cat": "#/category/g1-strategy", "status": "soon" },
+      { "id": "g2-stem-dbtp", "icon": "🔬", "name": "STEM & DBTP",
+        "desc": "SGAM/SFAM/SCIAM/RAMI 4.0 — พัฒนาผลิตภัณฑ์และสร้างธุรกิจ", "cat": "#/category/g2-stem-dbtp", "status": "soon" },
+      { "id": "g3-operation-technology", "icon": "⚙️", "name": "Operation Technology · Digital · AI",
+        "desc": "ปฏิบัติการ ดิจิทัล และ Automation เพื่อ Demand Satisfaction", "cat": "#/category/g3-operation-technology", "status": "soon" },
+      { "id": "g4-business-management", "icon": "🏛", "name": "Business Management & Corporate Support",
+        "desc": "บริหารองค์กร การเงิน ธรรมาภิบาล และทุนทางปัญญา", "cat": "#/category/g4-business-management", "status": "soon" }
+    ]
+  }
+}

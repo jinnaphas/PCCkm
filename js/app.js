@@ -326,8 +326,8 @@ function renderSidebar(autoExpand = false) {
     <div class="side-item side-home ${page === 'scenario' ? 'active' : ''}">
       <a class="side-link" href="#/scenario"><span class="side-icon">🧭</span><span class="side-name">Scenario Studio</span></a>
     </div>
-    <div class="side-item side-home ${page === 'warroom' ? 'active' : ''}">
-      <a class="side-link" href="#/warroom"><span class="side-icon">🛰</span><span class="side-name">War Room Assistant</span></a>
+    <div class="side-item side-home">
+      <a class="side-link" href="https://claude.ai/artifact/HMnTNgriXRG61ZMotzYMbg#warroom" target="_blank" rel="noopener" title="เปิด War Room บน claude.ai (เสียงเสถียร ไม่ต้องมี API key)"><span class="side-icon">🛰</span><span class="side-name">War Room Assistant ↗</span></a>
     </div>
     <div class="side-label">หมวดหมู่</div>
     ${groups || '<div class="side-empty">ยังไม่มีหมวดหมู่</div>'}`;

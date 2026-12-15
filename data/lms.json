@@ -14,8 +14,10 @@
         "desc": "วงจร พัฒนา→ขาย→ผลิต→ส่ง→เก็บเงิน→พิสูจน์กำไร→บริการ→ซื้อซ้ำ ภายใต้ Positive Cashflow · No Risk",
         "status": "live", "play": "https://claude.ai/artifact/HunBUWW5KijQnyjZ6y58hA",
         "board": "https://claude.ai/artifact/HunBUWW5KijQnyjZ6y58hA#board", "read": "#/doc/business-philosophy" },
-      { "id": "output-outcome-impact", "icon": "🎯", "name": "Output · Outcome · Impact",
-        "desc": "แยกให้ออกว่าสิ่งที่ทำคือผลผลิต ผลลัพธ์ หรือผลกระทบ", "status": "soon", "read": "#/doc/output-outcome-impact" },
+      { "id": "output-outcome-impact", "icon": "🌳", "name": "Output · Outcome · Impact",
+        "desc": "3 ระดับการวัดผลที่เชื่อมกันเป็น เหตุ→ผล→คุณค่า — เราขุดหลุม เมล็ดงอก ต้นไม้ใหญ่",
+        "status": "live", "play": "https://claude.ai/artifact/QojWCTXrxFGbyHYKdzBZks",
+        "board": "https://claude.ai/artifact/QojWCTXrxFGbyHYKdzBZks#board", "read": "#/doc/output-outcome-impact" },
       { "id": "end-way-mean", "icon": "🧭", "name": "End · Way · Mean",
         "desc": "เป้าหมาย–วิธีการ–ทรัพยากร ต้องสอดคล้องกันทั้งสามชั้น", "status": "soon", "read": "#/doc/end-way-mean" },
       { "id": "scientific-problem-solving", "icon": "🔍", "name": "Scientific Problem Solving",
@@ -31,7 +33,7 @@
       { "no": 1, "icon": "🙋", "name": "Manage Self", "th": "ดูแลงานของตนเอง (พนักงานทุกคน)",
         "items": [
           { "name": "ปรัชญาธุรกิจ 8 ขั้น", "read": "#/doc/business-philosophy", "status": "live", "play": "https://claude.ai/artifact/HunBUWW5KijQnyjZ6y58hA" },
-          { "name": "Output · Outcome · Impact", "read": "#/doc/output-outcome-impact", "status": "soon" },
+          { "name": "Output · Outcome · Impact", "read": "#/doc/output-outcome-impact", "status": "live", "play": "https://claude.ai/artifact/QojWCTXrxFGbyHYKdzBZks" },
           { "name": "Scientific Problem Solving", "read": "#/doc/scientific-problem-solving", "status": "soon" } ] },
       { "no": 2, "icon": "🤝", "name": "Manage Others", "th": "ดูแลผู้อื่น (หัวหน้างาน)",
         "items": [

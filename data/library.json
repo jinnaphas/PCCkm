@@ -5163,6 +5163,110 @@
           "note": "sync จากคลัง Scenario Studio บน claude.ai"
         }
       ]
+    },
+    {
+      "id": "sc-ai-amxmxcblgulu1",
+      "title": "บทเรียน J2412 GIS ลำพูน–แม่เมาะ: ระบบนำเข้าและพิธีการศุลกากรของงาน Substation ที่ต้องมีเจ้าของ เส้นตาย และ Gate",
+      "description": "ค่าเสียหายราว 15 ล้านบาท (demurrage, rent, detention และสิทธิภาษี 5% ที่เสียไป) และค่าขนส่งกับพิธีการที่ขึ้นจากงบ 8 ล้านเป็น actual 28 ล้านบาท เป็นผลของระบบ ไม่ใช่ความผิดพลาดของคนใดคนหนึ่ง ห่วงโซ่สาเหตุเริ่มตั้งแต่ขั้น Bid ที่ตั้งงบขนส่งและออกของจากโครงการอ้างอิงที่ไม่เทียบเคียงกัน และไม่ได้ประเมินค",
+      "categoryId": "scenario-solutions",
+      "tags": [
+        "Scenario Studio",
+        "จาก claude.ai",
+        "Project Management"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/scenario-solutions/sc-ai-amxmxcblgulu1/v1-report.html",
+          "name": "report.html",
+          "type": "html",
+          "size": 60488
+        },
+        {
+          "kind": "file",
+          "path": "assets/scenario-solutions/sc-ai-amxmxcblgulu1/v1-report.md",
+          "name": "report.md",
+          "type": "md",
+          "size": 53715
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-14T07:01:25.300Z",
+      "createdBy": "Scenario Studio (claude.ai)",
+      "updatedAt": "2026-12-15T01:12:00.000Z",
+      "updatedBy": "Scenario Studio (claude.ai)",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/scenario-solutions/sc-ai-amxmxcblgulu1/v1-report.html",
+              "name": "report.html"
+            },
+            {
+              "kind": "file",
+              "path": "assets/scenario-solutions/sc-ai-amxmxcblgulu1/v1-report.md",
+              "name": "report.md"
+            }
+          ],
+          "updatedAt": "2026-12-15T01:12:00.000Z",
+          "updatedBy": "Scenario Studio (claude.ai)",
+          "note": "sync จากคลัง Scenario Studio บน claude.ai"
+        }
+      ]
+    },
+    {
+      "id": "sc-ai-amxn17xka9ri1",
+      "title": "PEM Business Scenario ใหม่: จากผู้ผลิตหม้อแปลงที่แข่งราคาในงานประมูล สู่ BM ที่จับคู่ Product กับ Buyer และนำไปสู่ System Lock-in",
+      "description": "ปัญหาหลักของ PEM ไม่ได้อยู่ที่ขาดโอกาสตลาด เพราะ Market Size ของ Transformer หลายประเภทในแผน 5 ปีของ KA (การไฟฟ้า 3 แห่ง) ยังเติบโต ปัญหาอยู่ที่กลไกการหารายได้ ซึ่งยังเดินแบบ Industrial และแข่งราคาในงานประมูลแบบ reverse auction ห่วงโซ่สาเหตุเป็นดังนี้ (1) บทบาท BM กับ ACOO/Channel ทับกัน และยังวัดผล",
+      "categoryId": "scenario-solutions",
+      "tags": [
+        "Scenario Studio",
+        "จาก claude.ai",
+        "Business Model"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/scenario-solutions/sc-ai-amxn17xka9ri1/v1-report.html",
+          "name": "report.html",
+          "type": "html",
+          "size": 51777
+        },
+        {
+          "kind": "file",
+          "path": "assets/scenario-solutions/sc-ai-amxn17xka9ri1/v1-report.md",
+          "name": "report.md",
+          "type": "md",
+          "size": 44900
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-14T08:49:58.955Z",
+      "createdBy": "Scenario Studio (claude.ai)",
+      "updatedAt": "2026-12-15T01:12:00.000Z",
+      "updatedBy": "Scenario Studio (claude.ai)",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/scenario-solutions/sc-ai-amxn17xka9ri1/v1-report.html",
+              "name": "report.html"
+            },
+            {
+              "kind": "file",
+              "path": "assets/scenario-solutions/sc-ai-amxn17xka9ri1/v1-report.md",
+              "name": "report.md"
+            }
+          ],
+          "updatedAt": "2026-12-15T01:12:00.000Z",
+          "updatedBy": "Scenario Studio (claude.ai)",
+          "note": "sync จากคลัง Scenario Studio บน claude.ai"
+        }
+      ]
     }
   ]
 }

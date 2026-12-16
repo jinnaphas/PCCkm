@@ -4599,16 +4599,16 @@
       "attachments": [
         {
           "kind": "file",
-          "path": "assets/g4-paradigm/financial-management-8-elements/v1-financial-management.jpg",
-          "name": "financial-management.jpg",
-          "type": "jpg",
-          "size": 73528
+          "path": "assets/g4-paradigm/financial-management-8-elements/v2-Financial_Managemnet_Function.jpeg",
+          "name": "Financial Managemnet Function.jpeg",
+          "type": "jpeg",
+          "size": 2291112
         }
       ],
-      "version": 1,
+      "version": 2,
       "createdAt": "2026-12-14T12:00:00.000Z",
       "createdBy": "JPP",
-      "updatedAt": "2026-12-14T12:00:00.000Z",
+      "updatedAt": "2026-12-16T09:19:24.308Z",
       "updatedBy": "JPP",
       "history": [
         {
@@ -4623,6 +4623,19 @@
           "updatedAt": "2026-12-14T12:00:00.000Z",
           "updatedBy": "JPP",
           "note": "นำเข้าจาก LMS–KMS Artifact (จัดตามสายงาน)"
+        },
+        {
+          "version": 2,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g4-paradigm/financial-management-8-elements/v2-Financial_Managemnet_Function.jpeg",
+              "name": "Financial Managemnet Function.jpeg"
+            }
+          ],
+          "updatedAt": "2026-12-16T09:19:24.308Z",
+          "updatedBy": "JPP",
+          "note": "อัพเดตข้อมูล"
         }
       ]
     },

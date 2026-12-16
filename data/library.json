@@ -5267,6 +5267,97 @@
           "note": "sync จากคลัง Scenario Studio บน claude.ai"
         }
       ]
+    },
+    {
+      "id": "sc-ai-amxoaeidaa78y",
+      "title": "กำลังคนชั่วคราวช่วงพีคการผลิต: ปรับเกณฑ์วุฒิ ม.6 สู่เกณฑ์ตามสมรรถนะงานจริง",
+      "description": "สายการผลิตต้องการพนักงานปฏิบัติการทักษะทั่วไปเป็นการชั่วคราวราว 1 ปีเพื่อรองรับช่วงพีค และฝ่ายบริหารเลือกจ้างเองแทนการ Outsource ผู้สมัครวุฒิ ม.3 มีความสนใจ แต่โครงสร้างตำแหน่งกำหนดวุฒิขั้นต่ำ ม.6 ซึ่งทุกหน่วยงานผลิตยืนยันว่าไม่จำเป็นต่องานจริง สายเหตุรากคือ เกณฑ์คัดเลือกผูกกับวุฒิแทนสมรรถนะงาน",
+      "categoryId": "scenario-solutions",
+      "tags": [
+        "Scenario Studio",
+        "จาก claude.ai",
+        "Human Resources"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/scenario-solutions/sc-ai-amxoaeidaa78y/v1-report.html",
+          "name": "report.html",
+          "type": "html",
+          "size": 56053
+        },
+        {
+          "kind": "file",
+          "path": "assets/scenario-solutions/sc-ai-amxoaeidaa78y/v1-report.md",
+          "name": "report.md",
+          "type": "md",
+          "size": 49701
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-15T05:54:48.574Z",
+      "createdBy": "Scenario Studio (claude.ai)",
+      "updatedAt": "2026-12-16T02:15:00.000Z",
+      "updatedBy": "Scenario Studio (claude.ai)",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/scenario-solutions/sc-ai-amxoaeidaa78y/v1-report.html",
+              "name": "report.html"
+            },
+            {
+              "kind": "file",
+              "path": "assets/scenario-solutions/sc-ai-amxoaeidaa78y/v1-report.md",
+              "name": "report.md"
+            }
+          ],
+          "updatedAt": "2026-12-16T02:15:00.000Z",
+          "updatedBy": "Scenario Studio (claude.ai)",
+          "note": "sync จากคลัง Scenario Studio บน claude.ai"
+        }
+      ]
+    },
+    {
+      "id": "creating-holding-operating-companies",
+      "title": "Creating Your Holding and Operating Companies (Basic Memory)",
+      "description": "บริษัทโฮลดิ้ง: ถือหุ้นลงทุนในบริษัทปฏิบัติการ ไม่ทำกิจกรรมทางธุรกิจเอง นอกจากการกู้ยืม ให้กู้ และตัดสินใจลงทุน (Borrowing, Lending, Investing) ให้บริษัทปฏิบัติการกู้ยืมเงินหรือเช่าสินทรัพย์ ประโยชน์หลักคือ Tax reduction และ Asset protection ยกตัวอย่าง Berkshire Hathaway ถือ GEICO และ Coca-Cola",
+      "categoryId": "g4-paradigm",
+      "tags": [
+        "CFO",
+        "Financial"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g4-paradigm/creating-holding-operating-companies/v1-holding-company-basic-memory.png",
+          "name": "holding-company-basic-memory.png",
+          "type": "png",
+          "size": 1873435
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-16T02:15:00.000Z",
+      "createdBy": "JPP",
+      "updatedAt": "2026-12-16T02:15:00.000Z",
+      "updatedBy": "JPP",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g4-paradigm/creating-holding-operating-companies/v1-holding-company-basic-memory.png",
+              "name": "holding-company-basic-memory.png"
+            }
+          ],
+          "updatedAt": "2026-12-16T02:15:00.000Z",
+          "updatedBy": "JPP",
+          "note": "นำเข้าจาก LMS–KMS Artifact (จัดตามสายงาน)"
+        }
+      ]
     }
   ]
 }

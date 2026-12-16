@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "note": "ผังหลักสูตร LMS ของ PCC — แก้ไฟล์นี้เพื่อเพิ่ม/ย้ายหลักสูตร โดยไม่ต้องแก้ lms.html",
   "framework": [
     { "level": "Basic", "th": "เรียนเพื่อรู้", "formats": "Micro-challenge · Quiz Battle · Collection & Badge", "gamiLevel": "Gamification ระดับ 1 (Structural)", "color": "good" },
@@ -21,7 +21,9 @@
       { "id": "end-way-mean", "icon": "🧭", "name": "End · Way · Mean",
         "desc": "เป้าหมาย–วิธีการ–ทรัพยากร ต้องสอดคล้องกันทั้งสามชั้น", "status": "soon", "read": "#/doc/end-way-mean" },
       { "id": "scientific-problem-solving", "icon": "🔍", "name": "Scientific Problem Solving",
-        "desc": "แก้ปัญหาหน้างานด้วยการตั้งสมมุติฐานและพิสูจน์", "status": "soon", "read": "#/doc/scientific-problem-solving" },
+        "desc": "แก้ปัญหาแบบวิทยาศาสตร์ 9 ขั้น — ฝันให้ไกล คิดให้กว้าง สร้างให้เห็น · แก้ที่รากเหตุด้วยหลักฐาน ไม่ใช่ความเห็น",
+        "status": "live", "play": "https://claude.ai/artifact/JMCvVPfpfJEvvT5yELF8L8",
+        "board": "https://claude.ai/artifact/JMCvVPfpfJEvvT5yELF8L8#board", "read": "#/doc/scientific-problem-solving" },
       { "id": "power-of-change", "icon": "⚡", "name": "Power of Change",
         "desc": "ปรับตัวก่อนถูกบังคับให้เปลี่ยน", "status": "soon", "read": "#/doc/power-of-change" }
     ]
@@ -34,7 +36,7 @@
         "items": [
           { "name": "ปรัชญาธุรกิจ 8 ขั้น", "read": "#/doc/business-philosophy", "status": "live", "play": "https://claude.ai/artifact/HunBUWW5KijQnyjZ6y58hA" },
           { "name": "Output · Outcome · Impact", "read": "#/doc/output-outcome-impact", "status": "live", "play": "https://claude.ai/artifact/QojWCTXrxFGbyHYKdzBZks" },
-          { "name": "Scientific Problem Solving", "read": "#/doc/scientific-problem-solving", "status": "soon" } ] },
+          { "name": "Scientific Problem Solving", "read": "#/doc/scientific-problem-solving", "status": "live", "play": "https://claude.ai/artifact/JMCvVPfpfJEvvT5yELF8L8" } ] },
       { "no": 2, "icon": "🤝", "name": "Manage Others", "th": "ดูแลผู้อื่น (หัวหน้างาน)",
         "items": [
           { "name": "End · Way · Mean", "read": "#/doc/end-way-mean", "status": "soon" },

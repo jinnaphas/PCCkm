@@ -4599,16 +4599,16 @@
       "attachments": [
         {
           "kind": "file",
-          "path": "assets/g4-paradigm/financial-management-8-elements/v2-Financial_Managemnet_Function.jpeg",
+          "path": "assets/g4-paradigm/financial-management-8-elements/v3-Financial_Managemnet_Function.jpeg",
           "name": "Financial Managemnet Function.jpeg",
           "type": "jpeg",
           "size": 2291112
         }
       ],
-      "version": 2,
+      "version": 3,
       "createdAt": "2026-12-14T12:00:00.000Z",
       "createdBy": "JPP",
-      "updatedAt": "2026-12-16T09:19:24.308Z",
+      "updatedAt": "2026-12-16T15:14:45.338Z",
       "updatedBy": "JPP",
       "history": [
         {
@@ -4634,6 +4634,19 @@
             }
           ],
           "updatedAt": "2026-12-16T09:19:24.308Z",
+          "updatedBy": "JPP",
+          "note": "อัพเดตข้อมูล"
+        },
+        {
+          "version": 3,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g4-paradigm/financial-management-8-elements/v3-Financial_Managemnet_Function.jpeg",
+              "name": "Financial Managemnet Function.jpeg"
+            }
+          ],
+          "updatedAt": "2026-12-16T15:14:45.338Z",
           "updatedBy": "JPP",
           "note": "อัพเดตข้อมูล"
         }

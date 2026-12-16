@@ -5383,16 +5383,16 @@
       "attachments": [
         {
           "kind": "file",
-          "path": "assets/g4-paradigm/creating-holding-operating-companies/v1-holding-company-basic-memory.png",
-          "name": "holding-company-basic-memory.png",
+          "path": "assets/g4-paradigm/creating-holding-operating-companies/v2-Holding_Company_-_Berkshine_Hathaway.png",
+          "name": "Holding Company - Berkshine Hathaway.png",
           "type": "png",
-          "size": 1873435
+          "size": 2087291
         }
       ],
-      "version": 1,
+      "version": 2,
       "createdAt": "2026-12-16T02:15:00.000Z",
       "createdBy": "JPP",
-      "updatedAt": "2026-12-16T02:15:00.000Z",
+      "updatedAt": "2026-12-16T15:17:58.409Z",
       "updatedBy": "JPP",
       "history": [
         {
@@ -5407,6 +5407,19 @@
           "updatedAt": "2026-12-16T02:15:00.000Z",
           "updatedBy": "JPP",
           "note": "นำเข้าจาก LMS–KMS Artifact (จัดตามสายงาน)"
+        },
+        {
+          "version": 2,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g4-paradigm/creating-holding-operating-companies/v2-Holding_Company_-_Berkshine_Hathaway.png",
+              "name": "Holding Company - Berkshine Hathaway.png"
+            }
+          ],
+          "updatedAt": "2026-12-16T15:17:58.409Z",
+          "updatedBy": "JPP",
+          "note": "อัพเดตข้อมูล"
         }
       ]
     }

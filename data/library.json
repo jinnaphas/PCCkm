@@ -435,10 +435,10 @@
         "Tangible",
         "Intangible Asset"
       ],
-      "version": 1,
+      "version": 2,
       "createdAt": "2026-07-09T03:55:36.301Z",
       "createdBy": "JPP",
-      "updatedAt": "2026-12-15T06:49:54.967Z",
+      "updatedAt": "2026-12-16T04:21:04.942Z",
       "updatedBy": "JPP",
       "history": [
         {
@@ -453,6 +453,24 @@
               "name": "Intellectual Capital.png"
             }
           ]
+        },
+        {
+          "version": 2,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/ic-intellectual/intellectual-capital/v1-Intellectual_Capital.png",
+              "name": "Intellectual Capital.png"
+            },
+            {
+              "kind": "file",
+              "path": "assets/g4-pd-ic-intellectual/intellectual-capital/v2-อินโฟกราฟิกวงจรสินทรัพย์สู่เงินสด.png",
+              "name": "อินโฟกราฟิกวงจรสินทรัพย์สู่เงินสด.png"
+            }
+          ],
+          "updatedAt": "2026-12-16T04:21:04.942Z",
+          "updatedBy": "JPP",
+          "note": "อัพเดตข้อมูล"
         }
       ],
       "attachments": [
@@ -462,6 +480,13 @@
           "name": "Intellectual Capital.png",
           "type": "png",
           "size": 136022
+        },
+        {
+          "kind": "file",
+          "path": "assets/g4-pd-ic-intellectual/intellectual-capital/v2-อินโฟกราฟิกวงจรสินทรัพย์สู่เงินสด.png",
+          "name": "อินโฟกราฟิกวงจรสินทรัพย์สู่เงินสด.png",
+          "type": "png",
+          "size": 1644346
         }
       ]
     },

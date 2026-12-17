@@ -5510,6 +5510,42 @@
           "note": "เวอร์ชันแรก"
         }
       ]
+    },
+    {
+      "id": "five-pillar-of-tqm",
+      "title": "Five Pillar of TQM",
+      "description": "",
+      "categoryId": "g1-strategy",
+      "tags": [],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g1-strategy/five-pillar-of-tqm/v1-Five_Pillar_of_TQM.jpg",
+          "name": "Five Pillar of TQM.jpg",
+          "type": "jpg",
+          "size": 406360
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-17T06:22:33.168Z",
+      "createdBy": "JPP",
+      "updatedAt": "2026-12-17T06:22:33.168Z",
+      "updatedBy": "JPP",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g1-strategy/five-pillar-of-tqm/v1-Five_Pillar_of_TQM.jpg",
+              "name": "Five Pillar of TQM.jpg"
+            }
+          ],
+          "updatedAt": "2026-12-17T06:22:33.168Z",
+          "updatedBy": "JPP",
+          "note": "เวอร์ชันแรก"
+        }
+      ]
     }
   ]
 }

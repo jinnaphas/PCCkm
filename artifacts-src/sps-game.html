@@ -1,0 +1,1492 @@
+<title>ภารกิจนักสืบโรงงาน</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="เกม LMS ของ PCC สอน Paradigm Scientific Problem Solving การแก้ปัญหาแบบวิทยาศาสตร์ 9 ขั้น ฝันให้ไกล คิดให้กว้าง สร้างให้เห็น Feedback Serendipity แก้ที่รากเหตุ ไม่ใช่อาการ หลักฐานก่อนความเห็น ตามมาตรฐาน Gamification เปิดด้วยปริศนา Basic Micro-challenge สะสมการ์ด กระดานสืบสวน Quiz Battle Intermediate คัดแยกหลักฐาน ความเห็น อาการ ต่อโซ่ 5 Why Branching Advance Business Simulation ห้องแล็บสืบสวน 4 สัปดาห์ ลีดเดอร์บอร์ด">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* PCC LMS Game 03 — Scientific Problem Solving (มาตรฐาน Gamification 3 ระดับ) */
+  :root {
+    --bg: #f3efe4; --surface: #ffffff; --fg: #22312d; --muted: #6d7a74; --line: #e2dcc8;
+    --teal: #0e6e63; --teal-soft: #d9ece8;
+    --gold: #d99a06; --gold-soft: #fdf1d4;
+    --good: #2e7d32; --good-bg: #e6f3e7;
+    --warn: #b26a00; --warn-bg: #fdf3e3;
+    --bad: #b3362b;  --bad-bg: #fbe9e7;
+    --blue: #1f5f8b; --blue-bg: #e3eef6;
+    --z1C: #5b3fa8; --z1B: #ece7f8;   /* ฝันให้ไกล ม่วง */
+    --z2C: #1f5f8b; --z2B: #e3eef6;   /* คิดให้กว้าง น้ำเงิน */
+    --z3C: #2e7d32; --z3B: #e6f3e7;   /* สร้างให้เห็น เขียว */
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font-family: "Noto Sans Thai", system-ui, sans-serif; font-size: 15.5px; line-height: 1.6;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0 40px;
+    background-image: radial-gradient(rgba(91, 63, 168, .05) 1.5px, transparent 1.5px);
+    background-size: 26px 26px;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; }
+  h1, h2, h3 { font-family: "IBM Plex Sans Thai", "Noto Sans Thai", sans-serif; text-wrap: balance; }
+  button { font-family: inherit; }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+    background: var(--surface); z-index: 11; }
+  .btn-start {
+    background: var(--teal); color: #fff; border: 0; border-radius: 14px;
+    padding: 15px 38px; font-size: 18px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 6px 0 #09463f; transition: transform .08s;
+  }
+  .btn-start:active { transform: translateY(4px); box-shadow: 0 2px 0 #09463f; }
+  .btn-next {
+    background: var(--teal); color: #fff; border: 0; border-radius: 11px;
+    padding: 11px 26px; font-size: 15.5px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 4px 0 #09463f;
+  }
+  .btn-next:active { transform: translateY(3px); box-shadow: 0 1px 0 #09463f; }
+  .btn-next:disabled { opacity: .4; box-shadow: 0 4px 0 #9aa8a3; cursor: default; }
+  .btn-ghost {
+    background: var(--surface); color: var(--teal); border: 1.5px solid var(--teal);
+    border-radius: 11px; padding: 11px 22px; font-size: 15px; font-weight: 700; cursor: pointer;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .mini-btn {
+    background: var(--teal); color: #fff; border: 0; border-radius: 10px; padding: 9px 18px;
+    font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: 0 3px 0 #09463f;
+  }
+  .back-link { background: none; border: 0; color: var(--muted); font-size: 13.5px; cursor: pointer; padding: 6px 0; }
+  .back-link:hover { color: var(--teal); }
+
+  /* ---------- HOME ---------- */
+  .home { text-align: center; padding: 34px 0 6px; }
+  .home .kicker { font-size: 12px; letter-spacing: .16em; color: var(--z1C); font-weight: 700; }
+  .home h1 { font-size: clamp(29px, 6vw, 42px); margin: 10px 0 4px; }
+  .home .sub { color: var(--muted); max-width: 58ch; margin: 0 auto 14px; }
+  .riddle {
+    background: linear-gradient(135deg, #241b45, #5b3fa8); color: #fff; border-radius: 20px;
+    padding: 26px 24px; margin: 6px 0 20px; text-align: center; box-shadow: 0 14px 30px rgba(91,63,168,.3);
+  }
+  .riddle .rq { font-size: 12px; letter-spacing: .22em; color: #cabdf0; font-weight: 700; }
+  .riddle h2 { margin: 8px 0 6px; font-size: clamp(19px, 3.6vw, 26px); color: #fff; }
+  .riddle p { color: #ddd5f3; font-size: 14px; margin: 0 0 16px; }
+  .riddle .btn-start { background: #ffd54d; color: #223; box-shadow: 0 6px 0 #b38f13; }
+  .chain-strip { display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; margin: 0 0 20px; font-weight: 700; }
+  .chain-strip .cc { border-radius: 999px; padding: 7px 16px; font-size: 13.5px; }
+  .cc.z1 { background: var(--z1B); color: var(--z1C); }
+  .cc.z2 { background: var(--z2B); color: var(--z2C); }
+  .cc.z3 { background: var(--z3B); color: var(--z3C); }
+  .chain-strip .ar { color: var(--muted); }
+  .social-chip { display: inline-flex; align-items: center; gap: 7px; background: var(--surface);
+    border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 15px; font-size: 13px;
+    font-weight: 600; color: var(--muted); margin: 0 0 16px; }
+  .player-row { display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; margin: 0 0 14px; }
+  .player-row input { font: inherit; border: 1.5px solid var(--line); border-radius: 10px; padding: 9px 14px;
+    width: 220px; background: var(--surface); }
+  .player-row input:focus { outline: 2px solid var(--teal-soft); border-color: var(--teal); }
+  .player-chip { background: var(--teal-soft); border-radius: 999px; padding: 7px 16px; font-weight: 600; font-size: 14px; }
+  .player-chip button { background: none; border: 0; color: var(--teal); cursor: pointer; font-size: 12.5px; margin-left: 6px; text-decoration: underline; }
+  .home-links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 0 0 18px; }
+  .home-links .btn-ghost { padding: 9px 18px; font-size: 14px; }
+  .levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 0 0 18px; }
+  .lv-card {
+    background: var(--surface); border: 2px solid var(--line); border-radius: 18px;
+    padding: 20px 18px 18px; text-align: left; position: relative;
+    transition: transform .15s, border-color .15s, box-shadow .15s;
+  }
+  .lv-card.open { cursor: pointer; }
+  .lv-card.open:hover { transform: translateY(-4px); border-color: var(--teal); box-shadow: 0 12px 24px rgba(34,49,45,.1); }
+  .lv-card.locked { opacity: .62; }
+  .lv-card .lv-no { font-size: 11px; letter-spacing: .14em; font-weight: 700; }
+  .lv-card.c1 .lv-no { color: var(--good); } .lv-card.c2 .lv-no { color: var(--blue); } .lv-card.c3 .lv-no { color: var(--bad); }
+  .lv-card .lv-emoji { font-size: 38px; margin: 6px 0 2px; }
+  .lv-card h3 { margin: 0 0 2px; font-size: 18px; }
+  .lv-card .lv-sub { color: var(--muted); font-size: 13px; min-height: 42px; }
+  .lv-card .lv-fmt { font-size: 11px; color: var(--teal); font-weight: 700; margin-top: 6px; }
+  .lv-card .lv-stars { font-size: 16px; letter-spacing: 2px; margin-top: 6px; }
+  .lv-card .lock { position: absolute; top: 14px; right: 16px; font-size: 20px; }
+  .grad-banner {
+    background: var(--gold-soft); border: 2px solid var(--gold); border-radius: 16px;
+    padding: 14px 20px; margin: 0 0 16px; font-weight: 700; color: #7a5600;
+    animation: pop .6s cubic-bezier(.2, 1.4, .4, 1);
+  }
+  .role-ov { position: fixed; inset: 0; background: rgba(16, 22, 20, .62); z-index: 60;
+    display: flex; align-items: center; justify-content: center; padding: 18px; }
+  .role-card { background: var(--surface); border-radius: 20px; padding: 24px 24px 20px; max-width: 560px; width: 100%;
+    text-align: center; animation: pop .4s cubic-bezier(.2, 1.3, .4, 1); }
+  .role-card h2 { margin: 0 0 4px; font-size: 21px; }
+  .role-card p { color: var(--muted); font-size: 13.5px; margin: 0 0 14px; }
+  .roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+  .role { border: 2px solid var(--line); border-radius: 14px; background: var(--bg); cursor: pointer;
+    padding: 14px 10px; transition: border-color .12s, transform .12s; }
+  .role:hover { border-color: var(--teal); transform: translateY(-3px); }
+  .role svg { width: 74px; height: 86px; }
+  .role svg .leg { fill: #27332f; }
+  .role svg .eye { fill: #1f2724; }
+  .role svg .mouth { fill: #8a5b46; }
+  .role b { display: block; font-size: 14.5px; }
+  .role span { font-size: 11.5px; color: var(--muted); }
+
+  /* ---------- HUD ---------- */
+  .hud {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10;
+    background: var(--surface); border: 1.5px solid var(--line); border-radius: 0 0 16px 16px;
+    border-top: 0; padding: 10px 16px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
+    box-shadow: 0 4px 14px rgba(34, 49, 45, .08); margin-bottom: 14px;
+  }
+  .hud .lv-tag { font-size: 11px; font-weight: 700; letter-spacing: .08em; border-radius: 6px; padding: 2px 8px; }
+  .lv-tag.t1 { background: var(--good-bg); color: var(--good); }
+  .lv-tag.t2 { background: var(--blue-bg); color: var(--blue); }
+  .lv-tag.t3 { background: var(--bad-bg); color: var(--bad); }
+  .stepno { color: var(--muted); font-size: 13px; white-space: nowrap; margin-left: auto; }
+  .streak { font-weight: 700; color: #c2410c; font-size: 14px; }
+  .pill { background: var(--teal-soft); border-radius: 999px; padding: 3px 12px; font-size: 13px; font-weight: 700; }
+
+  /* ---------- การ์ดกลาง ---------- */
+  .scene {
+    background: var(--surface); border: 1.5px solid var(--line); border-radius: 18px;
+    padding: 22px 22px 18px; box-shadow: 0 10px 24px rgba(34, 49, 45, .07);
+  }
+  .scene-tag { font-size: 12px; color: var(--teal); font-weight: 700; letter-spacing: .08em; }
+  .scene-title { font-size: 20px; font-weight: 700; font-family: "IBM Plex Sans Thai", sans-serif; }
+  @keyframes pop { 0% { transform: scale(.3) rotate(-12deg); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+  .choices { display: flex; flex-direction: column; gap: 10px; }
+  .choice {
+    text-align: left; background: var(--bg); border: 1.5px solid var(--line); border-radius: 12px;
+    padding: 13px 16px; font-size: 15px; cursor: pointer; transition: transform .08s, border-color .15s;
+  }
+  .choice:hover { border-color: var(--teal); }
+  .choice:active { transform: scale(.985); }
+  .choice.shake { animation: shake .4s; border-color: var(--bad); background: var(--bad-bg); }
+  @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  .hintline { margin-top: 10px; color: var(--warn); font-weight: 600; font-size: 13.5px; min-height: 22px; }
+  .fb { border-radius: 12px; padding: 14px 16px; margin-top: 12px; animation: pop .35s; }
+  .fb.ok { background: var(--good-bg); border: 1.5px solid #bfe0c1; }
+  .fb.no { background: var(--bad-bg); border: 1.5px solid #f2c4bd; }
+  .fb .fb-head { font-weight: 700; font-size: 16px; }
+  .fb.ok .fb-head { color: var(--good); } .fb.no .fb-head { color: var(--bad); }
+
+  /* ---------- กระดานสืบสวน (progress แบบเห็นภาพ) ---------- */
+  .caseboard {
+    display: flex; align-items: flex-end; justify-content: center; gap: 26px;
+    background: linear-gradient(#f0ecfa 58%, #ded5f1 58%); border: 1.5px solid var(--line);
+    border-radius: 16px; height: 120px; margin: 0 0 14px; padding: 0 12px 12px; overflow: hidden;
+  }
+  .plot { text-align: center; width: 96px; }
+  .plot .pe { display: block; font-size: 40px; line-height: 1.1; transition: transform .4s; animation: grow .7s cubic-bezier(.2, 1.3, .4, 1); }
+  .plot small { font-size: 10px; font-weight: 700; letter-spacing: .06em; }
+  .plot.p1 small { color: var(--z1C); } .plot.p2 small { color: var(--z2C); } .plot.p3 small { color: var(--z3C); }
+  @keyframes grow { from { transform: translateY(16px) scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+
+  /* การ์ดสะสม */
+  .deck-strip { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 14px; }
+  .mini-card {
+    width: 56px; height: 72px; border-radius: 9px; border: 2px dashed var(--line);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 19px; color: var(--muted); background: var(--bg);
+  }
+  .mini-card small { font-size: 8px; font-weight: 700; text-align: center; line-height: 1.2; }
+  .mini-card.got { border-style: solid; border-color: var(--gold); background: var(--gold-soft); color: #7a5600; animation: pop .4s; }
+  .reward-wrap { perspective: 900px; margin: 14px auto 6px; width: min(340px, 92%); }
+  .kcard { position: relative; width: 100%; height: 215px; transform-style: preserve-3d;
+    animation: flipIn .9s cubic-bezier(.3, .9, .3, 1) both; }
+  @keyframes flipIn { from { transform: rotateY(90deg) scale(.7); opacity: 0; } to { transform: rotateY(0); opacity: 1; } }
+  .kface {
+    position: absolute; inset: 0; border-radius: 18px; padding: 16px;
+    background: linear-gradient(145deg, #fffdf4, #fdf1d4); border: 2.5px solid var(--gold);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    box-shadow: 0 14px 28px rgba(122, 86, 0, .22);
+  }
+  .kface.k1 { background: linear-gradient(145deg, #faf8ff, #ece7f8); border-color: var(--z1C); }
+  .kface.k2 { background: linear-gradient(145deg, #f5faff, #e3eef6); border-color: var(--z2C); }
+  .kface.k3 { background: linear-gradient(145deg, #f4fbf4, #e6f3e7); border-color: var(--z3C); }
+  .kface .kno { font-size: 11px; letter-spacing: .18em; font-weight: 700; color: var(--muted); }
+  .kface .kemo { font-size: 42px; margin: 4px 0; }
+  .kface b { font-size: 17.5px; font-family: "IBM Plex Sans Thai", sans-serif; }
+  .kface .kp { font-size: 12.5px; color: #4b5a54; margin-top: 6px; line-height: 1.5; }
+  .reward-acts { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+  .battle-bar { display: flex; gap: 12px; align-items: center; justify-content: center; margin: 4px 0 14px; flex-wrap: wrap; }
+  .fighter { display: flex; align-items: center; gap: 8px; background: var(--surface); border: 2px solid var(--line);
+    border-radius: 999px; padding: 6px 16px; font-weight: 700; }
+  .fighter.me { border-color: var(--teal); }
+  .fighter.bot { border-color: var(--warn); }
+  .fighter .fscore { font-size: 19px; font-variant-numeric: tabular-nums; }
+  .vs { font-weight: 700; color: var(--muted); }
+  .bot-think { color: var(--warn); font-weight: 600; font-size: 13.5px; min-height: 22px; margin-top: 8px; }
+
+  /* ---------- LV2: ห้องสืบสวน ---------- */
+  .round-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 2px 0 16px; }
+  .roundc { width: 110px; border-radius: 14px; border: 2px solid var(--line); background: var(--surface);
+    padding: 10px 6px; text-align: center; font-size: 11px; font-weight: 700; color: var(--muted); }
+  .roundc .li { display: block; font-size: 24px; margin-bottom: 2px; }
+  .roundc.now { border-color: var(--blue); background: var(--blue-bg); color: var(--blue); }
+  .roundc.done { border-color: var(--good); background: var(--good-bg); color: var(--good); animation: pop .4s; }
+  .sort-legend { display: flex; gap: 12px; font-size: 12.5px; color: var(--muted); margin: 6px 0 8px; flex-wrap: wrap; }
+  .sort-pool { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+  .pans3 { display: flex; gap: 10px; margin: 12px 0 4px; align-items: flex-start; }
+  .pans3::before { content: ""; position: absolute; }
+  .pan3 { flex: 1; position: relative; border: 2.5px dashed #c9b98f; border-radius: 0 0 46px 46px / 0 0 26px 26px;
+    background: rgba(255, 252, 240, .92); min-height: 118px; padding: 26px 8px 14px; text-align: center;
+    transition: border-color .15s, background .15s; cursor: pointer; }
+  .pan3::before { content: ""; position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    width: 2px; height: 16px; background: #7a5c1e; }
+  .pan3::after { content: ""; position: absolute; top: 12px; left: 10%; right: 10%; height: 0;
+    border-top: 2px solid rgba(122, 92, 30, .25); }
+  .pan3.hot { border-color: var(--teal); background: var(--teal-soft); }
+  .pan3.dip { animation: dip3 .4s; }
+  @keyframes dip3 { 30% { transform: translateY(7px); } 100% { transform: translateY(0); } }
+  .pan3 .p3-label { font-size: 12px; font-weight: 700; pointer-events: none; }
+  .pan3 .p3-sub { font-size: 10px; color: var(--muted); pointer-events: none; margin-bottom: 4px; }
+  .pan3.pe .p3-label { color: var(--z2C); } .pan3.pp .p3-label { color: var(--warn); } .pan3.ps .p3-label { color: var(--bad); }
+  .pan3 .p3-items { display: flex; flex-direction: column; gap: 3px; pointer-events: none; }
+  .pan3 .p3-items span { font-size: 10px; font-weight: 700; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 6px; padding: 2px 5px; line-height: 1.3; }
+  .pan3.pe .p3-items span { border-color: var(--z2C); background: var(--z2B); color: var(--z2C); }
+  .pan3.pp .p3-items span { border-color: var(--warn); background: var(--warn-bg); color: var(--warn); }
+  .pan3.ps .p3-items span { border-color: var(--bad); background: var(--bad-bg); color: var(--bad); }
+  @media (max-width: 560px) { .pans3 { flex-direction: column; } .pan3 { width: 100%; min-height: 84px; padding-top: 20px; } }
+  .scard { border: 2px solid var(--line); border-radius: 10px; padding: 8px 13px; font-size: 13px; font-weight: 600;
+    cursor: grab; background: var(--surface); transition: border-color .12s, box-shadow .12s; touch-action: none; }
+  .scard.sel { border-color: var(--teal); box-shadow: 0 0 0 3px var(--teal-soft); }
+  .scard.dragging { cursor: grabbing; opacity: .95; box-shadow: 0 12px 24px rgba(34,49,45,.25); pointer-events: none; }
+  .scard.reject { animation: shake .4s; border-color: var(--bad); background: var(--bad-bg); }
+  .scard.se { border-color: var(--z2C); background: var(--z2B); }
+  .scard.se::before { content: "📊 "; }
+  .scard.sp { border-color: var(--warn); background: var(--warn-bg); }
+  .scard.sp::before { content: "💬 "; }
+  .scard.ss { border-color: var(--bad); background: var(--bad-bg); }
+  .scard.ss::before { content: "🤒 "; }
+  .chain-slots { display: flex; gap: 8px; align-items: stretch; flex-wrap: wrap; margin: 12px 0; }
+  .chslot { flex: 1 1 150px; min-height: 86px; border: 2px dashed var(--line); border-radius: 13px;
+    padding: 8px 10px; text-align: center; font-size: 12px; color: var(--muted); cursor: pointer; background: var(--bg); }
+  .chslot b { display: block; font-size: 12.5px; margin-bottom: 4px; }
+  .chslot.w0 b { color: var(--bad); } .chslot.w1 b, .chslot.w2 b { color: var(--z2C); } .chslot.w3 b { color: var(--z3C); }
+  .chslot .val { font-weight: 700; color: var(--fg); font-size: 13px; min-height: 40px; display: flex; align-items: center; justify-content: center; }
+  .chslot.filled { border-style: solid; border-color: var(--teal); background: var(--teal-soft); }
+  .charrow { align-self: center; font-size: 20px; color: var(--muted); flex: 0 0 auto; }
+
+  /* ---------- LV3: ห้องแล็บสืบสวน ---------- */
+  .tri { display: flex; gap: 12px; flex-wrap: wrap; flex: 1 1 100%; }
+  .tri .tm { flex: 1 1 150px; min-width: 140px; }
+  .tm .tm-top { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; }
+  .tm .tm-top .v { font-variant-numeric: tabular-nums; }
+  .tm .bar { height: 10px; border-radius: 99px; background: #eee6d4; overflow: hidden; margin-top: 3px; position: relative; }
+  .tm .bar i { display: block; height: 100%; border-radius: 99px; transition: width .8s cubic-bezier(.2,.8,.3,1); }
+  .tm.ev .bar i { background: var(--z2C); }
+  .tm.pr .bar i { background: var(--good); }
+  .tm.tr .bar i { background: var(--gold); }
+  .tm .goal { position: absolute; top: -3px; bottom: -3px; width: 2px; background: rgba(34,49,45,.5); }
+  .tri-note { flex: 1 1 100%; color: var(--muted); font-size: 11.5px; margin-top: -4px; }
+  .alloc { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 12px 0; }
+  .ac { border: 2px solid var(--line); border-radius: 14px; background: var(--bg); padding: 12px 14px; text-align: left; }
+  .ac b { font-size: 14.5px; }
+  .ac small { display: block; color: var(--muted); font-size: 11.5px; min-height: 34px; }
+  .ac .step { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+  .ac .step button { width: 38px; height: 38px; border-radius: 10px; border: 1.5px solid var(--teal);
+    background: var(--surface); color: var(--teal); font-size: 20px; font-weight: 700; cursor: pointer; }
+  .ac .step button:disabled { opacity: .35; cursor: default; }
+  .ac .step .n { font-size: 22px; font-weight: 700; width: 34px; text-align: center; font-variant-numeric: tabular-nums; }
+  .budget { font-weight: 700; color: var(--z1C); font-size: 14.5px; margin: 4px 0 0; }
+  .qreport { background: var(--bg); border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 16px; margin-top: 12px; }
+  .qreport ul { margin: 6px 0 0; padding-left: 2px; list-style: none; }
+  .qreport li { padding: 4px 0; border-bottom: 1px dashed #e8e2d0; font-size: 13.5px; display: flex; gap: 8px; }
+  .qreport li:last-child { border-bottom: 0; }
+  .labview { text-align: center; font-size: 56px; margin: 6px 0 0; }
+
+  /* ---------- LEADERBOARD / END ---------- */
+  .board-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  .board-table th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600;
+    padding: 6px 10px; border-bottom: 1.5px solid var(--line); }
+  .board-table td { padding: 9px 10px; border-bottom: 1px solid #efeadb; font-size: 14.5px; }
+  .board-table td.rk { font-weight: 700; width: 48px; font-variant-numeric: tabular-nums; }
+  .board-table td.st { font-size: 13px; white-space: nowrap; color: #7a5600; }
+  .board-table td.tt { font-weight: 700; color: var(--teal); font-variant-numeric: tabular-nums; }
+  .board-table tr.me td { background: var(--gold-soft); }
+  .board-msg { color: var(--muted); }
+  .endcard { text-align: center; padding: 10px 0 0; }
+  .badge {
+    display: inline-flex; flex-direction: column; align-items: center; gap: 4px;
+    background: var(--gold-soft); border: 2px solid var(--gold); border-radius: 20px;
+    padding: 18px 34px; margin: 10px 0 6px; animation: pop .6s cubic-bezier(.2, 1.4, .4, 1);
+  }
+  .badge .medal { font-size: 52px; }
+  .badge .name { font-weight: 700; font-size: 20px; color: #7a5600; font-family: "IBM Plex Sans Thai", sans-serif; }
+  .end-stats { color: var(--muted); margin: 6px 0 2px; }
+  .verdict { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 10px 0; }
+  .vd { border-radius: 12px; padding: 10px 16px; font-weight: 700; font-size: 14px; }
+  .vd.pass { background: var(--good-bg); color: var(--good); }
+  .vd.fail { background: var(--bad-bg); color: var(--bad); }
+  .lesson { text-align: left; background: var(--surface); border: 1.5px solid var(--line);
+    border-radius: 14px; padding: 14px 18px; margin: 14px 0; font-size: 14px; }
+  .lesson b { color: var(--teal); }
+  .end-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
+  .gallery { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 10px 0 2px; }
+
+  /* ---------- effects ---------- */
+  .confetti { position: fixed; top: -14px; z-index: 69; font-size: 17px; pointer-events: none; animation: fall 2.8s linear forwards; }
+  @keyframes fall { to { transform: translateY(105vh) rotate(540deg); opacity: .4; } }
+  @media (prefers-reduced-motion: reduce) {
+    .confetti { display: none; }
+    .fb, .badge, .kcard, .choice.shake, .scard, .roundc.done, .plot .pe { animation: none !important; }
+    .tm .bar i { transition: none; }
+  }
+  .footnote { color: var(--muted); font-size: 12.5px; text-align: center; margin-top: 18px; }
+  .footnote a { color: var(--teal); }
+  [hidden] { display: none !important; }
+</style>
+
+<div class="wrap">
+  <!-- ================= HOME ================= -->
+  <section class="home" id="sc-home">
+    <div class="kicker">PCC ACADEMY · GAME 03 · SCIENTIFIC PROBLEM SOLVING</div>
+    <h1>🔍 ภารกิจนักสืบโรงงาน</h1>
+    <div id="riddle-slot"></div>
+    <p class="sub">การแก้ปัญหาแบบวิทยาศาสตร์ 9 ขั้น — <b>แก้ที่รากเหตุ ไม่ใช่อาการ</b>
+      และ<b>ให้หลักฐานตัดสิน ไม่ใช่เสียงดังตัดสิน</b></p>
+    <div class="chain-strip">
+      <span class="cc z1">💭 ฝันให้ไกล ตั้งเป้าชัด</span><span class="ar">→</span>
+      <span class="cc z2">🧠 คิดให้กว้าง สืบด้วยข้อมูล</span><span class="ar">→</span>
+      <span class="cc z3">🛠 สร้างให้เห็น ลงมือ+วัดผล</span>
+    </div>
+    <div id="social-slot"></div>
+    <div class="player-row" id="player-row"></div>
+    <div class="home-links">
+      <button class="btn-ghost" id="btn-board" type="button">🏅 ลีดเดอร์บอร์ด</button>
+      <a class="btn-ghost" href="https://jinnaphas.github.io/PCCkm/lms.html" target="_blank" rel="noopener">🎓 LMS Portal</a>
+    </div>
+    <div id="grad-banner-slot"></div>
+    <div class="levels" id="levels"></div>
+  </section>
+
+  <!-- ================= LV1 ================= -->
+  <section id="sc-lv1" hidden>
+    <div class="hud">
+      <span class="lv-tag t1">BASIC · เรียนเพื่อรู้</span>
+      <span class="pill" id="deck-count">🃏 การ์ด 0/6</span>
+      <span class="streak" id="streak">🔥 สตรีค 0</span>
+      <button class="btn-ghost" id="l1-sound" type="button" hidden style="padding:6px 12px;font-size:12.5px">🔊 อ่านโจทย์</button>
+      <span class="stepno" id="l1-count">ข้อ 1/6</span>
+    </div>
+    <button class="back-link" data-back>← กลับหน้าเลือกระดับ</button>
+    <div class="caseboard" id="caseboard"></div>
+    <div class="deck-strip" id="deck-strip"></div>
+    <div class="scene" id="quest-box"></div>
+  </section>
+
+  <!-- ================= LV2 ================= -->
+  <section id="sc-lv2" hidden>
+    <div class="hud">
+      <span class="lv-tag t2">INTERMEDIATE · รู้แล้วนำไปใช้</span>
+      <span class="pill" id="rc-prog">ด่าน 1/3</span>
+      <span class="stepno" id="rc-miss">พลาด 0 ครั้ง</span>
+    </div>
+    <button class="back-link" data-back>← กลับหน้าเลือกระดับ</button>
+    <div class="round-row" id="round-row"></div>
+    <div class="scene" id="sort-box"></div>
+  </section>
+
+  <!-- ================= LV3 ================= -->
+  <section id="sc-lv3" hidden>
+    <div class="hud">
+      <span class="lv-tag t3">ADVANCE · ใช้งานให้ได้ผล</span>
+      <div class="tri">
+        <div class="tm pr"><div class="tm-top"><span>🏭 กำลังผลิต kg/ชม.</span><span class="v" id="m-pr">120</span></div>
+          <div class="bar"><i id="b-pr" style="width:60%"></i><span class="goal" style="left:85%"></span></div></div>
+        <div class="tm ev"><div class="tm-top"><span>🔎 หลักฐาน</span><span class="v" id="m-ev">0</span></div>
+          <div class="bar"><i id="b-ev" style="width:2%"></i><span class="goal" style="left:60%"></span></div></div>
+        <div class="tm tr"><div class="tm-top"><span>🤝 ขวัญทีม</span><span class="v" id="m-tr">70</span></div>
+          <div class="bar"><i id="b-tr" style="width:70%"></i><span class="goal" style="left:60%"></span></div></div>
+      </div>
+      <p class="tri-note">เป้า 4 สัปดาห์: กำลังผลิต ≥ 170 · หลักฐาน ≥ 60 · ขวัญทีม ≥ 60 — "ไม่สรุปจากคำบอกเล่า ให้ข้อมูลตัดสิน"</p>
+    </div>
+    <button class="back-link" data-back>← กลับหน้าเลือกระดับ</button>
+    <div class="scene" id="sim-box"></div>
+  </section>
+
+  <!-- ================= BOARD / END ================= -->
+  <section id="sc-board" hidden>
+    <button class="back-link" data-back>← กลับหน้าเลือกระดับ</button>
+    <div class="scene">
+      <div class="scene-tag">PCC ACADEMY · SCIENTIFIC PROBLEM SOLVING</div>
+      <div class="scene-title">🏅 ลีดเดอร์บอร์ด — สุดยอดนักสืบโรงงาน</div>
+      <div id="board-body"><p class="board-msg">กำลังโหลดกระดานคะแนน…</p></div>
+      <p style="color:var(--muted);font-size:12.5px;margin-top:12px">คะแนน = ดาวรวมจาก 3 ระดับ (สูงสุด 9 ดาว) · อัปเดตเมื่อผู้เล่นผ่านด่านโดยบันทึกชื่อไว้</p>
+    </div>
+  </section>
+
+  <section id="sc-end" hidden>
+    <div class="endcard">
+      <h2 style="font-size:25px;margin:16px 0 0" id="end-title"></h2>
+      <div class="badge"><span class="medal" id="end-medal">🥇</span><span class="name" id="end-badge"></span></div>
+      <div class="end-stats" id="end-stats"></div>
+      <div class="verdict" id="end-verdict"></div>
+    </div>
+    <div id="end-extra"></div>
+    <div class="lesson" id="end-lesson"></div>
+    <div class="end-actions">
+      <button class="btn-start" id="btn-cont"></button>
+      <button class="btn-ghost" id="btn-retry" type="button">↻ เล่นระดับนี้อีกครั้ง</button>
+      <a class="btn-ghost" target="_blank" rel="noopener"
+         href="https://jinnaphas.github.io/PCCkm/#/doc/scientific-problem-solving">📚 เอกสารต้นทาง</a>
+    </div>
+  </section>
+
+  <p class="footnote">PCC Academy · Paradigm: Scientific Problem Solving ·
+    <a href="https://jinnaphas.github.io/PCCkm/lms.html" target="_blank" rel="noopener">🎓 LMS Portal</a> ·
+    <a href="https://jinnaphas.github.io/PCCkm/" target="_blank" rel="noopener">Paradigm Library</a> ·
+    ความคืบหน้าเก็บในเครื่องของผู้เล่น · คะแนนขึ้นลีดเดอร์บอร์ดเมื่อตั้งชื่อ</p>
+</div>
+
+<div id="role-slot"></div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const mk = (cls, txt, tag) => {
+    const e = document.createElement(tag || 'span');
+    if (cls) e.className = cls;
+    if (txt !== undefined) e.textContent = txt;
+    return e;
+  };
+  const useCap = (name) => {
+    try { if (window.claude && typeof window.claude.use === 'function') return window.claude.use(name); } catch (_) {}
+    return Promise.resolve(null);
+  };
+  let tts = null;
+  useCap('tts').then((t) => { tts = t || null; syncSoundBtn(); }).catch(() => {});
+  const dbP = useCap('db').then((d) => d || null).catch(() => null);
+
+  /* ---------- เสียงสังเคราะห์ (ชุดย่อ) ---------- */
+  const AU = {
+    ctx: null, on: true,
+    ensure() {
+      try {
+        if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+        if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+        return this.ctx;
+      } catch (_) { return null; }
+    },
+    tone(f, dur, type, vol, delay, f2) {
+      const c = this.ensure(); if (!c) return;
+      const t0 = c.currentTime + (delay || 0);
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(f, t0);
+      if (f2) o.frequency.exponentialRampToValueAtTime(f2, t0 + dur);
+      g.gain.setValueAtTime(0, t0);
+      g.gain.linearRampToValueAtTime(vol || .14, t0 + .01);
+      g.gain.exponentialRampToValueAtTime(.0001, t0 + dur + .01);
+      o.connect(g).connect(c.destination);
+      o.start(t0); o.stop(t0 + dur + .1);
+    },
+    coin() { this.tone(880, .09, 'sine', .14); this.tone(1318, .16, 'sine', .11, .07); },
+    pop() { this.tone(430, .09, 'triangle', .15, 0, 290); },
+    ding() { this.tone(988, .35, 'sine', .11); this.tone(1976, .3, 'sine', .05, .02); },
+    tada() { [523, 659, 784, 1047].forEach((f, i) => this.tone(f, .3, 'triangle', .1, i * .12)); },
+    clue() { this.tone(660, .3, 'sine', .1, 0, 990); }
+  };
+
+  /* ---------- เนื้อหาจากเอกสารจริงของ PCC (ผัง 9 ขั้น Figure 3-2) ---------- */
+  const ZONE = {
+    z1: { emo: '💭', name: 'ฝันให้ไกล' },
+    z2: { emo: '🧠', name: 'คิดให้กว้าง' },
+    z3: { emo: '🛠', name: 'สร้างให้เห็น' }
+  };
+  /* การ์ดสะสม 6 ใบ — ครอบคลุม 9 ขั้น + Feedback/Serendipity */
+  const CARDS = [
+    { z: 'z1', t: 'ขั้น 1 ตั้งเป้าให้ชัด', p: 'Deciding on Objective — "ฝันให้ไกล": นิยามปัญหาและเป้าหมายให้ชัดก่อนเริ่ม ปัญหาที่นิยามชัดเจน เท่ากับแก้ไปแล้วครึ่งหนึ่ง' },
+    { z: 'z2', t: 'ขั้น 2 วิเคราะห์ + ตั้งสมมติฐาน', p: 'Analyzing Problems — ความเห็นทุกคำ ("คนไม่ตั้งใจ" / "เครื่องเก่า") เป็นแค่สมมติฐานที่ต้องพิสูจน์ ตั้งสมมติฐานคู่แล้วให้ข้อมูลตัดสิน' },
+    { z: 'z2', t: 'ขั้น 3–4 เก็บ + จัดข้อมูล', p: 'Gathering & Organizing Data — Downtime Log, Run Sheet 4–6 สัปดาห์ คือหลักฐานชั้นดี อย่าสรุปจากคำบอกเล่า' },
+    { z: 'z2', t: 'ขั้น 5 สรุปด้วยหลักฐาน', p: 'Inducting — เมื่อข้อมูลชี้ชัด ให้ข้อมูลตัดสิน ไม่ใช่เสียงดังหรืออาวุโสตัดสิน ขั้น 2–5 คือช่วง Pure (วิทยาศาสตร์บริสุทธิ์)' },
+    { z: 'z3', t: 'ขั้น 6–7 วางแผน + ตรวจก่อนทำ', p: 'Planning & Prechecking — "สร้างให้เห็น": วางแผนแก้ที่รากเหตุ และทดลองเล็กก่อนลงทุนใหญ่ ขั้น 6–9 คือช่วง Applied' },
+    { z: 'z3', t: 'ขั้น 8–9 ลงมือ + ประเมิน + Feedback', p: 'Activating & Evaluating — ลงมือแล้ววัดผล ไม่ถึงเป้าให้ย้อนกลับ (Feedback) ได้ทุกขั้น และเปิดตารับ Serendipity การค้นพบระหว่างทาง' }
+  ];
+  /* Micro-challenge 6 ข้อ (ข้อแรกง่าย = ชนะใน 60 วิ) — ตัวเลือกแรกคือคำตอบ */
+  const MQ = [
+    { q: 'คดีเปิด: ไลน์ผลิตได้ 120 จากเป้า 200 kg/ชม. — นักสืบที่ดีทำอะไรเป็น "ขั้นแรก" ของผัง 9 ขั้น?',
+      hint: '💭 ฝันให้ไกล — ขั้นที่ 1', opts: ['ตั้งเป้าหมาย/นิยามปัญหาให้ชัด (Deciding on Objective)', 'ลงมือแก้ทันทีตามสัญชาตญาณ', 'ประชุมหาคนผิด'] },
+    { q: 'หัวหน้าชี้ "คนไม่ตั้งใจ" วิศวกรชี้ "เครื่องเก่า" — ตามหลักวิทยาศาสตร์ สองคำพูดนี้คืออะไร?',
+      hint: 'ยังไม่มีใครเก็บข้อมูลเลยสักคน', opts: ['สมมติฐานที่ยังต้องพิสูจน์ด้วยข้อมูล', 'ข้อสรุปที่เชื่อได้ทันที', 'หลักฐานชั้นดี'] },
+    { q: 'Downtime Log ที่จดสาเหตุการหยุดเครื่อง "ทุกครั้ง" นาน 4 สัปดาห์ ตรงกับขั้นไหน?',
+      hint: '🧠 คิดให้กว้าง — ต้องมีข้อมูลก่อนสรุป', opts: ['Gathering Data — เก็บข้อมูล', 'Evaluating — ประเมินผล', 'Activating Plans — ลงมือ'] },
+    { q: 'ข้อมูล 4 สัปดาห์ชี้ว่า 70% ของการหยุดมาจากตะแกรงอุดตัน — เราควรสรุปคดีด้วยอะไร?',
+      hint: 'ขั้น 5 Inducting ใช้สิ่งนี้ตัดสิน', opts: ['หลักฐานจากข้อมูล', 'เสียงโหวตในห้องประชุม', 'ความเห็นของคนอาวุโสที่สุด'] },
+    { q: 'ก่อนทุ่มงบแก้ทั้งไลน์ ขั้น 7 Prechecking สอนให้ทำอะไร?',
+      hint: '🛠 สร้างให้เห็น — ตรวจสอบก่อนลงมือจริง', opts: ['ทดลองแก้จุดเล็กๆ ก่อน แล้ววัดผล', 'สั่งซื้อเครื่องใหม่ทั้งไลน์ทันที', 'รอให้ปัญหาหายไปเอง'] },
+    { q: 'แก้แล้วยังไม่ถึงเป้า — ลูกศร Feedback ในผัง 9 ขั้นบอกให้ทำอะไร?',
+      hint: 'ผังมีลูกศรย้อนกลับทุกขั้น', opts: ['ย้อนกลับไปปรับขั้นก่อนหน้าได้ทุกขั้น', 'ยอมแพ้ เพราะทำครบ 9 ขั้นแล้ว', 'โทษทีมที่ลงมือทำ'] }
+  ];
+  const BQ = [
+    { q: 'เรียง 3 ช่วงของการแก้ปัญหาแบบวิทยาศาสตร์ให้ถูก',
+      opts: ['ฝันให้ไกล → คิดให้กว้าง → สร้างให้เห็น', 'สร้างให้เห็น → คิดให้กว้าง → ฝันให้ไกล', 'คิดให้กว้าง → ฝันให้ไกล → สร้างให้เห็น'] },
+    { q: 'ขั้น 2–5 (วิเคราะห์→สรุป) คือช่วง Pure แล้วขั้น 6–9 (วางแผน→ประเมิน) คือช่วงอะไร?',
+      opts: ['Applied — ทำให้เกิดผลจริง', 'Feedback', 'Serendipity'] },
+    { q: '"ของเสียเพิ่มขึ้น 2 เท่า" คืออาการหรือรากเหตุ?',
+      opts: ['อาการ — ต้องสืบต่อว่า "ทำไม"', 'รากเหตุ — สั่งแก้ตรงนี้ได้เลย', 'ไม่ใช่ทั้งคู่'] },
+    { q: 'คำว่า Serendipity ใต้ผัง 9 ขั้นหมายถึงอะไร?',
+      opts: ['การค้นพบสิ่งมีค่าโดยบังเอิญระหว่างสืบ — ต้องเปิดตาไว้เสมอ', 'ความผิดพลาดที่ต้องหลีกเลี่ยง', 'ชื่อเครื่องจักรรุ่นใหม่'] }
+  ];
+  const BOT_HIT = [false, true, true, true];
+
+  /* ---------- progress / player / role ---------- */
+  const PKEY = 'pcc_lms_sps_v1', IDKEY = 'pcc_lms_sps_player', DKEY = 'pcc_lms_sps_cards', RKEY = 'pcc_lms_sps_role';
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PKEY)) || { l1: 0, l2: 0, l3: 0 }; }
+    catch (_) { return { l1: 0, l2: 0, l3: 0 }; }
+  }
+  function saveProg(p) { try { localStorage.setItem(PKEY, JSON.stringify(p)); } catch (_) {} }
+  let prog = loadProg();
+  let deck = (() => { try { const d = JSON.parse(localStorage.getItem(DKEY)); return Array.isArray(d) && d.length === 6 ? d : Array(6).fill(false); } catch (_) { return Array(6).fill(false); } })();
+  function saveDeck() { try { localStorage.setItem(DKEY, JSON.stringify(deck)); } catch (_) {} }
+  let role = (() => { try { return localStorage.getItem(RKEY) || ''; } catch (_) { return ''; } })();
+  function loadPlayer() {
+    try { const p = JSON.parse(localStorage.getItem(IDKEY)); if (p && p.id && p.name) return p; } catch (_) {}
+    return null;
+  }
+  let player = loadPlayer();
+  let uid = null, acctName = '';
+  useCap('user').then(async (u) => {
+    if (!u) return;
+    try { uid = await u.id(); } catch (_) { uid = null; }
+    if (!uid) return;
+    try { const m = await u.me(); acctName = (m && m.name) || ''; } catch (_) {}
+    if (player && player.id !== 'u-' + uid) {
+      player = { id: 'u-' + uid, name: player.name };
+      try { localStorage.setItem(IDKEY, JSON.stringify(player)); } catch (_) {}
+      pushScore();
+    }
+    renderPlayerRow();
+  }).catch(() => {});
+  function savePlayer(name) {
+    const nm = String(name || '').trim().slice(0, 24);
+    if (!nm) return;
+    player = { id: uid ? 'u-' + uid : (player ? player.id : 'p-' + Math.random().toString(36).slice(2, 10)), name: nm };
+    try { localStorage.setItem(IDKEY, JSON.stringify(player)); } catch (_) {}
+    renderPlayerRow();
+    pushScore();
+  }
+  async function pushScore() {
+    if (!player) return;
+    const d = await dbP; if (!d) return;
+    try {
+      await d.doc('scores/' + player.id).set({
+        name: player.name, l1: prog.l1 || 0, l2: prog.l2 || 0, l3: prog.l3 || 0,
+        total: (prog.l1 || 0) + (prog.l2 || 0) + (prog.l3 || 0), updatedAt: Date.now()
+      });
+    } catch (_) {}
+  }
+  function renderPlayerRow() {
+    const row = $('player-row');
+    row.replaceChildren();
+    if (player) {
+      const chip = mk('player-chip');
+      chip.append('🙋 ผู้เล่น: ');
+      chip.appendChild(mk('', player.name, 'b'));
+      const ed = mk('', 'เปลี่ยนชื่อ', 'button');
+      ed.type = 'button';
+      ed.onclick = () => { player = null; renderPlayerRow(); };
+      chip.appendChild(ed);
+      row.appendChild(chip);
+    } else {
+      const inp = mk('', undefined, 'input');
+      inp.placeholder = 'ตั้งชื่อผู้เล่น (ขึ้นลีดเดอร์บอร์ด)';
+      inp.maxLength = 24;
+      const old = loadPlayer();
+      if (old) inp.value = old.name;
+      else if (acctName) inp.value = acctName.slice(0, 24);
+      const btn = mk('mini-btn', 'บันทึกชื่อ', 'button');
+      btn.type = 'button';
+      btn.onclick = () => savePlayer(inp.value);
+      inp.onkeydown = (e) => { if (e.key === 'Enter') savePlayer(inp.value); };
+      row.append(inp, btn);
+    }
+  }
+  dbP.then(async (d) => {
+    if (!d) return;
+    try {
+      const snap = await d.collection('scores').limit(100).get();
+      if (snap.docs.length > 0) {
+        $('social-slot').appendChild(mk('social-chip', '👥 นักสืบ ' + snap.docs.length + ' คนกำลังไขคดีนี้อยู่!', 'div'));
+      }
+    } catch (_) {}
+  });
+
+  /* ---------- home / role ---------- */
+  const SCREENS = ['sc-home', 'sc-lv1', 'sc-lv2', 'sc-lv3', 'sc-board', 'sc-end'];
+  function show(id) {
+    try { if (tts) tts.stop(); } catch (_) {}
+    SCREENS.forEach((s) => { $(s).hidden = s !== id; });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function starsTxt(n) { return n ? '★'.repeat(n) + '☆'.repeat(3 - n) : '— ยังไม่ผ่าน —'; }
+  const SKIN = '#f2c9a0';
+  const ROLE_TOPS = {
+    engineer: ['#0e6e63', '<path d="M-12.65,-72.5 A13,11 0 0 1 12.65,-72.5 Z" fill="#f4c430"/><rect x="-15.5" y="-73.6" width="31" height="3.4" rx="1.7" fill="#d9a40a"/>'],
+    qa: ['#5b3fa8', '<path d="M-12.65,-73 A13,13 0 0 1 12.65,-73 Z" fill="#2c2420"/>'],
+    lead: ['#3a4a63', '<path d="M-12.65,-73 A13,13 0 0 1 12.65,-73 Z" fill="#3b3042"/>']
+  };
+  function roleSVG(kind) {
+    const [shirt, top] = ROLE_TOPS[kind];
+    return `<svg viewBox="0 0 60 104" aria-hidden="true"><g transform="translate(30,96)">
+      <rect class="leg" x="-9.5" y="-27" width="8" height="27" rx="3.5"/>
+      <rect class="leg" x="1.5" y="-27" width="8" height="27" rx="3.5"/>
+      <rect x="-14" y="-58" width="28" height="34" rx="9" fill="${shirt}"/>
+      <rect x="-19.5" y="-54" width="7" height="25" rx="3.5" fill="${shirt}"/>
+      <rect x="12.5" y="-54" width="7" height="25" rx="3.5" fill="${shirt}"/>
+      <circle cx="0" cy="-70" r="13" fill="${SKIN}"/>${top}
+      <circle class="eye" cx="-4.6" cy="-69" r="1.8"/><circle class="eye" cx="4.6" cy="-69" r="1.8"/>
+      <rect class="mouth" x="-3" y="-63.6" width="6" height="2.2" rx="1.1"/>
+    </g></svg>`;
+  }
+  function showRolePick(then) {
+    const ov = mk('role-ov', undefined, 'div');
+    const card = mk('role-card', undefined, 'div');
+    card.appendChild(mk('', 'เลือกนักสืบของคุณ', 'h2'));
+    card.appendChild(mk('', 'เล่นในมุมที่คุณถนัด — เปลี่ยนได้ทุกเมื่อ', 'p'));
+    const grid = mk('roles', undefined, 'div');
+    [['engineer', 'วิศวกรหน้างาน', 'รู้จักเครื่องดีที่สุด'], ['qa', 'นักสืบข้อมูล / QA', 'ถือ Downtime Log'], ['lead', 'หัวหน้าทีม', 'ดูแลขวัญกำลังใจ']].forEach(([k, nm, ds]) => {
+      const b = mk('role', undefined, 'button');
+      b.type = 'button';
+      b.innerHTML = roleSVG(k);
+      b.appendChild(mk('', nm, 'b'));
+      b.appendChild(mk('', ds, 'span'));
+      b.onclick = () => { role = k; try { localStorage.setItem(RKEY, k); } catch (_) {} ov.remove(); then(); };
+      grid.appendChild(b);
+    });
+    card.appendChild(grid);
+    ov.appendChild(card);
+    $('role-slot').replaceChildren(ov);
+  }
+  function renderHome() {
+    prog = loadProg();
+    renderPlayerRow();
+    const rs = $('riddle-slot');
+    rs.replaceChildren();
+    if (!prog.l1) {
+      const r = mk('riddle', undefined, 'div');
+      r.appendChild(mk('rq', '— คดีเปิดภารกิจ —', 'div'));
+      r.appendChild(mk('', 'ไลน์ผลิตได้แค่ 120 จากเป้า 200 kg/ชม. หัวหน้าชี้ "คนไม่ตั้งใจ" วิศวกรชี้ "เครื่องเก่า" ทั้งคู่มั่นใจสุดๆ… แต่ยังไม่มีใคร "ถูก" — เพราะอะไร?', 'h2'));
+      r.appendChild(mk('', 'คำตอบอยู่ในวิธีคิดแบบนักวิทยาศาสตร์ — ไขข้อแรกได้ใน 1 นาที รับการ์ดหลักฐานใบแรกทันที', 'p'));
+      const go = mk('btn-start', '🔍 เริ่มไขคดี', 'button');
+      go.type = 'button';
+      go.onclick = () => { AU.ensure(); role ? startL1() : showRolePick(startL1); };
+      r.appendChild(go);
+      rs.appendChild(r);
+    }
+    const defs = [
+      { k: 'l1', cls: 'c1', emoji: '🃏', name: 'Basic — เรียนเพื่อรู้', sub: 'Micro-challenge 6 ข้อ สะสมการ์ดหลักฐานครบสำรับ ดูกระดานสืบสวนเต็มขึ้นทีละโซน ปิดท้ายดวลควิซกับบอทพี่โปร', fmt: 'MICRO-CHALLENGE · COLLECTION & BADGE · QUIZ BATTLE', open: true },
+      { k: 'l2', cls: 'c2', emoji: '🕵️', name: 'Intermediate — รู้แล้วนำไปใช้', sub: 'ห้องสืบสวน 3 ด่าน: แยกหลักฐาน/ความเห็น/อาการ · ต่อโซ่ "ทำไม" จนถึงรากเหตุ · ตัดสินใจเมื่อบอร์ดเร่งให้แก้ด่วน', fmt: 'CARD GAME · 5-WHY CHAIN · BRANCHING', open: prog.l1 > 0 },
+      { k: 'l3', cls: 'c3', emoji: '🧪', name: 'Advance — ใช้งานให้ได้ผล', sub: 'ห้องแล็บสืบสวน 4 สัปดาห์: แบ่งแรงทีมระหว่างเก็บข้อมูล/ลงมือแก้/ดูแลทีม — แก้มั่วโดยไม่มีหลักฐาน ทีมพังทั้งเดือน', fmt: 'BUSINESS SIMULATION', open: prog.l2 > 0 }
+    ];
+    const box = $('levels');
+    box.replaceChildren();
+    defs.forEach((d, i) => {
+      const card = mk('lv-card ' + d.cls + (d.open ? ' open' : ' locked'), undefined, 'div');
+      card.innerHTML = '<div class="lv-no"></div><div class="lv-emoji"></div><h3></h3><div class="lv-sub"></div><div class="lv-fmt"></div><div class="lv-stars"></div>';
+      card.querySelector('.lv-no').textContent = 'LEVEL ' + (i + 1);
+      card.querySelector('.lv-emoji').textContent = d.emoji;
+      card.querySelector('h3').textContent = d.name;
+      card.querySelector('.lv-sub').textContent = d.sub;
+      card.querySelector('.lv-fmt').textContent = d.fmt;
+      card.querySelector('.lv-stars').textContent = starsTxt(prog[d.k]);
+      card.querySelector('.lv-stars').style.color = prog[d.k] ? '#d99a06' : 'var(--muted)';
+      if (!d.open) {
+        card.appendChild(mk('lock', '🔒'));
+        const hint = mk('', 'ผ่านระดับก่อนหน้าเพื่อปลดล็อก', 'div');
+        hint.style.cssText = 'font-size:11.5px;color:var(--muted);margin-top:6px';
+        card.appendChild(hint);
+      } else {
+        card.onclick = () => { AU.ensure(); if (i === 0 && !role) showRolePick(() => startL1()); else [startL1, startL2, startL3][i](); };
+        card.setAttribute('role', 'button');
+        card.tabIndex = 0;
+        card.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.onclick(); } };
+      }
+      box.appendChild(card);
+    });
+    const slot = $('grad-banner-slot');
+    slot.replaceChildren();
+    if (prog.l1 && prog.l2 && prog.l3) {
+      slot.appendChild(mk('grad-banner', '🎓 ยินดีด้วย! คุณจบหลักสูตร Scientific Problem Solving ครบ 3 ระดับ — รวม ' +
+        (prog.l1 + prog.l2 + prog.l3) + '/9 ดาว', 'div'));
+    }
+  }
+  document.querySelectorAll('[data-back]').forEach((b) => { b.onclick = () => { renderHome(); show('sc-home'); }; });
+  $('btn-board').onclick = () => renderBoard();
+  function syncSoundBtn() {
+    const b = $('l1-sound'); if (!b) return;
+    if (!tts) { b.hidden = true; return; }
+    b.hidden = false;
+  }
+  let l1sound = true;
+  function readAloud(text) {
+    if (tts && l1sound) { try { tts.stop(); tts.speak(text, { language: 'th' }).catch(() => {}); } catch (_) {} }
+  }
+
+  /* ================= LV1 ================= */
+  let qi = 0, firstTryOk = 0, streak = 0, bestStreak = 0, qTried = false;
+  let bi = 0, myScore = 0, botScore = 0;
+  function startL1() {
+    if (deck.every(Boolean)) { deck = Array(6).fill(false); saveDeck(); }
+    qi = deck.findIndex((v) => !v);
+    if (qi < 0) qi = 0;
+    firstTryOk = deck.filter(Boolean).length;
+    streak = 0; bestStreak = 0;
+    show('sc-lv1');
+    renderCaseboard();
+    renderDeckStrip();
+    renderQuest();
+  }
+  function renderCaseboard() {
+    const got = deck.filter(Boolean).length;
+    const g = $('caseboard');
+    g.replaceChildren();
+    const stages = [
+      ['p1', '💭 ฝันให้ไกล', got >= 1 ? '🎯' : '·'],
+      ['p2', '🧠 คิดให้กว้าง', got >= 2 ? (got >= 4 ? '🔍🧪' : '🔍') : '·'],
+      ['p3', '🛠 สร้างให้เห็น', got >= 5 ? (got >= 6 ? '🛠✅' : '🛠') : '·']
+    ];
+    stages.forEach(([cls, lb, emo]) => {
+      const p = mk('plot ' + cls, undefined, 'div');
+      p.appendChild(mk('pe', emo));
+      p.appendChild(mk('', lb, 'small'));
+      g.appendChild(p);
+    });
+  }
+  function renderDeckStrip() {
+    const strip = $('deck-strip');
+    strip.replaceChildren();
+    CARDS.forEach((c, i) => {
+      const el = mk('mini-card' + (deck[i] ? ' got' : ''), undefined, 'div');
+      if (deck[i]) el.append(mk('', ZONE[c.z].emo), mk('', c.t.slice(0, 14), 'small'));
+      else el.append(mk('', '❔'), mk('', '#' + (i + 1), 'small'));
+      strip.appendChild(el);
+    });
+    $('deck-count').textContent = '🃏 การ์ด ' + deck.filter(Boolean).length + '/6';
+    $('streak').textContent = '🔥 สตรีค ' + streak;
+  }
+  function renderQuest() {
+    qTried = false;
+    const m = MQ[qi];
+    $('l1-count').textContent = 'ข้อ ' + (qi + 1) + '/6';
+    const box = $('quest-box');
+    box.replaceChildren();
+    box.appendChild(mk('scene-tag', 'MICRO-CHALLENGE · ตอบถูกรับการ์ดหลักฐานใบที่ ' + (qi + 1), 'div'));
+    const h = mk('scene-title', m.q, 'div');
+    h.style.margin = '6px 0 14px';
+    box.appendChild(h);
+    const hint = mk('hintline', '', 'div');
+    const ch = mk('choices', undefined, 'div');
+    m.opts.map((_, i) => i).sort(() => Math.random() - .5).forEach((oi) => {
+      const b = mk('choice', m.opts[oi], 'button');
+      b.type = 'button';
+      b.onclick = () => {
+        if (oi === 0) rewardCard(box);
+        else {
+          if (!qTried) { qTried = true; streak = 0; $('streak').textContent = '🔥 สตรีค 0'; }
+          b.classList.add('shake'); b.disabled = true;
+          AU.pop();
+          hint.textContent = '🤔 ยังไม่ใช่ — คำใบ้: ' + m.hint;
+        }
+      };
+      ch.appendChild(b);
+    });
+    box.append(ch, hint);
+    $('l1-sound').onclick = () => { l1sound = !l1sound; if (l1sound) readAloud(m.q); };
+    readAloud('ข้อที่ ' + (qi + 1) + '. ' + m.q);
+  }
+  function rewardCard(box) {
+    const c = CARDS[qi];
+    const first = !qTried;
+    if (first) { firstTryOk = Math.min(6, firstTryOk + 1); streak += 1; bestStreak = Math.max(bestStreak, streak); }
+    deck[qi] = true;
+    saveDeck();
+    AU.coin(); AU.clue();
+    renderCaseboard();
+    renderDeckStrip();
+    box.replaceChildren();
+    box.appendChild(mk('scene-tag', (first ? '✓ ถูกตั้งแต่ครั้งแรก! ' : '✓ ถูกต้อง! ') + 'กระดานสืบสวนของคุณชัดขึ้น 🔍', 'div'));
+    const rw = mk('reward-wrap', undefined, 'div');
+    rw.innerHTML = '<div class="kcard"><div class="kface k' + c.z.slice(1) + '">' +
+      '<div class="kno">PCC EVIDENCE CARD · ' + (qi + 1) + '/6</div>' +
+      '<div class="kemo"></div><b></b><div class="kp"></div></div></div>';
+    rw.querySelector('.kemo').textContent = ZONE[c.z].emo;
+    rw.querySelector('b').textContent = c.t;
+    rw.querySelector('.kp').textContent = c.p;
+    box.appendChild(rw);
+    const acts = mk('reward-acts', undefined, 'div');
+    const next = mk('btn-next', qi === 5 ? '⚔️ ไปดวลกับบอทพี่โปร' : 'ข้อต่อไป →', 'button');
+    next.type = 'button';
+    next.onclick = () => {
+      qi += 1;
+      if (qi >= 6) startBattle();
+      else renderQuest();
+    };
+    acts.appendChild(next);
+    box.appendChild(acts);
+    next.focus();
+    readAloud(c.t + '. ' + c.p);
+    for (let i = 0; i < 8; i++) {
+      const p = mk('confetti', ['🔍', '⭐', '🧩'][i % 3]);
+      p.style.left = (30 + Math.random() * 40) + 'vw';
+      p.style.animationDelay = (Math.random() * .5) + 's';
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 3500);
+    }
+  }
+  function startBattle() { bi = 0; myScore = 0; botScore = 0; renderBattle(); }
+  function renderBattle() {
+    $('l1-count').textContent = 'ดวล ' + (bi + 1) + '/4';
+    const box = $('quest-box');
+    box.replaceChildren();
+    box.appendChild(mk('scene-tag', '⚔️ QUIZ BATTLE — ผลัดกันตอบกับบอทพี่โปร (ไม่มีจับเวลา)', 'div'));
+    const bar = mk('battle-bar', undefined, 'div');
+    bar.innerHTML = '<div class="fighter me"><span>คุณ</span><span class="fscore" id="f-me"></span></div>' +
+      '<span class="vs">VS</span>' +
+      '<div class="fighter bot"><span>🤖 พี่โปร</span><span class="fscore" id="f-bot"></span></div>';
+    bar.querySelector('#f-me').textContent = myScore;
+    bar.querySelector('#f-bot').textContent = botScore;
+    box.appendChild(bar);
+    const m = BQ[bi];
+    const h = mk('scene-title', m.q, 'div');
+    h.style.margin = '4px 0 14px';
+    box.appendChild(h);
+    const ch = mk('choices', undefined, 'div');
+    const think = mk('bot-think', '', 'div');
+    let answered = false;
+    m.opts.map((_, i) => i).sort(() => Math.random() - .5).forEach((oi) => {
+      const b = mk('choice', m.opts[oi], 'button');
+      b.type = 'button';
+      b.onclick = () => {
+        if (answered) return;
+        answered = true;
+        ch.querySelectorAll('.choice').forEach((x) => { x.disabled = true; x.style.opacity = x === b ? '1' : '.5'; });
+        if (oi === 0) { myScore += 1; AU.ding(); b.style.borderColor = 'var(--good)'; b.style.background = 'var(--good-bg)'; }
+        else { AU.pop(); b.classList.add('shake'); think.textContent = 'เฉลย: ' + m.opts[0] + ' · '; }
+        bar.querySelector('#f-me').textContent = myScore;
+        think.textContent += '🤖 พี่โปรกำลังคิด…';
+        setTimeout(() => {
+          if (BOT_HIT[bi]) { botScore += 1; think.textContent = '🤖 พี่โปรตอบถูก!'; }
+          else think.textContent = '🤖 พี่โปรตอบพลาด! 😆';
+          bar.querySelector('#f-bot').textContent = botScore;
+          const next = mk('btn-next', bi === 3 ? '🏁 สรุปผล' : 'ข้อถัดไป →', 'button');
+          next.type = 'button';
+          next.onclick = () => { bi += 1; if (bi >= 4) finishL1(); else renderBattle(); };
+          box.appendChild(next);
+          next.focus();
+        }, 1200);
+      };
+      ch.appendChild(b);
+    });
+    box.append(ch, think);
+    readAloud(m.q);
+  }
+  function finishL1() {
+    const st = firstTryOk >= 6 ? 3 : firstTryOk >= 4 ? 2 : 1;
+    if (st > (prog.l1 || 0)) { prog.l1 = st; saveProg(prog); pushScore(); }
+    const win = myScore >= botScore;
+    const gal = mk('gallery', undefined, 'div');
+    CARDS.forEach((c) => {
+      const el = mk('mini-card got', undefined, 'div');
+      el.append(mk('', ZONE[c.z].emo), mk('', c.t.slice(0, 14), 'small'));
+      el.title = c.t;
+      gal.appendChild(el);
+    });
+    showEnd({
+      level: 1, stars: st,
+      title: 'ผ่านระดับ Basic — เรียนเพื่อรู้ ✅',
+      medal: st === 3 ? '🏆' : st === 2 ? '🥇' : '🥈',
+      badge: st === 3 ? 'Badge: นักสืบมือฉมัง (ครบสำรับไร้พลาด)' : 'Badge: นักสืบฝึกหัดจบหลักสูตร',
+      stats: '⭐ ' + st + '/3 · ตอบถูกครั้งแรก ' + firstTryOk + '/6 · สตรีคสูงสุด ' + bestStreak +
+        ' · ดวลบอท ' + myScore + ':' + botScore + (win ? ' (ชนะ!)' : ''),
+      extra: gal,
+      lesson: '<b>จำให้ขึ้นใจ:</b> ผัง 9 ขั้น = <b>ฝันให้ไกล</b> (ตั้งเป้าชัด) → <b>คิดให้กว้าง</b> (สืบด้วยข้อมูล ขั้น 2–5 Pure) → <b>สร้างให้เห็น</b> (ลงมือ+วัดผล ขั้น 6–9 Applied) — มีลูกศร Feedback ย้อนกลับได้ทุกขั้น และเปิดตารับ Serendipity — ระดับถัดไป: เอาไปแยกหลักฐานจริงในห้องสืบสวน',
+      next: prog.l2 ? 'เล่น Intermediate อีกครั้ง →' : 'ปลดล็อกแล้ว! ไป Intermediate →',
+      nextLevel: 2
+    });
+  }
+
+  /* ================= LV2: ห้องสืบสวน ================= */
+  let rIdx = 0, rcMiss = 0;
+  const ROUNDS = [
+    { icon: '🗂', name: 'แยกหลักฐาน' }, { icon: '⛓', name: 'โซ่ "ทำไม"' }, { icon: '🚪', name: 'ทางแยกนักสืบ' }
+  ];
+  const SORT9 = [
+    { n: 'Downtime Log 4 สัปดาห์: ตะแกรงอุดตัน 70%', k: 'e' }, { n: 'Run Sheet บันทึกครบทุกรอบผลิต', k: 'e' }, { n: 'ค่าวัดหลัง calibrate เครื่องชั่ง', k: 'e' },
+    { n: '"ผมว่าคนรุ่นใหม่ไม่สู้งาน"', k: 'p' }, { n: '"เครื่องยี่ห้อนี้ไม่ดีหรอก ผมดูออก"', k: 'p' }, { n: '"ที่ปรึกษาบอกว่าแบบนี้ปกติแล้ว"', k: 'p' },
+    { n: 'ผลิตได้ 120 จากเป้า 200 kg/ชม.', k: 's' }, { n: 'ของเสียเพิ่ม 2 เท่าในเดือนนี้', k: 's' }, { n: 'พนักงานลาออก 3 คนในไตรมาสเดียว', k: 's' }
+  ];
+  const WHY = {
+    case: 'คดี: เครื่องหยุดบ่อยช่วงบ่าย',
+    slots: [['w0', '🤒 อาการ'], ['w1', '❓ ทำไม ครั้งที่ 1'], ['w2', '❓ ทำไม ครั้งที่ 2'], ['w3', '🎯 รากเหตุ']],
+    good: ['เครื่องหยุดบ่อยช่วงบ่าย', 'ตะแกรงอุดตันสะสมตั้งแต่เช้า', 'ไม่มีรอบทำความสะอาดระหว่างวัน', 'ไม่มีตาราง PM และเจ้าของเครื่องที่ชัดเจน'],
+    decoys: ['พนักงานขี้เกียจ (ความเห็น ไม่มีข้อมูล)', 'ดวงโรงงานไม่ดี ฤกษ์ไม่ถูก', 'คู่แข่งกลั่นแกล้ง']
+  };
+  const BR = {
+    q: 'บอร์ดเร่งให้ "แก้ให้จบภายในเดือนนี้" — คุณมีข้อมูลแค่ 1 สัปดาห์ ชี้ไปทางตะแกรงแต่ยังไม่ชัด จะทำอย่างไร?',
+    opts: ['ทดลองแก้จุดตะแกรงแบบเล็ก (Precheck) พร้อมเก็บข้อมูลต่อ แล้วรายงานบอร์ดด้วยแผนที่มีหลักฐาน',
+      'สั่งซื้อเครื่องใหม่ทั้งไลน์ทันที ให้ทันเดดไลน์บอร์ด',
+      'ประกาศหักคะแนนพนักงาน เพื่อให้บอร์ดเห็นว่า "จัดการแล้ว"'],
+    exp: 'ถูกต้อง! ขั้น Prechecking: ทดลองเล็ก วัดผล เก็บข้อมูลต่อ — ได้ทั้งความเร็วที่บอร์ดต้องการและหลักฐานที่วิทยาศาสตร์ต้องการ',
+    wrong: ['เครื่องใหม่ราคา 10 ล้าน มาถึงแล้วปัญหาเดิมยังอยู่ — เพราะรากเหตุคือ "ไม่มีรอบทำความสะอาด" ไม่ใช่ตัวเครื่อง',
+      'ทีมเสียขวัญหนัก คนเก่งเริ่มลาออก — และตัวเลขผลิตยิ่งแย่ลง เพราะปัญหาจริงไม่เคยถูกแก้']
+  };
+  function startL2() {
+    rIdx = 0; rcMiss = 0;
+    show('sc-lv2');
+    renderRounds();
+    renderRound();
+  }
+  function renderRounds() {
+    const row = $('round-row');
+    row.replaceChildren();
+    ROUNDS.forEach((r, i) => {
+      const c = mk('roundc' + (i < rIdx ? ' done' : i === rIdx ? ' now' : ''), undefined, 'div');
+      c.append(mk('li', i < rIdx ? '✓' : r.icon), document.createTextNode(r.name));
+      row.appendChild(c);
+    });
+    $('rc-prog').textContent = 'ด่าน ' + Math.min(3, rIdx + 1) + '/3';
+    $('rc-miss').textContent = 'พลาด ' + rcMiss + ' ครั้ง';
+  }
+  function nextRound() {
+    AU.ding();
+    rIdx += 1;
+    renderRounds();
+    if (rIdx >= 3) finishL2();
+    else setTimeout(renderRound, 400);
+  }
+  function renderRound() {
+    const box = $('sort-box');
+    box.replaceChildren();
+    if (rIdx === 0) {
+      box.appendChild(mk('scene-tag', '🕵️ ห้องสืบสวน — ด่าน 1: เอกสารบนโต๊ะคดี 9 ใบ', 'div'));
+      box.appendChild(mk('scene-title', 'ลากเอกสารแต่ละใบไปวางในถาดให้ถูก (หรือแตะการ์ด แล้วแตะถาด)', 'div'));
+      const NAME3 = { e: 'หลักฐาน', p: 'ความเห็น', s: 'อาการ' };
+      const pans = mk('pans3', undefined, 'div');
+      const panEls = {};
+      [['e', '📊 หลักฐาน', 'ข้อมูลที่วัด/บันทึกจริง', 'pe'], ['p', '💬 ความเห็น', 'คำพูดที่ยังไม่พิสูจน์', 'pp'], ['s', '🤒 อาการ', 'เห็นแต่ยังไม่รู้สาเหตุ', 'ps']].forEach(([k, lb, ds, cls]) => {
+        const pz = mk('pan3 ' + cls, undefined, 'div');
+        pz.appendChild(mk('p3-label', lb, 'div'));
+        pz.appendChild(mk('p3-sub', ds, 'div'));
+        const items = mk('p3-items', undefined, 'div');
+        pz.appendChild(items);
+        panEls[k] = { el: pz, items };
+        pans.appendChild(pz);
+      });
+      const pool = mk('sort-pool', undefined, 'div');
+      const hint = mk('hintline', '', 'div');
+      let placed = 0, selected = null;
+      function place(chip, it, k) {
+        if (k !== it.k) {
+          rcMiss += 1; renderRounds(); AU.pop();
+          chip.classList.remove('reject'); void chip.offsetWidth; chip.classList.add('reject');
+          hint.textContent = '🕵️ ใบนี้ไม่ใช่' + NAME3[k] + ' — จำ: วัดจริง=หลักฐาน / คำพูด=ความเห็น / เห็นแต่ไม่รู้สาเหตุ=อาการ';
+          return;
+        }
+        chip.remove();
+        panEls[k].items.appendChild(mk('', it.n, 'span'));
+        panEls[k].el.classList.remove('dip'); void panEls[k].el.offsetWidth; panEls[k].el.classList.add('dip');
+        AU.coin();
+        hint.textContent = '';
+        placed += 1;
+        if (placed >= 9) { hint.textContent = '✨ เอกสารเข้าถาดครบทุกใบ — แฟ้มคดีพร้อม!'; AU.ding(); setTimeout(nextRound, 800); }
+      }
+      Object.entries(panEls).forEach(([k, o]) => {
+        o.el.onclick = () => {
+          if (!selected) return;
+          const s = selected; selected = null;
+          s.chip.classList.remove('sel');
+          place(s.chip, s.it, k);
+        };
+      });
+      const zones = () => Object.entries(panEls).map(([k, o]) => [o.el, k]);
+      [...SORT9].sort(() => Math.random() - .5).forEach((it) => {
+        const chip = mk('scard', it.n, 'button');
+        chip.type = 'button';
+        chip.addEventListener('pointerdown', (e) => {
+          if (e.button !== undefined && e.button !== 0) return;
+          const r = chip.getBoundingClientRect();
+          let moved = false;
+          const ox = e.clientX - r.left, oy = e.clientY - r.top;
+          try { chip.setPointerCapture(e.pointerId); } catch (_) {}
+          const mv = (ev) => {
+            if (!moved && Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY) < 6) return;
+            moved = true;
+            chip.classList.add('dragging');
+            chip.style.position = 'fixed';
+            chip.style.left = (ev.clientX - ox) + 'px';
+            chip.style.top = (ev.clientY - oy) + 'px';
+            chip.style.width = r.width + 'px';
+            chip.style.zIndex = '99';
+            zones().forEach(([pz]) => {
+              const b = pz.getBoundingClientRect();
+              pz.classList.toggle('hot', ev.clientX >= b.left && ev.clientX <= b.right && ev.clientY >= b.top && ev.clientY <= b.bottom);
+            });
+          };
+          const up = (ev) => {
+            chip.removeEventListener('pointermove', mv);
+            chip.removeEventListener('pointerup', up);
+            chip.removeEventListener('pointercancel', up);
+            chip.classList.remove('dragging');
+            zones().forEach(([pz]) => pz.classList.remove('hot'));
+            const style = ['position', 'left', 'top', 'width', 'zIndex'];
+            if (moved) {
+              let hit = null;
+              zones().forEach(([pz, k]) => {
+                const b = pz.getBoundingClientRect();
+                if (ev.clientX >= b.left && ev.clientX <= b.right && ev.clientY >= b.top && ev.clientY <= b.bottom) hit = k;
+              });
+              style.forEach((sk) => { chip.style[sk] = ''; });
+              if (hit) place(chip, it, hit);
+            } else {
+              style.forEach((sk) => { chip.style[sk] = ''; });
+              if (selected && selected.chip === chip) { selected = null; chip.classList.remove('sel'); }
+              else {
+                if (selected) selected.chip.classList.remove('sel');
+                selected = { chip, it };
+                chip.classList.add('sel');
+                hint.textContent = '👆 เลือกแล้ว — แตะถาดที่จะวาง';
+              }
+            }
+          };
+          chip.addEventListener('pointermove', mv);
+          chip.addEventListener('pointerup', up);
+          chip.addEventListener('pointercancel', up);
+        });
+        pool.appendChild(chip);
+      });
+      box.append(pans, pool, hint);
+    } else if (rIdx === 1) {
+      box.appendChild(mk('scene-tag', '⛓ ด่าน 2: ต่อโซ่ "ทำไม" จากอาการจนถึงรากเหตุ — ' + WHY.case, 'div'));
+      box.appendChild(mk('scene-title', 'เลือกการ์ดใส่ 4 ช่อง ให้เหตุผลไหลต่อกันจริง (ระวังการ์ดความเห็นปลอมปน)', 'div'));
+      const slots = mk('chain-slots', undefined, 'div');
+      const chosen = [null, null, null, null];
+      let active = -1;
+      const slotEls = [];
+      WHY.slots.forEach(([cls, lb], di) => {
+        if (di) slots.appendChild(mk('charrow', '→'));
+        const sl = mk('chslot ' + cls, undefined, 'button');
+        sl.type = 'button';
+        sl.appendChild(mk('', lb, 'b'));
+        const val = mk('val', '(แตะเพื่อเลือกช่องนี้)', 'div');
+        sl.appendChild(val);
+        sl.onclick = () => {
+          active = di;
+          slotEls.forEach((x) => x.el.style.outline = '');
+          sl.style.outline = '3px solid var(--teal)';
+        };
+        slotEls.push({ el: sl, val });
+        slots.appendChild(sl);
+      });
+      const pool = mk('sort-pool', undefined, 'div');
+      const cards = [...WHY.good, ...WHY.decoys].sort(() => Math.random() - .5);
+      cards.forEach((nm) => {
+        const c = mk('scard', nm, 'button');
+        c.type = 'button';
+        c.onclick = () => {
+          if (active < 0) { hint.textContent = '👆 แตะช่องในโซ่ก่อน แล้วค่อยเลือกการ์ด'; return; }
+          chosen[active] = nm;
+          slotEls[active].val.textContent = nm;
+          slotEls[active].el.classList.add('filled');
+          ok.disabled = chosen.some((v) => !v);
+          AU.pop();
+        };
+        pool.appendChild(c);
+      });
+      const hint = mk('hintline', '', 'div');
+      const ok = mk('btn-next', '⛓ ปิดโซ่สืบสวน!', 'button');
+      ok.type = 'button'; ok.disabled = true;
+      ok.onclick = () => {
+        const good = chosen.every((v, i) => v === WHY.good[i]);
+        if (good) nextRound();
+        else {
+          rcMiss += 1; renderRounds(); AU.pop();
+          hint.textContent = '⛓ โซ่ขาด! บางใบเป็นความเห็นที่ไม่มีข้อมูล หรืออยู่ผิดลำดับเหตุ-ผล — ลองใหม่';
+        }
+      };
+      box.append(slots, pool, hint, ok);
+    } else {
+      box.appendChild(mk('scene-tag', '🚪 ด่าน 3: ทางแยกนักสืบ — แรงกดดันของจริง', 'div'));
+      const h = mk('scene-title', BR.q, 'div');
+      h.style.margin = '6px 0 14px';
+      box.appendChild(h);
+      const hint = mk('hintline', '', 'div');
+      const ch = mk('choices', undefined, 'div');
+      let wrongUsed = 0;
+      BR.opts.map((_, i) => i).sort(() => Math.random() - .5).forEach((oi) => {
+        const b = mk('choice', BR.opts[oi], 'button');
+        b.type = 'button';
+        b.onclick = () => {
+          if (oi === 0) {
+            ch.querySelectorAll('.choice').forEach((x) => x.disabled = true);
+            const fb = mk('fb ok', undefined, 'div');
+            fb.innerHTML = '<div class="fb-head">✓ ตัดสินใจแบบนักวิทยาศาสตร์</div><div></div>';
+            fb.lastChild.textContent = BR.exp;
+            const next = mk('btn-next', '🏁 ปิดคดี', 'button');
+            next.type = 'button';
+            next.onclick = nextRound;
+            fb.appendChild(next);
+            box.appendChild(fb);
+            next.focus();
+            AU.ding();
+          } else {
+            rcMiss += 1; renderRounds(); AU.pop();
+            b.classList.add('shake'); b.disabled = true;
+            hint.textContent = '💥 ผลที่ตามมา: ' + BR.wrong[Math.min(wrongUsed, 1)] + ' — เลือกใหม่';
+            wrongUsed += 1;
+          }
+        };
+        ch.appendChild(b);
+      });
+      box.append(ch, hint);
+    }
+  }
+  function finishL2() {
+    const st = rcMiss <= 1 ? 3 : rcMiss <= 4 ? 2 : 1;
+    if (st > (prog.l2 || 0)) { prog.l2 = st; saveProg(prog); pushScore(); }
+    AU.tada();
+    showEnd({
+      level: 2, stars: st,
+      title: 'ปิดคดีห้องสืบสวน — รู้แล้วนำไปใช้ ✅',
+      medal: st === 3 ? '🏆' : st === 2 ? '🥇' : '🥈',
+      badge: st === 3 ? 'Badge: เซียนแยกหลักฐาน' : 'Badge: นักสืบภาคสนาม',
+      stats: '⭐ ' + st + '/3 · ผ่านครบ 3 ด่าน · พลาดรวม ' + rcMiss + ' ครั้ง',
+      lesson: '<b>สิ่งที่ห้องสืบสวนสอน:</b> แยกให้ออกว่าอะไรคือ<b>หลักฐาน</b> (วัดจริง) อะไรคือ<b>ความเห็น</b> (คำพูด) อะไรคือ<b>อาการ</b> (เห็นแต่ยังไม่รู้สาเหตุ) — ' +
+        'แล้วถาม "ทำไม" ซ้ำจนถึง<b>รากเหตุ</b>ก่อนลงมือ และเมื่อถูกเร่ง ให้ใช้ Precheck ทดลองเล็กก่อนเสมอ — ระดับถัดไป: คุมทีมสืบสวนจริง 4 สัปดาห์',
+      next: prog.l3 ? 'เล่น Advance อีกครั้ง →' : 'ปลดล็อกแล้ว! ไป Advance →',
+      nextLevel: 3
+    });
+  }
+
+  /* ================= LV3: ห้องแล็บสืบสวน 4 สัปดาห์ ================= */
+  const ACTIONS = [
+    { k: 'd', emo: '📊', n: 'เก็บข้อมูล', ds: 'Downtime Log · Run Sheet · วัดค่าจริงหน้างาน — เพิ่มหลักฐาน' },
+    { k: 'f', emo: '🔧', n: 'ลงมือแก้/ทดลอง', ds: 'ปรับเครื่อง ทดลองแก้ — ได้ผลมากน้อยตามความแม่นของหลักฐาน' },
+    { k: 't', emo: '🤝', n: 'ฟังทีม/สื่อสาร', ds: 'ประชุมสั้น เปิดใจรับฟัง — รักษาขวัญทีมให้ข้อมูลจริงไหลเข้า' }
+  ];
+  const WEEKS = [
+    { n: 'สัปดาห์ 1', ev: '📣 บอร์ดกดดัน: "เมื่อไหร่จะเห็นผล!" — อย่าหวั่น เลือกแบ่งแรงอย่างนักวิทยาศาสตร์' },
+    { n: 'สัปดาห์ 2', ev: '🌟 โอกาส Serendipity: ถ้าหลักฐานถึง 40 สัปดาห์นี้ ทีมจะสังเกตเจอเบาะแสโบนัสระหว่างเก็บข้อมูล' },
+    { n: 'สัปดาห์ 3', ev: '💬 เสียงดังในห้องประชุม: "ซื้อเครื่องใหม่สิ จบเลย!" — ถ้าหลักฐานยังไม่ถึง 50 ทีมจะเถียงกันจนขวัญเสีย' },
+    { n: 'สัปดาห์ 4', ev: '🏁 โค้งสุดท้าย: บอร์ดรอฟังผลปลายสัปดาห์ — ปิดคดีให้สวย' }
+  ];
+  let S = null;
+  function startL3() {
+    S = { w: 0, ev: 0, prod: 120, tr: 70, log: [] };
+    show('sc-lv3');
+    renderSimMeters();
+    renderWeek();
+  }
+  function renderSimMeters() {
+    $('m-pr').textContent = Math.round(S.prod);
+    $('b-pr').style.width = Math.max(2, Math.min(100, (S.prod / 200) * 100)) + '%';
+    $('m-ev').textContent = Math.round(S.ev);
+    $('b-ev').style.width = Math.max(2, Math.min(100, S.ev)) + '%';
+    $('m-tr').textContent = Math.round(S.tr);
+    $('b-tr').style.width = Math.max(2, Math.min(100, S.tr)) + '%';
+  }
+  function renderWeek() {
+    const W = WEEKS[S.w];
+    const box = $('sim-box');
+    box.replaceChildren();
+    box.appendChild(mk('scene-tag', '🧪 ห้องแล็บสืบสวน · ' + W.n + ' / 4 — กู้กำลังผลิต 120 → 170+ kg/ชม.', 'div'));
+    box.appendChild(mk('scene-title', W.ev, 'div'));
+    box.appendChild(mk('', 'แบ่งแรงทีม 8 แต้ม ให้ 3 งาน — แก้โดยไม่มีหลักฐาน = เดาสุ่ม เสียทั้งเวลาและขวัญทีม', 'p'));
+    const alloc = { d: 0, f: 0, t: 0 };
+    const grid = mk('alloc', undefined, 'div');
+    const budget = mk('budget', 'เหลือ 8 แต้ม', 'p');
+    const nEls = {};
+    const used = () => alloc.d + alloc.f + alloc.t;
+    const sync = () => {
+      budget.textContent = used() >= 8 ? 'ครบ 8 แต้ม — สั่งเริ่มสัปดาห์ได้เลย' : 'เหลือ ' + (8 - used()) + ' แต้ม';
+      ok.disabled = used() !== 8;
+      ACTIONS.forEach((a) => { nEls[a.k].textContent = alloc[a.k]; });
+    };
+    ACTIONS.forEach((a) => {
+      const c = mk('ac', undefined, 'div');
+      c.appendChild(mk('', a.emo + ' ' + a.n, 'b'));
+      c.appendChild(mk('', a.ds, 'small'));
+      const st = mk('step', undefined, 'div');
+      const minus = mk('', '−', 'button'); minus.type = 'button';
+      const n = mk('n', '0'); nEls[a.k] = n;
+      const plus = mk('', '+', 'button'); plus.type = 'button';
+      minus.onclick = () => { if (alloc[a.k] > 0) { alloc[a.k] -= 1; AU.pop(); sync(); } };
+      plus.onclick = () => { if (used() < 8) { alloc[a.k] += 1; AU.pop(); sync(); } };
+      st.append(minus, n, plus);
+      c.appendChild(st);
+      grid.appendChild(c);
+    });
+    const ok = mk('btn-next', '▶ เริ่ม' + W.n, 'button');
+    ok.type = 'button'; ok.disabled = true;
+    ok.onclick = () => closeWeek(alloc);
+    box.append(grid, budget, ok);
+    sync();
+  }
+  function closeWeek(a) {
+    const W = WEEKS[S.w];
+    const ev = [];
+    S.ev = Math.min(100, S.ev + a.d * 9);
+    if (a.d > 0) ev.push(['📊', 'เก็บข้อมูลเพิ่ม — หลักฐานสะสม ' + Math.round(S.ev) + '/100']);
+    const acc = .25 + .75 * S.ev / 100;
+    let gain = a.f * 6.5 * acc;
+    let blind = false;
+    if (a.f >= 3 && S.ev < 30) {
+      blind = true;
+      gain *= .7;
+      S.tr -= 8;
+      ev.push(['🎲', 'สั่งแก้ทั้งที่หลักฐานยังบาง — ทีมรู้สึกเหมือนถูกสั่งให้ "เดาสุ่ม" (ขวัญทีม −8)']);
+    }
+    if (S.tr < 50 && a.f > 0) {
+      gain *= .8;
+      ev.push(['🥀', 'ขวัญทีมต่ำ ข้อมูลหน้างานไม่ไหลเข้า — งานแก้ได้ผลน้อยลง']);
+    }
+    if (a.f > 0) {
+      S.prod = Math.min(200, S.prod + gain);
+      ev.push(['🔧', 'ลงมือแก้ตามหลักฐาน (ความแม่น ' + Math.round(acc * 100) + '%) — กำลังผลิต +' + Math.round(gain) + ' → ' + Math.round(S.prod) + ' kg/ชม.']);
+    }
+    S.tr += a.t * 4 - 2;
+    if (a.t > 0) ev.push(['🤝', 'ดูแลทีม — ขวัญทีมขยับเป็น ' + Math.round(Math.min(100, S.tr))]);
+    if (a.f >= 6) { S.tr -= 3; ev.push(['😮‍💨', 'เร่งงานแก้หนักเกิน ทีมล้า (ขวัญทีม −3)']); }
+    if (S.w === 1) {
+      if (S.ev >= 40) { S.prod = Math.min(200, S.prod + 6); ev.push(['🌟', 'Serendipity! ระหว่างเก็บข้อมูล ทีมสังเกตเจอไส้กรองลมรั่วโดยบังเอิญ — กำลังผลิต +6 ฟรี']); }
+      else ev.push(['🌫', 'ไม่มีใครสังเกตเห็นอะไร — หลักฐานยังน้อยเกินกว่าจะเจอเบาะแสโบนัส']);
+    }
+    if (S.w === 2 && S.ev < 50) { S.tr -= 5; ev.push(['💬', 'เสียง "ซื้อเครื่องใหม่สิ" ชนะในห้องประชุม เพราะไม่มีข้อมูลมาค้าน — ทีมเถียงกัน (ขวัญทีม −5)']); }
+    S.tr = Math.max(0, Math.min(100, S.tr));
+    S.log.push({ w: W.n, d: a.d, f: a.f, t: a.t, blind });
+    renderSimMeters();
+    if (gain >= 25) AU.tada(); else if (gain >= 10) AU.coin(); else AU.pop();
+    const box = $('sim-box');
+    box.replaceChildren();
+    box.appendChild(mk('scene-tag', '🧪 สรุป' + W.n, 'div'));
+    const tv = mk('labview', blind ? '🎲' : S.ev >= 60 && gain > 0 ? '🔬✨' : a.d >= 4 ? '🔍' : '🧪', 'div');
+    box.appendChild(tv);
+    const rep = mk('qreport', undefined, 'div');
+    const ul = mk('', undefined, 'ul');
+    ev.forEach(([ic, tx]) => {
+      const li = mk('', undefined, 'li');
+      li.append(mk('', ic), mk('', tx));
+      ul.appendChild(li);
+    });
+    rep.appendChild(ul);
+    box.appendChild(rep);
+    const next = mk('btn-next', S.w === 3 ? '🏁 รายงานบอร์ด' : 'สัปดาห์ถัดไป →', 'button');
+    next.type = 'button';
+    next.onclick = () => {
+      S.w += 1;
+      if (S.w > 3) finishL3();
+      else { renderWeek(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    };
+    box.appendChild(next);
+    next.focus();
+  }
+  function finishL3() {
+    const prod = Math.round(S.prod), evd = Math.round(S.ev), tr = Math.round(S.tr);
+    const pass = prod >= 170 && evd >= 60 && tr >= 60;
+    const st = !pass ? 0 : (prod >= 190 && evd >= 70 && tr >= 75 ? 3 : prod >= 180 ? 2 : 1);
+    if (st > (prog.l3 || 0)) { prog.l3 = st; saveProg(prog); pushScore(); }
+    const verd = [
+      { lbl: '🏭 กำลังผลิต ' + prod + ' / เป้า 170', ok: prod >= 170 },
+      { lbl: '🔎 หลักฐาน ' + evd + ' / เป้า 60', ok: evd >= 60 },
+      { lbl: '🤝 ขวัญทีม ' + tr + ' / เป้า 60', ok: tr >= 60 }
+    ];
+    const tl = '<b>บันทึกการสืบสวน 4 สัปดาห์:</b><ul style="margin:6px 0 0;padding-left:18px">' +
+      S.log.map((e) => '<li>' + e.w + ' — 📊' + e.d + ' 🔧' + e.f + ' 🤝' + e.t + (e.blind ? ' · 🎲 แก้มั่ว!' : '') + '</li>').join('') + '</ul>';
+    showEnd({
+      level: 3, stars: st, verdicts: verd,
+      title: pass ? 'ปิดคดีสำเร็จ — ใช้งานให้ได้ผล ✅' : 'คดียังไม่จบ — บอร์ดยังไม่เชื่อ 😤',
+      medal: !pass ? '💪' : st === 3 ? '🏆' : st === 2 ? '🥇' : '🥈',
+      badge: !pass ? 'ลองใหม่ — เก็บหลักฐานก่อน แล้วค่อยลงมือแรงๆ' :
+        st === 3 ? 'Badge: หัวหน้านักสืบแห่งปี' : 'Badge: นักสืบผู้ปิดคดี',
+      stats: (st ? '⭐ ' + st + '/3 · ' : '') + 'กำลังผลิต ' + prod + ' kg/ชม. · หลักฐาน ' + evd + ' · ขวัญทีม ' + tr,
+      lesson: tl + '<p style="margin:10px 0 0"><b>บทเรียน:</b> สูตรของนักสืบที่ชนะคือ <b>เก็บข้อมูลก่อน → ความแม่นสูงขึ้น → ค่อยลงมือแรงๆ</b> — ' +
+        'แก้มั่วตั้งแต่ต้นได้ผลนิดเดียวแต่เสียขวัญทีมมหาศาล และอย่าลืมดูแลทีม เพราะ<b>ข้อมูลจริงมาจากคนหน้างาน</b></p>',
+      next: pass ? 'กลับหน้าหลักสูตร →' : 'ลองอีกครั้ง →',
+      nextLevel: pass ? 0 : 3
+    });
+  }
+
+  /* ================= BOARD / END ================= */
+  async function renderBoard() {
+    show('sc-board');
+    const body = $('board-body');
+    body.replaceChildren(mk('board-msg', 'กำลังโหลดกระดานคะแนน…', 'p'));
+    const d = await dbP;
+    if (!d) {
+      body.replaceChildren(mk('board-msg',
+        'กระดานคะแนนใช้ได้เมื่อเปิดผ่าน claude.ai และเข้าสู่ระบบ — ผู้ที่เปิดจากลิงก์ภายนอกเล่นเกมได้ตามปกติ แต่ไม่เห็นกระดาน', 'p'));
+      return;
+    }
+    try {
+      const snap = await d.collection('scores').orderBy('total', 'desc').limit(100).get();
+      const rows = snap.docs.map((doc) => {
+        const r = doc.data() || {};
+        return { id: doc.id, name: String(r.name || 'ไม่ระบุชื่อ').slice(0, 24),
+          l1: r.l1 | 0, l2: r.l2 | 0, l3: r.l3 | 0, total: r.total | 0, updatedAt: r.updatedAt || 0 };
+      });
+      rows.sort((a, b) => (b.total - a.total) || (a.updatedAt - b.updatedAt));
+      if (!rows.length) {
+        body.replaceChildren(mk('board-msg', 'ยังไม่มีคะแนน — ตั้งชื่อผู้เล่นแล้วเป็นคนแรกเลย!', 'p'));
+        return;
+      }
+      const tbl = mk('board-table', undefined, 'table');
+      const thead = mk('', undefined, 'thead');
+      const hr = mk('', undefined, 'tr');
+      ['อันดับ', 'ผู้เล่น', '🃏 Basic', '🕵️ Inter', '🧪 Advance', 'รวม'].forEach((h) => hr.appendChild(mk('', h, 'th')));
+      thead.appendChild(hr);
+      tbl.appendChild(thead);
+      const tb = mk('', undefined, 'tbody');
+      rows.forEach((r, i) => {
+        const tr = mk((player && r.id === player.id) ? 'me' : '', undefined, 'tr');
+        tr.appendChild(mk('rk', (i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : String(i + 1)), 'td'));
+        tr.appendChild(mk('', r.name, 'td'));
+        tr.appendChild(mk('st', starsTxt(Math.max(0, Math.min(3, r.l1))), 'td'));
+        tr.appendChild(mk('st', starsTxt(Math.max(0, Math.min(3, r.l2))), 'td'));
+        tr.appendChild(mk('st', starsTxt(Math.max(0, Math.min(3, r.l3))), 'td'));
+        tr.appendChild(mk('tt', r.total + '/9 ⭐', 'td'));
+        tb.appendChild(tr);
+      });
+      tbl.appendChild(tb);
+      body.replaceChildren(tbl);
+    } catch (_) {
+      body.replaceChildren(mk('board-msg', 'โหลดกระดานคะแนนไม่สำเร็จ — ลองใหม่อีกครั้ง', 'p'));
+    }
+  }
+  function showEnd(o) {
+    show('sc-end');
+    $('end-title').textContent = o.title;
+    $('end-medal').textContent = o.medal;
+    $('end-badge').textContent = o.badge;
+    $('end-stats').textContent = o.stats;
+    const vb = $('end-verdict');
+    vb.replaceChildren();
+    (o.verdicts || []).forEach((v) => {
+      vb.appendChild(mk('vd ' + (v.ok ? 'pass' : 'fail'), (v.ok ? '✓ ' : '✗ ') + v.lbl));
+    });
+    const ex = $('end-extra');
+    ex.replaceChildren();
+    if (o.extra) ex.appendChild(o.extra);
+    $('end-lesson').innerHTML = o.lesson;
+    const cont = $('btn-cont');
+    cont.textContent = o.next;
+    cont.onclick = () => {
+      if (o.nextLevel === 0 || (o.nextLevel === 2 && !prog.l1) || (o.nextLevel === 3 && !prog.l2)) { renderHome(); show('sc-home'); }
+      else [startL1, startL2, startL3][o.nextLevel - 1]();
+    };
+    $('btn-retry').onclick = () => [startL1, startL2, startL3][o.level - 1]();
+    if (o.stars >= 1 && o.medal !== '💪') {
+      const pieces = ['🔍', '🧩', '⭐', '🎉', '💜'];
+      for (let i = 0; i < 24; i++) {
+        const p = mk('confetti', pieces[i % pieces.length]);
+        p.style.left = (Math.random() * 100) + 'vw';
+        p.style.animationDelay = (Math.random() * 1.2) + 's';
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 4500);
+      }
+      AU.tada();
+    }
+  }
+
+  renderHome();
+  if (location.hash === '#board') renderBoard();
+  window.addEventListener('hashchange', () => { if (location.hash === '#board') renderBoard(); });
+})();
+</script>
+
+<script>
+/* ===== พี่มาสคอต PCC — โค้ชให้กำลังใจ (PRECISE mascot coach) ===== */
+(() => {
+  'use strict';
+  const css = [
+    '.pzc { position: fixed; right: 12px; bottom: 12px; z-index: 90; display: flex; align-items: flex-end; gap: 7px; pointer-events: none; }',
+    '.pzc-b { background: #fff; border: 2px solid #0e6e63; border-radius: 14px 14px 2px 14px; padding: 9px 13px;',
+    '  font-size: 13.5px; font-weight: 600; color: #15302b; max-width: 215px; line-height: 1.5;',
+    '  box-shadow: 0 6px 18px rgba(14,110,99,.18); opacity: 0; transform: translateY(8px) scale(.9);',
+    '  transition: opacity .3s, transform .3s cubic-bezier(.2,1.3,.4,1); }',
+    '.pzc.show .pzc-b { opacity: 1; transform: none; }',
+    '.pzc-av { width: 60px; height: auto; flex: 0 0 auto; filter: drop-shadow(0 4px 8px rgba(0,0,0,.18));',
+    '  opacity: 0; transform: translateY(12px); transition: opacity .35s, transform .35s; }',
+    '.pzc.show .pzc-av { opacity: 1; transform: translateY(0); }',
+    '.pzc.cheer .pzc-av { animation: pzc-jump .55s ease; }',
+    '@keyframes pzc-jump { 35% { transform: translateY(-14px); } }',
+    '.pzc-eye { transform-box: fill-box; transform-origin: center; animation: pzc-blink 5.4s infinite; }',
+    '@keyframes pzc-blink { 0%, 90%, 100% { transform: scaleY(1); } 93.5% { transform: scaleY(.08); } }',
+    '.pzc-star { opacity: 0; }',
+    '.pzc.joy .pzc-star { opacity: 1; } .pzc.joy .pzc-deye { opacity: 0; }',
+    '@media (prefers-reduced-motion: reduce) { .pzc-av, .pzc-eye { animation: none !important; } }'
+  ].join('\n');
+  const st = document.createElement('style');
+  st.textContent = css;
+  document.head.appendChild(st);
+
+  const host = document.createElement('div');
+  host.className = 'pzc';
+  host.setAttribute('aria-hidden', 'true');
+  host.innerHTML =
+    '<div class="pzc-b"></div>' +
+    '<svg class="pzc-av" viewBox="40 0 155 140">' +
+    '<defs><linearGradient id="pzcF" x1="0" y1="1" x2="1" y2="0">' +
+    '<stop offset="0" stop-color="#1550ae"/><stop offset="1" stop-color="#2f86df"/></linearGradient>' +
+    '<radialGradient id="pzcS" cx="50%" cy="38%" r="75%">' +
+    '<stop offset="0" stop-color="#fff2e2"/><stop offset="100%" stop-color="#ffdcbb"/></radialGradient></defs>' +
+    '<path d="M62 80 C62 46 84 30 110 30 C136 30 158 46 158 80 C158 102 148 116 128 121 C116 124 104 124 92 121 C72 116 62 102 62 80 Z" fill="url(#pzcS)"/>' +
+    '<path d="M58 80 C52 40 78 10 110 10 C138 10 157 26 161 46 C166 32 175 20 187 14 C181 28 179 40 182 52 C175 46 168 50 165 58 C164 66 162 74 158 80 C144 60 76 60 58 80 Z" fill="url(#pzcF)"/>' +
+    '<path d="M66 76 C64 44 86 18 110 18 C132 18 149 32 153 50 C157 40 163 31 171 26 C167 37 166 45 168 54 C163 50 158 53 156 59 C155 67 153 73 150 78 C138 60 80 60 66 76 Z" fill="#3b9be8" opacity=".85"/>' +
+    '<path d="M84 26 C94 18 110 16 122 20 C111 22 99 29 92 40 C88 33 86 29 84 26 Z" fill="#8fd4ff" opacity=".9"/>' +
+    '<rect x="54" y="72" width="14" height="24" rx="7" fill="#16233d"/>' +
+    '<rect x="152" y="72" width="14" height="24" rx="7" fill="#16233d"/>' +
+    '<rect x="68" y="60" width="84" height="32" rx="13" fill="#152a4e" stroke="#9fd8ff" stroke-width="2.4"/>' +
+    '<g class="pzc-eye"><circle class="pzc-deye" cx="93" cy="73" r="5" fill="#7ff3ff"/>' +
+    '<path class="pzc-star" d="M93 65.8 L95 70.8 L100 72.8 L95 74.8 L93 79.8 L91 74.8 L86 72.8 L91 70.8 Z" fill="#ffe27a"/></g>' +
+    '<g class="pzc-eye" style="animation-delay:.07s"><circle class="pzc-deye" cx="127" cy="73" r="5" fill="#7ff3ff"/>' +
+    '<path class="pzc-star" d="M127 65.8 L129 70.8 L134 72.8 L129 74.8 L127 79.8 L125 74.8 L120 72.8 L125 70.8 Z" fill="#ffe27a"/></g>' +
+    '<text x="110" y="89" text-anchor="middle" font-size="7" font-weight="700" letter-spacing="1.4" fill="#dff1ff" font-family="sans-serif">PRECISE</text>' +
+    '<circle cx="82" cy="101" r="5" fill="#ffc09a" opacity=".75"/>' +
+    '<circle cx="138" cy="101" r="5" fill="#ffc09a" opacity=".75"/>' +
+    '<path d="M94 101 C100 111 120 111 126 101 C120 117 100 117 94 101 Z" fill="#7c3a2d"/>' +
+    '<path d="M96 102.5 C103 108 117 108 124 102.5 C117 107.5 103 107.5 96 102.5 Z" fill="#fff"/>' +
+    '</svg>';
+  document.body.appendChild(host);
+  const bubble = host.querySelector('.pzc-b');
+
+  let hideT = 0;
+  function say(msg, opt) {
+    opt = opt || {};
+    bubble.textContent = msg;
+    host.classList.add('show');
+    host.classList.toggle('joy', !!opt.joy);
+    if (opt.cheer) { host.classList.remove('cheer'); void host.offsetWidth; host.classList.add('cheer'); }
+    clearTimeout(hideT);
+    hideT = setTimeout(() => host.classList.remove('show', 'joy', 'cheer'), opt.hold || 4200);
+  }
+
+  const GREETS = [
+    'สะดวกไหมครับ 👋 ไปเก็บดาวกันเลย!',
+    'สู้ๆครับ วันนี้ปิดจ๊อบให้ได้นะ!',
+    'กำลังไปครับ! พร้อมเมื่อไหร่เริ่มได้เลย'
+  ];
+  setTimeout(() => say(GREETS[Math.floor(Math.random() * GREETS.length)]), 1400);
+
+  let cd = 0;
+  function cheerStars(n) {
+    const now = Date.now();
+    if (now - cd < 2600) return;
+    cd = now;
+    const msg = n >= 3 ? 'ยอดเยี่ยม! ⭐⭐⭐ ปิดจ๊อบสวยงามครับ'
+      : n === 2 ? 'เก่งมากครับ! อีกนิดเดียวถึง 3 ดาว'
+      : n === 1 ? 'ผ่านแล้วครับ รอบหน้าเอา 3 ดาวนะ'
+      : 'สู้ๆครับ ลองใหม่อีกครั้งได้เลย!';
+    say(msg, { joy: n >= 2, cheer: true, hold: 5200 });
+  }
+  const mo = new MutationObserver((muts) => {
+    for (const mu of muts) {
+      for (const nd of mu.addedNodes) {
+        if (nd.nodeType !== 1 || nd.closest && nd.closest('.pzc')) continue;
+        const m = (nd.textContent || '').match(/⭐\s*([0-3])\/3/);
+        if (m) { cheerStars(+m[1]); return; }
+        if (nd.classList && nd.classList.contains('confetti')) { cheerStars(3); return; }
+      }
+    }
+  });
+  mo.observe(document.body, { childList: true, subtree: true });
+})();
+</script>

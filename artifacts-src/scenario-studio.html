@@ -1,0 +1,1943 @@
+<title>Scenario Studio · PCC</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="เครื่องมือสำหรับผู้บริหาร PCC ใส่ Use Case หรือปัญหาธุรกิจ แล้วให้ AI วิเคราะห์ด้วยองค์ความรู้ Paradigm 72 เรื่องจาก PCCkm Knowledge Management ออกแบบ Operation Scenario และ Business Scenario Solution 3 ระดับ Conservative Medium Aggressive พร้อมอ้างอิง Paradigm ที่ใช้และกระบวนการคิด 5 ขั้น เรียกอีกชื่อว่า Scenario Solution Designer หรือเครื่องมือวิเคราะห์ปัญหาด้วย Paradigm">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Layout: single column studio — input panel on top, analysis board below */
+  :root {
+    --bg: #f6f8f7;
+    --surface: #ffffff;
+    --fg: #1a2b27;
+    --muted: #5d6f6a;
+    --line: #dde5e2;
+    --accent: #0e6e63;
+    --accent-soft: #e3f0ee;
+    --soft: #2e7d32;   --soft-bg: #e8f3e9;
+    --med: #b26a00;    --med-bg: #fdf3e3;
+    --agg: #b3362b;    --agg-bg: #fbe9e7;
+    --chip-bg: #eef3f1;
+    --code-bg: #f0f4f2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #101716; --surface: #18211f; --fg: #e4ecea; --muted: #93a5a0;
+      --line: #2a3634; --accent: #4fb3a5; --accent-soft: #15302c;
+      --soft: #7cc47f; --soft-bg: #15291a; --med: #e3a24a; --med-bg: #2e2412;
+      --agg: #e58b80; --agg-bg: #321a17; --chip-bg: #212d2a; --code-bg: #1c2725;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #101716; --surface: #18211f; --fg: #e4ecea; --muted: #93a5a0;
+    --line: #2a3634; --accent: #4fb3a5; --accent-soft: #15302c;
+    --soft: #7cc47f; --soft-bg: #15291a; --med: #e3a24a; --med-bg: #2e2412;
+    --agg: #e58b80; --agg-bg: #321a17; --chip-bg: #212d2a; --code-bg: #1c2725;
+    color-scheme: dark;
+  }
+  body {
+    background: var(--bg); color: var(--fg);
+    font-family: "Noto Sans Thai", system-ui, sans-serif;
+    font-size: 15.5px; line-height: 1.65; margin: 0;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0 48px;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  h1, h2, h3 { font-family: "IBM Plex Sans Thai", "Noto Sans Thai", sans-serif; text-wrap: balance; }
+
+  .masthead { padding: 34px 0 10px; }
+  .masthead .kicker {
+    font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--accent); font-weight: 700;
+  }
+  .masthead h1 { font-size: 28px; margin: 6px 0 6px; }
+  .masthead p { color: var(--muted); margin: 0; max-width: 62ch; }
+  .masthead a { color: var(--accent); }
+
+  .panel {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 14px; padding: 20px; margin-top: 18px;
+  }
+  label.field { display: block; font-weight: 600; font-size: 14px; margin-bottom: 14px; }
+  label.field > span.hint { font-weight: 400; color: var(--muted); }
+  textarea, input[type=text], select {
+    width: 100%; box-sizing: border-box; margin-top: 6px;
+    background: var(--bg); color: var(--fg);
+    border: 1px solid var(--line); border-radius: 10px;
+    padding: 10px 12px; font: inherit;
+  }
+  textarea { min-height: 120px; resize: vertical; }
+  .ta-wrap { position: relative; }
+  .ta-wrap textarea { padding-right: 52px; }
+  .mic-btn {
+    position: absolute; right: 10px; bottom: 10px;
+    width: 38px; height: 38px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--surface);
+    font-size: 17px; cursor: pointer; line-height: 1;
+  }
+  .mic-btn:hover { border-color: var(--accent); }
+  .mic-btn.rec { background: var(--agg-bg); border-color: var(--agg); animation: pulse 1.2s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { .mic-btn.rec { animation: none; } }
+  textarea:focus, input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .field-row { display: flex; gap: 14px; flex-wrap: wrap; }
+  .field-row > label { flex: 1 1 220px; margin-bottom: 14px; }
+
+  .actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  button.primary {
+    background: var(--accent); color: #fff; border: 0; border-radius: 10px;
+    padding: 11px 22px; font: inherit; font-weight: 700; cursor: pointer;
+  }
+  button.primary:disabled { opacity: .55; cursor: default; }
+  button.ghost {
+    background: transparent; color: var(--accent); border: 1px solid var(--line);
+    border-radius: 10px; padding: 10px 16px; font: inherit; font-weight: 600; cursor: pointer;
+  }
+  button.ghost:disabled { opacity: .5; cursor: default; }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* ---- Paradigm Information Flow ---- */
+  details.pf-wrap { padding: 4px 20px 14px; }
+  details.pf-wrap summary {
+    cursor: pointer; font-weight: 700; padding: 12px 0;
+    font-family: "IBM Plex Sans Thai", "Noto Sans Thai", sans-serif; font-size: 16px;
+  }
+  details.pf-wrap summary .pf-sub { font-weight: 400; color: var(--muted); font-size: 13.5px; }
+  .pf-scroll { overflow-x: auto; }
+  .pf-svg {
+    min-width: 780px; width: 100%; height: auto; display: block;
+    --pf-accent: var(--accent); --pf-amber: var(--med);
+    --pf-ai-1: #1a9d8b; --pf-ai-2: #0a5248;
+  }
+  .pf-dot { fill: var(--pf-accent); }
+  .pf-dot-amb { fill: var(--pf-amber); }
+  .pf-svg text { fill: var(--fg); font-family: "Noto Sans Thai", system-ui, sans-serif; }
+  .pf-svg .pf-zone { fill: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .12em; }
+  .pf-svg .pf-t { font-size: 14px; font-weight: 600; }
+  .pf-svg .pf-s { font-size: 11px; fill: var(--muted); }
+  .pf-svg .pf-node { fill: var(--surface); stroke: var(--line); stroke-width: 1.4; }
+  .pf-svg .pf-pool { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.6; }
+  .pf-svg .pf-ai { fill: var(--accent); }
+  .pf-svg .pf-ai-text { fill: #fff; }
+  .pf-svg .pf-halo { fill: none; stroke: var(--accent); opacity: .45; animation: pf-pulse 2.4s ease-in-out infinite; transform-origin: 600px 140px; }
+  .pf-svg .pf-chip-soft { fill: var(--soft-bg); } .pf-svg .pf-chip-soft-t { fill: var(--soft); font-size: 12px; font-weight: 700; }
+  .pf-svg .pf-chip-med { fill: var(--med-bg); } .pf-svg .pf-chip-med-t { fill: var(--med); font-size: 12px; font-weight: 700; }
+  .pf-svg .pf-chip-agg { fill: var(--agg-bg); } .pf-svg .pf-chip-agg-t { fill: var(--agg); font-size: 12px; font-weight: 700; }
+  .pf-svg .pf-link { fill: var(--chip-bg); stroke: var(--line); }
+  .pf-svg .pf-link-t { fill: var(--accent); font-size: 11px; font-weight: 600; }
+  .pf-svg a:hover .pf-link { stroke: var(--accent); }
+  .pf-svg a:hover .pf-node { stroke: var(--accent); }
+  .pf-flow { stroke: var(--accent); stroke-width: 2.2; fill: none; stroke-dasharray: 7 5; animation: pf-dash .9s linear infinite; }
+  .pf-loop { stroke: var(--med); stroke-width: 2; fill: none; stroke-dasharray: 7 6; animation: pf-dash 1.6s linear infinite; }
+  .pf-lbl { font-size: 11.5px; fill: var(--accent); font-weight: 600; }
+  .pf-lbl-loop { font-size: 11.5px; fill: var(--med); font-weight: 600; }
+  @keyframes pf-dash { to { stroke-dashoffset: -12; } }
+  @keyframes pf-pulse { 0%, 100% { opacity: .1; transform: scale(1); } 50% { opacity: .5; transform: scale(1.07); } }
+  @media (prefers-reduced-motion: reduce) {
+    .pf-flow, .pf-loop, .pf-halo { animation: none; }
+    .pf-dot, .pf-dot-amb { display: none; }
+  }
+  .pf-cap { color: var(--muted); font-size: 13px; margin: 8px 0 0; }
+
+  .att-list { display: flex; flex-direction: column; gap: 6px; margin: 0 0 14px; }
+  .att-row {
+    display: flex; align-items: center; gap: 10px; font-size: 13.5px;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px;
+  }
+  .att-row .att-name { font-weight: 600; max-width: 38%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .att-row .att-status { color: var(--muted); flex: 1; min-width: 0; }
+  .att-row .att-status.err { color: var(--agg); }
+  .att-row button { background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 15px; flex: 0 0 auto; }
+
+  .status { color: var(--muted); font-size: 14px; min-height: 22px; margin-top: 12px; }
+  .status .dot {
+    display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+    background: var(--accent); margin-right: 7px;
+    animation: pulse 1.2s ease-in-out infinite;
+  }
+  @keyframes pulse { 50% { opacity: .3; } }
+  @media (prefers-reduced-motion: reduce) { .status .dot { animation: none; } }
+  .error-box {
+    background: var(--agg-bg); color: var(--agg); border-radius: 10px;
+    padding: 12px 14px; margin-top: 12px; font-size: 14px;
+  }
+
+  /* ---- results ---- */
+  .result-head { margin: 30px 0 4px; }
+  .result-head h2 { font-size: 22px; margin: 0 0 4px; }
+  .section-label {
+    font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--muted); font-weight: 700; margin: 26px 0 10px;
+  }
+  .analysis-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .cause {
+    border-left: 3px solid var(--accent); background: var(--surface);
+    border-radius: 0 10px 10px 0; padding: 10px 14px;
+  }
+  .cause .cause-title { font-weight: 600; }
+  .cause .cause-note { color: var(--muted); font-size: 14px; }
+
+  details.think {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 12px; padding: 4px 16px; margin-top: 10px;
+  }
+  details.think summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
+  .think-step { display: flex; gap: 12px; padding: 8px 0; border-top: 1px dashed var(--line); }
+  .think-step .no {
+    flex: 0 0 26px; height: 26px; border-radius: 50%; background: var(--accent-soft);
+    color: var(--accent); font-weight: 700; font-size: 13px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .think-step .body { min-width: 0; }
+  .think-step .name { font-weight: 600; font-size: 14px; }
+  .think-step .detail { color: var(--muted); font-size: 14px; }
+
+  .options { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 860px) { .options.cols { grid-template-columns: repeat(3, 1fr); } }
+  .opt {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 14px; overflow: hidden; display: flex; flex-direction: column;
+  }
+  .opt-head { padding: 14px 16px 10px; border-top: 4px solid var(--line); }
+  .opt.soft .opt-head { border-top-color: var(--soft); }
+  .opt.med  .opt-head { border-top-color: var(--med); }
+  .opt.agg  .opt-head { border-top-color: var(--agg); }
+  .opt-level {
+    display: inline-block; font-size: 12px; font-weight: 700; border-radius: 999px;
+    padding: 2px 10px; letter-spacing: .04em;
+  }
+  .opt.soft .opt-level { background: var(--soft-bg); color: var(--soft); }
+  .opt.med  .opt-level { background: var(--med-bg);  color: var(--med); }
+  .opt.agg  .opt-level { background: var(--agg-bg);  color: var(--agg); }
+  .opt-name { font-family: "IBM Plex Sans Thai", sans-serif; font-weight: 700; font-size: 17px; margin: 8px 0 2px; }
+  .opt-sum { color: var(--muted); font-size: 14px; }
+  .opt-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+  .opt-meta span { background: var(--chip-bg); border-radius: 6px; padding: 2px 8px; }
+  .opt-body { padding: 4px 16px 16px; display: flex; flex-direction: column; gap: 4px; }
+  .opt-sec { border-top: 1px dashed var(--line); padding-top: 10px; margin-top: 8px; }
+  .opt-sec h4 { margin: 0 0 6px; font-size: 13.5px; color: var(--accent); }
+  .opt-sec ul { margin: 0; padding-left: 20px; font-size: 14px; }
+  .opt-sec li { margin: 3px 0; }
+  .kpi-block { font-size: 13.5px; margin: 4px 0; }
+  .kpi-block b { color: var(--fg); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  a.p-chip, span.p-chip {
+    background: var(--accent-soft); color: var(--accent); text-decoration: none;
+    border-radius: 999px; padding: 3px 11px; font-size: 13px; font-weight: 600;
+  }
+  a.p-chip:hover { text-decoration: underline; }
+  .p-how { color: var(--muted); font-size: 13px; margin: 2px 0 6px; }
+
+  .save-box {
+    background: var(--bg); border: 1px dashed var(--line); border-radius: 10px;
+    padding: 12px 14px; margin-top: 12px; font-size: 14px;
+  }
+  .save-box p { margin: 0 0 8px; color: var(--muted); }
+  .save-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .save-row input { flex: 1 1 220px; background: var(--surface); color: var(--fg);
+    border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font: inherit; }
+  .hist { margin-top: 36px; }
+  .hist-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .hist-head select { background: var(--surface); color: var(--fg); border: 1px solid var(--line);
+    border-radius: 8px; padding: 7px 10px; font: inherit; }
+  .hist-row {
+    display: flex; align-items: center; gap: 12px; background: var(--surface);
+    border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin-top: 8px;
+    cursor: pointer; min-width: 0;
+  }
+  .hist-row:hover { border-color: var(--accent); }
+  .hist-row .h-title { font-weight: 600; flex: 1; min-width: 0; }
+  .hist-row .h-cat { background: var(--accent-soft); color: var(--accent); border-radius: 999px;
+    padding: 2px 10px; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+  .hist-row .h-date { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+  .hist-empty { color: var(--muted); font-size: 14px; margin-top: 8px; }
+
+  .verify {
+    background: var(--med-bg); border-radius: 12px; padding: 14px 18px; margin-top: 10px;
+  }
+  .verify h3 { margin: 0 0 6px; font-size: 15px; color: var(--med); }
+  .verify ul { margin: 0; padding-left: 20px; font-size: 14px; }
+
+  .unavailable {
+    background: var(--accent-soft); border-radius: 12px; padding: 16px 18px;
+    margin-top: 16px; font-size: 14.5px;
+  }
+  .footer-note { color: var(--muted); font-size: 13px; margin-top: 34px; }
+  .footer-note a { color: var(--accent); }
+
+  /* ===== War Room mode (#warroom) — มืดโดยตั้งใจ ซ้อนเต็มจอ ===== */
+  a.wr-enter {
+    display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
+    border-radius: 10px; padding: 9px 18px; font-weight: 700; font-size: 14.5px;
+  }
+  a.wr-enter:hover { filter: brightness(1.08); text-decoration: none; }
+  .wr-root {
+    position: fixed; inset: 0; z-index: 60;
+    --wrbg: #070d0c; --wrbg2: #0b1513; --wrfg: #d9efe9; --wrmut: #5f7a74;
+    --wracc: #22d3b8; --wracc2: #0e6e63; --wrwarn: #f0a84b; --wrline: #1b2f2b;
+    background: var(--wrbg); color: var(--wrfg); color-scheme: dark;
+    display: grid; grid-template-rows: auto 1fr auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-top: env(safe-area-inset-top, 0px);
+    background-image:
+      radial-gradient(ellipse 60% 45% at 50% 42%, rgba(34,211,184,.07), transparent 70%),
+      repeating-linear-gradient(0deg, transparent 0 39px, rgba(34,211,184,.045) 39px 40px),
+      repeating-linear-gradient(90deg, transparent 0 39px, rgba(34,211,184,.045) 39px 40px);
+  }
+  .wr-topbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    padding: 12px 6px 10px; border-bottom: 1px solid var(--wrline); }
+  .wr-brand { font-family: "IBM Plex Sans Thai", sans-serif; font-weight: 700;
+    letter-spacing: .16em; font-size: 14px; color: var(--wracc); }
+  .wr-brand small { color: var(--wrmut); letter-spacing: .1em; font-weight: 500; }
+  .wr-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-left: auto; align-items: center; }
+  .wr-chip { font-size: 11.5px; color: var(--wrmut); border: 1px solid var(--wrline);
+    border-radius: 999px; padding: 3px 12px; white-space: nowrap; background: none;
+    font-family: inherit; text-decoration: none; }
+  .wr-chip b { color: var(--wracc); font-weight: 600; }
+  .wr-chip-btn { cursor: pointer; }
+  .wr-chip-btn.pinned { border-color: var(--wracc2); color: var(--wrfg); }
+  .wr-main { display: flex; min-height: 0; }
+  .wr-orb-zone { flex: 1 1 50%; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 18px; min-width: 0; padding: 16px 10px; }
+  .wr-orb { position: relative; width: min(290px, 52vw); aspect-ratio: 1; cursor: pointer; }
+  .wr-orb:focus-visible { outline: 2px solid var(--wracc); outline-offset: 8px; border-radius: 50%; }
+  .wr-ring { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; }
+  .wr-r1 { border: 1px solid rgba(34,211,184,.25); animation: wr-spin 26s linear infinite; }
+  .wr-r1::before { content: ""; position: absolute; top: -4px; left: 50%; width: 7px; height: 7px;
+    border-radius: 50%; background: var(--wracc); box-shadow: 0 0 12px var(--wracc); }
+  .wr-r2 { inset: 7%; border: 1px dashed rgba(34,211,184,.3); animation: wr-spin 18s linear infinite reverse; }
+  .wr-r3 { inset: 15%; border: 2px solid transparent; border-top-color: var(--wracc);
+    border-bottom-color: rgba(34,211,184,.35); animation: wr-spin 7s linear infinite; }
+  .wr-core { position: absolute; inset: 24%; border-radius: 50%;
+    background: radial-gradient(circle at 50% 24%, #14433c, #0a2420 62%, #051311 100%);
+    box-shadow: 0 0 60px rgba(34,211,184,.35), inset 0 0 40px rgba(0,0,0,.45);
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 0; overflow: hidden; }
+  .wr-st { font-family: "IBM Plex Sans Thai", sans-serif; font-weight: 600;
+    font-size: clamp(12px, 2vw, 15px); color: #eafffb; text-align: center; padding: 0 12px;
+    order: -1; margin: 11% 0 0; position: relative; z-index: 2; }
+  /* ---- Mascot PCC avatar (War Room) ---- */
+  .wr-av { width: 84%; height: auto; display: block; margin-bottom: -2%; }
+  .cv-head { transform-box: fill-box; transform-origin: 50% 80%; animation: mw-floaty 4.6s ease-in-out infinite; }
+  @keyframes mw-floaty { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-3px) rotate(.4deg); } }
+  .cv-eye { transform-box: fill-box; transform-origin: center; animation: mw-blink 5.4s infinite; }
+  .cv-eye.r { animation-delay: .07s; }
+  @keyframes mw-blink { 0%, 90%, 100% { transform: scaleY(1); } 93.5% { transform: scaleY(.08); } }
+  .cv-pupils { transform-box: fill-box; transform-origin: center; transition: transform .3s; }
+  .cv-mouth-open { transform-box: fill-box; transform-origin: 50% 12%; transform: scaleY(0); }
+  .cv-smile { transform-box: fill-box; transform-origin: center; }
+  .cv-hand { transform-box: fill-box; transform-origin: 85% 90%; }
+  .wr-root[data-state="speaking"] .cv-mouth-open { animation: mw-talk .24s ease-in-out infinite alternate; }
+  .wr-root[data-state="speaking"] .cv-smile { animation: mw-smileHide .24s ease-in-out infinite alternate; }
+  @keyframes mw-talk { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+  @keyframes mw-smileHide { from { opacity: .35; } to { opacity: 0; } }
+  .wr-root[data-state="speaking"] .cv-hand { animation: mw-gesture 1.6s ease-in-out infinite; }
+  @keyframes mw-gesture { 0%,100% { transform: rotate(0); } 40% { transform: rotate(-5deg) translateY(-3px); } }
+  .wr-root[data-state="listening"] .cv-eye { animation: none; transform: scaleY(1.12); }
+  .wr-root[data-state="listening"] .cv-mouth-open { transform: scaleY(0); }
+  .wr-root[data-state="thinking"] .cv-pupils { animation: mw-look 1.7s ease-in-out infinite; }
+  @keyframes mw-look { 0%,100% { transform: translateX(0); } 30% { transform: translateX(3.4px); } 70% { transform: translateX(-3.4px); } }
+  .wr-root[data-state="speaking"] .wr-av { animation: mw-hop .55s ease; }
+  @keyframes mw-hop { 0%,100% { transform: translateY(0); } 35% { transform: translateY(-9px); } }
+  .mv-flame { transform-box: fill-box; transform-origin: 50% 95%; animation: mw-flame 3.2s ease-in-out infinite; }
+  @keyframes mw-flame { 0%,100% { transform: rotate(0) translateY(0); } 50% { transform: rotate(1.6deg) translateY(-1.6px); } }
+  .wr-root[data-state="speaking"] .mv-flame { animation-duration: 1.3s; }
+  .mv-scan { transform-box: fill-box; opacity: 0; }
+  .wr-root[data-state="thinking"] .mv-scan { opacity: 1; animation: mw-scan 1.1s ease-in-out infinite alternate; }
+  @keyframes mw-scan { from { transform: translateX(0); } to { transform: translateX(62px); } }
+  .mv-visor-rim { transition: stroke .3s; }
+  .wr-root[data-state="listening"] .mv-visor-rim { stroke: #ff6b5e; }
+  .wr-root[data-state="listening"] .mv-visor { filter: drop-shadow(0 0 7px rgba(255,107,94,.75)); }
+  .wr-root[data-state="thinking"] .mv-visor { filter: drop-shadow(0 0 7px rgba(140,220,255,.55)); }
+  .mv-deye, .mv-dhappy { filter: drop-shadow(0 0 3px rgba(127,243,255,.9)); }
+  .mv-dhappy, .mv-dstar, .mv-dline { opacity: 0; }
+  .wr-root[data-state="speaking"] .mv-deye { opacity: 0; }
+  .wr-root[data-state="speaking"]:not([data-mood="joy"]):not([data-mood="serious"]) .mv-dhappy { opacity: 1; }
+  .mv-dstar { transform-box: fill-box; transform-origin: center; filter: drop-shadow(0 0 4px rgba(255,226,122,.95)); }
+  .wr-root[data-state="speaking"][data-mood="joy"] .mv-dstar { opacity: 1; animation: mw-star 1s ease-in-out infinite; }
+  @keyframes mw-star { 0%,100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.3) rotate(20deg); } }
+  .wr-root[data-state="speaking"][data-mood="serious"] .mv-dline { opacity: 1; }
+  .wr-root[data-state="speaking"][data-mood="serious"] .mv-visor-rim { stroke: #f0a84b; }
+  .mv-logo { transition: opacity .3s; }
+  .mv-wave, .mv-dots { opacity: 0; }
+  .wr-root[data-state="listening"] .mv-wave, .wr-root[data-state="speaking"] .mv-wave { opacity: 1; }
+  .wr-root[data-state="listening"] .mv-logo, .wr-root[data-state="speaking"] .mv-logo,
+  .wr-root[data-state="thinking"] .mv-logo { opacity: .2; }
+  .mv-wave rect { transform-box: fill-box; transform-origin: center; }
+  .wr-root[data-state="listening"] .mv-wave rect, .wr-root[data-state="speaking"] .mv-wave rect {
+    animation: mw-eq .6s ease-in-out infinite alternate; }
+  .mv-wave rect:nth-child(2) { animation-delay: .1s; } .mv-wave rect:nth-child(3) { animation-delay: .22s; }
+  .mv-wave rect:nth-child(4) { animation-delay: .34s; } .mv-wave rect:nth-child(5) { animation-delay: .46s; }
+  @keyframes mw-eq { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+  .wr-root[data-state="listening"] .mv-wave rect { fill: #ff8d80; }
+  .wr-root[data-state="thinking"] .mv-dots { opacity: 1; }
+  .mv-dots circle { transform-box: fill-box; transform-origin: center; }
+  .wr-root[data-state="thinking"] .mv-dots circle { animation: mw-dotp .9s ease-in-out infinite; }
+  .mv-dots circle:nth-child(2) { animation-delay: .22s; } .mv-dots circle:nth-child(3) { animation-delay: .44s; }
+  @keyframes mw-dotp { 0%,100% { opacity: .25; transform: scale(.7); } 40% { opacity: 1; transform: scale(1.15); } }
+  .mv-spark { transform-box: fill-box; transform-origin: center; animation: mw-twinkle 2.6s ease-in-out infinite; }
+  .mv-spark.s2 { animation-delay: .9s; } .mv-spark.s3 { animation-delay: 1.7s; }
+  @keyframes mw-twinkle { 0%,100% { opacity: .15; transform: scale(.6) rotate(0); } 50% { opacity: 1; transform: scale(1.1) rotate(25deg); } }
+  .mv-wavehand { transform-box: fill-box; transform-origin: 60% 96%; transition: opacity .35s;
+    animation: mw-wave 3.4s ease-in-out infinite; }
+  .wr-root:not([data-state="idle"]) .mv-wavehand { opacity: 0; }
+  @keyframes mw-wave { 0%,46%,100% { transform: rotate(0); } 8% { transform: rotate(12deg); }
+    18% { transform: rotate(-7deg); } 28% { transform: rotate(10deg); } 38% { transform: rotate(0); } }
+  .mv-fest { display: none; }
+  .wr-root[data-fest="xmas"] .fest-xmas, .wr-root[data-fest="newyear"] .fest-newyear,
+  .wr-root[data-fest="songkran"] .fest-songkran { display: block; }
+  .mv-tablet { opacity: 0; transition: opacity .35s; }
+  .wr-root[data-pose="pose1"] .mv-tablet { opacity: 1; }
+  .wr-root[data-pose="pose1"] .cv-pupils { transform: translate(2.4px, 3px); }
+  .wr-root[data-pose="pose1"] .mv-wavehand { opacity: 0; }
+  .wr-root[data-pose="pose2"] .mv-visor { animation: mw-hue 1.1s linear 3; }
+  @keyframes mw-hue { to { filter: hue-rotate(360deg); } }
+  @keyframes wr-spin { to { transform: rotate(360deg); } }
+  @keyframes wr-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+  .wr-root[data-state="idle"] .wr-core { animation: wr-breathe 4.5s ease-in-out infinite; }
+  .wr-root[data-state="listening"] .wr-core {
+    background: radial-gradient(circle at 50% 24%, #5e1c13, #38100a 62%, #190603 100%);
+    box-shadow: 0 0 70px rgba(255,107,94,.45), inset 0 0 40px rgba(0,0,0,.45); }
+  .wr-root[data-state="listening"] .wr-r3 { border-top-color: #ff6b5e; animation-duration: 2.2s; }
+  .wr-root[data-state="thinking"] .wr-r3 { animation-duration: 1.1s; }
+  .wr-root[data-state="thinking"] .wr-core { animation: wr-breathe 1.6s ease-in-out infinite; }
+  .wr-hint { color: var(--wrmut); font-size: 13px; text-align: center; max-width: 44ch; margin: 0; }
+  .wr-hint b { color: var(--wrfg); }
+  /* ---- การ์ด Paradigm ลอยเหนือหัว Avatar (War Room) ---- */
+  .wr-root .pcards { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; max-width: 100%; padding: 0 6px; }
+  .wr-root .pcard {
+    position: relative; background: rgba(13, 40, 36, .92); border: 1px solid var(--wracc2, #0e6e63);
+    border-radius: 14px; padding: 10px 14px 9px; width: 205px; text-align: left; cursor: pointer;
+    box-shadow: 0 0 26px rgba(34, 211, 184, .14); color: var(--wrfg); font-family: inherit;
+    animation: wr-pc-in .55s cubic-bezier(.2, 1.3, .4, 1) both;
+  }
+  .wr-root .pcard:hover { border-color: var(--wracc); box-shadow: 0 0 34px rgba(34, 211, 184, .28); }
+  .wr-root .pcard::after { content: ""; position: absolute; left: 50%; bottom: -15px; width: 1px; height: 15px;
+    background: linear-gradient(var(--wracc), transparent); }
+  .wr-root .pc-k { font-size: 9.5px; letter-spacing: .16em; color: var(--wracc); font-weight: 700; }
+  .wr-root .pcard b { display: block; font-size: 13.5px; font-family: "IBM Plex Sans Thai", sans-serif; margin: 2px 0 3px; }
+  .wr-root .pc-p { font-size: 11px; color: var(--wrmut); line-height: 1.45;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  @keyframes wr-pc-in { from { transform: translateY(20px) scale(.55); opacity: 0; } to { transform: none; opacity: 1; } }
+  .wr-root .ptrail { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; max-width: 92%; }
+  .wr-root .ptrail-label { font-size: 10px; letter-spacing: .14em; color: var(--wrmut); width: 100%; text-align: center; }
+  .wr-root .pt-chip { font-size: 10.5px; border: 1px solid var(--wrline); color: var(--wrmut); border-radius: 999px;
+    padding: 2px 11px; background: none; cursor: pointer; font-family: inherit; }
+  .wr-root .pt-chip:hover { color: var(--wracc); border-color: var(--wracc2); }
+  .wr-pdetail-ov { position: fixed; inset: 0; z-index: 70; background: rgba(2, 6, 5, .78);
+    display: flex; align-items: center; justify-content: center; padding: 18px; }
+  .wr-pdetail { background: #14312c; border: 1.5px solid var(--wracc); border-radius: 18px;
+    max-width: 600px; width: 100%; padding: 24px 26px 22px; color: #eafffb; opacity: 1;
+    box-shadow: 0 0 70px rgba(34, 211, 184, .3); }
+  .wr-pdetail .pc-k { font-size: 10.5px; letter-spacing: .16em; color: #2fe7c9; font-weight: 700; }
+  .wr-pdetail h3 { margin: 4px 0 10px; font-family: "IBM Plex Sans Thai", sans-serif; font-size: 22px; color: #ffffff; }
+  .wr-pdetail .pd-body { font-size: 15.5px; line-height: 1.8; color: #eafffb; max-height: 44vh; overflow: auto; }
+  .wr-pdetail .pd-acts { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+  .wr-pdetail .pd-acts a, .wr-pdetail .pd-acts button {
+    border: 1.5px solid #2fe7c9; background: rgba(14, 110, 99, .3); color: #eafffb; border-radius: 10px;
+    padding: 10px 17px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+    text-decoration: none; display: inline-flex; gap: 6px; align-items: center;
+  }
+  .wr-pdetail .pd-acts a:hover, .wr-pdetail .pd-acts button:hover { background: rgba(47, 231, 201, .22); color: #ffffff; }
+  .wr-root .pcard.lit { border-color: var(--wracc); box-shadow: 0 0 44px rgba(34, 211, 184, .5);
+    transform: translateY(-5px) scale(1.05); transition: transform .25s, box-shadow .25s; }
+  .wr-root .sugg { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .wr-root .sugg button { border: 1px solid var(--wracc2, #0e6e63); background: rgba(14, 110, 99, .16); color: var(--wrfg);
+    border-radius: 999px; padding: 7px 15px; font: inherit; font-size: 12.5px; cursor: pointer; text-align: left; }
+  .wr-root .sugg button:hover { border-color: var(--wracc); color: var(--wracc); }
+  @media (max-width: 820px) {
+    .wr-root .pcards { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; width: 100%; }
+    .wr-root .pcard { flex: 0 0 180px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .wr-root .pcard, .wr-pdetail { animation: none; } }
+  .wr-panel { flex: 1 1 50%; min-width: 0; display: flex; flex-direction: column;
+    border-left: 1px solid var(--wrline); margin: 12px 0; position: relative; }
+  .wr-panel-head { padding: 4px 16px 10px; color: var(--wrmut); font-size: 11.5px;
+    letter-spacing: .15em; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+  .wr-panel-head button { margin-left: auto; background: none; border: 1px solid var(--wrline);
+    color: var(--wrmut); border-radius: 8px; padding: 3px 12px; font: inherit; font-size: 11.5px; cursor: pointer; }
+  .wr-feed { flex: 1; overflow-y: auto; padding: 4px 16px; min-height: 0; }
+  .wr-msg { margin: 10px 0; max-width: 92%; }
+  .wr-msg .who { font-size: 11px; color: var(--wrmut); letter-spacing: .08em; margin-bottom: 3px; }
+  .wr-msg .txt { background: rgba(16,28,26,.82); border: 1px solid var(--wrline); border-radius: 12px;
+    padding: 10px 14px; font-size: 14px; line-height: 1.65; white-space: pre-wrap; }
+  .wr-msg.user { margin-left: auto; }
+  .wr-msg.user .who { text-align: right; }
+  .wr-msg.user .txt { background: rgba(14,110,99,.25); border-color: var(--wracc2); }
+  .wr-msg.ai .txt { border-left: 3px solid var(--wracc); }
+  .wr-feed-empty { color: var(--wrmut); font-size: 13px; padding: 14px 2px; }
+  .wr-bottom { display: flex; gap: 10px; align-items: center;
+    padding: 12px 6px calc(14px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--wrline); flex-wrap: wrap; }
+  .wr-mic-big { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--wracc2);
+    background: var(--wrbg2); color: var(--wrfg); font-size: 20px; cursor: pointer; flex: 0 0 auto; }
+  .wr-root[data-state="listening"] .wr-mic-big { background: #4e120b; border-color: #ff6b5e; }
+  #wr-ask { flex: 1; min-width: 160px; background: var(--wrbg2); color: var(--wrfg);
+    border: 1px solid var(--wrline); border-radius: 12px; padding: 12px 15px; font: inherit; }
+  .wr-send { background: var(--wracc2); color: #eafffb; border: 0; border-radius: 12px;
+    padding: 12px 20px; font: inherit; font-weight: 700; cursor: pointer; flex: 0 0 auto; }
+  .wr-deep-btn { background: none; border: 1px solid var(--wracc2); color: var(--wracc);
+    border-radius: 12px; padding: 11px 16px; font: inherit; font-weight: 600; cursor: pointer; flex: 0 0 auto; }
+  .wr-deep-btn:hover { border-color: var(--wracc); }
+  @media (max-width: 820px) {
+    .wr-main { flex-direction: column; min-height: 0; }
+    .wr-orb-zone { flex: 0 0 auto; padding: 10px; gap: 8px; }
+    .wr-orb { width: min(150px, 40vw); }
+    .wr-hint { display: none; }
+    .wr-panel { flex: 1 1 auto; min-height: 0; border-left: 0; border-top: 1px solid var(--wrline); margin: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wr-r1, .wr-r2, .wr-r3, .wr-core, .wr-av, .cv-head, .cv-eye, .cv-pupils, .cv-hand, .cv-mouth-open, .cv-smile,
+    .mv-flame, .mv-scan, .mv-wave rect, .mv-dots circle, .mv-spark, .mv-wavehand, .mv-visor, .mv-dstar { animation: none !important; }
+  }
+
+  [hidden] { display: none !important; }
+</style>
+
+<div class="wrap">
+  <header class="masthead">
+    <div class="kicker">PCC Knowledge Management</div>
+    <h1>Scenario Studio</h1>
+    <p>ใส่ Use Case หรือปัญหาที่เจอ แล้วให้ AI วิเคราะห์ด้วยองค์ความรู้ Paradigm ของ PCC
+       จาก <a href="https://jinnaphas.github.io/PCCkm/" target="_blank" rel="noopener">Paradigm Library</a>
+       — ออกแบบ Operation Scenario และ Business Scenario Solution 3 ระดับ (Conservative · Medium · Aggressive)
+       พร้อมอ้างอิง Paradigm ที่ใช้และกระบวนการคิด</p>
+    <p style="margin:14px 0 0"><a class="wr-enter" href="#warroom">🛰 โหมด War Room — ถามตอบด้วยเสียงเต็มจอ (Kiosk)</a></p>
+  </header>
+
+  <details class="panel pf-wrap" open>
+    <summary>🔄 Paradigm Information Flow <span class="pf-sub">— ระบบทำงานอย่างไร (กดเพื่อย่อ/ขยาย)</span></summary>
+    <figure style="margin:0">
+      <div class="pf-scroll">
+      <svg class="pf-svg" viewBox="0 0 1080 430" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="ผังการไหลของข้อมูล: แหล่งองค์ความรู้ PCCkm และ Paradigm จาก CEO รวมเป็น Pool กลาง ส่งเข้า AI วิเคราะห์ร่วมกับปัญหาที่ผู้ใช้ใส่ ออกเป็น Report 3 Options แล้วบันทึกกลับเป็น Knowledge">
+  <defs>
+    <marker id="pf-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" style="fill:var(--pf-accent)"/>
+    </marker>
+    <marker id="pf-ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" style="fill:var(--pf-amber)"/>
+    </marker>
+    <radialGradient id="pf-g-ai" cx="50%" cy="35%" r="80%">
+      <stop offset="0%" style="stop-color:var(--pf-ai-1,#1a9d8b)"/>
+      <stop offset="100%" style="stop-color:var(--pf-ai-2,#0a5248)"/>
+    </radialGradient>
+  </defs>
+
+  <text class="pf-zone" x="127" y="26" text-anchor="middle">① แหล่งองค์ความรู้</text>
+  <text class="pf-zone" x="600" y="26" text-anchor="middle">② AI ประมวลผล</text>
+  <text class="pf-zone" x="900" y="26" text-anchor="middle">③ REPORT ANALYSIS</text>
+
+  <path id="pf-p1" class="pf-flow" d="M225 79 C262 79, 250 118, 281 118" marker-end="url(#pf-ar)"/>
+  <path id="pf-p2" class="pf-flow" d="M225 183 C262 183, 250 161, 281 159" marker-end="url(#pf-ar)"/>
+  <text class="pf-lbl" x="243" y="143" text-anchor="middle">รวม Pool</text>
+  <path id="pf-p3" class="pf-flow" d="M449 140 L528 140" marker-end="url(#pf-ar)"/>
+  <text class="pf-lbl" x="489" y="126" text-anchor="middle">องค์ความรู้</text>
+  <path id="pf-p4" class="pf-flow" d="M600 292 L600 202" marker-end="url(#pf-ar)"/>
+  <text class="pf-lbl" x="612" y="252" text-anchor="start">โจทย์</text>
+  <path id="pf-p5" class="pf-flow" d="M660 140 L742 140" marker-end="url(#pf-ar)"/>
+  <path id="pf-p6" class="pf-loop" d="M903 284 L903 388 Q903 402 889 402 L346 402 Q332 402 332 388 L332 202" marker-end="url(#pf-ar2)"/>
+  <text class="pf-lbl-loop" x="165" y="346" text-anchor="middle">💾 Knowledge วนกลับเข้าคลัง</text>
+  <text class="pf-lbl-loop" x="165" y="366" text-anchor="middle">ใช้อ้างอิงการวิเคราะห์รอบถัดไป</text>
+
+  <a href="https://jinnaphas.github.io/PCCkm/" target="_blank" rel="noopener">
+    <rect class="pf-node" x="30" y="46" width="195" height="66" rx="10"/>
+    <text class="pf-t" x="127" y="74" text-anchor="middle">📚 PCCkm Library</text>
+    <text class="pf-s" x="127" y="95" text-anchor="middle">jinnaphas.github.io/PCCkm</text>
+  </a>
+  <a href="https://claude.ai/artifact/RrWL1j6hSXa8fSH1ZiCQ6Q?sk=LEKvlfaqoGLKXtN_K43KJg" target="_blank" rel="noopener">
+    <rect class="pf-node" x="30" y="150" width="195" height="66" rx="10"/>
+    <text class="pf-t" x="127" y="178" text-anchor="middle">👑 Paradigm จาก CEO</text>
+    <text class="pf-s" x="127" y="199" text-anchor="middle">LMS–KMS · Textbook อ้างอิง</text>
+  </a>
+
+  <rect class="pf-pool" x="285" y="88" width="160" height="104" rx="14"/>
+  <text class="pf-t" x="365" y="120" text-anchor="middle">PCCkm Pool</text>
+  <text class="pf-s" x="365" y="142" text-anchor="middle" style="font-size:12.5px">72 Paradigms</text>
+  <text class="pf-s" x="365" y="162" text-anchor="middle">มาตรฐานอ้างอิง (Standard)</text>
+
+  <circle class="pf-halo" cx="600" cy="140" r="66" stroke-width="9"/>
+  <circle cx="600" cy="140" r="56" fill="url(#pf-g-ai)"/>
+  <text class="pf-ai-text" x="600" y="126" text-anchor="middle" style="font-size:20px">🤖</text>
+  <text class="pf-ai-text" x="600" y="150" text-anchor="middle" style="font-size:15px;font-weight:700">AI วิเคราะห์</text>
+  <text class="pf-ai-text" x="600" y="169" text-anchor="middle" style="font-size:11px">ตามวิธีคิด 5 ขั้น</text>
+
+  <rect class="pf-node" x="488" y="296" width="224" height="86" rx="12"/>
+  <text class="pf-t" x="600" y="321" text-anchor="middle">ปัญหา / Use Case</text>
+  <text class="pf-s" x="600" y="340" text-anchor="middle">จากพนักงาน · ผู้บริหาร</text>
+  <a href="https://jinnaphas.github.io/PCCkm/#/scenario" target="_blank" rel="noopener">
+    <rect class="pf-link" x="500" y="350" width="108" height="22" rx="11"/>
+    <text class="pf-link-t" x="554" y="365" text-anchor="middle">เว็บ PCCkm · API</text>
+  </a>
+  <a href="https://claude.ai/artifact/HMnTNgriXRG61ZMotzYMbg" target="_blank" rel="noopener">
+    <rect class="pf-link" x="616" y="350" width="84" height="22" rx="11"/>
+    <text class="pf-link-t" x="658" y="365" text-anchor="middle">claude.ai</text>
+  </a>
+
+  <rect class="pf-node" x="748" y="46" width="305" height="236" rx="14"/>
+  <text class="pf-t" x="765" y="78">① Paradigm ที่ใช้ + กระบวนคิด 5 ขั้น</text>
+  <text class="pf-t" x="765" y="108">② Business · Operation Scenario</text>
+  <text class="pf-t" x="765" y="138">③ 3 Options</text>
+  <rect class="pf-chip-soft" x="765" y="150" width="96" height="24" rx="12"/>
+  <text class="pf-chip-soft-t" x="813" y="166" text-anchor="middle">Conservative</text>
+  <rect class="pf-chip-med" x="869" y="150" width="70" height="24" rx="12"/>
+  <text class="pf-chip-med-t" x="904" y="166" text-anchor="middle">Medium</text>
+  <rect class="pf-chip-agg" x="947" y="150" width="88" height="24" rx="12"/>
+  <text class="pf-chip-agg-t" x="991" y="166" text-anchor="middle">Aggressive</text>
+  <text class="pf-t" x="765" y="210">④ 💾 บันทึกเป็น Knowledge</text>
+  <text class="pf-s" x="765" y="232">อ่านย้อนหลัง · จัดหมวดหมู่ · รายงาน A4/PDF</text>
+
+  <circle class="pf-dot" r="4"><animateMotion dur="2s" repeatCount="indefinite"><mpath xlink:href="#pf-p1" href="#pf-p1"/></animateMotion></circle>
+  <circle class="pf-dot" r="4"><animateMotion dur="2s" begin="-1s" repeatCount="indefinite"><mpath xlink:href="#pf-p2" href="#pf-p2"/></animateMotion></circle>
+  <circle class="pf-dot" r="4.5"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath xlink:href="#pf-p3" href="#pf-p3"/></animateMotion></circle>
+  <circle class="pf-dot" r="4.5"><animateMotion dur="1.6s" begin="-0.8s" repeatCount="indefinite"><mpath xlink:href="#pf-p3" href="#pf-p3"/></animateMotion></circle>
+  <circle class="pf-dot" r="4.5"><animateMotion dur="1.5s" repeatCount="indefinite"><mpath xlink:href="#pf-p4" href="#pf-p4"/></animateMotion></circle>
+  <circle class="pf-dot" r="4.5"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath xlink:href="#pf-p5" href="#pf-p5"/></animateMotion></circle>
+  <circle class="pf-dot-amb" r="4.5"><animateMotion dur="5.5s" repeatCount="indefinite"><mpath xlink:href="#pf-p6" href="#pf-p6"/></animateMotion></circle>
+  <circle class="pf-dot-amb" r="4.5"><animateMotion dur="5.5s" begin="-2.7s" repeatCount="indefinite"><mpath xlink:href="#pf-p6" href="#pf-p6"/></animateMotion></circle>
+</svg>
+      </div>
+      <figcaption class="pf-cap">องค์ความรู้จาก PCCkm Library และ Paradigm จาก CEO รวมเป็น Pool กลางที่ PCCkm → AI วิเคราะห์ร่วมกับโจทย์ที่ใส่เข้ามา
+        (ผ่านเว็บ PCCkm แบบเรียก API — พร้อมต่อยอด AI ตัวอื่นเมื่อ Scale หรือผ่านหน้านี้บน claude.ai) →
+        ได้ Scenario Solution 3 ระดับ แล้วบันทึกกลับเป็น Knowledge ครบวงจร</figcaption>
+    </figure>
+  </details>
+
+  <section class="panel" id="input-panel">
+    <label class="field">ปัญหา / Use Case <span class="hint">— พิมพ์ หรือกดไมค์แล้วเล่าปากเปล่าได้เลย</span>
+      <div class="ta-wrap">
+        <textarea id="f-problem" placeholder="เช่น โรงงานผลิตได้ 120 จาก 200 กก./ชม. ลูกค้าเริ่มถามถึงกำหนดส่งมอบ ทีมรายงานว่าเป็นปัญหาคน แต่ยังไม่มี SOP และเครื่องหยุดบ่อย…"></textarea>
+        <button type="button" class="mic-btn" id="btn-mic" title="พูดแทนการพิมพ์" aria-label="พูดแทนการพิมพ์">🎙</button>
+      </div>
+    </label>
+    <label class="field">เอกสาร / รูปแนบ <span class="hint">— PDF, Word (.docx), Excel (.xlsx/.csv), TXT หรือรูปภาพ แนบได้หลายไฟล์ (PDF สแกนที่ไม่มีข้อความ ให้แนบเป็นรูปแทน)</span>
+      <input type="file" id="f-files" multiple accept=".pdf,.docx,.xlsx,.xls,.csv,.txt,image/png,image/jpeg,image/webp,image/gif">
+    </label>
+    <div class="att-list" id="att-list"></div>
+    <div class="field-row">
+      <label class="field">ขอบเขตที่ต้องการ
+        <select id="f-type">
+          <option value="both">Operation + Business Scenario (ครบทั้งสอง)</option>
+          <option value="operation">เน้น Operation Scenario</option>
+          <option value="business">เน้น Business Scenario</option>
+        </select>
+      </label>
+      <label class="field">Job Family ที่เกี่ยวข้อง <span class="hint">(ถ้าไม่เลือก AI จะวิเคราะห์ให้)</span>
+        <select id="f-jf"><option value="">ไม่ระบุ — ให้ AI เลือก</option></select>
+      </label>
+      <label class="field">บริบทเพิ่มเติม <span class="hint">(หน่วยธุรกิจ, ข้อจำกัด)</span>
+        <input type="text" id="f-context" placeholder="เช่น PBI101 ธุรกิจเยื่อไผ่, งบจำกัด, ต้องเห็นผลใน 1 ไตรมาส">
+      </label>
+    </div>
+    <div class="actions">
+      <button class="primary" id="btn-run">วิเคราะห์และออกแบบ Scenario</button>
+      <button class="ghost" id="btn-stop" hidden>หยุด</button>
+      <button class="ghost" id="btn-copy" hidden>คัดลอกผลเป็นข้อความ</button>
+    </div>
+    <div class="status" id="status"></div>
+    <div class="error-box" id="error" hidden></div>
+    <div class="unavailable" id="no-sample" hidden>
+      หน้านี้ต้องเปิดผ่าน claude.ai (หรือแอป Claude) และอนุญาตให้หน้าเว็บถาม Claude จึงจะวิเคราะห์ได้
+      — ถ้าเปิดจากที่อื่น ให้เปิดลิงก์นี้ใน claude.ai อีกครั้ง
+    </div>
+  </section>
+
+  <section id="result" hidden>
+    <div class="result-head"><h2 id="r-title"></h2></div>
+
+    <div class="section-label">① การวิเคราะห์ปัญหา</div>
+    <p id="r-summary"></p>
+    <div class="analysis-grid" id="r-causes"></div>
+
+    <details class="think" id="r-think-wrap">
+      <summary>กระบวนการคิด (ตาม PCC Scenario Analysis 5 ขั้น)</summary>
+      <div id="r-think"></div>
+    </details>
+
+    <div class="section-label">② Scenario Solutions — 3 ระดับ</div>
+    <div class="options" id="r-options"></div>
+
+    <div class="section-label">③ ก่อนตัดสินใจ</div>
+    <div class="verify" id="r-verify-wrap" hidden>
+      <h3>ข้อมูลที่ควรตรวจสอบ / ยืนยันก่อนลงมือ</h3>
+      <ul id="r-verify"></ul>
+    </div>
+
+    <div class="actions" style="margin-top:18px">
+      <button class="ghost" id="btn-speak" hidden>🔊 ฟังสรุปผล</button>
+      <button class="ghost" id="btn-report" hidden>⬇️ รายงาน A4 (เปิดไฟล์แล้วพิมพ์เป็น PDF)</button>
+      <button class="ghost" id="btn-keep" hidden>💾 บันทึกเก็บไว้อ่านย้อนหลัง</button>
+    </div>
+    <div class="save-box" id="save-box" hidden>
+      <p>เก็บผลวิเคราะห์นี้ไว้ในคลังของหน้านี้ — ทุกคนที่เปิดหน้านี้เห็นและเปิดอ่านย้อนหลังได้ ระบุหมวดหมู่แล้วกดบันทึก</p>
+      <div class="save-row">
+        <input id="save-cat" list="cat-list" placeholder="หมวดหมู่ เช่น Operation, Business, การเงิน…">
+        <datalist id="cat-list">
+          <option value="Operation"><option value="Business"><option value="กลยุทธ์">
+          <option value="การเงิน"><option value="การผลิต"><option value="HR / องค์กร">
+        </datalist>
+        <button class="primary" id="save-go">บันทึก</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="hist" id="hist" hidden>
+    <div class="hist-head">
+      <div class="section-label" style="margin:0">คลังผลวิเคราะห์ — อ่านย้อนหลัง</div>
+      <select id="hist-filter"><option value="">ทุกหมวด</option></select>
+    </div>
+    <div id="hist-list"></div>
+  </section>
+
+  <p class="footer-note">
+    องค์ความรู้อ้างอิงจาก <a href="https://jinnaphas.github.io/PCCkm/" target="_blank" rel="noopener">PCC Paradigm Library</a>
+    (72 Paradigms) · คลิกชื่อ Paradigm ในผลลัพธ์เพื่อเปิดเอกสารต้นทาง ·
+    ผลวิเคราะห์เป็นข้อเสนอจาก AI — ตรวจสอบกับข้อมูลจริงก่อนตัดสินใจ
+  </p>
+</div>
+
+
+<div class="wr-root" id="wr-root" data-state="idle" hidden>
+  <header class="wr-topbar">
+    <span class="wr-brand">PCC WAR ROOM <small>· PARADIGM ASSISTANT</small></span>
+    <div class="wr-chips">
+      <span class="wr-chip">องค์ความรู้ <b id="wr-chip-k">กำลังโหลด…</b></span>
+      <span class="wr-chip" id="wr-chip-mic">ไมค์ <b>—</b></span>
+      <span class="wr-chip" id="wr-chip-voice">เสียงตอบ <b>—</b></span>
+      <button class="wr-chip wr-chip-btn" id="wr-exit" type="button">ออกจากโหมด ✕</button>
+    </div>
+  </header>
+  <div class="wr-main">
+    <div class="wr-orb-zone">
+      <div class="pcards" id="wr-pcards"></div>
+      <div class="wr-orb" id="wr-orb" role="button" tabindex="0" aria-label="แตะเพื่อพูดกับผู้ช่วย">
+        <div class="wr-ring wr-r1"></div>
+        <div class="wr-ring wr-r2"></div>
+        <div class="wr-ring wr-r3"></div>
+        <div class="wr-core">
+          <svg class="wr-av" viewBox="0 0 220 198" aria-hidden="true">
+            <defs>
+              <linearGradient id="wjkG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f9a63c"/><stop offset="1" stop-color="#e07613"/>
+              </linearGradient>
+              <linearGradient id="wflameG" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stop-color="#1550ae"/><stop offset="1" stop-color="#2f86df"/>
+              </linearGradient>
+              <linearGradient id="wvisorG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#20355e"/><stop offset="1" stop-color="#0c1830"/>
+              </linearGradient>
+              <radialGradient id="wfaceG" cx="50%" cy="38%" r="75%">
+                <stop offset="0" stop-color="#fff2e2"/><stop offset="100%" stop-color="#ffdcbb"/>
+              </radialGradient>
+            </defs>
+            <g>
+              <path d="M24 198 C27 164 48 142 76 134 L92 128 L128 128 L144 134 C172 142 193 164 196 198 Z" fill="url(#wjkG)"/>
+              <path d="M84 131 C94 142 126 142 136 131 L141 144 C124 156 96 156 79 144 Z" fill="#1d2b4a"/>
+              <rect x="108.4" y="146" width="3.2" height="52" fill="#13203a"/>
+              <circle cx="110" cy="152" r="2.6" fill="#9fb4d8"/>
+              <g transform="translate(78,162)">
+                <path d="M0 -7 L1.8 -1.8 L7 0 L1.8 1.8 L0 7 L-1.8 1.8 L-7 0 L-1.8 -1.8 Z" fill="#fff"/>
+              </g>
+              <path d="M58 150 C54 164 52 180 52 198" stroke="#c96a10" stroke-width="2.2" fill="none"/>
+              <path d="M162 150 C166 164 168 180 168 198" stroke="#c96a10" stroke-width="2.2" fill="none"/>
+              <g class="cv-hand">
+                <path d="M138 196 C142 186 148 180 156 178 L163 181 C166 184 165 189 161 191 L148 197 Z" fill="url(#wjkG)"/>
+                <ellipse cx="160" cy="183" rx="7.5" ry="6" fill="#1d2b4a"/>
+                <path d="M155 180 C158 177 163 177 166 180" stroke="#0f1a30" stroke-width="1.4" fill="none"/>
+              </g>
+              <g class="mv-wavehand">
+                <path d="M46 198 C38 184 34 168 37 152 L51 152 C50 167 52 183 58 197 Z" fill="url(#wjkG)"/>
+                <circle cx="43" cy="143" r="9.5" fill="#1d2b4a"/>
+                <circle cx="37" cy="133.5" r="3.4" fill="#1d2b4a"/>
+                <circle cx="44" cy="131" r="3.6" fill="#1d2b4a"/>
+                <circle cx="51" cy="133.5" r="3.4" fill="#1d2b4a"/>
+              </g>
+              <g class="mv-tablet">
+                <g transform="rotate(-8 150 180)">
+                  <rect x="128" y="166" width="46" height="31" rx="4" fill="#16233d" stroke="#2fe7c9" stroke-width="1.5"/>
+                  <rect x="134" y="172" width="24" height="3" rx="1.5" fill="#2fe7c9" opacity=".8"/>
+                  <rect x="134" y="179" width="32" height="3" rx="1.5" fill="#9fd8ff" opacity=".6"/>
+                  <rect x="134" y="186" width="20" height="3" rx="1.5" fill="#9fd8ff" opacity=".4"/>
+                </g>
+                <ellipse cx="172" cy="193" rx="7" ry="5.5" fill="#1d2b4a"/>
+              </g>
+            </g>
+            <g class="cv-head">
+              <path d="M100 114 L120 114 L120 133 C120 138 100 138 100 133 Z" fill="#ffd9b4"/>
+              <path d="M62 80 C62 46 84 30 110 30 C136 30 158 46 158 80 C158 102 148 116 128 121 C116 124 104 124 92 121 C72 116 62 102 62 80 Z" fill="url(#wfaceG)"/>
+              <g class="mv-flame">
+                <path d="M58 80 C52 40 78 10 110 10 C138 10 157 26 161 46 C166 32 175 20 187 14 C181 28 179 40 182 52 C175 46 168 50 165 58 C164 66 162 74 158 80 C144 60 76 60 58 80 Z" fill="url(#wflameG)"/>
+                <path d="M66 76 C64 44 86 18 110 18 C132 18 149 32 153 50 C157 40 163 31 171 26 C167 37 166 45 168 54 C163 50 158 53 156 59 C155 67 153 73 150 78 C138 60 80 60 66 76 Z" fill="#3b9be8" opacity=".85"/>
+                <path d="M84 26 C94 18 110 16 122 20 C111 22 99 29 92 40 C88 33 86 29 84 26 Z" fill="#8fd4ff" opacity=".9"/>
+                <path d="M70 66 C65 54 68 42 78 35 C74 46 74 56 79 65 C76 67 72 68 70 66 Z" fill="#8fd4ff" opacity=".55"/>
+              </g>
+              <g class="mv-fest fest-xmas">
+                <g transform="rotate(-12 96 30)">
+                  <path d="M68 34 C72 14 90 2 116 8 C104 12 97 20 95 30 Z" fill="#d6453d"/>
+                  <circle cx="116" cy="8" r="6.5" fill="#fff"/>
+                  <rect x="62" y="28" width="42" height="13" rx="6.5" fill="#fff"/>
+                </g>
+              </g>
+              <g class="mv-fest fest-newyear">
+                <path d="M88 32 L106 6 L120 30 Z" fill="#f2c94c"/>
+                <path d="M94 23 L106 6 L112 16 Z" fill="#22d3b8"/>
+                <circle cx="106" cy="6" r="4.5" fill="#ff8d80"/>
+                <circle cx="58" cy="30" r="3" fill="#f2c94c"/>
+                <circle cx="172" cy="28" r="3" fill="#ff8d80"/>
+                <circle cx="182" cy="48" r="2.5" fill="#2fe7c9"/>
+              </g>
+              <g class="mv-fest fest-songkran">
+                <g transform="translate(64,58)">
+                  <g fill="#ff9ec4"><circle cx="0" cy="-6.6" r="4"/><circle cx="6.3" cy="-2" r="4"/><circle cx="3.9" cy="5.4" r="4"/><circle cx="-3.9" cy="5.4" r="4"/><circle cx="-6.3" cy="-2" r="4"/></g>
+                  <circle r="3.2" fill="#ffd34d"/>
+                </g>
+                <path d="M176 58 c3 5 3 8 0 10 c-3 -2 -3 -5 0 -10 Z" fill="#7fd4ff"/>
+                <path d="M186 42 c2.4 4 2.4 6.4 0 8 c-2.4 -1.6 -2.4 -4 0 -8 Z" fill="#7fd4ff"/>
+              </g>
+              <rect x="54" y="72" width="14" height="24" rx="7" fill="#16233d"/>
+              <rect x="152" y="72" width="14" height="24" rx="7" fill="#16233d"/>
+              <g class="mv-visor">
+                <rect class="mv-visor-rim" x="68" y="60" width="84" height="32" rx="13" fill="url(#wvisorG)" stroke="#9fd8ff" stroke-width="2.4"/>
+                <path d="M78 64 L98 64 L84 88 L74 83 Z" fill="#fff" opacity=".08"/>
+                <rect class="mv-scan" x="74" y="64" width="6" height="24" rx="3" fill="rgba(140,220,255,.35)"/>
+                <g class="cv-eye l"><g class="cv-pupils">
+                  <circle class="mv-deye" cx="93" cy="73" r="5" fill="#7ff3ff"/>
+                  <path class="mv-dhappy" d="M87 75.5 C90 69.5 96 69.5 99 75.5" stroke="#7ff3ff" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+                  <path class="mv-dstar" d="M93 65.8 L95 70.8 L100 72.8 L95 74.8 L93 79.8 L91 74.8 L86 72.8 L91 70.8 Z" fill="#ffe27a"/>
+                  <rect class="mv-dline" x="86.6" y="71.5" width="12.8" height="3" rx="1.5" fill="#7ff3ff"/>
+                </g></g>
+                <g class="cv-eye r"><g class="cv-pupils">
+                  <circle class="mv-deye" cx="127" cy="73" r="5" fill="#7ff3ff"/>
+                  <path class="mv-dhappy" d="M121 75.5 C124 69.5 130 69.5 133 75.5" stroke="#7ff3ff" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+                  <path class="mv-dstar" d="M127 65.8 L129 70.8 L134 72.8 L129 74.8 L127 79.8 L125 74.8 L120 72.8 L125 70.8 Z" fill="#ffe27a"/>
+                  <rect class="mv-dline" x="120.6" y="71.5" width="12.8" height="3" rx="1.5" fill="#7ff3ff"/>
+                </g></g>
+                <g class="mv-dots" fill="#9fd8ff">
+                  <circle cx="102" cy="86.5" r="2.1"/><circle cx="110" cy="86.5" r="2.1"/><circle cx="118" cy="86.5" r="2.1"/>
+                </g>
+                <g class="mv-wave" fill="#7ff3ff">
+                  <rect x="95" y="82" width="3" height="8" rx="1.5"/>
+                  <rect x="102" y="80" width="3" height="10" rx="1.5"/>
+                  <rect x="109" y="81" width="3" height="9" rx="1.5"/>
+                  <rect x="116" y="80" width="3" height="10" rx="1.5"/>
+                  <rect x="123" y="82" width="3" height="8" rx="1.5"/>
+                </g>
+                <g class="mv-logo">
+                  <g transform="translate(88.5,86.5) scale(.6)">
+                    <path d="M0 -4.6 L1.3 -1.3 L4.6 0 L1.3 1.3 L0 4.6 L-1.3 1.3 L-4.6 0 L-1.3 -1.3 Z" fill="#fff"/>
+                  </g>
+                  <text x="112" y="89" text-anchor="middle" font-family="'IBM Plex Sans Thai',sans-serif" font-size="7" font-weight="700" letter-spacing="1.6" fill="#dff1ff">PRECISE</text>
+                </g>
+              </g>
+              <circle cx="82" cy="101" r="5" fill="#ffc09a" opacity=".75"/>
+              <circle cx="138" cy="101" r="5" fill="#ffc09a" opacity=".75"/>
+              <g class="cv-smile">
+                <path d="M94 101 C100 111 120 111 126 101 C120 117 100 117 94 101 Z" fill="#7c3a2d"/>
+                <path d="M96 102.5 C103 108 117 108 124 102.5 C117 107.5 103 107.5 96 102.5 Z" fill="#fff"/>
+                <path d="M94 101 C100 111 120 111 126 101" stroke="#6b3022" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+              </g>
+              <g class="cv-mouth-open">
+                <ellipse cx="110" cy="106" rx="11.5" ry="8.2" fill="#6e3526"/>
+                <path d="M100 103 C106 99.8 114 99.8 120 103 L120 105 C114 102.2 106 102.2 100 105 Z" fill="#fff"/>
+                <ellipse cx="110" cy="111" rx="5.6" ry="2.8" fill="#b05a4a"/>
+              </g>
+            </g>
+            <g fill="#aee9ff">
+              <path class="mv-spark s1" d="M44 48 L46 53 L51 55 L46 57 L44 62 L42 57 L37 55 L42 53 Z"/>
+              <path class="mv-spark s2" d="M176 34 L177.6 38 L182 39.6 L177.6 41.2 L176 45 L174.4 41.2 L170 39.6 L174.4 38 Z"/>
+              <path class="mv-spark s3" d="M194 86 L195.4 89.4 L199 90.8 L195.4 92.2 L194 96 L192.6 92.2 L189 90.8 L192.6 89.4 Z"/>
+            </g>
+          </svg>
+          <span class="wr-st" id="wr-orb-state">พร้อมรับคำถาม</span>
+        </div>
+      </div>
+      <p class="wr-hint">แตะวงแหวน หรือกด <b>Space</b> แล้วถามได้เลย — ผู้ช่วยรู้จัก Paradigm ทั้ง 72 เรื่องของ PCC</p>
+      <div class="ptrail" id="wr-ptrail" hidden><span class="ptrail-label">🧭 เส้นทางความรู้ของการประชุมนี้</span></div>
+    </div>
+    <aside class="wr-panel">
+      <div class="wr-panel-head">บทสนทนา
+        <button id="wr-btn-clear" type="button">ล้างบทสนทนา</button>
+      </div>
+      <div class="wr-feed" id="wr-feed">
+        <div class="wr-feed-empty" id="wr-feed-empty">ตัวอย่างคำถาม:
+          <ul>
+            <li>"โรงงานผลิตได้แค่ 60% ของกำลังผลิต ควรเริ่มดูจาก Paradigm ไหน"</li>
+            <li>"อธิบาย Delta Model สั้นๆ แล้ว PEM ควรใช้ยังไง"</li>
+            <li>"งานประมูลแข่งราคาหนัก มีทางเลือกเชิงกลยุทธ์อะไรบ้าง"</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <footer class="wr-bottom">
+    <button class="wr-mic-big" id="wr-btn-mic" title="พูด (Space)" aria-label="พูดกับผู้ช่วย">🎙</button>
+    <input id="wr-ask" type="text" placeholder="หรือพิมพ์คำถามที่นี่…" autocomplete="off">
+    <button class="wr-send" id="wr-btn-send" type="button">ถาม</button>
+    <button class="wr-deep-btn" id="wr-deep" type="button" title="นำบทสนทนาไปใส่เป็นโจทย์ใน Scenario Studio">🧭 วิเคราะห์เต็มรูปแบบจากบทสนทนานี้</button>
+  </footer>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const DOC_URL = (id) => 'https://jinnaphas.github.io/PCCkm/#/doc/' + encodeURIComponent(id);
+
+  let K = null;          // paradigm knowledge
+  let sampleFn = null;   // claude sample capability
+  let ctl = null;        // abort controller of the running call
+  let lastResult = null;
+
+  /* ---------- knowledge ---------- */
+  async function loadKnowledge() {
+    try {
+      const res = await fetch('https://jinnaphas.github.io/PCCkm/data/paradigm-knowledge.json');
+      K = await res.json();
+      const wk = $('wr-chip-k');
+      if (wk) wk.textContent = Object.keys(K.paradigms || {}).length + ' Paradigms พร้อม';
+      const jf = $('f-jf');
+      const fams = K.jobFamilies || {};
+      Object.keys(fams).forEach((id) => {
+        const o = document.createElement('option');
+        o.value = id;
+        o.textContent = fams[id].name || id;
+        jf.appendChild(o);
+      });
+    } catch (e) {
+      $('status').textContent = 'โหลดองค์ความรู้ไม่สำเร็จ — ลองรีเฟรชหน้า';
+    }
+  }
+
+  function paradigmLines() {
+    const ps = K.paradigms || {};
+    return Object.keys(ps).map((id) => {
+      const p = ps[id];
+      return id + ' | ' + (p.title || id) + ' | ' + (p.principle || '');
+    }).join('\n');
+  }
+
+  /* ---------- attachments ---------- */
+  const atts = []; // {id, file, kind:'image'|'doc', name, status, text, note}
+  let attSeq = 0;
+  const loadedLibs = {};
+  function loadScript(src) {
+    if (!loadedLibs[src]) {
+      loadedLibs[src] = new Promise((ok, no) => {
+        const s = document.createElement('script');
+        s.src = src; s.onload = ok;
+        s.onerror = () => no(new Error('โหลดไลบรารีอ่านไฟล์ไม่สำเร็จ — ลองใหม่อีกครั้ง'));
+        document.head.appendChild(s);
+      });
+    }
+    return loadedLibs[src];
+  }
+  async function extractPdf(file) {
+    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    const pdf = await window.pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+    const out = [];
+    const n = Math.min(pdf.numPages, 80);
+    for (let i = 1; i <= n; i++) {
+      const page = await pdf.getPage(i);
+      const tc = await page.getTextContent();
+      out.push(tc.items.map((it) => it.str).join(' '));
+    }
+    let text = out.join('\n').replace(/[ \t]+/g, ' ').trim();
+    if (pdf.numPages > n && text) text += '\n…(แสดง ' + n + ' จาก ' + pdf.numPages + ' หน้า)';
+    return text;
+  }
+  async function extractDocx(file) {
+    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js');
+    const r = await window.mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() });
+    return (r.value || '').trim();
+  }
+  async function extractXlsx(file) {
+    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');
+    const wb = window.XLSX.read(await file.arrayBuffer(), { type: 'array' });
+    return wb.SheetNames.map((nm) =>
+      '== Sheet: ' + nm + ' ==\n' + window.XLSX.utils.sheet_to_csv(wb.Sheets[nm])).join('\n\n').trim();
+  }
+  function renderAtts() {
+    const box = $('att-list');
+    box.replaceChildren();
+    atts.forEach((a) => {
+      const row = el('div', 'att-row');
+      row.appendChild(el('span', null, a.kind === 'image' ? '🖼' : '📄'));
+      row.appendChild(el('span', 'att-name', a.name));
+      row.appendChild(el('span', 'att-status' + (a.status === 'error' ? ' err' : ''),
+        a.status === 'processing' ? 'กำลังอ่านไฟล์…' : (a.note || '')));
+      const x = el('button', null, '✕');
+      x.type = 'button';
+      x.setAttribute('aria-label', 'ลบไฟล์ ' + a.name);
+      x.onclick = () => { const i = atts.indexOf(a); if (i >= 0) atts.splice(i, 1); renderAtts(); };
+      row.appendChild(x);
+      box.appendChild(row);
+    });
+  }
+  async function addFiles(files) {
+    for (const file of files) {
+      const a = { id: ++attSeq, file, name: file.name, kind: (file.type || '').startsWith('image/') ? 'image' : 'doc', status: 'processing', text: '', note: '' };
+      atts.push(a);
+      renderAtts();
+      if (a.kind === 'image') {
+        a.status = 'ready'; a.note = 'รูปแนบ — AI จะดูภาพโดยตรง';
+        renderAtts();
+        continue;
+      }
+      try {
+        const nm = file.name.toLowerCase();
+        if (nm.endsWith('.pdf')) a.text = await extractPdf(file);
+        else if (nm.endsWith('.docx')) a.text = await extractDocx(file);
+        else if (nm.endsWith('.xlsx') || nm.endsWith('.xls')) a.text = await extractXlsx(file);
+        else if (nm.endsWith('.csv') || nm.endsWith('.txt') || (file.type || '').startsWith('text/')) a.text = (await file.text()).trim();
+        else throw new Error('ไม่รองรับไฟล์ชนิดนี้ — รองรับ PDF, .docx, .xlsx, .csv, .txt และรูปภาพ');
+        if (!a.text) { a.status = 'error'; a.note = 'ไม่พบข้อความในไฟล์ — ถ้าเป็นสแกน ให้แนบหน้าเอกสารเป็นรูปภาพแทน'; }
+        else { a.status = 'ready'; a.note = 'ดึงข้อความแล้ว ' + a.text.length.toLocaleString() + ' ตัวอักษร'; }
+      } catch (e) {
+        a.status = 'error'; a.note = String((e && e.message) || e);
+      }
+      renderAtts();
+    }
+  }
+  function buildDocsText(cap) {
+    const docs = atts.filter((a) => a.kind === 'doc' && a.status === 'ready' && a.text);
+    if (!docs.length) return '';
+    return docs.map((a) => {
+      let t = a.text;
+      if (t.length > cap) t = t.slice(0, cap) + '\n…(ตัดเหลือ ' + cap.toLocaleString() + ' ตัวอักษรแรก)';
+      return '--- ไฟล์: ' + a.name + ' ---\n' + t;
+    }).join('\n\n');
+  }
+
+  /* ---------- prompt ---------- */
+  function buildPrompt(problem, scope, jfId, context, docsText, imgCount) {
+    const guide = (K.usageGuide && K.usageGuide.scenarioAnalysis || []).join('\n');
+    const jfInfo = jfId && K.jobFamilies && K.jobFamilies[jfId]
+      ? ('Job Family ที่ผู้ใช้ระบุ: ' + (K.jobFamilies[jfId].name || jfId)) : 'ผู้ใช้ไม่ระบุ Job Family — ให้วิเคราะห์เองว่าเกี่ยวกับสายงานใด';
+    const scopeTxt = scope === 'operation' ? 'เน้น Operation Scenario (การแก้ปัญหาหน้างาน/กระบวนการ) เป็นหลัก แต่ใส่ Business Scenario โดยย่อ'
+      : scope === 'business' ? 'เน้น Business Scenario (กลยุทธ์/รายได้/โมเดลธุรกิจ) เป็นหลัก แต่ใส่ Operation Scenario โดยย่อ'
+      : 'ให้ครบทั้ง Operation Scenario และ Business Scenario อย่างสมดุล';
+
+    return [
+      'คุณคือที่ปรึกษากลยุทธ์อาวุโสของกลุ่ม PCC (Precise) ที่เชี่ยวชาญการใช้ Paradigm Knowledge ขององค์กรวิเคราะห์ปัญหาและออกแบบ Scenario Solution',
+      '',
+      '== องค์ความรู้ Paradigm ของ PCC (id | ชื่อ | หลักการ) ==',
+      paradigmLines(),
+      '',
+      '== วิธีวิเคราะห์มาตรฐานของ PCC (5 ขั้น) ==',
+      guide,
+      '',
+      '== โจทย์จากผู้บริหาร ==',
+      'ขอบเขต: ' + scopeTxt,
+      jfInfo,
+      context ? 'บริบทเพิ่มเติม: ' + context : '',
+      'ปัญหา/Use Case:',
+      '"""',
+      problem,
+      '"""',
+      docsText ? '\n== เอกสาร/ข้อมูลแนบจากผู้ใช้ (ข้อความที่ดึงจากไฟล์ — ใช้เป็นหลักฐานประกอบการวิเคราะห์) ==\n' + docsText : '',
+      imgCount ? 'มีรูปภาพแนบมาด้วย ' + imgCount + ' รูป — อ่านข้อมูลจากภาพ (ตาราง กราฟ แผนผัง รายงาน) ประกอบการวิเคราะห์ด้วย' : '',
+      '',
+      '== สิ่งที่ต้องส่งมอบ ==',
+      'ตอบเป็น JSON เท่านั้น (ไม่มีข้อความอื่นนอก JSON) ภาษาไทย ตามโครงนี้:',
+      JSON.stringify({
+        title: 'ชื่อ Scenario สั้นๆ',
+        analysis: {
+          summary: 'สรุปการวิเคราะห์ปัญหา 3-5 ประโยค ชี้ root cause chain',
+          rootCauses: [{ cause: 'สาเหตุราก', paradigmId: 'id จากรายการ', note: 'มุมมองจาก paradigm นั้น' }]
+        },
+        thinking: [{ step: 1, name: 'ชื่อขั้น', detail: 'ทำอะไร คิดอย่างไร ได้ข้อสรุปอะไร' }],
+        options: [{
+          level: 'Conservative', name: 'ชื่อ option', summary: 'แนวคิดหลัก 1-2 ประโยค',
+          operationScenario: ['ขั้นตอนปฏิบัติ...'],
+          businessScenario: ['การเคลื่อนไหวเชิงธุรกิจ...'],
+          paradigms: [{ id: 'id จากรายการ', how: 'ใช้หลักการนี้อย่างไรใน option นี้' }],
+          risks: ['ความเสี่ยง...'],
+          kpis: { output: ['...'], outcome: ['...'], impact: ['...'] },
+          timeframe: 'กรอบเวลา', investment: 'ต่ำ/กลาง/สูง + คำอธิบายสั้น'
+        }]
+      }, null, 1),
+      '',
+      'ข้อกำหนด:',
+      '- options ต้องมีอย่างน้อย 3 ระดับ: Conservative (ปรับน้อย เสี่ยงต่ำ), Medium (ปรับโครงสร้างบางส่วน), Aggressive (เปลี่ยนเกม ลงทุนสูง) — level ใช้คำว่า Conservative, Medium, Aggressive เท่านั้น',
+      '- ทุก option ต้องอ้าง paradigms ด้วย id ที่มีจริงในรายการด้านบนเท่านั้น อย่างน้อย option ละ 3 paradigm และอธิบาย how ให้เห็นว่าหลักการถูกใช้จริง ไม่ใช่แค่ติดป้าย',
+      '- thinking ต้องครบ 5 ขั้นตามวิธีวิเคราะห์มาตรฐาน และอ้างว่าแต่ละขั้นใช้ paradigm ใด',
+      '- KPI แยก Output (สิ่งที่ส่งมอบ) / Outcome (การเปลี่ยนแปลงที่วัดได้) / Impact (ผลระยะยาว) ตามหลัก output-outcome-impact',
+      '- ถ้าข้อมูลในโจทย์ไม่พอให้ชี้ว่าต้องตรวจสอบอะไรเพิ่มใน verification',
+      '- วิเคราะห์เชิงโครงสร้างและระบบ ไม่โทษตัวบุคคล',
+      'เพิ่ม field "verification": ["สิ่งที่ควรตรวจสอบ..."] ที่ระดับบนสุดของ JSON ด้วย'
+    ].filter(Boolean).join('\n');
+  }
+
+  /* ---------- error copy ---------- */
+  const ERR_TH = {
+    not_granted: 'คุณยังไม่ได้อนุญาตให้หน้านี้ถาม Claude — กดวิเคราะห์อีกครั้งแล้วเลือก Allow หรือเปิดหน้าใหม่',
+    rate_limited: 'เรียกใช้ถี่เกินไปหรือโควตาการใช้งาน Claude ของคุณเต็ม — พักสักครู่แล้วลองใหม่',
+    refused: 'Claude ปฏิเสธโจทย์นี้ — ลองปรับคำอธิบายปัญหาแล้ววิเคราะห์ใหม่',
+    invalid_json: 'คำตอบไม่อยู่ในรูปแบบที่อ่านได้ — กด "วิเคราะห์" อีกครั้ง (ระบบจะขอให้ AI ตอบใหม่)',
+    prompt_too_large: 'โจทย์ยาวเกินไป — ย่อคำอธิบายปัญหาแล้วลองใหม่',
+    session_expired: 'เซสชัน claude.ai หมดอายุ — เข้าสู่ระบบใหม่แล้วลองอีกครั้ง',
+    empty_completion: 'AI ไม่ได้ตอบอะไรกลับมา — ลองวิเคราะห์อีกครั้ง',
+    image_rejected: 'รูปภาพบางรูปใช้ไม่ได้ (ใหญ่เกินไปหรือชนิดไฟล์ไม่รองรับ) — ลองรูปอื่น',
+    images_unavailable: 'หน้านี้ยังส่งรูปให้ AI ไม่ได้ในมุมมองนี้ — ลบรูปแนบออกแล้ววิเคราะห์จากข้อความ/ไฟล์เอกสารแทน',
+    upstream_error: 'ระบบขัดข้องชั่วคราว — ลองอีกครั้งในอีกสักครู่'
+  };
+
+  /* ---------- run ---------- */
+  async function run() {
+    const problem = $('f-problem').value.trim();
+    if (!problem) { $('f-problem').focus(); return; }
+    if (!K) { $('status').textContent = 'องค์ความรู้ยังโหลดไม่เสร็จ — รอสักครู่'; return; }
+    if (!sampleFn) { $('no-sample').hidden = false; return; }
+    if (atts.some((a) => a.status === 'processing')) {
+      $('status').textContent = 'กำลังอ่านไฟล์แนบอยู่ — รอสักครู่แล้วกดอีกครั้ง';
+      return;
+    }
+
+    const images = atts.filter((a) => a.kind === 'image' && a.status === 'ready').map((a) => a.file);
+    // ย่อข้อความจากไฟล์ให้ prompt ไม่เกินเพดาน 256KB ของระบบ
+    let cap = 40000, prompt;
+    const enc = new TextEncoder();
+    for (;;) {
+      prompt = buildPrompt(problem, $('f-type').value, $('f-jf').value, $('f-context').value.trim(),
+        buildDocsText(cap), images.length);
+      if (enc.encode(prompt).length <= 245000 || cap <= 2000) break;
+      cap = Math.floor(cap / 2);
+    }
+    ctl = new AbortController();
+    $('btn-run').disabled = true;
+    $('btn-stop').hidden = false;
+    $('btn-copy').hidden = true;
+    $('error').hidden = true;
+    $('result').hidden = true;
+    const t0 = Date.now();
+    let chars = 0;
+    const tick = () => {
+      const s = Math.round((Date.now() - t0) / 1000);
+      $('status').innerHTML = '<span class="dot"></span>' +
+        (chars ? 'กำลังเขียนผลวิเคราะห์… ' + chars.toLocaleString() + ' ตัวอักษร' :
+          'กำลังคิดวิเคราะห์ด้วย Paradigm Knowledge… (' + s + ' วินาที — โจทย์ซับซ้อนอาจใช้ 1-2 นาที)');
+    };
+    tick();
+    const timer = setInterval(tick, 1000);
+
+    try {
+      const opts = {
+        modelTier: 'complex',
+        signal: ctl.signal,
+        cache: false,
+        onText: ({ text }) => { chars = text.length; }
+      };
+      if (images.length) {
+        const lims = await sampleFn.limits().catch(() => null);
+        if (lims && lims.images) {
+          opts.images = images.slice(0, lims.images.maxCount);
+          if (images.length > lims.images.maxCount) {
+            $('status').textContent = 'แนบรูปได้สูงสุด ' + lims.images.maxCount + ' รูปต่อครั้ง — ใช้ ' + lims.images.maxCount + ' รูปแรก';
+          }
+        }
+      }
+      const data = await sampleFn.json(prompt, opts);
+      lastResult = data;
+      lastMeta = { problem };
+      renderResult(data);
+      $('status').textContent = 'เสร็จแล้ว — ใช้เวลา ' + Math.round((Date.now() - t0) / 1000) + ' วินาที';
+      $('btn-copy').hidden = false;
+      $('btn-report').hidden = !downloads;
+      $('btn-keep').hidden = !db;
+      $('btn-speak').hidden = !tts;
+      $('save-box').hidden = true;
+    } catch (e) {
+      if (e && e.code === 'cancelled') {
+        $('status').textContent = 'หยุดการวิเคราะห์แล้ว';
+      } else if (e && (e.code === 'not_granted' || e.code === 'sampling_disabled' || e.code === 'not_declared' || e.code === 'capability_disabled')) {
+        $('status').textContent = '';
+        $('no-sample').hidden = false;
+      } else {
+        $('status').textContent = '';
+        const box = $('error');
+        box.textContent = (ERR_TH[e && e.code] || ERR_TH.upstream_error);
+        box.hidden = false;
+      }
+    } finally {
+      clearInterval(timer);
+      $('btn-run').disabled = false;
+      $('btn-stop').hidden = true;
+      ctl = null;
+    }
+  }
+
+  /* ---------- render (ทุกค่าเป็นข้อมูลจาก AI — ใช้ textContent เท่านั้น) ---------- */
+  function el(tag, cls, text) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function list(ul, items) {
+    (Array.isArray(items) ? items : []).forEach((t) => ul.appendChild(el('li', null, String(t))));
+  }
+  function pTitle(id) {
+    return (K.paradigms && K.paradigms[id] && K.paradigms[id].title) || id;
+  }
+  function chip(idOrObj) {
+    const id = typeof idOrObj === 'string' ? idOrObj : (idOrObj && idOrObj.id);
+    if (!id) return null;
+    const known = K.paradigms && K.paradigms[id];
+    if (known) {
+      const a = el('a', 'p-chip', pTitle(id));
+      a.href = DOC_URL(id); a.target = '_blank'; a.rel = 'noopener';
+      return a;
+    }
+    return el('span', 'p-chip', String(id));
+  }
+
+  function renderResult(d) {
+    if (!d || typeof d !== 'object') throw { code: 'invalid_json' };
+    $('r-title').textContent = String(d.title || 'ผลการวิเคราะห์ Scenario');
+    const an = d.analysis || {};
+    $('r-summary').textContent = String(an.summary || '');
+
+    const causes = $('r-causes'); causes.replaceChildren();
+    (Array.isArray(an.rootCauses) ? an.rootCauses : []).forEach((c) => {
+      const box = el('div', 'cause');
+      box.appendChild(el('div', 'cause-title', String(c && c.cause || '')));
+      if (c && c.paradigmId) {
+        const row = el('div', 'chips'); const ch = chip(c.paradigmId);
+        if (ch) row.appendChild(ch);
+        box.appendChild(row);
+      }
+      if (c && c.note) box.appendChild(el('div', 'cause-note', String(c.note)));
+      causes.appendChild(box);
+    });
+
+    const think = $('r-think'); think.replaceChildren();
+    (Array.isArray(d.thinking) ? d.thinking : []).forEach((s, i) => {
+      const row = el('div', 'think-step');
+      row.appendChild(el('div', 'no', String(s && s.step || i + 1)));
+      const body = el('div', 'body');
+      body.appendChild(el('div', 'name', String(s && s.name || '')));
+      body.appendChild(el('div', 'detail', String(s && s.detail || '')));
+      row.appendChild(body);
+      think.appendChild(row);
+    });
+
+    const opts = $('r-options'); opts.replaceChildren();
+    const arr = Array.isArray(d.options) ? d.options : [];
+    opts.classList.toggle('cols', arr.length === 3);
+    arr.forEach((o) => {
+      const lv = String(o && o.level || '').toLowerCase();
+      const cls = (lv.startsWith('soft') || lv.startsWith('conservative')) ? 'soft' : lv.startsWith('agg') ? 'agg' : 'med';
+      const card = el('div', 'opt ' + cls);
+      const head = el('div', 'opt-head');
+      head.appendChild(el('span', 'opt-level', String(o && o.level || '')));
+      head.appendChild(el('div', 'opt-name', String(o && o.name || '')));
+      head.appendChild(el('div', 'opt-sum', String(o && o.summary || '')));
+      const meta = el('div', 'opt-meta');
+      if (o && o.timeframe) meta.appendChild(el('span', null, '⏱ ' + String(o.timeframe)));
+      if (o && o.investment) meta.appendChild(el('span', null, '💰 ' + String(o.investment)));
+      head.appendChild(meta);
+      card.appendChild(head);
+
+      const body = el('div', 'opt-body');
+      const sec = (title) => { const s = el('div', 'opt-sec'); s.appendChild(el('h4', null, title)); body.appendChild(s); return s; };
+
+      if (o && Array.isArray(o.operationScenario) && o.operationScenario.length) {
+        const s = sec('Operation Scenario'); const ul = el('ul'); list(ul, o.operationScenario); s.appendChild(ul);
+      }
+      if (o && Array.isArray(o.businessScenario) && o.businessScenario.length) {
+        const s = sec('Business Scenario'); const ul = el('ul'); list(ul, o.businessScenario); s.appendChild(ul);
+      }
+      if (o && Array.isArray(o.paradigms) && o.paradigms.length) {
+        const s = sec('Paradigm ที่ใช้');
+        o.paradigms.forEach((p) => {
+          const row = el('div', 'chips'); const ch = chip(p);
+          if (ch) row.appendChild(ch);
+          s.appendChild(row);
+          if (p && p.how) s.appendChild(el('div', 'p-how', String(p.how)));
+        });
+      }
+      if (o && o.kpis && typeof o.kpis === 'object') {
+        const s = sec('KPI (Output · Outcome · Impact)');
+        [['output', 'Output'], ['outcome', 'Outcome'], ['impact', 'Impact']].forEach(([k, lbl]) => {
+          const v = o.kpis[k];
+          if (Array.isArray(v) && v.length) {
+            const b = el('div', 'kpi-block');
+            const bb = el('b', null, lbl + ': ');
+            b.appendChild(bb);
+            b.appendChild(document.createTextNode(v.map(String).join(' · ')));
+            s.appendChild(b);
+          }
+        });
+      }
+      if (o && Array.isArray(o.risks) && o.risks.length) {
+        const s = sec('ความเสี่ยงที่ต้องระวัง'); const ul = el('ul'); list(ul, o.risks); s.appendChild(ul);
+      }
+      card.appendChild(body);
+      opts.appendChild(card);
+    });
+
+    const ver = Array.isArray(d.verification) ? d.verification : [];
+    $('r-verify-wrap').hidden = ver.length === 0;
+    const vul = $('r-verify'); vul.replaceChildren(); list(vul, ver);
+
+    $('result').hidden = false;
+    $('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* ---------- A4 report (download → open → print PDF) ---------- */
+  function escA(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function reportHtml(d, meta) {
+    const ulist = (items) => (Array.isArray(items) && items.length)
+      ? '<ul>' + items.map((x) => '<li>' + escA(String(x)) + '</li>').join('') + '</ul>' : '';
+    const lvCls = (lv) => {
+      const s = String(lv || '').toLowerCase();
+      return (s.indexOf('soft') === 0 || s.indexOf('conservative') === 0) ? 'soft' : s.indexOf('agg') === 0 ? 'agg' : 'med';
+    };
+    const optB = (o) => `
+      <section class="opt ${lvCls(o.level)}">
+        <div class="opt-top"><span class="lv">${escA(o.level)}</span>
+          <span class="meta">${o.timeframe ? '⏱ ' + escA(o.timeframe) : ''}${o.investment ? ' · 💰 ' + escA(o.investment) : ''}</span></div>
+        <h3>${escA(o.name)}</h3><p class="sum">${escA(o.summary)}</p>
+        ${(o.operationScenario || []).length ? '<h4>Operation Scenario</h4>' + ulist(o.operationScenario) : ''}
+        ${(o.businessScenario || []).length ? '<h4>Business Scenario</h4>' + ulist(o.businessScenario) : ''}
+        ${(o.paradigms || []).length ? '<h4>Paradigm ที่ใช้</h4><ul>' + o.paradigms.map((p) =>
+          '<li><b>' + escA(pTitle(p.id)) + '</b>' + (p.how ? ' — ' + escA(p.how) : '') +
+          '<br><span class="url">' + escA(DOC_URL(p.id)) + '</span></li>').join('') + '</ul>' : ''}
+        ${o.kpis ? '<h4>KPI</h4><ul>' + [['output', 'Output'], ['outcome', 'Outcome'], ['impact', 'Impact']].map(([k, lbl]) =>
+          (Array.isArray(o.kpis[k]) && o.kpis[k].length) ? '<li><b>' + lbl + ':</b> ' + escA(o.kpis[k].map(String).join(' · ')) + '</li>' : '').join('') + '</ul>' : ''}
+        ${(o.risks || []).length ? '<h4>ความเสี่ยงที่ต้องระวัง</h4>' + ulist(o.risks) : ''}
+      </section>`;
+    const an = d.analysis || {};
+    return '<!DOCTYPE html>\n<html lang="th"><head><meta charset="utf-8">'
+      + '<meta name="viewport" content="width=device-width, initial-scale=1">'
+      + '<title>' + escA(d.title || 'Scenario Report') + '</title>'
+      + '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">'
+      + `<style>
+  @page { size: A4; margin: 16mm 14mm; }
+  * { box-sizing: border-box; }
+  body { font-family: 'Noto Sans Thai', system-ui, sans-serif; font-size: 10.5pt; line-height: 1.6;
+         color: #1c2b27; margin: 0 auto; padding: 24px; max-width: 860px; background: #fff; }
+  h1, h2, h3 { font-family: 'IBM Plex Sans Thai', 'Noto Sans Thai', sans-serif; }
+  .bar { display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+         border-bottom: 3px solid #0e6e63; padding-bottom: 8px; }
+  .bar .brand { font-weight: 700; color: #0e6e63; font-size: 10pt; letter-spacing: .08em; }
+  .bar .when { color: #5d6f6a; font-size: 9pt; }
+  h1 { font-size: 17pt; margin: 14px 0 2px; }
+  .byline { color: #5d6f6a; font-size: 9.5pt; margin: 0 0 14px; }
+  h2 { font-size: 12.5pt; color: #0e6e63; border-left: 4px solid #0e6e63; padding-left: 8px; margin: 22px 0 8px; }
+  h3 { font-size: 12pt; margin: 6px 0 2px; }
+  h4 { font-size: 10pt; color: #0e6e63; margin: 10px 0 3px; }
+  ul { margin: 2px 0; padding-left: 18px; } li { margin: 2px 0; }
+  .case { background: #f2f6f5; border-radius: 8px; padding: 10px 14px; white-space: pre-wrap; }
+  .cause { border-left: 3px solid #0e6e63; padding: 4px 10px; margin: 6px 0; }
+  .cause .p { color: #0e6e63; font-size: 9pt; font-weight: 600; }
+  .cause .n { color: #5d6f6a; font-size: 9.5pt; }
+  .think td { vertical-align: top; padding: 3px 8px 3px 0; font-size: 9.5pt; }
+  .think .no { font-weight: 700; color: #0e6e63; white-space: nowrap; }
+  .opt { border: 1px solid #d8e0dd; border-top: 4px solid #999; border-radius: 8px;
+         padding: 10px 14px; margin: 10px 0; break-inside: avoid; }
+  .opt.soft { border-top-color: #2e7d32; } .opt.med { border-top-color: #b26a00; } .opt.agg { border-top-color: #b3362b; }
+  .opt .lv { font-weight: 700; font-size: 9pt; padding: 1px 10px; border-radius: 99px; }
+  .opt.soft .lv { background: #e8f3e9; color: #2e7d32; } .opt.med .lv { background: #fdf3e3; color: #b26a00; } .opt.agg .lv { background: #fbe9e7; color: #b3362b; }
+  .opt-top { display: flex; justify-content: space-between; gap: 8px; }
+  .opt .meta { color: #5d6f6a; font-size: 9pt; }
+  .opt .sum { color: #444; margin: 2px 0 0; }
+  .url { color: #777; font-size: 8pt; word-break: break-all; }
+  .verify { background: #fdf3e3; border-radius: 8px; padding: 8px 14px; }
+  .foot { margin-top: 20px; border-top: 1px solid #d8e0dd; padding-top: 6px; color: #889; font-size: 8.5pt; }
+  .no-print { position: fixed; top: 14px; right: 14px; }
+  .no-print button { background: #0e6e63; color: #fff; border: 0; border-radius: 8px;
+          padding: 10px 18px; font: inherit; font-weight: 700; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+  @media print { .no-print { display: none; } body { padding: 0; } }
+</style></head><body>`
+      + '<div class="no-print"><button onclick="window.print()">🖨 พิมพ์ / บันทึกเป็น PDF</button></div>'
+      + '<div class="bar"><span class="brand">PCC · SCENARIO STUDIO REPORT</span><span class="when">' + escA(meta.dateStr || '') + '</span></div>'
+      + '<h1>' + escA(d.title || 'ผลการวิเคราะห์ Scenario') + '</h1>'
+      + '<p class="byline">วิเคราะห์ด้วย Paradigm Knowledge จาก PCC Paradigm Library</p>'
+      + (meta.problem ? '<h2>โจทย์ / Use Case</h2><div class="case">' + escA(meta.problem) + '</div>' : '')
+      + '<h2>การวิเคราะห์ปัญหา</h2><p>' + escA(an.summary || '') + '</p>'
+      + (an.rootCauses || []).map((c) => '<div class="cause"><b>' + escA(c.cause || '') + '</b>'
+          + (c.paradigmId ? '<div class="p">' + escA(pTitle(c.paradigmId)) + '</div>' : '')
+          + (c.note ? '<div class="n">' + escA(c.note) + '</div>' : '') + '</div>').join('')
+      + ((d.thinking || []).length ? '<h2>กระบวนการคิด (5 ขั้น)</h2><table class="think">' + d.thinking.map((s, i) =>
+          '<tr><td class="no">' + escA(s.step || i + 1) + '. ' + escA(s.name || '') + '</td><td>' + escA(s.detail || '') + '</td></tr>').join('') + '</table>' : '')
+      + '<h2>Scenario Solutions — 3 ระดับ</h2>'
+      + (d.options || []).map(optB).join('')
+      + ((d.verification || []).length ? '<h2>ข้อมูลที่ควรตรวจสอบก่อนตัดสินใจ</h2><div class="verify">' + ulist(d.verification) + '</div>' : '')
+      + '<div class="foot">สร้างจาก Scenario Studio · PCC Knowledge Management — ผลวิเคราะห์เป็นข้อเสนอจาก AI โปรดตรวจสอบกับข้อมูลจริงก่อนตัดสินใจ</div>'
+      + '</body></html>';
+  }
+
+  /* ---------- พูดแทนพิมพ์ (dictation) + ฟังสรุปผล (tts) ---------- */
+  let dict = null, dictOn = false, micBase = '', micFinal = '';
+  let tts = null, ttsSpeaking = false;
+
+  function micBtnUpdate() {
+    const b = $('btn-mic');
+    b.textContent = dictOn ? '⏹' : '🎙';
+    b.classList.toggle('rec', dictOn);
+    b.title = dictOn ? 'หยุดฟัง' : 'พูดแทนการพิมพ์';
+  }
+  const wrActive = () => { const w = $('wr-root'); return w && !w.hidden; };
+  (async () => {
+    dict = window.claude && window.claude.use ? await window.claude.use('dictation') : null;
+    if (!dict) {
+      $('btn-mic').hidden = true;
+      $('wr-btn-mic').hidden = true;
+      $('wr-chip-mic').innerHTML = 'ไมค์ <b>ไม่รองรับที่นี่ — ใช้พิมพ์</b>';
+      return;
+    }
+    $('wr-chip-mic').innerHTML = 'ไมค์ <b>พร้อม</b>';
+    const ta = $('f-problem');
+    dict.onPartial(({ text }) => {
+      if (wrActive()) { wrPartial = text; wrHeard(); }
+      else ta.value = micBase + micFinal + text;
+    });
+    dict.onFinal(({ text }) => {
+      if (wrActive()) { wrFinal += (wrFinal ? ' ' : '') + text; wrHeard(); }
+      else {
+        micFinal += (micFinal && !/\s$/.test(micFinal) ? ' ' : '') + text;
+        ta.value = micBase + micFinal;
+      }
+    });
+    dict.onState(({ state }) => {
+      if (wrActive()) {
+        if (state === 'listening') wrSetState('listening');
+        else if (wrState === 'listening') {
+          const q = (wrFinal + ' ' + wrPartial).trim();
+          wrFinal = ''; wrPartial = '';
+          if (q) wrAsk(q); else wrSetState('idle');
+        }
+      } else { dictOn = state === 'listening'; micBtnUpdate(); }
+    });
+  })();
+  $('btn-mic').onclick = () => {
+    if (!dict) return;
+    if (dictOn) { dict.stop(); return; }
+    const ta = $('f-problem');
+    micBase = ta.value ? ta.value.replace(/\s+$/, '') + ' ' : '';
+    micFinal = '';
+    dict.start().catch((e) => {
+      if (e && e.code === 'not_granted') $('btn-mic').hidden = true;
+      else $('status').textContent = 'เริ่มฟังเสียงไม่ได้ — ลองอีกครั้ง';
+    });
+  };
+
+  function speechLines(d) {
+    const cut = (s) => String(s || '').slice(0, 1900);
+    const L = [];
+    L.push(cut('ผลการวิเคราะห์ ' + (d.title || '')));
+    const an = d.analysis || {};
+    if (an.summary) L.push(cut(an.summary));
+    const opts = Array.isArray(d.options) ? d.options : [];
+    if (opts.length) L.push('มีทางเลือก ' + opts.length + ' ระดับ');
+    opts.forEach((o) => {
+      let t = 'ทางเลือกระดับ ' + (o.level || '') + ': ' + (o.name || '') + '. ' + (o.summary || '');
+      if (o.timeframe) t += ' กรอบเวลา ' + o.timeframe;
+      L.push(cut(t));
+    });
+    const ver = Array.isArray(d.verification) ? d.verification.slice(0, 2) : [];
+    if (ver.length) L.push(cut('ก่อนตัดสินใจ ควรตรวจสอบ: ' + ver.join(' และ ')));
+    return L.filter(Boolean);
+  }
+  function speakBtnUpdate() {
+    $('btn-speak').textContent = ttsSpeaking ? '⏹ หยุดอ่าน' : '🔊 ฟังสรุปผล';
+  }
+  (async () => {
+    tts = window.claude && window.claude.use ? await window.claude.use('tts') : null;
+    $('wr-chip-voice').innerHTML = tts ? 'เสียงตอบ <b>พร้อม</b>' : 'เสียงตอบ <b>ปิด (ข้อความ)</b>';
+    if (tts) { try { tts.onLine(({ id }) => wrLitCards(wrLineMap[id] || [])); } catch (_) {} }
+    if (tts) tts.onState(({ state }) => {
+      ttsSpeaking = state === 'speaking';
+      speakBtnUpdate();
+      if (wrActive()) {
+        if (state === 'speaking') wrSetState('speaking');
+        else if (wrState === 'speaking') wrSetState('idle');
+      }
+    });
+  })();
+  $('btn-speak').onclick = async () => {
+    if (!tts || !lastResult) return;
+    if (ttsSpeaking) { tts.stop(); return; }
+    try {
+      await tts.speak(speechLines(lastResult).map((text) => ({ text, language: 'th' })));
+    } catch (e) {
+      if (e && e.code === 'not_granted') $('btn-speak').hidden = true;
+      else if (e && e.code === 'busy') $('status').textContent = 'กำลังฟังไมค์อยู่ — หยุดไมค์ก่อนแล้วลองอีกครั้ง';
+    }
+  };
+
+  /* ---------- คลังบันทึกย้อนหลัง (db) + ดาวน์โหลดรายงาน (downloads) ---------- */
+  let db = null, downloads = null, histEntries = [], lastMeta = null;
+
+  async function downloadReport() {
+    if (!lastResult || !downloads) return;
+    const dateStr = new Date().toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
+    const html = reportHtml(lastResult, { dateStr, problem: (lastMeta && lastMeta.problem) || '' });
+    const slug = (String(lastResult.title || '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').slice(0, 60)) || 'scenario-report';
+    try {
+      await downloads.save({ filename: slug + '.html', data: html });
+      $('status').textContent = 'บันทึกไฟล์รายงานแล้ว — เปิดไฟล์ แล้วกดปุ่ม "พิมพ์ / บันทึกเป็น PDF" ในหน้ารายงาน';
+    } catch (_) {
+      $('status').textContent = 'ยังไม่ได้บันทึกไฟล์ — ลองกดอีกครั้งแล้วกดยืนยัน';
+    }
+  }
+
+  async function saveEntry() {
+    if (!db || !lastResult) return;
+    const cat = $('save-cat').value.trim() || 'ทั่วไป';
+    const id = 'a' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    try {
+      await db.collection('analyses').doc(id).set({
+        title: String(lastResult.title || 'ผลการวิเคราะห์ Scenario'),
+        category: cat,
+        createdAt: new Date().toISOString(),
+        problem: String((lastMeta && lastMeta.problem) || '').slice(0, 4000),
+        data: lastResult
+      });
+      $('save-box').hidden = true;
+      $('status').textContent = 'บันทึกเข้าคลังแล้ว — เปิดอ่านย้อนหลังได้ที่ "คลังผลวิเคราะห์" ด้านล่าง';
+    } catch (_) {
+      $('status').textContent = 'บันทึกไม่สำเร็จ — สิทธิ์ของคุณในหน้านี้อาจเป็นผู้ชมอย่างเดียว (เจ้าของหน้าปรับได้จากเมนู Share)';
+    }
+  }
+
+  function renderHistory() {
+    const sel = $('hist-filter');
+    const filter = sel.value;
+    const cats = [];
+    histEntries.forEach((e) => { if (e.category && cats.indexOf(e.category) < 0) cats.push(e.category); });
+    cats.sort();
+    sel.replaceChildren();
+    const all = document.createElement('option');
+    all.value = ''; all.textContent = 'ทุกหมวด';
+    sel.appendChild(all);
+    cats.forEach((c) => {
+      const o = document.createElement('option');
+      o.value = c; o.textContent = c; o.selected = c === filter;
+      sel.appendChild(o);
+    });
+    const list = $('hist-list');
+    list.replaceChildren();
+    const shown = histEntries.filter((e) => !filter || e.category === filter);
+    if (!shown.length) {
+      list.appendChild(el('div', 'hist-empty', histEntries.length
+        ? 'ไม่มีรายการในหมวดนี้'
+        : 'ยังไม่มีผลวิเคราะห์ที่บันทึกไว้ — กด "บันทึกเก็บไว้อ่านย้อนหลัง" หลังวิเคราะห์เสร็จ'));
+      return;
+    }
+    shown.forEach((e) => {
+      const row = el('div', 'hist-row');
+      row.appendChild(el('span', 'h-title', String(e.title || 'ไม่มีชื่อ')));
+      if (e.category) row.appendChild(el('span', 'h-cat', String(e.category)));
+      row.appendChild(el('span', 'h-date', String(e.createdAt || '').slice(0, 10)));
+      row.onclick = () => openEntry(e);
+      list.appendChild(row);
+    });
+  }
+
+  function openEntry(e) {
+    try {
+      lastResult = e.data;
+      lastMeta = { problem: String(e.problem || '') };
+      renderResult(e.data);
+      $('btn-copy').hidden = false;
+      $('btn-report').hidden = !downloads;
+      $('btn-keep').hidden = true;
+      $('btn-speak').hidden = !tts;
+      $('save-box').hidden = true;
+      $('status').textContent = 'เปิดจากคลัง — บันทึกเมื่อ ' + String(e.createdAt || '').slice(0, 10) + (e.category ? ' · หมวด ' + e.category : '');
+    } catch (_) {
+      $('status').textContent = 'รายการนี้เปิดไม่ได้ (ข้อมูลไม่สมบูรณ์)';
+    }
+  }
+
+  /* ---------- copy as text ---------- */
+  function resultAsText(d) {
+    const L = [];
+    L.push('# ' + (d.title || 'ผลการวิเคราะห์ Scenario'));
+    L.push('');
+    L.push('## การวิเคราะห์');
+    L.push(String((d.analysis && d.analysis.summary) || ''));
+    ((d.analysis && d.analysis.rootCauses) || []).forEach((c) =>
+      L.push('- สาเหตุราก: ' + (c.cause || '') + (c.paradigmId ? ' [' + pTitle(c.paradigmId) + ']' : '') + (c.note ? ' — ' + c.note : '')));
+    L.push('');
+    L.push('## กระบวนการคิด');
+    (d.thinking || []).forEach((s) => L.push((s.step || '') + '. ' + (s.name || '') + ' — ' + (s.detail || '')));
+    (d.options || []).forEach((o) => {
+      L.push('');
+      L.push('## [' + (o.level || '') + '] ' + (o.name || ''));
+      L.push(String(o.summary || ''));
+      if (o.timeframe) L.push('กรอบเวลา: ' + o.timeframe);
+      if (o.investment) L.push('การลงทุน: ' + o.investment);
+      if ((o.operationScenario || []).length) { L.push('Operation Scenario:'); o.operationScenario.forEach((x) => L.push('  - ' + x)); }
+      if ((o.businessScenario || []).length) { L.push('Business Scenario:'); o.businessScenario.forEach((x) => L.push('  - ' + x)); }
+      if ((o.paradigms || []).length) { L.push('Paradigm ที่ใช้:'); o.paradigms.forEach((p) => L.push('  - ' + pTitle(p.id) + (p.how ? ': ' + p.how : '') + ' <' + DOC_URL(p.id) + '>')); }
+      const k = o.kpis || {};
+      ['output', 'outcome', 'impact'].forEach((kk) => { if ((k[kk] || []).length) L.push('KPI ' + kk + ': ' + k[kk].join(' · ')); });
+      if ((o.risks || []).length) { L.push('ความเสี่ยง:'); o.risks.forEach((x) => L.push('  - ' + x)); }
+    });
+    if ((d.verification || []).length) {
+      L.push('');
+      L.push('## ควรตรวจสอบก่อนตัดสินใจ');
+      d.verification.forEach((x) => L.push('- ' + x));
+    }
+    return L.join('\n');
+  }
+
+  /* ---------- wire up ---------- */
+  $('f-files').onchange = (e) => { addFiles(Array.from(e.target.files || [])); e.target.value = ''; };
+  $('btn-run').onclick = run;
+  $('btn-stop').onclick = () => { if (ctl) ctl.abort(); };
+  $('btn-copy').onclick = async () => {
+    if (!lastResult) return;
+    const txt = resultAsText(lastResult);
+    try {
+      await navigator.clipboard.writeText(txt);
+      $('status').textContent = 'คัดลอกแล้ว — นำไปวางใน Chat, Email หรือเอกสารได้เลย';
+    } catch (_) {
+      const ta = document.createElement('textarea');
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      $('status').textContent = 'เลือกข้อความด้านล่างแล้วกด Ctrl+C';
+    }
+  };
+
+  $('btn-keep').onclick = () => { $('save-box').hidden = !$('save-box').hidden; };
+  $('save-go').onclick = saveEntry;
+  $('btn-report').onclick = downloadReport;
+  $('hist-filter').onchange = renderHistory;
+
+  loadKnowledge();
+  (async () => {
+    sampleFn = window.claude && window.claude.use ? await window.claude.use('sample') : null;
+    if (!sampleFn) $('no-sample').hidden = false;
+  })();
+  (async () => {
+    downloads = window.claude && window.claude.use ? await window.claude.use('downloads') : null;
+  })();
+  (async () => {
+    db = window.claude && window.claude.use ? await window.claude.use('db') : null;
+    if (!db) return;
+    $('hist').hidden = false;
+    try {
+      db.collection('analyses').orderBy('createdAt', 'desc').limit(100).onSnapshot((snap) => {
+        histEntries = snap.docs.map((s) => Object.assign({ id: s.id }, s.data()));
+        renderHistory();
+      });
+    } catch (_) { /* อ่านคลังไม่ได้ — ซ่อนไว้เฉยๆ */ }
+  })();
+
+  /* ================= War Room mode (#warroom) ================= */
+  let wrState = 'idle', wrTurns = [], wrCtl = null;
+  let wrFinal = '', wrPartial = '';
+  const WR_TXT = { idle: 'พร้อมรับคำถาม', listening: 'กำลังฟัง… พูดได้เลย', thinking: 'กำลังคิดด้วย Paradigm…', speaking: 'กำลังตอบ' };
+
+  function wrSetState(s) {
+    wrState = s;
+    $('wr-root').dataset.state = s;
+    if (s !== 'idle') delete $('wr-root').dataset.pose;
+    $('wr-orb-state').textContent = WR_TXT[s] || '';
+  }
+  /* ชุดเทศกาล + ท่าพิเศษสุ่มตอนว่าง (Mascot) */
+  (function () {
+    const d = new Date(), m = d.getMonth() + 1, dd = d.getDate();
+    if (m === 12 && dd >= 15 && dd <= 26) $('wr-root').dataset.fest = 'xmas';
+    else if ((m === 12 && dd >= 27) || (m === 1 && dd <= 7)) $('wr-root').dataset.fest = 'newyear';
+    else if (m === 4 && dd >= 10 && dd <= 17) $('wr-root').dataset.fest = 'songkran';
+  })();
+  setInterval(() => {
+    if (wrState !== 'idle' || document.hidden || $('wr-root').hidden) return;
+    const p = Math.random() < .5 ? 'pose1' : 'pose2';
+    $('wr-root').dataset.pose = p;
+    setTimeout(() => { if ($('wr-root').dataset.pose === p) delete $('wr-root').dataset.pose; }, 3600);
+  }, 21000);
+  function wrHeard() {
+    $('wr-orb-state').textContent = '“' + (wrFinal + wrPartial).slice(-60) + '”';
+  }
+  function wrScroll() { const f = $('wr-feed'); f.scrollTop = f.scrollHeight; }
+  function wrAddMsg(who, text) {
+    $('wr-feed-empty').hidden = true;
+    const m = el('div', 'wr-msg ' + who);
+    m.appendChild(el('div', 'who', who === 'user' ? 'คุณ' : 'PARADIGM ASSISTANT'));
+    const t = el('div', 'txt', text);
+    m.appendChild(t);
+    $('wr-feed').appendChild(m);
+    wrScroll();
+    return t;
+  }
+  function wrRulesText() {
+    return [
+      'คุณคือ Paradigm Assistant ของ PCC ในห้อง War Room — ที่ปรึกษาเสียงสำหรับผู้บริหาร',
+      'องค์ความรู้ Paradigm ของ PCC (id | ชื่อ | หลักการ):',
+      paradigmLines(),
+      '',
+      'กติกาการตอบ:',
+      '- ตอบภาษาไทย แบบพูดฟังรู้เรื่อง ความยาวประมาณ 150-200 คำ ปรับตามความซับซ้อน: คำถามง่ายตอบกระชับ คำถามเชิงลึกอธิบายเหตุผลและยกตัวอย่างให้ครบ (คำตอบจะถูกอ่านออกเสียง)',
+      '- อ้างชื่อ Paradigm ที่ใช้ 1-3 ตัวเสมอ โดยพูดชื่อแทรกในเนื้อหา ไม่ต้องทำรายการแยก',
+      '- ถ้าคำถามใหญ่เกินจะตอบสั้น ให้ตอบประเด็นหลักแล้วชวนให้กดปุ่ม วิเคราะห์เต็มรูปแบบ',
+      '- ไม่ใช้ markdown ไม่ใช้หัวข้อ ไม่ใช้สัญลักษณ์พิเศษ — ข้อความล้วนที่อ่านออกเสียงได้ทันที',
+      '- วิเคราะห์เชิงโครงสร้าง ไม่โทษตัวบุคคล',
+      '- ปิดท้ายคำตอบด้วย 3 บรรทัดนี้เสมอ (ระบบใช้ภายใน จะถูกตัดออกก่อนอ่านเสียง): บรรทัดแรก [[PARADIGMS: id1, id2]] ใส่ id ของ Paradigm ที่อ้างในคำตอบ 1-3 ตัว ใช้ id จากรายการองค์ความรู้เท่านั้น ห้ามแต่งเอง · บรรทัดที่สอง [[NEXT: คำถามต่อยอด 1 | คำถามต่อยอด 2 | คำถามต่อยอด 3]] คำถามสั้นไม่เกิน 12 คำต่อข้อ ที่ผู้บริหารน่าจะอยากถามต่อจากคำตอบนี้ · บรรทัดที่สาม [[MOOD: joy]] ถ้าคำตอบเป็นโอกาส ข่าวดี หรือเชิงบวก, [[MOOD: serious]] ถ้าเป็นความเสี่ยง คำเตือน หรือเรื่องที่ต้องระวังจริงจัง, [[MOOD: neutral]] นอกเหนือจากนั้น'
+    ].join('\n');
+  }
+  /* ---------- การ์ด Paradigm บนจอ War Room ---------- */
+  const WR_GAME_MAP = {
+    'business-philosophy': 'https://claude.ai/artifact/HunBUWW5KijQnyjZ6y58hA',
+    'output-outcome-impact': 'https://claude.ai/artifact/QojWCTXrxFGbyHYKdzBZks',
+    'scientific-problem-solving': 'https://claude.ai/artifact/JMCvVPfpfJEvvT5yELF8L8',
+    'end-way-mean': 'https://claude.ai/artifact/Fc7DkcfYJKVftEoTpwXvvD'
+  };
+  const wrTrail = new Set();
+  function wrExtractPids(text) {
+    let ids = [], nexts = [];
+    let clean = text.replace(/\[\[\s*PARADIGMS?\s*:([^\]]*)\]\]/gi, (m, g) => {
+      g.split(/[,\s]+/).forEach((x) => { x = x.trim(); if (x) ids.push(x); });
+      return '';
+    });
+    clean = clean.replace(/\[\[\s*NEXT\s*:([^\]]*)\]\]/gi, (m, g) => {
+      g.split('|').forEach((x) => { x = x.trim(); if (x) nexts.push(x.slice(0, 90)); });
+      return '';
+    });
+    let mood = 'neutral';
+    clean = clean.replace(/\[\[\s*MOOD\s*:\s*([a-z]+)\s*\]\]/gi, (m, g) => {
+      const v = g.toLowerCase();
+      if (v === 'joy' || v === 'serious') mood = v;
+      return '';
+    }).replace(/\s+$/, '');
+    const ps = (K && K.paradigms) || {};
+    ids = [...new Set(ids.filter((id) => ps[id]))];
+    if (!ids.length) {
+      Object.keys(ps).forEach((id) => {
+        const t = ps[id].title || '';
+        if (t && clean.includes(t)) ids.push(id);
+      });
+      ids = [...new Set(ids)];
+    }
+    return { clean, ids: ids.slice(0, 3), nexts: nexts.slice(0, 3), mood };
+  }
+  /* ---------- เสียง sync การ์ด + ปุ่มถามต่อ (War Room) ---------- */
+  let wrLineMap = {};
+  function wrLitCards(ids) {
+    document.querySelectorAll('#wr-pcards .pcard').forEach((el) => {
+      el.classList.toggle('lit', ids.indexOf(el.dataset.pid) >= 0);
+    });
+  }
+  function wrChunkText(s) {
+    const words = s.split(/\s+/).filter(Boolean);
+    const out = [];
+    let cur = '';
+    words.forEach((w) => {
+      if (cur && (cur + ' ' + w).length > 110) { out.push(cur); cur = w; }
+      else cur = cur ? cur + ' ' + w : w;
+    });
+    if (cur) out.push(cur);
+    return out.slice(0, 40);
+  }
+  async function wrSpeakSynced(clean, ids) {
+    if (!tts) { wrSetState('idle'); return; }
+    const chunks = wrChunkText(clean);
+    wrLineMap = {};
+    const lines = chunks.map((t, i) => {
+      const low = t.toLowerCase();
+      wrLineMap['wr' + i] = ids.filter((id) => {
+        const ttl = ((K.paradigms[id] && K.paradigms[id].title) || '').trim().toLowerCase();
+        return ttl && low.includes(ttl);
+      });
+      return { text: t, id: 'wr' + i, language: 'th' };
+    });
+    try { await tts.speak(lines); } catch (_) {}
+    wrLitCards([]);
+    if (wrState === 'speaking') wrSetState('idle');
+  }
+  function wrShowSuggestions(nexts, holder) {
+    if (!nexts.length) return;
+    const row = document.createElement('div');
+    row.className = 'sugg';
+    nexts.forEach((qq) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = '💬 ' + qq;
+      b.onclick = () => { row.remove(); wrAsk(qq); };
+      row.appendChild(b);
+    });
+    holder.appendChild(row);
+    wrScroll();
+  }
+  function wrShowCards(ids) {
+    const dock = $('wr-pcards');
+    if (!dock) return;
+    dock.replaceChildren();
+    ids.forEach((id, i) => {
+      const p = K.paradigms[id];
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'pcard';
+      el.dataset.pid = id;
+      el.style.animationDelay = (i * .18) + 's';
+      const k = document.createElement('div'); k.className = 'pc-k'; k.textContent = 'PARADIGM · อ้างอิง';
+      const b = document.createElement('b'); b.textContent = p.title || id;
+      const pr = document.createElement('div'); pr.className = 'pc-p'; pr.textContent = p.principle || '';
+      el.append(k, b, pr);
+      el.onclick = () => wrOpenDetail(id);
+      dock.appendChild(el);
+    });
+    ids.forEach((id) => {
+      if (wrTrail.has(id)) return;
+      wrTrail.add(id);
+      const c = document.createElement('button');
+      c.type = 'button';
+      c.className = 'pt-chip';
+      c.textContent = (K.paradigms[id].title || id);
+      c.onclick = () => wrOpenDetail(id);
+      $('wr-ptrail').appendChild(c);
+    });
+    $('wr-ptrail').hidden = wrTrail.size === 0;
+  }
+  function wrOpenDetail(id) {
+    const p = K.paradigms[id];
+    if (!p) return;
+    const ov = document.createElement('div');
+    ov.className = 'wr-pdetail-ov';
+    const card = document.createElement('div');
+    card.className = 'wr-pdetail';
+    const k = document.createElement('div'); k.className = 'pc-k'; k.textContent = 'PCC PARADIGM LIBRARY';
+    const h = document.createElement('h3'); h.textContent = p.title || id;
+    const body = document.createElement('div'); body.className = 'pd-body'; body.textContent = p.principle || '';
+    const acts = document.createElement('div'); acts.className = 'pd-acts';
+    const a1 = document.createElement('a');
+    a1.href = DOC_URL(id); a1.target = '_blank'; a1.rel = 'noopener';
+    a1.textContent = '📚 อ่านเอกสารเต็มใน Library';
+    acts.appendChild(a1);
+    if (WR_GAME_MAP[id]) {
+      const a2 = document.createElement('a');
+      a2.href = WR_GAME_MAP[id]; a2.target = '_blank'; a2.rel = 'noopener';
+      a2.textContent = '🎮 ฝึกด้วยเกมใน Academy';
+      acts.appendChild(a2);
+    }
+    if (tts) {
+      const spk = document.createElement('button');
+      spk.type = 'button';
+      spk.textContent = '🔊 อ่านให้ฟัง';
+      spk.onclick = () => { try { tts.stop(); tts.speak(((p.title || id) + '. ' + (p.principle || '')).slice(0, 1990), { language: 'th' }).catch(() => {}); } catch (_) {} };
+      acts.appendChild(spk);
+    }
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.textContent = 'ปิด ✕';
+    close.onclick = () => ov.remove();
+    acts.appendChild(close);
+    card.append(k, h, body, acts);
+    ov.appendChild(card);
+    ov.onclick = (e) => { if (e.target === ov) ov.remove(); };
+    document.body.appendChild(ov);
+  }
+  async function wrAsk(q) {
+    if (!sampleFn) { wrAddMsg('ai', 'การถามตอบ AI เปิดให้เฉพาะบัญชี claude.ai ที่อยู่ในองค์กรเดียวกับเจ้าของระบบ — ถ้าคุณเป็นพนักงาน PCC แต่เห็นข้อความนี้ แปลว่าบัญชีของคุณยังไม่ถูกเชิญเข้าองค์กร โปรดติดต่อผู้ดูแลระบบ'); wrSetState('idle'); return; }
+    if (!K) { wrAddMsg('ai', 'องค์ความรู้กำลังโหลด — รอสักครู่แล้วลองอีกครั้ง'); wrSetState('idle'); return; }
+    if (wrState === 'thinking') return;
+    if (tts) tts.stop();
+    wrAddMsg('user', q);
+    const bubble = wrAddMsg('ai', '…');
+    wrSetState('thinking');
+    wrCtl = new AbortController();
+    wrTurns.push({ role: 'user', content: q });
+    try {
+      const { text } = await sampleFn([{ role: 'user', content: wrRulesText() }, ...wrTurns.slice(-10)], {
+        cache: false,
+        signal: wrCtl.signal,
+        onText: ({ text: t }) => { bubble.textContent = t.split('[[')[0]; wrScroll(); }
+      });
+      const { clean, ids, nexts, mood } = wrExtractPids(text);
+      $('wr-root').dataset.mood = mood;
+      wrTurns.push({ role: 'assistant', content: clean });
+      bubble.textContent = clean;
+      wrShowCards(ids);
+      wrShowSuggestions(nexts, bubble.parentElement);
+      if (tts) await wrSpeakSynced(clean, ids);
+      else wrSetState('idle');
+    } catch (e) {
+      wrTurns.pop();
+      bubble.textContent = e && e.code === 'cancelled' ? '(ยกเลิกแล้ว)'
+        : e && e.code === 'not_granted' ? 'ยังไม่ได้อนุญาตให้หน้านี้ถาม Claude — ลองถามอีกครั้งแล้วกด Allow'
+        : e && e.code === 'rate_limited' ? 'ถามถี่เกินไปหรือโควตาเต็ม — พักครู่แล้วลองใหม่'
+        : 'ขัดข้องชั่วคราว — ลองถามอีกครั้ง';
+      wrSetState('idle');
+    }
+  }
+  function wrToggleMic() {
+    if (!dict) { $('wr-ask').focus(); return; }
+    if (wrState === 'listening') { dict.stop(); return; }
+    if (wrState === 'thinking') return;
+    if (tts) tts.stop();
+    wrFinal = ''; wrPartial = '';
+    dict.start().catch((e) => {
+      wrSetState('idle');
+      wrAddMsg('ai', e && e.code === 'not_granted'
+        ? 'ยังไม่อนุญาตใช้ไมค์ให้หน้านี้ — ลองกดไมค์อีกครั้งแล้วกด Allow'
+        : 'เริ่มฟังไม่ได้ — ลองใหม่ หรือพิมพ์คำถามแทน');
+    });
+  }
+  function wrCompose() {
+    const L = ['[โจทย์สรุปจากบทสนทนาใน War Room Assistant]', ''];
+    wrTurns.forEach((t) => {
+      L.push((t.role === 'user' ? 'คำถาม: ' : 'ข้อสังเกตเบื้องต้นจากผู้ช่วย: ') + t.content);
+      L.push('');
+    });
+    L.push('โปรดวิเคราะห์เชิงลึกเต็มรูปแบบจากประเด็นข้างต้น');
+    return L.join('\n');
+  }
+
+  $('wr-orb').onclick = wrToggleMic;
+  $('wr-orb').onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); wrToggleMic(); } };
+  $('wr-btn-mic').onclick = wrToggleMic;
+  document.addEventListener('keydown', (e) => {
+    if (e.code === 'Space' && wrActive() && !e.target.closest('input, textarea, [role=button], button, a')) {
+      e.preventDefault();
+      wrToggleMic();
+    }
+  });
+  const wrSendTyped = () => {
+    const q = $('wr-ask').value.trim();
+    if (!q) return;
+    $('wr-ask').value = '';
+    wrAsk(q);
+  };
+  $('wr-btn-send').onclick = wrSendTyped;
+  $('wr-ask').addEventListener('keydown', (e) => { if (e.key === 'Enter') wrSendTyped(); });
+  $('wr-btn-clear').onclick = () => {
+    wrTurns = [];
+    if (tts) tts.stop();
+    if (wrCtl) wrCtl.abort();
+    $('wr-feed').querySelectorAll('.wr-msg').forEach((m) => m.remove());
+    $('wr-feed-empty').hidden = false;
+    $('wr-pcards').replaceChildren();
+    wrSetState('idle');
+  };
+  $('wr-exit').onclick = () => { location.hash = ''; };
+  $('wr-deep').onclick = () => {
+    if (wrTurns.length) $('f-problem').value = wrCompose();
+    location.hash = '';
+    setTimeout(() => {
+      $('input-panel').scrollIntoView({ behavior: 'smooth' });
+      if (wrTurns.length) $('status').textContent = 'นำบทสนทนาจาก War Room มาใส่เป็นโจทย์แล้ว — กด "วิเคราะห์และออกแบบ Scenario" ได้เลย';
+    }, 150);
+  };
+
+  function wrSyncMode() {
+    const on = location.hash.replace(/^#/, '') === 'warroom';
+    $('wr-root').hidden = !on;
+    document.documentElement.style.overflow = on ? 'hidden' : '';
+    if (!on) {
+      if (wrState === 'listening' && dict) dict.stop();
+      if (tts && wrState === 'speaking') tts.stop();
+      wrSetState('idle');
+    }
+  }
+  window.addEventListener('hashchange', wrSyncMode);
+  wrSyncMode();
+
+})();
+</script>

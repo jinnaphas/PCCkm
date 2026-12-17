@@ -1,0 +1,658 @@
+<title>PCC Academy Arena</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="PCC Academy Arena Passport ลีดเดอร์บอร์ดรวม Hall of Fame Daily Recall ทวนความรู้ 3 ข้อต่อวัน สตรีค ยศ นักเรียน นักสืบ ผู้พิพากษา ปรมาจารย์ Paradigm รวมดาวจากทุกเกม ปรัชญาธุรกิจ Output Outcome Impact Scientific Problem Solving End Way Mean ล็อกอินด้วยบัญชี claude.ai">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* PCC Academy Arena — Passport · Daily Recall · Hall of Fame */
+  :root {
+    --bg: #f3efe4; --surface: #ffffff; --fg: #22312d; --muted: #6d7a74; --line: #e2dcc8;
+    --teal: #0e6e63; --teal-soft: #d9ece8;
+    --gold: #d99a06; --gold-soft: #fdf1d4;
+    --good: #2e7d32; --good-bg: #e6f3e7;
+    --warn: #b26a00; --warn-bg: #fdf3e3;
+    --bad: #b3362b;  --bad-bg: #fbe9e7;
+    --blue: #1f5f8b; --blue-bg: #e3eef6;
+    --purple: #5b3fa8; --purple-bg: #ece7f8;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font-family: "Noto Sans Thai", system-ui, sans-serif; font-size: 15.5px; line-height: 1.6;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0 48px;
+    background-image: radial-gradient(rgba(14, 110, 99, .05) 1.5px, transparent 1.5px);
+    background-size: 26px 26px;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  h1, h2, h3 { font-family: "IBM Plex Sans Thai", "Noto Sans Thai", sans-serif; text-wrap: balance; }
+  button, input, select { font-family: inherit; }
+  .hero { text-align: center; padding: 34px 0 10px; }
+  .hero .kicker { font-size: 12px; letter-spacing: .18em; color: var(--teal); font-weight: 700; }
+  .hero h1 { font-size: clamp(30px, 6vw, 44px); margin: 10px 0 4px; }
+  .hero p { color: var(--muted); max-width: 62ch; margin: 0 auto; }
+  .hero .links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+  .btn-ghost { background: var(--surface); color: var(--teal); border: 1.5px solid var(--teal);
+    border-radius: 11px; padding: 9px 18px; font-size: 14px; font-weight: 700; cursor: pointer;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  .btn-main { background: var(--teal); color: #fff; border: 0; border-radius: 12px;
+    padding: 12px 28px; font-size: 16px; font-weight: 700; cursor: pointer; box-shadow: 0 5px 0 #09463f; }
+  .btn-main:active { transform: translateY(3px); box-shadow: 0 2px 0 #09463f; }
+  .btn-main:disabled { opacity: .45; box-shadow: 0 5px 0 #9aa8a3; cursor: default; }
+  .guest-note { background: var(--warn-bg); border: 1.5px solid #ecd9b0; color: #7a5600;
+    border-radius: 14px; padding: 12px 18px; margin: 14px 0; font-size: 14px; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--surface); border: 1.5px solid var(--line); border-radius: 18px;
+    padding: 20px 20px 18px; box-shadow: 0 10px 24px rgba(34, 49, 45, .07); }
+  .card .tag { font-size: 11.5px; color: var(--teal); font-weight: 700; letter-spacing: .1em; }
+  .card h2 { margin: 4px 0 10px; font-size: 20px; }
+
+  /* Passport */
+  .pp-head { display: flex; gap: 14px; align-items: center; }
+  .pp-head img { width: 62px; height: 62px; border-radius: 50%; border: 3px solid var(--gold); background: var(--bg); }
+  .pp-head .pp-name { font-size: 19px; font-weight: 700; font-family: "IBM Plex Sans Thai", sans-serif; }
+  .pp-head .pp-dept { color: var(--muted); font-size: 13px; }
+  .pp-rank { display: inline-flex; align-items: center; gap: 6px; background: var(--gold-soft);
+    border: 1.5px solid var(--gold); color: #7a5600; border-radius: 999px; padding: 4px 14px;
+    font-weight: 700; font-size: 13.5px; margin-top: 4px; }
+  .pp-stats { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0 4px; }
+  .pp-stat { flex: 1 1 100px; background: var(--bg); border: 1.5px solid var(--line); border-radius: 12px;
+    padding: 9px 12px; text-align: center; }
+  .pp-stat b { display: block; font-size: 21px; font-variant-numeric: tabular-nums; }
+  .pp-stat span { font-size: 11px; color: var(--muted); font-weight: 600; }
+  .pp-games { margin-top: 12px; display: flex; flex-direction: column; gap: 7px; }
+  .pg-row { display: flex; align-items: center; gap: 10px; font-size: 13.5px; }
+  .pg-row .pg-ic { width: 26px; text-align: center; font-size: 17px; }
+  .pg-row .pg-nm { flex: 1; font-weight: 600; }
+  .pg-row .pg-st { color: #b8860b; letter-spacing: 2px; white-space: nowrap; }
+  .pg-row a { color: var(--teal); font-size: 12px; text-decoration: none; font-weight: 700; }
+  .rank-track { margin-top: 12px; font-size: 12px; color: var(--muted); }
+  .rank-bar { height: 10px; border-radius: 99px; background: #eee6d4; overflow: hidden; margin-top: 4px; }
+  .rank-bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--teal), var(--gold)); transition: width .8s; }
+  .pp-form { display: flex; flex-direction: column; gap: 9px; margin-top: 8px; }
+  .pp-form label { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+  .pp-form input { border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 13px; font-size: 15px; background: var(--bg); }
+  .pp-form input:focus { outline: 2px solid var(--teal-soft); border-color: var(--teal); }
+  .pp-edit { background: none; border: 0; color: var(--teal); font-size: 12.5px; cursor: pointer; text-decoration: underline; padding: 2px 0; align-self: flex-start; }
+
+  /* Daily Recall */
+  .streak-chip { display: inline-flex; gap: 6px; align-items: center; background: var(--bad-bg);
+    border-radius: 999px; padding: 4px 14px; font-weight: 700; color: #c2410c; font-size: 14px; }
+  .rc-q { font-size: 17px; font-weight: 700; font-family: "IBM Plex Sans Thai", sans-serif; margin: 10px 0 12px; }
+  .rc-tag { font-size: 11px; font-weight: 700; color: var(--purple); letter-spacing: .06em; }
+  .choices { display: flex; flex-direction: column; gap: 9px; }
+  .choice { text-align: left; background: var(--bg); border: 1.5px solid var(--line); border-radius: 12px;
+    padding: 12px 15px; font-size: 14.5px; cursor: pointer; transition: border-color .15s; }
+  .choice:hover { border-color: var(--teal); }
+  .choice.hit { border-color: var(--good); background: var(--good-bg); }
+  .choice.missx { border-color: var(--bad); background: var(--bad-bg); animation: shake .4s; }
+  @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  .rc-exp { border-radius: 12px; padding: 11px 14px; margin-top: 10px; font-size: 13.5px;
+    background: var(--blue-bg); border: 1.5px solid #c3d8e8; animation: pop .3s; }
+  @keyframes pop { 0% { transform: scale(.6); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+  .rc-done { text-align: center; padding: 12px 0 4px; }
+  .rc-done .big { font-size: 46px; }
+  .rc-dots { display: flex; gap: 8px; justify-content: center; margin: 8px 0; }
+  .rc-dots span { width: 14px; height: 14px; border-radius: 50%; background: #e4ddc9; }
+  .rc-dots span.ok { background: var(--good); }
+  .rc-dots span.no { background: var(--bad); }
+
+  /* Hall of Fame */
+  .board-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  .board-table th { text-align: left; font-size: 11.5px; color: var(--muted); font-weight: 600;
+    padding: 6px 8px; border-bottom: 1.5px solid var(--line); white-space: nowrap; }
+  .board-table td { padding: 8px 8px; border-bottom: 1px solid #efeadb; font-size: 14px; }
+  .board-table td.rk { font-weight: 700; width: 44px; }
+  .board-table td.tt { font-weight: 700; color: var(--teal); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .board-table td .dept { color: var(--muted); font-size: 11.5px; display: block; }
+  .board-table tr.me td { background: var(--gold-soft); }
+  .board-msg { color: var(--muted); font-size: 14px; }
+  .legend { color: var(--muted); font-size: 11.5px; margin-top: 10px; }
+  .confetti { position: fixed; top: -14px; z-index: 69; font-size: 17px; pointer-events: none; animation: fall 2.8s linear forwards; }
+  @keyframes fall { to { transform: translateY(105vh) rotate(540deg); opacity: .4; } }
+  @media (prefers-reduced-motion: reduce) { .confetti { display: none; } .rc-exp, .choice.missx { animation: none; } }
+  .footnote { color: var(--muted); font-size: 12.5px; text-align: center; margin-top: 20px; }
+  .footnote a { color: var(--teal); }
+  [hidden] { display: none !important; }
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">PCC ACADEMY · ARENA</div>
+    <h1>🏟 Academy Arena</h1>
+    <p>Passport การเรียนรู้ของคุณ · ทวนความรู้วันละ 1 นาที · Hall of Fame รวมทุกเกม</p>
+    <div class="links">
+      <a class="btn-ghost" href="https://jinnaphas.github.io/PCCkm/lms.html" target="_blank" rel="noopener">🎓 LMS Portal</a>
+      <a class="btn-ghost" href="https://jinnaphas.github.io/PCCkm/" target="_blank" rel="noopener">📚 Paradigm Library</a>
+    </div>
+  </header>
+
+  <div id="guest-slot"></div>
+
+  <div class="grid">
+    <section class="card" id="passport-card">
+      <div class="tag">PASSPORT</div>
+      <h2>🛂 หนังสือเดินทางนักเรียน Academy</h2>
+      <div id="pp-body"><p class="board-msg">กำลังเปิดสมุด…</p></div>
+    </section>
+
+    <section class="card" id="recall-card">
+      <div class="tag">DAILY RECALL · SPACED REPETITION</div>
+      <h2>🧠 ทวนประจำวัน — 3 ข้อ จบใน 1 นาที</h2>
+      <div id="rc-body"><p class="board-msg">กำลังเตรียมคำถามของวันนี้…</p></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="tag">HALL OF FAME</div>
+    <h2>🏆 ตารางเกียรติยศรวมทุกเกม</h2>
+    <div id="hof-body"><p class="board-msg">กำลังโหลดตาราง…</p></div>
+    <p class="legend">คะแนนรวม = ดาวเกม × 10 + คะแนนทวนสะสม + สตรีค · ดาวเกมอัปเดตอัตโนมัติทุกเช้า (วันนี้เล่น พรุ่งนี้ขึ้นตาราง)</p>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <div class="tag">COURSES</div>
+    <h2>🎮 เกมทั้งหมดใน Academy</h2>
+    <div class="pp-games" id="course-links"></div>
+  </section>
+
+  <p class="footnote">PCC Academy Arena · เข้าสู่ระบบด้วยบัญชี claude.ai เพื่อบันทึกความคืบหน้า ·
+    เก็บเฉพาะชื่อที่คุณกรอกเองและสถิติการเล่น</p>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const mk = (cls, txt, tag) => {
+    const e = document.createElement(tag || 'span');
+    if (cls) e.className = cls;
+    if (txt !== undefined) e.textContent = txt;
+    return e;
+  };
+  const useCap = (name) => {
+    try { if (window.claude && typeof window.claude.use === 'function') return window.claude.use(name); } catch (_) {}
+    return Promise.resolve(null);
+  };
+
+  const GAMES = [
+    { k: 'g1', ic: '🔁', nm: 'ปรัชญาธุรกิจ 8 ขั้น — ภารกิจพิชิตซื้อซ้ำ', url: 'https://claude.ai/artifact/HunBUWW5KijQnyjZ6y58hA' },
+    { k: 'g2', ic: '🌳', nm: 'Output·Outcome·Impact — ภารกิจต้นไม้คุณค่า', url: 'https://claude.ai/artifact/QojWCTXrxFGbyHYKdzBZks' },
+    { k: 'g3', ic: '🔍', nm: 'Scientific Problem Solving — นักสืบโรงงาน', url: 'https://claude.ai/artifact/JMCvVPfpfJEvvT5yELF8L8' },
+    { k: 'g4', ic: '⚖️', nm: 'End·Way·Mean — ศาลสมดุลแผนการ', url: 'https://claude.ai/artifact/Fc7DkcfYJKVftEoTpwXvvD' }
+  ];
+  const RANKS = [
+    [0, '🎒 นักเรียน Academy'], [9, '🔍 นักสืบฝึกหัด'], [18, '⚖️ ผู้พิพากษาสมดุล'], [27, '🏛 ปรมาจารย์ Paradigm']
+  ];
+  function rankOf(stars) {
+    let r = RANKS[0];
+    RANKS.forEach((x) => { if (stars >= x[0]) r = x; });
+    return r[1];
+  }
+  function nextRankAt(stars) {
+    for (const [n] of RANKS) if (stars < n) return n;
+    return 36;
+  }
+
+  /* ---------- Daily Recall question bank (จากเนื้อหา 4 Paradigm) ---------- */
+  /* opts[0] = คำตอบถูกเสมอ (สุ่มลำดับตอนแสดงผล) */
+  const BANK = [
+    { p: 'ปรัชญาธุรกิจ 8 ขั้น', q: 'ธุรกิจถือว่า "สำเร็จจริง" เมื่อถึงขั้นไหน?', exp: 'ขั้นที่ 8 ซื้อซ้ำ — ลูกค้ากลับมาซื้ออีกคือบทพิสูจน์สุดท้าย', opts: ['ลูกค้าซื้อซ้ำ', 'ผลิตเสร็จ', 'เก็บเงินได้'] },
+    { p: 'ปรัชญาธุรกิจ 8 ขั้น', q: 'งาน "ขายได้" ต้องมาก่อน "ผลิต" เพราะอะไร?', exp: 'หลัก Positive Cashflow: การขายนำการลงทุน — ไม่ผลิตของที่ยังไม่มีคนซื้อ', opts: ['ให้การขายนำการลงทุน ไม่สต็อกของที่ไม่มีคนซื้อ', 'เพราะฝ่ายขายว่างกว่า', 'ผลิตก่อนก็ได้ ไม่ต่างกัน'] },
+    { p: 'ปรัชญาธุรกิจ 8 ขั้น', q: 'ส่งงานแล้วแต่ยังเก็บเงินไม่ได้ ถือว่าจบงานหรือยัง?', exp: 'ยัง — วงจรต้องถึง "เก็บเงิน" และ "พิสูจน์กำไร" เงินสดคือเลือดของธุรกิจ', opts: ['ยังไม่จบ ต้องเก็บเงินและพิสูจน์กำไรก่อน', 'จบแล้ว เพราะของถึงมือลูกค้า', 'จบแล้วถ้าลูกค้าพอใจ'] },
+    { p: 'ปรัชญาธุรกิจ 8 ขั้น', q: 'After-sale Service สำคัญเพราะเป็นสะพานไปสู่อะไร?', exp: 'บริการหลังการขายคือสะพานไปสู่การซื้อซ้ำ (ขั้นที่ 8)', opts: ['การซื้อซ้ำ', 'การลดต้นทุน', 'การจ้างคนเพิ่ม'] },
+    { p: 'ปรัชญาธุรกิจ 8 ขั้น', q: 'นโยบาย 2 ข้อที่กำกับทั้ง 8 ขั้นคืออะไร?', exp: 'Positive Cashflow (เงินสดเป็นบวก) และ No Risk (ไม่รับความเสี่ยงเกินตัว)', opts: ['Positive Cashflow และ No Risk', 'Growth และ Speed', 'Quality และ Quantity'] },
+    { p: 'ปรัชญาธุรกิจ 8 ขั้น', q: 'ดีลยอดขายสูงแต่เงื่อนไขจ่ายเงินช้ามากและค่าปรับโหด ควรทำอย่างไร?', exp: 'ตรวจด้วย Policy: Positive Cashflow + No Risk — ยอดสวยแต่เสี่ยงเกิน อาจต้อง No-Bid', opts: ['ตรวจเงื่อนไขด้วย Positive Cashflow / No Risk ก่อนรับ', 'รับทันที เพราะยอดใหญ่', 'รับแล้วค่อยแก้สัญญาทีหลัง'] },
+    { p: 'Output·Outcome·Impact', q: '"เราขุดหลุม" เป็นภาพจำของระดับไหน?', exp: 'OUTPUT — สิ่งที่เราลงมือทำเสร็จเอง อยู่ในความควบคุมของเรา', opts: ['OUTPUT', 'OUTCOME', 'IMPACT'] },
+    { p: 'Output·Outcome·Impact', q: '"Leads จาก channel เพิ่ม 30%" เป็น KPI ระดับไหน?', exp: 'OUTCOME — ตลาด/ลูกค้าตอบสนองต่อสิ่งที่เราทำ อยู่ในอิทธิพลของเรา', opts: ['OUTCOME', 'OUTPUT', 'IMPACT'] },
+    { p: 'Output·Outcome·Impact', q: 'Market share 8% → 12% เป็น KPI ระดับไหน?', exp: 'IMPACT — ผลลัพธ์ทางธุรกิจระยะกลาง-ยาว ผู้รับผิดชอบคือผู้บริหาร/CEO', opts: ['IMPACT', 'OUTPUT', 'OUTCOME'] },
+    { p: 'Output·Outcome·Impact', q: 'อบรมครบ 30 คน (งานเสร็จ 100%) แต่ยอดขายไม่ขยับ สรุปว่าอะไร?', exp: 'Output ครบแต่ Outcome ไม่เกิด = งานยังไม่สร้างคุณค่า ต้องทบทวนวิธีทำ', opts: ['งานยังไม่สร้างคุณค่า ต้องทบทวนวิธีทำ', 'สำเร็จแล้ว เพราะงานเสร็จครบ', 'เพิ่ม Output อีกเท่าตัว'] },
+    { p: 'Output·Outcome·Impact', q: 'ยอดวิววิดีโอ 1 ล้านวิว ที่ไม่เชื่อมโยงสู่ยอดขาย เรียกว่าอะไร?', exp: 'Vanity KPI — ตัวชี้วัดลวงที่ดูยิ่งใหญ่แต่ไม่บอกคุณค่าทางธุรกิจ', opts: ['Vanity KPI (ตัวชี้วัดลวง)', 'Impact ชั้นดี', 'Outcome ที่แท้จริง'] },
+    { p: 'Output·Outcome·Impact', q: 'หลักการเลือก KPI ที่ถูกต้องคือ?', exp: '"อย่าวัดทุกอย่าง เลือกวัดเฉพาะสิ่งที่สำคัญและเชื่อมโยงกัน" เป็นโซ่ เหตุ→ผล→คุณค่า', opts: ['เลือกวัดเฉพาะสิ่งสำคัญที่เชื่อมโยงกันเป็นโซ่', 'วัดให้มากที่สุดเท่าที่เก็บได้', 'วัดเฉพาะสิ่งที่วัดง่าย'] },
+    { p: 'Scientific Problem Solving', q: 'ผัง 9 ขั้นเริ่มต้นที่ขั้นไหน?', exp: 'ขั้น 1 Deciding on Objective — "ฝันให้ไกล" ตั้งเป้า/นิยามปัญหาให้ชัดก่อน', opts: ['ตั้งเป้าหมาย/นิยามปัญหา (Deciding on Objective)', 'ลงมือแก้ทันที', 'หาคนรับผิดชอบ'] },
+    { p: 'Scientific Problem Solving', q: '"ผมว่าเครื่องเก่า" กับ "คนไม่ตั้งใจ" — สองคำพูดนี้คืออะไร?', exp: 'สมมติฐานที่ยังต้องพิสูจน์ด้วยข้อมูล ไม่ใช่ข้อสรุป', opts: ['สมมติฐานที่ต้องพิสูจน์ด้วยข้อมูล', 'ข้อสรุปที่เชื่อได้เลย', 'หลักฐานชั้นดี'] },
+    { p: 'Scientific Problem Solving', q: 'Downtime Log 4 สัปดาห์ จัดเป็นอะไรในการสืบสวน?', exp: 'หลักฐาน (ข้อมูลที่วัด/บันทึกจริง) — ต่างจากความเห็น (คำพูด) และอาการ (สิ่งที่เห็น)', opts: ['หลักฐาน — ข้อมูลที่วัดจริง', 'ความเห็น', 'อาการ'] },
+    { p: 'Scientific Problem Solving', q: '"ของเสียเพิ่ม 2 เท่า" คืออาการหรือรากเหตุ?', exp: 'อาการ — ต้องถาม "ทำไม" ซ้ำๆ จนถึงรากเหตุก่อนลงมือแก้', opts: ['อาการ — ต้องสืบต่อว่าทำไม', 'รากเหตุ — แก้ตรงนี้ได้เลย', 'ไม่ใช่ทั้งคู่'] },
+    { p: 'Scientific Problem Solving', q: 'ก่อนทุ่มงบแก้ทั้งไลน์ ขั้น Prechecking ให้ทำอะไร?', exp: 'ทดลองแก้จุดเล็กๆ แล้ววัดผลก่อน — "สร้างให้เห็น" ด้วยต้นทุนต่ำ', opts: ['ทดลองเล็กๆ แล้ววัดผลก่อน', 'สั่งซื้อเครื่องใหม่ทันที', 'รอปัญหาหายเอง'] },
+    { p: 'Scientific Problem Solving', q: 'Serendipity ใต้ผัง 9 ขั้นหมายถึงอะไร?', exp: 'การค้นพบสิ่งมีค่าโดยบังเอิญระหว่างสืบ — ต้องเปิดตาไว้เสมอ', opts: ['การค้นพบโดยบังเอิญระหว่างทาง', 'ความผิดพลาดที่ต้องเลี่ยง', 'ชื่อเครื่องจักร'] },
+    { p: 'End·Way·Mean', q: 'สูตรกลยุทธ์ของ Arthur Lykke คือ?', exp: 'Strategy = Ends + Ways + Means — สามขาต้องสมดุล', opts: ['Strategy = Ends + Ways + Means', 'Strategy = Plan + Do + Check', 'Strategy = Cost + Price + Profit'] },
+    { p: 'End·Way·Mean', q: 'ลำดับการคิดที่ถูกต้องคือ?', exp: 'คิดย้อนจากเป้าหมาย: End → Way → Mean', opts: ['End → Way → Mean', 'Mean → Way → End', 'Way → End → Mean'] },
+    { p: 'End·Way·Mean', q: 'Mean ที่เอาขึ้นตาชั่งได้ ต้องมีคุณสมบัติอะไร?', exp: 'ต้องมีอยู่จริง — คำพูด ของหรูๆ และงบที่ยังไม่มี ชั่งไม่ขึ้น', opts: ['มีอยู่จริง ไม่ใช่ที่ฝันว่าจะมี', 'ฟังดูยิ่งใหญ่', 'แพงที่สุด'] },
+    { p: 'End·Way·Mean', q: 'เป้า 200 ตู้/เดือน แต่กำลังจริงทำได้ 120 — แก้ได้กี่ทาง อะไรบ้าง?', exp: '3 ทาง: เพิ่ม Mean, เปลี่ยน Way หรือเจรจาปรับ End — ให้สามขากลับมาสมดุล', opts: ['เพิ่ม Mean / เปลี่ยน Way / เจรจาปรับ End', 'ทางเดียว: สั่งทีมทำ OT', 'ไม่ต้องแก้ เดี๋ยวถึงเอง'] },
+    { p: 'End·Way·Mean', q: 'หนึ่ง End มีได้กี่ Way?', exp: 'หลาย Way — หน้าที่เราคือเลือกเส้นที่เข้ากับ Mean ที่มีจริง', opts: ['หลาย Way — เลือกที่เข้ากับ Mean', 'Way เดียวเท่านั้น', 'ไม่จำเป็นต้องมี Way'] },
+    { p: 'End·Way·Mean', q: 'รับเป้าจากบอร์ดทันทีโดยไม่ตรวจ Way/Mean เสี่ยงเกิดอะไร?', exp: 'อาการ "ฝันค้าง": แผนสวยบนกระดาษแต่ทรัพยากรไปไม่ถึง — ตรวจตาชั่งก่อนรับปากเสมอ', opts: ['ฝันค้าง — เป้าหนักกว่าทรัพยากรที่มีจริง', 'ไม่เสี่ยงอะไร ถือว่ากล้าหาญ', 'ได้โบนัสแน่นอน'] }
+  ];
+
+  /* ---------- deterministic daily pick ---------- */
+  function todayStr() {
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      let t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function dailyQuestions(dateStr) {
+    const seed = Number(dateStr.replaceAll('-', ''));
+    const rnd = mulberry32(seed);
+    const idx = BANK.map((_, i) => i);
+    for (let i = idx.length - 1; i > 0; i--) {
+      const j = Math.floor(rnd() * (i + 1));
+      [idx[i], idx[j]] = [idx[j], idx[i]];
+    }
+    return idx.slice(0, 3).map((i) => BANK[i]);
+  }
+  function yesterdayStr() {
+    const d = new Date(Date.now() - 86400000);
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  /* ---------- capabilities ---------- */
+  const dbP = useCap('db').then((d) => d || null).catch(() => null);
+  const userP = useCap('user').then((u) => u || null).catch(() => null);
+
+  let uid = null, meProfile = null, myDoc = null, myVer = null;
+
+  function esc(s) { return String(s == null ? '' : s); }
+
+  /* ---------- course links ---------- */
+  (function renderCourses() {
+    const box = $('course-links');
+    GAMES.forEach((g) => {
+      const row = mk('pg-row', undefined, 'div');
+      row.appendChild(mk('pg-ic', g.ic));
+      row.appendChild(mk('pg-nm', g.nm));
+      const a = mk('', 'เล่นเลย →', 'a');
+      a.href = g.url; a.target = '_blank'; a.rel = 'noopener';
+      row.appendChild(a);
+      box.appendChild(row);
+    });
+  })();
+
+  /* ---------- boot ---------- */
+  (async () => {
+    const [db, user] = await Promise.all([dbP, userP]);
+    if (user) {
+      try { uid = await user.id(); } catch (_) { uid = null; }
+      if (uid) { try { meProfile = await user.me(); } catch (_) {} }
+    }
+    if (!uid || !db) {
+      $('guest-slot').appendChild(mk('guest-note',
+        '👋 โหมดผู้เยี่ยมชม — เปิดหน้านี้ผ่าน claude.ai และเข้าสู่ระบบ เพื่อเปิด Passport บันทึกสตรีค และขึ้น Hall of Fame', 'div'));
+      $('pp-body').replaceChildren(mk('board-msg', 'Passport จะเปิดเมื่อเข้าสู่ระบบด้วยบัญชี claude.ai ขององค์กร', 'p'));
+      renderRecall(null, null);
+      renderHof(db);
+      return;
+    }
+    // load my player doc
+    try {
+      const snap = await db.doc('players/' + uid).get();
+      if (snap && snap.exists) { myDoc = Object.assign({}, snap.data()); myVer = snap.version; }
+    } catch (_) {}
+    renderPassport(db);
+    renderRecall(db, myDoc);
+    renderHof(db);
+  })();
+
+  async function saveMyDoc(db, patch) {
+    const base = myDoc || {};
+    const next = Object.assign({}, base, patch, { updatedAt: Date.now() });
+    try {
+      await db.doc('players/' + uid).set(next);
+      myDoc = next;
+      return true;
+    } catch (e) { return false; }
+  }
+
+  /* ---------- Passport ---------- */
+  async function renderPassport(db) {
+    const box = $('pp-body');
+    box.replaceChildren();
+    if (!myDoc || !myDoc.name) {
+      // first-time form
+      box.appendChild(mk('', 'ลงทะเบียนครั้งเดียว — ใช้แสดงบน Hall of Fame และจับคู่กับคะแนนเกมของคุณ', 'p'));
+      const form = mk('pp-form', undefined, 'div');
+      const l1 = mk('', 'ชื่อ–สกุล (ตามจริง)', 'label');
+      const inName = mk('', undefined, 'input');
+      inName.maxLength = 40;
+      inName.value = (meProfile && meProfile.name) ? meProfile.name.slice(0, 40) : '';
+      const l2 = mk('', 'แผนก / บริษัทในเครือ', 'label');
+      const inDept = mk('', undefined, 'input');
+      inDept.maxLength = 40;
+      inDept.placeholder = 'เช่น PEM · ฝ่ายขาย';
+      const l3 = mk('', 'ชื่อที่เคยใช้ในเกม (ถ้าต่างจากชื่อจริง — ใช้ดึงดาวเก่ามารวม)', 'label');
+      const inAlias = mk('', undefined, 'input');
+      inAlias.maxLength = 24;
+      inAlias.placeholder = 'เว้นว่างได้';
+      const btn = mk('btn-main', '🛂 เปิด Passport', 'button');
+      btn.type = 'button';
+      btn.onclick = async () => {
+        const nm = inName.value.trim().slice(0, 40);
+        if (!nm) { inName.focus(); return; }
+        btn.disabled = true;
+        const ok = await saveMyDoc(db, {
+          name: nm, dept: inDept.value.trim().slice(0, 40), alias: inAlias.value.trim().slice(0, 24),
+          streak: (myDoc && myDoc.streak) || 0, recallPts: (myDoc && myDoc.recallPts) || 0,
+          lastRecall: (myDoc && myDoc.lastRecall) || ''
+        });
+        btn.disabled = false;
+        if (ok) { renderPassport(db); renderHof(db); }
+        else box.appendChild(mk('board-msg', 'บันทึกไม่สำเร็จ — ลองอีกครั้ง', 'p'));
+      };
+      form.append(l1, inName, l2, inDept, l3, inAlias, btn);
+      box.appendChild(form);
+      return;
+    }
+    // board stars (synced)
+    let board = null;
+    try {
+      const bs = await db.doc('board/' + uid).get();
+      if (bs && bs.exists) board = bs.data();
+    } catch (_) {}
+    const stars = { g1: 0, g2: 0, g3: 0, g4: 0 };
+    if (board) GAMES.forEach((g) => { stars[g.k] = Math.max(0, Math.min(9, (board[g.k] | 0))); });
+    const total = stars.g1 + stars.g2 + stars.g3 + stars.g4;
+
+    const head = mk('pp-head', undefined, 'div');
+    const img = mk('', undefined, 'img');
+    img.alt = '';
+    img.src = (meProfile && meProfile.avatarUrl) || '';
+    const nmWrap = mk('', undefined, 'div');
+    const nmEl = mk('pp-name', myDoc.name, 'div');
+    const dpEl = mk('pp-dept', myDoc.dept || '—', 'div');
+    const rk = mk('pp-rank', rankOf(total), 'div');
+    nmWrap.append(nmEl, dpEl, rk);
+    head.append(img, nmWrap);
+    box.appendChild(head);
+
+    const stats = mk('pp-stats', undefined, 'div');
+    [[total + '/36', '⭐ ดาวเกมรวม'], [(myDoc.streak | 0) + ' วัน', '🔥 สตรีคทวน'], [(myDoc.recallPts | 0), '🧠 คะแนนทวนสะสม']].forEach(([v, lb]) => {
+      const s = mk('pp-stat', undefined, 'div');
+      s.appendChild(mk('', v, 'b'));
+      s.appendChild(mk('', lb));
+      stats.appendChild(s);
+    });
+    box.appendChild(stats);
+
+    const games = mk('pp-games', undefined, 'div');
+    GAMES.forEach((g) => {
+      const row = mk('pg-row', undefined, 'div');
+      row.appendChild(mk('pg-ic', g.ic));
+      row.appendChild(mk('pg-nm', g.nm.split(' — ')[0]));
+      const n = stars[g.k];
+      row.appendChild(mk('pg-st', n ? '★'.repeat(Math.min(9, n)) : '· ยังไม่มีดาว'));
+      const a = mk('', n ? 'เล่นต่อ' : 'เริ่ม', 'a');
+      a.href = g.url; a.target = '_blank'; a.rel = 'noopener';
+      row.appendChild(a);
+      games.appendChild(row);
+    });
+    box.appendChild(games);
+
+    const nx = nextRankAt(total);
+    const track = mk('rank-track', undefined, 'div');
+    track.append('เส้นทางสู่ยศถัดไป: ' + total + ' / ' + nx + ' ดาว');
+    const bar = mk('rank-bar', undefined, 'div');
+    const fill = mk('', undefined, 'i');
+    fill.style.width = Math.min(100, Math.round(total / nx * 100)) + '%';
+    bar.appendChild(fill);
+    track.appendChild(bar);
+    box.appendChild(track);
+
+    const edit = mk('pp-edit', '✎ แก้ชื่อ/แผนก', 'button');
+    edit.type = 'button';
+    edit.onclick = () => { const d = myDoc; myDoc = Object.assign({}, d, { name: '' }); renderPassport(db); myDoc = d; };
+    box.appendChild(edit);
+  }
+
+  /* ---------- Daily Recall ---------- */
+  let rcIdx = 0, rcCorrect = 0, rcAnswered = [];
+  function renderRecall(db, doc) {
+    const box = $('rc-body');
+    box.replaceChildren();
+    const today = todayStr();
+    const qs = dailyQuestions(today);
+    if (doc && doc.lastRecall === today) {
+      const done = mk('rc-done', undefined, 'div');
+      done.appendChild(mk('big', '✅', 'div'));
+      done.appendChild(mk('', 'วันนี้ทวนครบแล้ว — ได้ ' + ((doc.lastScore | 0)) + '/3', 'p'));
+      const chip = mk('streak-chip', '🔥 สตรีค ' + (doc.streak | 0) + ' วันติด');
+      done.appendChild(chip);
+      done.appendChild(mk('board-msg', 'พรุ่งนี้มีคำถามชุดใหม่รออยู่ — ทุกคนทั่วบริษัทได้ชุดเดียวกัน ไปคุยเฉลยกับเพื่อนได้!', 'p'));
+      box.appendChild(done);
+      return;
+    }
+    if (!db || !uid) {
+      box.appendChild(mk('board-msg', 'ลองเล่นได้เลย (โหมดผู้เยี่ยมชม — สตรีคจะไม่ถูกบันทึก)', 'p'));
+    }
+    rcIdx = 0; rcCorrect = 0; rcAnswered = [];
+    renderRecallQ(db, qs, today);
+  }
+  function renderRecallQ(db, qs, today) {
+    const box = $('rc-body');
+    const old = box.querySelector('.rc-run');
+    if (old) old.remove();
+    const run = mk('rc-run', undefined, 'div');
+    const dots = mk('rc-dots', undefined, 'div');
+    for (let i = 0; i < 3; i++) {
+      const d = mk('', undefined, 'span');
+      if (i < rcAnswered.length) d.className = rcAnswered[i] ? 'ok' : 'no';
+      dots.appendChild(d);
+    }
+    run.appendChild(dots);
+    const m = qs[rcIdx];
+    run.appendChild(mk('rc-tag', 'ข้อ ' + (rcIdx + 1) + '/3 · ' + m.p, 'div'));
+    run.appendChild(mk('rc-q', m.q, 'div'));
+    const ch = mk('choices', undefined, 'div');
+    let answered = false;
+    m.opts.map((_, i) => i).sort(() => Math.random() - .5).forEach((oi) => {
+      const b = mk('choice', m.opts[oi], 'button');
+      b.type = 'button';
+      b.onclick = async () => {
+        if (answered) return;
+        answered = true;
+        const hit = oi === 0;
+        rcAnswered.push(hit);
+        if (hit) { rcCorrect += 1; b.classList.add('hit'); }
+        else {
+          b.classList.add('missx');
+          ch.querySelectorAll('.choice').forEach((x) => { if (x.textContent === m.opts[0]) x.classList.add('hit'); });
+        }
+        ch.querySelectorAll('.choice').forEach((x) => x.disabled = true);
+        const ex = mk('rc-exp', '💡 ' + m.exp, 'div');
+        run.appendChild(ex);
+        const nxt = mk('btn-main', rcIdx === 2 ? '🏁 สรุปวันนี้' : 'ข้อถัดไป →', 'button');
+        nxt.type = 'button';
+        nxt.style.marginTop = '12px';
+        nxt.onclick = async () => {
+          rcIdx += 1;
+          if (rcIdx < 3) { renderRecallQ(db, qs, today); return; }
+          // finish
+          if (db && uid) {
+            const prev = myDoc || {};
+            const newStreak = prev.lastRecall === yesterdayStr() ? ((prev.streak | 0) + 1) : 1;
+            await saveMyDoc(db, {
+              name: prev.name || '', dept: prev.dept || '', alias: prev.alias || '',
+              streak: newStreak, lastRecall: today, lastScore: rcCorrect,
+              recallPts: (prev.recallPts | 0) + rcCorrect
+            });
+          }
+          for (let i = 0; i < 12; i++) {
+            const p = mk('confetti', ['🧠', '⭐', '🔥'][i % 3]);
+            p.style.left = (20 + Math.random() * 60) + 'vw';
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 3200);
+          }
+          renderRecall(db, myDoc);
+          renderPassport(db);
+          renderHof(db);
+        };
+        run.appendChild(nxt);
+        nxt.focus();
+      };
+      ch.appendChild(b);
+    });
+    run.appendChild(ch);
+    box.appendChild(run);
+  }
+
+  /* ---------- Hall of Fame ---------- */
+  async function renderHof(db) {
+    const box = $('hof-body');
+    if (!db) {
+      box.replaceChildren(mk('board-msg', 'ตารางเกียรติยศแสดงเมื่อเข้าสู่ระบบผ่าน claude.ai', 'p'));
+      return;
+    }
+    box.replaceChildren(mk('board-msg', 'กำลังโหลดตาราง…', 'p'));
+    try {
+      const [ps, bs] = await Promise.all([
+        db.collection('players').limit(500).get(),
+        db.collection('board').limit(500).get()
+      ]);
+      const boardMap = {};
+      (bs.docs || []).forEach((d) => { boardMap[d.id] = d.data() || {}; });
+      const rows = (ps.docs || []).map((d) => {
+        const r = d.data() || {};
+        const b = boardMap[d.id] || {};
+        const gStars = ['g1', 'g2', 'g3', 'g4'].reduce((a, k) => a + Math.max(0, Math.min(9, (b[k] | 0))), 0);
+        const totalScore = gStars * 10 + (r.recallPts | 0) + (r.streak | 0);
+        return { id: d.id, name: esc(r.name || 'ไม่ระบุชื่อ').slice(0, 40), dept: esc(r.dept || '').slice(0, 40),
+          gStars, streak: r.streak | 0, pts: r.recallPts | 0, totalScore };
+      }).filter((r) => r.name && r.name !== 'ไม่ระบุชื่อ' || r.totalScore > 0);
+      rows.sort((a, b) => b.totalScore - a.totalScore);
+      if (!rows.length) {
+        box.replaceChildren(mk('board-msg', 'ยังไม่มีผู้เล่นลงทะเบียน — เปิด Passport แล้วเป็นคนแรกเลย!', 'p'));
+        return;
+      }
+      const tbl = mk('board-table', undefined, 'table');
+      const thead = mk('', undefined, 'thead');
+      const hr = mk('', undefined, 'tr');
+      ['อันดับ', 'ผู้เล่น', '⭐ ดาวเกม', '🔥 สตรีค', '🧠 ทวน', 'รวม'].forEach((h) => hr.appendChild(mk('', h, 'th')));
+      thead.appendChild(hr);
+      tbl.appendChild(thead);
+      const tb = mk('', undefined, 'tbody');
+      rows.slice(0, 50).forEach((r, i) => {
+        const tr = mk(uid && r.id === uid ? 'me' : '', undefined, 'tr');
+        tr.appendChild(mk('rk', i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : String(i + 1), 'td'));
+        const tdName = mk('', undefined, 'td');
+        tdName.appendChild(mk('', r.name, 'b'));
+        if (r.dept) tdName.appendChild(mk('dept', r.dept));
+        tr.appendChild(tdName);
+        tr.appendChild(mk('', r.gStars + '/36', 'td'));
+        tr.appendChild(mk('', r.streak + ' วัน', 'td'));
+        tr.appendChild(mk('', String(r.pts), 'td'));
+        tr.appendChild(mk('tt', String(r.totalScore), 'td'));
+        tb.appendChild(tr);
+      });
+      tbl.appendChild(tb);
+      box.replaceChildren(tbl);
+    } catch (_) {
+      box.replaceChildren(mk('board-msg', 'โหลดตารางไม่สำเร็จ — ลองรีเฟรชอีกครั้ง', 'p'));
+    }
+  }
+})();
+</script>
+
+<script>
+/* ===== พี่มาสคอต PCC — โค้ชให้กำลังใจ (PRECISE mascot coach) ===== */
+(() => {
+  'use strict';
+  const css = [
+    '.pzc { position: fixed; right: 12px; bottom: 12px; z-index: 90; display: flex; align-items: flex-end; gap: 7px; pointer-events: none; }',
+    '.pzc-b { background: #fff; border: 2px solid #0e6e63; border-radius: 14px 14px 2px 14px; padding: 9px 13px;',
+    '  font-size: 13.5px; font-weight: 600; color: #15302b; max-width: 215px; line-height: 1.5;',
+    '  box-shadow: 0 6px 18px rgba(14,110,99,.18); opacity: 0; transform: translateY(8px) scale(.9);',
+    '  transition: opacity .3s, transform .3s cubic-bezier(.2,1.3,.4,1); }',
+    '.pzc.show .pzc-b { opacity: 1; transform: none; }',
+    '.pzc-av { width: 60px; height: auto; flex: 0 0 auto; filter: drop-shadow(0 4px 8px rgba(0,0,0,.18));',
+    '  opacity: 0; transform: translateY(12px); transition: opacity .35s, transform .35s; }',
+    '.pzc.show .pzc-av { opacity: 1; transform: translateY(0); }',
+    '.pzc.cheer .pzc-av { animation: pzc-jump .55s ease; }',
+    '@keyframes pzc-jump { 35% { transform: translateY(-14px); } }',
+    '.pzc-eye { transform-box: fill-box; transform-origin: center; animation: pzc-blink 5.4s infinite; }',
+    '@keyframes pzc-blink { 0%, 90%, 100% { transform: scaleY(1); } 93.5% { transform: scaleY(.08); } }',
+    '.pzc-star { opacity: 0; }',
+    '.pzc.joy .pzc-star { opacity: 1; } .pzc.joy .pzc-deye { opacity: 0; }',
+    '@media (prefers-reduced-motion: reduce) { .pzc-av, .pzc-eye { animation: none !important; } }'
+  ].join('\n');
+  const st = document.createElement('style');
+  st.textContent = css;
+  document.head.appendChild(st);
+
+  const host = document.createElement('div');
+  host.className = 'pzc';
+  host.setAttribute('aria-hidden', 'true');
+  host.innerHTML =
+    '<div class="pzc-b"></div>' +
+    '<svg class="pzc-av" viewBox="40 0 155 140">' +
+    '<defs><linearGradient id="pzcF" x1="0" y1="1" x2="1" y2="0">' +
+    '<stop offset="0" stop-color="#1550ae"/><stop offset="1" stop-color="#2f86df"/></linearGradient>' +
+    '<radialGradient id="pzcS" cx="50%" cy="38%" r="75%">' +
+    '<stop offset="0" stop-color="#fff2e2"/><stop offset="100%" stop-color="#ffdcbb"/></radialGradient></defs>' +
+    '<path d="M62 80 C62 46 84 30 110 30 C136 30 158 46 158 80 C158 102 148 116 128 121 C116 124 104 124 92 121 C72 116 62 102 62 80 Z" fill="url(#pzcS)"/>' +
+    '<path d="M58 80 C52 40 78 10 110 10 C138 10 157 26 161 46 C166 32 175 20 187 14 C181 28 179 40 182 52 C175 46 168 50 165 58 C164 66 162 74 158 80 C144 60 76 60 58 80 Z" fill="url(#pzcF)"/>' +
+    '<path d="M66 76 C64 44 86 18 110 18 C132 18 149 32 153 50 C157 40 163 31 171 26 C167 37 166 45 168 54 C163 50 158 53 156 59 C155 67 153 73 150 78 C138 60 80 60 66 76 Z" fill="#3b9be8" opacity=".85"/>' +
+    '<path d="M84 26 C94 18 110 16 122 20 C111 22 99 29 92 40 C88 33 86 29 84 26 Z" fill="#8fd4ff" opacity=".9"/>' +
+    '<rect x="54" y="72" width="14" height="24" rx="7" fill="#16233d"/>' +
+    '<rect x="152" y="72" width="14" height="24" rx="7" fill="#16233d"/>' +
+    '<rect x="68" y="60" width="84" height="32" rx="13" fill="#152a4e" stroke="#9fd8ff" stroke-width="2.4"/>' +
+    '<g class="pzc-eye"><circle class="pzc-deye" cx="93" cy="73" r="5" fill="#7ff3ff"/>' +
+    '<path class="pzc-star" d="M93 65.8 L95 70.8 L100 72.8 L95 74.8 L93 79.8 L91 74.8 L86 72.8 L91 70.8 Z" fill="#ffe27a"/></g>' +
+    '<g class="pzc-eye" style="animation-delay:.07s"><circle class="pzc-deye" cx="127" cy="73" r="5" fill="#7ff3ff"/>' +
+    '<path class="pzc-star" d="M127 65.8 L129 70.8 L134 72.8 L129 74.8 L127 79.8 L125 74.8 L120 72.8 L125 70.8 Z" fill="#ffe27a"/></g>' +
+    '<text x="110" y="89" text-anchor="middle" font-size="7" font-weight="700" letter-spacing="1.4" fill="#dff1ff" font-family="sans-serif">PRECISE</text>' +
+    '<circle cx="82" cy="101" r="5" fill="#ffc09a" opacity=".75"/>' +
+    '<circle cx="138" cy="101" r="5" fill="#ffc09a" opacity=".75"/>' +
+    '<path d="M94 101 C100 111 120 111 126 101 C120 117 100 117 94 101 Z" fill="#7c3a2d"/>' +
+    '<path d="M96 102.5 C103 108 117 108 124 102.5 C117 107.5 103 107.5 96 102.5 Z" fill="#fff"/>' +
+    '</svg>';
+  document.body.appendChild(host);
+  const bubble = host.querySelector('.pzc-b');
+
+  let hideT = 0;
+  function say(msg, opt) {
+    opt = opt || {};
+    bubble.textContent = msg;
+    host.classList.add('show');
+    host.classList.toggle('joy', !!opt.joy);
+    if (opt.cheer) { host.classList.remove('cheer'); void host.offsetWidth; host.classList.add('cheer'); }
+    clearTimeout(hideT);
+    hideT = setTimeout(() => host.classList.remove('show', 'joy', 'cheer'), opt.hold || 4200);
+  }
+
+  const GREETS = [
+    'สะดวกไหมครับ 👋 ไปเก็บดาวกันเลย!',
+    'สู้ๆครับ วันนี้ปิดจ๊อบให้ได้นะ!',
+    'กำลังไปครับ! พร้อมเมื่อไหร่เริ่มได้เลย'
+  ];
+  setTimeout(() => say(GREETS[Math.floor(Math.random() * GREETS.length)]), 1400);
+
+  let cd = 0;
+  function cheerStars(n) {
+    const now = Date.now();
+    if (now - cd < 2600) return;
+    cd = now;
+    const msg = n >= 3 ? 'ยอดเยี่ยม! ⭐⭐⭐ ปิดจ๊อบสวยงามครับ'
+      : n === 2 ? 'เก่งมากครับ! อีกนิดเดียวถึง 3 ดาว'
+      : n === 1 ? 'ผ่านแล้วครับ รอบหน้าเอา 3 ดาวนะ'
+      : 'สู้ๆครับ ลองใหม่อีกครั้งได้เลย!';
+    say(msg, { joy: n >= 2, cheer: true, hold: 5200 });
+  }
+  const mo = new MutationObserver((muts) => {
+    for (const mu of muts) {
+      for (const nd of mu.addedNodes) {
+        if (nd.nodeType !== 1 || nd.closest && nd.closest('.pzc')) continue;
+        const m = (nd.textContent || '').match(/⭐\s*([0-3])\/3/);
+        if (m) { cheerStars(+m[1]); return; }
+        if (nd.classList && nd.classList.contains('confetti')) { cheerStars(3); return; }
+      }
+    }
+  });
+  mo.observe(document.body, { childList: true, subtree: true });
+})();
+</script>

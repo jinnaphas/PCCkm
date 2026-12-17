@@ -701,7 +701,7 @@
     }
   })();
   /* ---------- โหมดประชุม: เปิดหูต่อเนื่อง เรียกชื่อแล้วถามได้เลย ---------- */
-  let handsFree = false, meetTimer = 0, hintDefault = '';
+  let handsFree = false, meetTimer = 0, meetIdle = 0, hintDefault = '';
   const WAKES = ['เปรซ', 'เปรส', 'พรีไซส์', 'พรีไซต์', 'precise', 'น้องเปรซ', 'ผู้ช่วย'];
   function wakeMatch(q) {
     const low = q.toLowerCase();
@@ -730,6 +730,19 @@
   function speakLine(t) {
     if (tts) { try { tts.stop(); tts.speak(t, { language: 'th', voice: SPEECH_VOICE, rate: SPEECH_RATE }).catch(() => {}); } catch (_) {} }
   }
+  function meetHeard() {
+    /* จับจังหวะ "พูดจบ": เงียบ ~2 วินาทีหลังเสียงล่าสุด → ถ้าเรียกชื่อไว้ ส่งคำถามทันที ไม่ต้องรอไมค์ปิดเอง */
+    if (!handsFree) return;
+    clearTimeout(meetIdle);
+    meetIdle = setTimeout(() => {
+      if (!handsFree || state !== 'listening') return;
+      const buf = (micFinal + ' ' + micPartial).trim();
+      if (!buf) return;
+      if (wakeMatch(buf)) { dict.stop(); return; }
+      micFinal = ''; micPartial = '';
+      $('orb-state').textContent = 'โหมดประชุม — เรียก "เปรซ" แล้วถามได้เลย';
+    }, 1800);
+  }
   function setMeet(on) {
     handsFree = on;
     clearTimeout(meetTimer);
@@ -742,6 +755,7 @@
       micFinal = ''; micPartial = '';
       dict.start().catch(() => setMeet(false));
     } else {
+      clearTimeout(meetIdle);
       if (hintDefault) $('hint').textContent = hintDefault;
       if (state === 'listening' && dict) dict.stop();
     }
@@ -755,8 +769,14 @@
     else {
       $('btn-meet').hidden = false;
       $('btn-meet').onclick = () => setMeet(!handsFree);
-      dict.onPartial(({ text }) => { micPartial = text; $('orb-state').textContent = '“' + (micFinal + text).slice(-60) + '”'; });
-      dict.onFinal(({ text }) => { micFinal += (micFinal ? ' ' : '') + text; micPartial = ''; });
+      dict.onPartial(({ text }) => {
+        micPartial = text;
+        const buf = micFinal + (micFinal ? ' ' : '') + text;
+        const tag = handsFree && wakeMatch(buf.trim()) ? '🎯 ' : '';
+        $('orb-state').textContent = tag + '“' + buf.slice(-60) + '”';
+        meetHeard();
+      });
+      dict.onFinal(({ text }) => { micFinal += (micFinal ? ' ' : '') + text; micPartial = ''; meetHeard(); });
       dict.onState(({ state: s }) => {
         if (s === 'listening') {
           setState('listening');

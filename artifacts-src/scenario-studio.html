@@ -1385,7 +1385,7 @@
   }
   const wrActive = () => { const w = $('wr-root'); return w && !w.hidden; };
   /* ---------- โหมดประชุม (War Room): เปิดหูต่อเนื่อง เรียกชื่อแล้วถามได้เลย ---------- */
-  let wrHandsFree = false, wrMeetTimer = 0, wrHintDefault = '';
+  let wrHandsFree = false, wrMeetTimer = 0, wrMeetIdle = 0, wrHintDefault = '';
   const WR_WAKES = ['เปรซ', 'เปรส', 'พรีไซส์', 'พรีไซต์', 'precise', 'น้องเปรซ', 'ผู้ช่วย'];
   function wrWakeMatch(q) {
     const low = q.toLowerCase();
@@ -1416,6 +1416,19 @@
   function wrSpeakLine(t) {
     if (tts) { try { tts.stop(); tts.speak(t, { language: 'th', voice: SPEECH_VOICE, rate: SPEECH_RATE }).catch(() => {}); } catch (_) {} }
   }
+  function wrMeetHeard() {
+    /* จับจังหวะ "พูดจบ": เงียบ ~2 วินาทีหลังเสียงล่าสุด → ถ้าเรียกชื่อไว้ ส่งคำถามทันที ไม่ต้องรอไมค์ปิดเอง */
+    if (!wrHandsFree) return;
+    clearTimeout(wrMeetIdle);
+    wrMeetIdle = setTimeout(() => {
+      if (!wrHandsFree || wrState !== 'listening') return;
+      const buf = (wrFinal + ' ' + wrPartial).trim();
+      if (!buf) return;
+      if (wrWakeMatch(buf)) { dict.stop(); return; }
+      wrFinal = ''; wrPartial = '';
+      $('wr-orb-state').textContent = 'โหมดประชุม — เรียก "เปรซ" แล้วถามได้เลย';
+    }, 1800);
+  }
   function wrSetMeet(on) {
     wrHandsFree = on;
     clearTimeout(wrMeetTimer);
@@ -1429,6 +1442,7 @@
       wrFinal = ''; wrPartial = '';
       dict.start().catch(() => wrSetMeet(false));
     } else {
+      clearTimeout(wrMeetIdle);
       if (h && wrHintDefault) h.textContent = wrHintDefault;
       if (wrState === 'listening' && dict) dict.stop();
     }
@@ -1446,11 +1460,11 @@
     $('wr-btn-meet').onclick = () => wrSetMeet(!wrHandsFree);
     const ta = $('f-problem');
     dict.onPartial(({ text }) => {
-      if (wrActive()) { wrPartial = text; wrHeard(); }
+      if (wrActive()) { wrPartial = text; wrHeard(); wrMeetHeard(); }
       else ta.value = micBase + micFinal + text;
     });
     dict.onFinal(({ text }) => {
-      if (wrActive()) { wrFinal += (wrFinal ? ' ' : '') + text; wrHeard(); }
+      if (wrActive()) { wrFinal += (wrFinal ? ' ' : '') + text; wrHeard(); wrMeetHeard(); }
       else {
         micFinal += (micFinal && !/\s$/.test(micFinal) ? ' ' : '') + text;
         ta.value = micBase + micFinal;
@@ -1723,7 +1737,9 @@
     setTimeout(() => { if ($('wr-root').dataset.pose === p) delete $('wr-root').dataset.pose; }, 3600);
   }, 21000);
   function wrHeard() {
-    $('wr-orb-state').textContent = '“' + (wrFinal + wrPartial).slice(-60) + '”';
+    const buf = (wrFinal + wrPartial);
+    const tag = wrHandsFree && wrWakeMatch(buf.trim()) ? '🎯 ' : '';
+    $('wr-orb-state').textContent = tag + '“' + buf.slice(-60) + '”';
   }
   function wrScroll() { const f = $('wr-feed'); f.scrollTop = f.scrollHeight; }
   function wrAddMsg(who, text) {

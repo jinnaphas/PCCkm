@@ -702,6 +702,8 @@
       <span class="wr-chip">องค์ความรู้ <b id="wr-chip-k">กำลังโหลด…</b></span>
       <span class="wr-chip" id="wr-chip-mic">ไมค์ <b>—</b></span>
       <span class="wr-chip" id="wr-chip-voice">เสียงตอบ <b>—</b></span>
+      <button class="wr-chip wr-chip-btn" id="wr-btn-meet" type="button" hidden
+        title="เปิดหูต่อเนื่อง — เรียก 'เปรซ' หรือ 'ผู้ช่วย' นำหน้าคำถาม ไม่ต้องกดอีก · พูด 'หยุดฟัง' เพื่อปิด">🎙♾ โหมดประชุม</button>
       <button class="wr-chip wr-chip-btn" id="wr-exit" type="button">ออกจากโหมด ✕</button>
     </div>
   </header>
@@ -1382,6 +1384,55 @@
     b.title = dictOn ? 'หยุดฟัง' : 'พูดแทนการพิมพ์';
   }
   const wrActive = () => { const w = $('wr-root'); return w && !w.hidden; };
+  /* ---------- โหมดประชุม (War Room): เปิดหูต่อเนื่อง เรียกชื่อแล้วถามได้เลย ---------- */
+  let wrHandsFree = false, wrMeetTimer = 0, wrHintDefault = '';
+  const WR_WAKES = ['เปรซ', 'เปรส', 'พรีไซส์', 'พรีไซต์', 'precise', 'น้องเปรซ', 'ผู้ช่วย'];
+  function wrWakeMatch(q) {
+    const low = q.toLowerCase();
+    if (/^(หยุดฟัง|เลิกฟัง|ปิดโหมดประชุม)/.test(low)) return { stop: true };
+    let best = -1, bl = 0;
+    WR_WAKES.forEach((w) => {
+      const i = low.indexOf(w);
+      if (i >= 0 && i <= 14 && (best < 0 || i < best)) { best = i; bl = w.length; }
+    });
+    if (best < 0) return null;
+    const rest = q.slice(best + bl).replace(/^[\s,.!?ๆ]*(ครับ|คะ|ค่ะ|ช่วย)?[\s,]*/, '').trim();
+    if (/^(หยุดฟัง|เลิกฟัง|ปิดโหมดประชุม)/.test(rest.toLowerCase())) return { stop: true };
+    return { q: rest };
+  }
+  const wrHintEl = () => document.querySelector('.wr-hint');
+  function wrMeetResume(delay) {
+    if (!wrHandsFree || !dict) return;
+    clearTimeout(wrMeetTimer);
+    wrMeetTimer = setTimeout(() => {
+      if (!wrHandsFree || !wrActive()) return;
+      if (wrState !== 'idle') { wrMeetResume(500); return; }
+      dict.start().catch(() => {
+        const h = wrHintEl();
+        if (h) h.textContent = 'ระบบหยุดไมค์ต่อเนื่อง — แตะวงแหวนหนึ่งครั้งเพื่อฟังต่อ (โหมดประชุมยังเปิดอยู่)';
+      });
+    }, delay || 600);
+  }
+  function wrSpeakLine(t) {
+    if (tts) { try { tts.stop(); tts.speak(t, { language: 'th', voice: SPEECH_VOICE, rate: SPEECH_RATE }).catch(() => {}); } catch (_) {} }
+  }
+  function wrSetMeet(on) {
+    wrHandsFree = on;
+    clearTimeout(wrMeetTimer);
+    $('wr-btn-meet').classList.toggle('pinned', on);
+    $('wr-btn-meet').textContent = on ? '🎙♾ โหมดประชุม: เปิดอยู่' : '🎙♾ โหมดประชุม';
+    const h = wrHintEl();
+    if (on) {
+      if (h && !wrHintDefault) wrHintDefault = h.textContent;
+      if (h) h.textContent = 'โหมดประชุมเปิดอยู่ — พูด "เปรซ" หรือ "ผู้ช่วย" นำหน้าคำถาม ระบบตอบเฉพาะที่ถูกเรียกชื่อ · พูด "หยุดฟัง" เพื่อปิดโหมด';
+      if (tts) tts.stop();
+      wrFinal = ''; wrPartial = '';
+      dict.start().catch(() => wrSetMeet(false));
+    } else {
+      if (h && wrHintDefault) h.textContent = wrHintDefault;
+      if (wrState === 'listening' && dict) dict.stop();
+    }
+  }
   (async () => {
     dict = window.claude && window.claude.use ? await window.claude.use('dictation') : null;
     if (!dict) {
@@ -1391,6 +1442,8 @@
       return;
     }
     $('wr-chip-mic').innerHTML = 'ไมค์ <b>พร้อม</b>';
+    $('wr-btn-meet').hidden = false;
+    $('wr-btn-meet').onclick = () => wrSetMeet(!wrHandsFree);
     const ta = $('f-problem');
     dict.onPartial(({ text }) => {
       if (wrActive()) { wrPartial = text; wrHeard(); }
@@ -1405,10 +1458,21 @@
     });
     dict.onState(({ state }) => {
       if (wrActive()) {
-        if (state === 'listening') wrSetState('listening');
-        else if (wrState === 'listening') {
+        if (state === 'listening') {
+          wrSetState('listening');
+          if (wrHandsFree) $('wr-orb-state').textContent = 'โหมดประชุม — เรียก "เปรซ" แล้วถามได้เลย';
+        } else if (wrState === 'listening') {
           const q = (wrFinal + ' ' + wrPartial).trim();
           wrFinal = ''; wrPartial = '';
+          if (wrHandsFree) {
+            const m = q ? wrWakeMatch(q) : null;
+            if (m && m.stop) { wrSetMeet(false); wrSetState('idle'); wrSpeakLine('ปิดโหมดประชุมแล้วครับ'); return; }
+            if (m && m.q && m.q.length >= 4) { wrAsk(m.q); return; }
+            if (m) { wrSetState('idle'); wrSpeakLine('ครับ ว่ามาได้เลยครับ'); wrMeetResume(1200); return; }
+            wrSetState('idle');
+            wrMeetResume(400); // ไม่ได้เรียกชื่อผู้ช่วย → ฟังต่อเงียบๆ
+            return;
+          }
           if (q) wrAsk(q); else wrSetState('idle');
         }
       } else { dictOn = state === 'listening'; micBtnUpdate(); }
@@ -1864,6 +1928,7 @@
       wrShowSuggestions(nexts, bubble.parentElement);
       if (tts) await wrSpeakSynced(clean, ids);
       else wrSetState('idle');
+      wrMeetResume(700);
     } catch (e) {
       wrTurns.pop();
       bubble.textContent = e && e.code === 'cancelled' ? '(ยกเลิกแล้ว)'
@@ -1871,6 +1936,7 @@
         : e && e.code === 'rate_limited' ? 'ถามถี่เกินไปหรือโควตาเต็ม — พักครู่แล้วลองใหม่'
         : 'ขัดข้องชั่วคราว — ลองถามอีกครั้ง';
       wrSetState('idle');
+      wrMeetResume(900);
     }
   }
   function wrToggleMic() {

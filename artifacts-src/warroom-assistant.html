@@ -360,7 +360,7 @@
       <span class="chip" id="chip-mic">ไมค์ <b>—</b></span>
       <span class="chip" id="chip-voice">เสียงตอบ <b>—</b></span>
       <button class="chip chip-btn" id="btn-meet" type="button" hidden
-        title="เปิดหูต่อเนื่อง — เรียก 'เปรซ' หรือ 'ผู้ช่วย' นำหน้าคำถาม ไม่ต้องกดอีก · พูด 'หยุดฟัง' เพื่อปิด">🎙♾ โหมดประชุม</button>
+        title="เปิดหูต่อเนื่อง — เรียก 'Kitty' นำหน้าคำถาม ไม่ต้องกดอีก · พูด 'หยุดฟัง' เพื่อปิด">🎙♾ โหมดประชุม</button>
       <button class="chip chip-btn" id="btn-present" type="button" title="แสดง/ซ่อนแผนภาพ">🗺 แผนภาพ</button>
       <a class="chip" style="text-decoration:none" href="https://claude.ai/artifact/HMnTNgriXRG61ZMotzYMbg#warroom" title="เวอร์ชันรวมกับ Scenario Studio — ส่งบทสนทนาไปวิเคราะห์เต็มได้ในหน้าเดียว">⭐ เวอร์ชันรวมใหม่</a>
     </div>
@@ -702,7 +702,7 @@
   })();
   /* ---------- โหมดประชุม: เปิดหูต่อเนื่อง เรียกชื่อแล้วถามได้เลย ---------- */
   let handsFree = false, meetTimer = 0, meetIdle = 0, hintDefault = '';
-  const WAKES = ['เปรซ', 'เปรส', 'พรีไซส์', 'พรีไซต์', 'precise', 'น้องเปรซ', 'ผู้ช่วย'];
+  const WAKES = ['kitty', 'คิตตี้', 'คิตตี', 'คิดตี้', 'กิตตี้'];
   function wakeMatch(q) {
     const low = q.toLowerCase();
     if (/^(หยุดฟัง|เลิกฟัง|ปิดโหมดประชุม)/.test(low)) return { stop: true };
@@ -740,7 +740,7 @@
       if (!buf) return;
       if (wakeMatch(buf)) { dict.stop(); return; }
       micFinal = ''; micPartial = '';
-      $('orb-state').textContent = 'โหมดประชุม — เรียก "เปรซ" แล้วถามได้เลย';
+      $('orb-state').textContent = 'โหมดประชุม — เรียก "Kitty" แล้วถามได้เลย';
     }, 1800);
   }
   function setMeet(on) {
@@ -750,7 +750,7 @@
     $('btn-meet').textContent = on ? '🎙♾ โหมดประชุม: เปิดอยู่' : '🎙♾ โหมดประชุม';
     if (on) {
       if (!hintDefault) hintDefault = $('hint').textContent;
-      $('hint').textContent = 'โหมดประชุมเปิดอยู่ — พูด "เปรซ" หรือ "ผู้ช่วย" นำหน้าคำถาม ระบบตอบเฉพาะที่ถูกเรียกชื่อ · พูด "หยุดฟัง" เพื่อปิดโหมด';
+      $('hint').textContent = 'โหมดประชุมเปิดอยู่ — พูด "Kitty" (คิตตี้) นำหน้าคำถาม ระบบตอบเฉพาะที่ถูกเรียกชื่อ · พูด "หยุดฟัง" เพื่อปิดโหมด';
       if (tts) tts.stop();
       micFinal = ''; micPartial = '';
       dict.start().catch(() => setMeet(false));
@@ -780,7 +780,7 @@
       dict.onState(({ state: s }) => {
         if (s === 'listening') {
           setState('listening');
-          if (handsFree) $('orb-state').textContent = 'โหมดประชุม — เรียก "เปรซ" แล้วถามได้เลย';
+          if (handsFree) $('orb-state').textContent = 'โหมดประชุม — เรียก "Kitty" แล้วถามได้เลย';
         } else if (state === 'listening') {
           // หยุดฟังแล้ว → ส่งสิ่งที่ได้ยินไปถาม
           const q = (micFinal + ' ' + micPartial).trim();

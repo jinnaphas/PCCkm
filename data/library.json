@@ -5474,6 +5474,42 @@
           "note": "sync จากคลัง Scenario Studio บน claude.ai"
         }
       ]
+    },
+    {
+      "id": "budgeting-master-data-flow",
+      "title": "Budgeting Master Data Flow",
+      "description": "",
+      "categoryId": "g1-strategy",
+      "tags": [],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g1-strategy/budgeting-master-data-flow/v1-Budgeting_Master_Data_Flow.png",
+          "name": "Budgeting Master Data Flow.png",
+          "type": "png",
+          "size": 1898354
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-17T06:20:20.290Z",
+      "createdBy": "JPP",
+      "updatedAt": "2026-12-17T06:20:20.290Z",
+      "updatedBy": "JPP",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g1-strategy/budgeting-master-data-flow/v1-Budgeting_Master_Data_Flow.png",
+              "name": "Budgeting Master Data Flow.png"
+            }
+          ],
+          "updatedAt": "2026-12-17T06:20:20.290Z",
+          "updatedBy": "JPP",
+          "note": "เวอร์ชันแรก"
+        }
+      ]
     }
   ]
 }

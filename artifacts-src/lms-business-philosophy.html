@@ -1,0 +1,2336 @@
+<title>ภารกิจพิชิตซื้อซ้ำ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="เกม LMS ของ PCC สอนปรัชญาธุรกิจ 8 ขั้น Business Philosophy ตามมาตรฐาน Gamification 3 ระดับ เปิดด้วยปริศนา เลือกบทบาท Basic Micro-challenge สะสมการ์ดความรู้ Collection Badge ดวลควิซกับบอท โรงหนังรางวัลฉากการ์ตูน Intermediate Escape Room ไขเซฟ 4 ชั้น Branching Scenario Advance Business Simulation บริหาร 4 ไตรมาส เห็นผลการตัดสินใจ ลีดเดอร์บอร์ด Positive Cashflow No Risk">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* PCC LMS Game v3 — ตามมาตรฐาน "แปลง Textbook เป็น Gamification" */
+  :root {
+    --bg: #f3efe4; --surface: #ffffff; --fg: #22312d; --muted: #6d7a74; --line: #e2dcc8;
+    --teal: #0e6e63; --teal-soft: #d9ece8;
+    --gold: #d99a06; --gold-soft: #fdf1d4;
+    --good: #2e7d32; --good-bg: #e6f3e7;
+    --warn: #b26a00; --warn-bg: #fdf3e3;
+    --bad: #b3362b;  --bad-bg: #fbe9e7;
+    --blue: #1f5f8b; --blue-bg: #e3eef6;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font-family: "Noto Sans Thai", system-ui, sans-serif; font-size: 15.5px; line-height: 1.6;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0 40px;
+    background-image: radial-gradient(rgba(14, 110, 99, .05) 1.5px, transparent 1.5px);
+    background-size: 26px 26px;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; }
+  h1, h2, h3 { font-family: "IBM Plex Sans Thai", "Noto Sans Thai", sans-serif; text-wrap: balance; }
+  button { font-family: inherit; }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+    background: var(--surface); z-index: 11; }
+
+  .btn-start {
+    background: var(--teal); color: #fff; border: 0; border-radius: 14px;
+    padding: 15px 38px; font-size: 18px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 6px 0 #09463f; transition: transform .08s;
+  }
+  .btn-start:active { transform: translateY(4px); box-shadow: 0 2px 0 #09463f; }
+  .btn-next {
+    background: var(--teal); color: #fff; border: 0; border-radius: 11px;
+    padding: 11px 26px; font-size: 15.5px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 4px 0 #09463f;
+  }
+  .btn-next:active { transform: translateY(3px); box-shadow: 0 1px 0 #09463f; }
+  .btn-next:disabled { opacity: .4; box-shadow: 0 4px 0 #9aa8a3; cursor: default; }
+  .btn-ghost {
+    background: var(--surface); color: var(--teal); border: 1.5px solid var(--teal);
+    border-radius: 11px; padding: 11px 22px; font-size: 15px; font-weight: 700; cursor: pointer;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .mini-btn {
+    background: var(--teal); color: #fff; border: 0; border-radius: 10px; padding: 9px 18px;
+    font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: 0 3px 0 #09463f;
+  }
+  .back-link { background: none; border: 0; color: var(--muted); font-size: 13.5px; cursor: pointer; padding: 6px 0; }
+  .back-link:hover { color: var(--teal); }
+
+  /* ---------- HOME ---------- */
+  .home { text-align: center; padding: 34px 0 6px; }
+  .home .kicker { font-size: 12px; letter-spacing: .16em; color: var(--teal); font-weight: 700; }
+  .home h1 { font-size: clamp(29px, 6vw, 42px); margin: 10px 0 4px; }
+  .home .sub { color: var(--muted); max-width: 58ch; margin: 0 auto 14px; }
+  /* เปิดด้วยปริศนา ไม่ใช่เนื้อหา */
+  .riddle {
+    background: linear-gradient(135deg, #17302b, #0e6e63); color: #fff; border-radius: 20px;
+    padding: 26px 24px; margin: 6px 0 20px; text-align: center; box-shadow: 0 14px 30px rgba(14,110,99,.3);
+  }
+  .riddle .rq { font-size: 12px; letter-spacing: .22em; color: #7fe0d2; font-weight: 700; }
+  .riddle h2 { margin: 8px 0 6px; font-size: clamp(19px, 3.6vw, 26px); color: #fff; }
+  .riddle p { color: #cfe7e2; font-size: 14px; margin: 0 0 16px; }
+  .riddle .btn-start { background: #ffd54d; color: #223; box-shadow: 0 6px 0 #b38f13; }
+  .social-chip { display: inline-flex; align-items: center; gap: 7px; background: var(--surface);
+    border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 15px; font-size: 13px;
+    font-weight: 600; color: var(--muted); margin: 0 0 16px; }
+  .player-row { display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; margin: 0 0 14px; }
+  .player-row input {
+    font: inherit; border: 1.5px solid var(--line); border-radius: 10px; padding: 9px 14px;
+    width: 220px; background: var(--surface);
+  }
+  .player-row input:focus { outline: 2px solid var(--teal-soft); border-color: var(--teal); }
+  .player-chip { background: var(--teal-soft); border-radius: 999px; padding: 7px 16px; font-weight: 600; font-size: 14px; }
+  .player-chip button { background: none; border: 0; color: var(--teal); cursor: pointer; font-size: 12.5px; margin-left: 6px; text-decoration: underline; }
+  .home-links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 0 0 18px; }
+  .home-links .btn-ghost { padding: 9px 18px; font-size: 14px; }
+  .levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 0 0 18px; }
+  .lv-card {
+    background: var(--surface); border: 2px solid var(--line); border-radius: 18px;
+    padding: 20px 18px 18px; text-align: left; position: relative;
+    transition: transform .15s, border-color .15s, box-shadow .15s;
+  }
+  .lv-card.open { cursor: pointer; }
+  .lv-card.open:hover { transform: translateY(-4px); border-color: var(--teal); box-shadow: 0 12px 24px rgba(34,49,45,.1); }
+  .lv-card.locked { opacity: .62; }
+  .lv-card .lv-no { font-size: 11px; letter-spacing: .14em; font-weight: 700; }
+  .lv-card.c1 .lv-no { color: var(--good); } .lv-card.c2 .lv-no { color: var(--blue); } .lv-card.c3 .lv-no { color: var(--bad); }
+  .lv-card .lv-emoji { font-size: 38px; margin: 6px 0 2px; }
+  .lv-card h3 { margin: 0 0 2px; font-size: 18px; }
+  .lv-card .lv-sub { color: var(--muted); font-size: 13px; min-height: 42px; }
+  .lv-card .lv-fmt { font-size: 11px; color: var(--teal); font-weight: 700; margin-top: 6px; }
+  .lv-card .lv-stars { font-size: 16px; letter-spacing: 2px; margin-top: 6px; }
+  .lv-card .lock { position: absolute; top: 14px; right: 16px; font-size: 20px; }
+  .grad-banner {
+    background: var(--gold-soft); border: 2px solid var(--gold); border-radius: 16px;
+    padding: 14px 20px; margin: 0 0 16px; font-weight: 700; color: #7a5600;
+    animation: pop .6s cubic-bezier(.2, 1.4, .4, 1);
+  }
+  /* เลือกบทบาทเอง */
+  .role-ov { position: fixed; inset: 0; background: rgba(16, 22, 20, .62); z-index: 60;
+    display: flex; align-items: center; justify-content: center; padding: 18px; }
+  .role-card { background: var(--surface); border-radius: 20px; padding: 24px 24px 20px; max-width: 560px; width: 100%;
+    text-align: center; animation: pop .4s cubic-bezier(.2, 1.3, .4, 1); }
+  .role-card h2 { margin: 0 0 4px; font-size: 21px; }
+  .role-card p { color: var(--muted); font-size: 13.5px; margin: 0 0 14px; }
+  .roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+  .role {
+    border: 2px solid var(--line); border-radius: 14px; background: var(--bg); cursor: pointer;
+    padding: 14px 10px; transition: border-color .12s, transform .12s;
+  }
+  .role:hover { border-color: var(--teal); transform: translateY(-3px); }
+  .role svg { width: 74px; height: 86px; }
+  .role b { display: block; font-size: 14.5px; }
+  .role span { font-size: 11.5px; color: var(--muted); }
+
+  /* ---------- HUD ---------- */
+  .hud {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10;
+    background: var(--surface); border: 1.5px solid var(--line); border-radius: 0 0 16px 16px;
+    border-top: 0; padding: 10px 16px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
+    box-shadow: 0 4px 14px rgba(34, 49, 45, .08); margin-bottom: 14px;
+  }
+  .hud .lv-tag { font-size: 11px; font-weight: 700; letter-spacing: .08em; border-radius: 6px; padding: 2px 8px; }
+  .lv-tag.t1 { background: var(--good-bg); color: var(--good); }
+  .lv-tag.t2 { background: var(--blue-bg); color: var(--blue); }
+  .lv-tag.t3 { background: var(--bad-bg); color: var(--bad); }
+  .stepno { color: var(--muted); font-size: 13px; white-space: nowrap; margin-left: auto; }
+  .streak { font-weight: 700; color: #c2410c; font-size: 14px; }
+  .pill { background: var(--teal-soft); border-radius: 999px; padding: 3px 12px; font-size: 13px; font-weight: 700; }
+
+  /* ---------- การ์ดกลาง + ตัวเลือก ---------- */
+  .scene {
+    background: var(--surface); border: 1.5px solid var(--line); border-radius: 18px;
+    padding: 22px 22px 18px; box-shadow: 0 10px 24px rgba(34, 49, 45, .07);
+  }
+  .scene-head { display: flex; gap: 14px; align-items: center; }
+  .scene-emoji { font-size: 44px; line-height: 1; animation: pop .5s cubic-bezier(.2, 1.4, .4, 1);
+    filter: drop-shadow(0 4px 6px rgba(34,49,45,.15)); }
+  @keyframes pop { 0% { transform: scale(.3) rotate(-12deg); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+  .scene-title { font-size: 20px; font-weight: 700; font-family: "IBM Plex Sans Thai", sans-serif; }
+  .scene-tag { font-size: 12px; color: var(--teal); font-weight: 700; letter-spacing: .08em; }
+  .scene-story { margin: 12px 0 16px; }
+  .choices { display: flex; flex-direction: column; gap: 10px; }
+  .choice {
+    text-align: left; background: var(--bg); border: 1.5px solid var(--line); border-radius: 12px;
+    padding: 13px 16px; font-size: 15px; cursor: pointer; transition: transform .08s, border-color .15s;
+  }
+  .choice:hover { border-color: var(--teal); }
+  .choice:active { transform: scale(.985); }
+  .choice.shake { animation: shake .4s; border-color: var(--bad); background: var(--bad-bg); }
+  @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  .fb { border-radius: 12px; padding: 14px 16px; margin-top: 12px; animation: pop .35s; }
+  .fb.ok { background: var(--good-bg); border: 1.5px solid #bfe0c1; }
+  .fb.mid { background: var(--warn-bg); border: 1.5px solid #ecd4a8; }
+  .fb.no { background: var(--bad-bg); border: 1.5px solid #f2c4bd; }
+  .fb .fb-head { font-weight: 700; font-size: 16px; }
+  .fb.ok .fb-head { color: var(--good); } .fb.mid .fb-head { color: var(--warn); } .fb.no .fb-head { color: var(--bad); }
+  .fb .principle { margin-top: 8px; background: rgba(255,255,255,.75); border-radius: 9px; padding: 9px 12px; font-size: 13.5px; }
+  .fb .principle b { color: var(--teal); }
+  .hintline { margin-top: 10px; color: var(--warn); font-weight: 600; font-size: 13.5px; min-height: 22px; }
+
+  /* ---------- LV1: Micro-challenge + Collection ---------- */
+  .deck-strip { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 14px; }
+  .mini-card {
+    width: 52px; height: 70px; border-radius: 9px; border: 2px dashed var(--line);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 19px; color: var(--muted); background: var(--bg); cursor: default;
+  }
+  .mini-card small { font-size: 8.5px; font-weight: 700; }
+  .mini-card.got { border-style: solid; border-color: var(--gold); background: var(--gold-soft);
+    color: #7a5600; animation: pop .4s cubic-bezier(.2, 1.4, .4, 1); cursor: pointer; }
+  .reward-wrap { perspective: 900px; margin: 14px auto 6px; width: min(340px, 92%); }
+  .kcard { position: relative; width: 100%; height: 210px; transform-style: preserve-3d;
+    animation: flipIn .9s cubic-bezier(.3, .9, .3, 1) both; }
+  @keyframes flipIn { from { transform: rotateY(90deg) scale(.7); opacity: 0; } to { transform: rotateY(0); opacity: 1; } }
+  .kface {
+    position: absolute; inset: 0; border-radius: 18px; padding: 18px;
+    background: linear-gradient(145deg, #fffdf4, #fdf1d4); border: 2.5px solid var(--gold);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    box-shadow: 0 14px 28px rgba(122, 86, 0, .22);
+  }
+  .kface .kno { font-size: 11px; letter-spacing: .2em; color: #b38f13; font-weight: 700; }
+  .kface .kemo { font-size: 44px; margin: 4px 0; filter: drop-shadow(0 4px 6px rgba(122,86,0,.25)); }
+  .kface b { font-size: 18px; font-family: "IBM Plex Sans Thai", sans-serif; }
+  .kface .kp { font-size: 12.5px; color: #6b5311; margin-top: 6px; line-height: 1.5; }
+  .reward-acts { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+  .battle-bar { display: flex; gap: 12px; align-items: center; justify-content: center; margin: 4px 0 14px; flex-wrap: wrap; }
+  .fighter { display: flex; align-items: center; gap: 8px; background: var(--surface); border: 2px solid var(--line);
+    border-radius: 999px; padding: 6px 16px; font-weight: 700; }
+  .fighter.me { border-color: var(--teal); }
+  .fighter.bot { border-color: var(--warn); }
+  .fighter .fscore { font-size: 19px; font-variant-numeric: tabular-nums; }
+  .vs { font-weight: 700; color: var(--muted); }
+  .bot-think { color: var(--warn); font-weight: 600; font-size: 13.5px; min-height: 22px; margin-top: 8px; }
+
+  /* ---------- โรงหนังรางวัล (เอนจินภาพยนตร์) ---------- */
+  .cinema-ov { position: fixed; inset: 0; background: rgba(10, 13, 12, .78); z-index: 55;
+    display: flex; align-items: center; justify-content: center; padding: 14px; }
+  .cinema-box { width: min(960px, 100%); }
+  .cinema-close { display: flex; justify-content: flex-end; margin-bottom: 6px; }
+  .cinema-close button { background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.25);
+    border-radius: 9px; padding: 7px 16px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+  .film { background: #0d0f0e; border-radius: 18px; overflow: hidden; box-shadow: 0 16px 40px rgba(16, 20, 18, .38); }
+  .fbar { display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 9px 16px; color: #c9d4cf; font-size: 11px; letter-spacing: .14em; font-weight: 600; }
+  .fbar.fbot { flex-wrap: wrap; letter-spacing: 0; padding: 10px 12px; }
+  .ep-no { color: #ffd54d; font-variant-numeric: tabular-nums; }
+  .ftools { display: inline-flex; align-items: center; gap: 8px; }
+  .pbtn { background: rgba(255,255,255,.08); color: #e9efec; border: 1px solid rgba(255,255,255,.16);
+    border-radius: 9px; padding: 7px 13px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .pbtn:hover { background: rgba(255,255,255,.16); }
+  .pbtn:disabled { opacity: .35; cursor: default; }
+  .pbtn.pico { padding: 4px 9px; font-size: 12px; }
+  .segs { display: flex; gap: 4px; flex: 1 1 90px; min-width: 70px; margin: 0 6px; }
+  .seg { flex: 1; height: 4px; border-radius: 2px; background: rgba(255,255,255,.16); }
+  .seg.done { background: #ffd54d; }
+  .seg.now { background: #7fe0d2; animation: segpulse 1.3s ease-in-out infinite alternate; }
+  .seg.lockd { background: rgba(255,255,255,.07); }
+  @keyframes segpulse { from { opacity: .55; } to { opacity: 1; } }
+  .fcount { font-size: 11.5px; color: #9fb0a9; font-variant-numeric: tabular-nums; }
+  .scrub { flex: 1 1 100%; order: -1; -webkit-appearance: none; appearance: none; height: 5px; border-radius: 3px;
+    background: rgba(255,255,255,.18); cursor: pointer; margin: 0 2px 7px; }
+  .scrub::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%;
+    background: #ffd54d; border: 2px solid #0d0f0e; box-shadow: 0 0 0 2px rgba(255,213,77,.35); }
+  .scrub::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: #ffd54d; border: 2px solid #0d0f0e; }
+  .screen { position: relative; background: #000; }
+  .screen svg.world { display: block; width: 100%; height: auto; }
+  .olay { position: absolute; inset: 0; pointer-events: none; }
+  .vig { position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 90px rgba(8, 10, 9, .55); }
+  .grain { position: absolute; inset: 0; pointer-events: none; opacity: .055; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>"); }
+  .scfade { position: absolute; inset: 0; background: #0d0f0e; pointer-events: none; animation: scf .75s ease forwards; }
+  @keyframes scf { from { opacity: 1; } to { opacity: 0; } }
+  #cam { transition: transform 2.4s cubic-bezier(.45, .05, .2, 1); }
+  #push { transform-box: view-box; transform-origin: 50% 50%; animation: push 9s ease-in-out infinite alternate; }
+  @keyframes push { from { transform: scale(1); } to { transform: scale(1.035); } }
+  .subtitle {
+    position: absolute; left: 50%; transform: translateX(-50%); bottom: 4.5%;
+    max-width: 88%; background: rgba(10, 14, 13, .68); color: #f2f6f4;
+    font-size: 13.5px; line-height: 1.55; padding: 7px 15px; border-radius: 10px;
+    text-align: center; backdrop-filter: blur(4px); animation: subIn .55s .5s both;
+  }
+  .subtitle b { color: #7fe0d2; }
+  @keyframes subIn { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
+  .titlecard { position: absolute; left: 4.5%; bottom: 20%; color: #fff;
+    animation: cardIn .6s .2s both, cardOut .6s 2.8s forwards; }
+  .titlecard::before { content: ""; display: block; width: 36px; height: 3px; background: #ffd54d; margin-bottom: 7px; border-radius: 2px; }
+  .titlecard small { display: block; color: #ffd54d; letter-spacing: .3em; font-size: 10.5px; font-weight: 700; }
+  .titlecard b { font-size: clamp(18px, 3.6vw, 30px); font-family: "IBM Plex Sans Thai", sans-serif;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, .55); }
+  @keyframes cardIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  @keyframes cardOut { to { opacity: 0; transform: translateY(-8px); } }
+  .cbub {
+    position: absolute; max-width: 44%; bottom: 42%;
+    background: rgba(14, 20, 18, .86); color: #fff; border: 1px solid rgba(255,255,255,.18);
+    border-radius: 13px; padding: 6px 12px; font-size: 12.5px; font-weight: 600; line-height: 1.45;
+    backdrop-filter: blur(3px); box-shadow: 0 8px 22px rgba(0,0,0,.4);
+    opacity: 0; animation: bpop .5s var(--d, 0s) cubic-bezier(.2, 1.5, .4, 1) both;
+  }
+  .cbub.bl { left: 6%; border-bottom-left-radius: 3px; }
+  .cbub.br { right: 6%; border-bottom-right-radius: 3px; }
+  .cbub::after { content: ""; position: absolute; bottom: -7px; border: 7px solid transparent; }
+  .cbub.bl::after { left: 14px; border-top-color: rgba(14, 20, 18, .86); border-bottom: 0; }
+  .cbub.br::after { right: 14px; border-top-color: rgba(14, 20, 18, .86); border-bottom: 0; }
+  @keyframes bpop { from { transform: translateY(12px) scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+  .ls .will-talk .mouth { animation: none; }
+  #actors .aa.talking .mouth { animation: talk .18s infinite alternate !important; }
+  .world .sky { fill: url(#gDay); }
+  .world.s-dawn .sky { fill: url(#gDawn); }
+  .world.s-gold .sky { fill: url(#gGold); }
+  .world.s-dusk .sky { fill: url(#gDusk); }
+  .world.s-party .sky { fill: url(#gParty); }
+  .world .sun { fill: #ffd54d; }
+  .world.s-dusk .sun { fill: #eef2fb; }
+  .world.s-dusk .sunglow, .world.s-party .sunglow { opacity: .3; }
+  .world.s-party .sun { opacity: 0; }
+  .world .stars { opacity: 0; transition: opacity 1s; }
+  .world.s-dusk .stars { opacity: 1; }
+  .world .stars circle { fill: #e8edf8; animation: tw 2.4s ease-in-out infinite alternate; }
+  .world .stars circle:nth-child(2n) { animation-delay: -1.2s; }
+  @keyframes tw { from { opacity: .35; } to { opacity: 1; } }
+  .farp { fill: #86a89c; opacity: .45; }
+  .world.s-dusk .farp { fill: #38436a; opacity: .7; }
+  .world.s-gold .farp { fill: #b08a62; }
+  .world.s-party .farp { fill: #8c5a84; opacity: .5; }
+  .world.s-dusk .mid { filter: brightness(.72) saturate(.82); }
+  .world.s-gold .mid { filter: sepia(.22) saturate(1.1); }
+  .win { fill: #d7e4f0; }
+  .world.s-dusk .win { fill: #ffd97a; }
+  .world.s-party .win { fill: #ffe9b0; }
+  .cl { animation: cldrift linear infinite; }
+  .cl1 { animation-duration: 64s; }
+  .cl2 { animation-duration: 92s; animation-delay: -34s; }
+  .cl3 { animation-duration: 76s; animation-delay: -58s; }
+  @keyframes cldrift { from { transform: translateX(-280px); } to { transform: translateX(1240px); } }
+  .smoke { animation: smokeUp 3.6s linear infinite; }
+  @keyframes smokeUp { from { transform: translateY(0); opacity: .5; } to { transform: translateY(-30px); opacity: 0; } }
+  .phase2 { opacity: 0; transition: opacity .8s; }
+  .world.s-party .phase2 { opacity: 1; }
+  .hook { transform-box: fill-box; transform-origin: 50% 0%; animation: hooksway 3.4s ease-in-out infinite alternate; }
+  @keyframes hooksway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+  .aa { animation: aEnter 1.4s cubic-bezier(.22, .9, .3, 1) both, breath 3.2s ease-in-out infinite alternate;
+    animation-delay: var(--d, 0s), calc(var(--d, 0s) + 1.5s); }
+  .aa.en-r { animation-name: aEnterR, breath; }
+  @keyframes aEnter  { from { transform: translateX(-230px); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes aEnterR { from { transform: translateX(230px);  opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes breath { from { transform: translateY(0); } to { transform: translateY(-1.6px); } }
+  .leg { fill: #27332f; transform-box: fill-box; transform-origin: 50% 0%; }
+  .lg-a { animation: step .27s var(--d, 0s) 5 alternate both; }
+  .lg-b { animation: step .27s var(--d, 0s) 5 alternate-reverse both; }
+  @keyframes step { from { transform: rotate(16deg); } to { transform: rotate(-16deg); } }
+  .eye { fill: #1f2724; transform-box: fill-box; transform-origin: center; animation: blink 4.2s infinite; }
+  @keyframes blink { 0%, 91% { transform: scaleY(1); } 94%, 96% { transform: scaleY(.1); } 100% { transform: scaleY(1); } }
+  .mouth { fill: #8a5b46; transform-box: fill-box; transform-origin: center; }
+  .will-talk .mouth { animation: talk .22s var(--dt, 0s) 12 alternate; }
+  @keyframes talk { from { transform: scaleY(1); } to { transform: scaleY(2.8); } }
+  .arm { transform-box: fill-box; transform-origin: 50% 12%; }
+  .will-talk .ar-f { animation: wave .55s var(--dt, 0s) 2 alternate; }
+  @keyframes wave { from { transform: rotate(0); } to { transform: rotate(-58deg); } }
+  .prop { opacity: 0; }
+  .pdoc { animation: docFly 1.7s var(--d, 0s) ease-in-out both; }
+  @keyframes docFly {
+    0% { transform: translate(0, 0) rotate(-6deg); opacity: 0; }
+    14% { opacity: 1; } 50% { transform: translate(46px, -20px) rotate(4deg); }
+    100% { transform: translate(92px, 0) rotate(10deg); opacity: 1; } }
+  .pcoin { animation: coinHop 1.15s var(--d, 0s) ease-in-out both; }
+  @keyframes coinHop {
+    0% { transform: translate(0, 0); opacity: 0; } 14% { opacity: 1; }
+    50% { transform: translate(-56px, -28px); }
+    100% { transform: translate(-112px, 0); opacity: 1; } }
+  .pgear { animation: popin .5s var(--d, 0s) both, spinrot 4s linear infinite;
+    animation-delay: var(--d, 0s), var(--d, 0s); transform-box: fill-box; transform-origin: center; }
+  @keyframes popin { from { transform: scale(.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  @keyframes spinrot { to { transform: rotate(360deg); } }
+  .pbox { animation: popin .45s var(--d, 0s) cubic-bezier(.2, 1.5, .4, 1) both; }
+  .cbar { transform-box: fill-box; transform-origin: 50% 100%;
+    animation: growbar .9s var(--d, 0s) cubic-bezier(.2, .9, .3, 1) both; }
+  @keyframes growbar { from { transform: scaleY(0); opacity: 0; } to { transform: scaleY(1); opacity: 1; } }
+  .pbulb { animation: popin .5s var(--d, 0s) both, glowp 1.2s ease-in-out 3 alternate;
+    animation-delay: var(--d, 0s), calc(var(--d, 0s) + .5s); transform-box: fill-box; transform-origin: center; }
+  @keyframes glowp { from { transform: scale(1); } to { transform: scale(1.18); } }
+  .ptrophy { animation: fxin .8s var(--d, 0s) cubic-bezier(.2, 1.4, .4, 1) both; transform-box: fill-box; transform-origin: center; }
+  @keyframes fxin { from { transform: scale(.2) rotate(-18deg); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .pheart { animation: popin .5s var(--d, 0s) both, floaty 2s ease-in-out infinite alternate;
+    animation-delay: var(--d, 0s), calc(var(--d, 0s) + .5s); transform-box: fill-box; transform-origin: center; }
+  @keyframes floaty { from { transform: translateY(0); } to { transform: translateY(-7px); } }
+  .pspark { animation: popin .4s var(--d, 0s) both, spinrot 5s linear infinite;
+    animation-delay: var(--d, 0s), var(--d, 0s); transform-box: fill-box; transform-origin: center; }
+  .psack { animation: popin .5s var(--d, 0s) cubic-bezier(.2, 1.5, .4, 1) both; }
+  .truck-g { opacity: 0; }
+  .world.shot4 .truck-g { opacity: 1; animation: truckRun 4.6s .3s cubic-bezier(.33, .62, .45, 1) both; }
+  @keyframes truckRun { from { transform: translate(-170px, 342px); } to { transform: translate(575px, 342px); } }
+  .whl { transform-box: fill-box; transform-origin: center; }
+  .world.shot4 .whl { animation: spinrot .46s .3s linear 10; }
+  .fw { opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .world.s-party .fw { animation: fwB 1.8s var(--fd, 0s) ease-out infinite; }
+  @keyframes fwB { 0% { transform: scale(.1); opacity: 0; } 12% { opacity: 1; }
+    70% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.15); opacity: 0; } }
+  .dchip {
+    position: absolute; top: 5%; right: 3%; font-weight: 700; font-size: 15px;
+    background: rgba(14, 20, 18, .82); border: 1px solid rgba(255,255,255,.2);
+    border-radius: 999px; padding: 4px 14px; font-variant-numeric: tabular-nums;
+    animation: floatIn .6s 1.7s both; backdrop-filter: blur(3px);
+  }
+  .dchip.up { color: #8fe8a9; } .dchip.down { color: #ff9d8f; } .dchip.zero { color: #c3cdc8; }
+  @keyframes floatIn { from { transform: translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+  /* ---------- LV2: Escape Room ---------- */
+  .safe-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 2px 0 16px; }
+  .lockc {
+    width: 86px; border-radius: 14px; border: 2px solid var(--line); background: var(--surface);
+    padding: 10px 6px; text-align: center; font-size: 11px; font-weight: 700; color: var(--muted);
+  }
+  .lockc .li { display: block; font-size: 24px; margin-bottom: 2px; }
+  .lockc.now { border-color: var(--blue); background: var(--blue-bg); color: var(--blue); }
+  .lockc.openl { border-color: var(--good); background: var(--good-bg); color: var(--good); animation: pop .4s; }
+  .slots, .chips-pool { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .slot {
+    min-width: 108px; height: 40px; border: 2px dashed var(--line); border-radius: 10px;
+    display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--muted); padding: 0 8px;
+  }
+  .slot.filled { border-style: solid; border-color: var(--teal); background: var(--teal-soft); color: var(--fg); font-weight: 600; animation: pop .3s; }
+  .chip-opt {
+    background: var(--surface); border: 2px solid var(--line); border-radius: 10px;
+    padding: 8px 14px; font-size: 14px; font-weight: 600; cursor: pointer; transition: transform .08s;
+  }
+  .chip-opt:hover { border-color: var(--teal); }
+  .chip-opt:disabled { opacity: .35; cursor: default; }
+  .chip-opt.shake { animation: shake .4s; border-color: var(--bad); }
+  .sort-pool { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+  .scard { border: 2px solid var(--line); border-radius: 10px; padding: 7px 12px; font-size: 13px; font-weight: 600;
+    cursor: pointer; background: var(--surface); transition: all .12s; }
+  .scard.inA { border-color: var(--teal); background: var(--teal-soft); }
+  .scard.inA::before { content: "💼 "; }
+  .scard.inB { border-color: var(--warn); background: var(--warn-bg); }
+  .scard.inB::before { content: "🏢 "; }
+  .scard.drg { cursor: grab; touch-action: none; }
+  .scard.sel { border-color: var(--teal); box-shadow: 0 0 0 3px var(--teal-soft); }
+  .scard.dragging { cursor: grabbing; opacity: .95; box-shadow: 0 12px 24px rgba(34,49,45,.25); pointer-events: none; }
+  .scard.reject { animation: shake .4s; border-color: var(--bad); background: var(--bad-bg); }
+  .bs-zone { position: relative; height: 290px; margin: 10px 0 4px; user-select: none; }
+  .bs-post { position: absolute; left: 50%; bottom: 10px; width: 12px; height: 205px; transform: translateX(-50%);
+    background: linear-gradient(#8a6a3a, #5f4826); border-radius: 6px; }
+  .bs-post::after { content: ""; position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%);
+    width: 110px; height: 14px; background: #5f4826; border-radius: 7px; }
+  .bs-beam { position: absolute; left: 50%; top: 56px; width: min(520px, 94%); height: 10px; margin-left: calc(min(520px, 94%) / -2);
+    background: linear-gradient(#a8812f, #7a5c1e); border-radius: 6px; transform-origin: 50% 50%;
+    transition: transform .9s cubic-bezier(.3, 1.2, .3, 1); }
+  .bs-beam::after { content: ""; position: absolute; left: 50%; top: -9px; transform: translateX(-50%);
+    width: 26px; height: 26px; background: #d99a06; border-radius: 50%; border: 3px solid #7a5c1e; }
+  .bs-arm { position: absolute; top: 8px; width: 0; }
+  .bs-arm.aL { left: 7%; } .bs-arm.aR { right: 7%; }
+  .bs-arm .bs-rope { position: absolute; left: -1px; top: 0; width: 2px; height: 46px; background: #7a5c1e; }
+  .bs-pan { position: absolute; top: 46px; left: -82px; width: 164px; min-height: 96px;
+    border: 2.5px dashed #c9b98f; border-radius: 0 0 60px 60px / 0 0 34px 34px;
+    background: rgba(255, 252, 240, .92); padding: 8px 10px 14px; text-align: center;
+    transition: border-color .15s, background .15s; cursor: pointer; }
+  .bs-pan.hot { border-color: var(--teal); background: var(--teal-soft); }
+  .bs-pan .bsp-label { font-size: 11px; font-weight: 700; color: var(--muted); pointer-events: none; }
+  .bs-pan .bsp-items { display: flex; flex-direction: column; gap: 3px; margin-top: 4px; pointer-events: none; }
+  .bs-pan .bsp-items span { font-size: 10px; font-weight: 700; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 6px; padding: 2px 5px; line-height: 1.3; }
+  .bs-pan.bpA .bsp-items span { border-color: var(--teal); background: var(--teal-soft); color: var(--teal); }
+  .bs-pan.bpB .bsp-items span { border-color: var(--warn); background: var(--warn-bg); color: var(--warn); }
+  .bs-tip { text-align: center; font-weight: 700; font-size: 14px; min-height: 24px; margin-top: 2px; }
+  .bs-tip.okk { color: var(--good); }
+  .sort-legend { display: flex; gap: 14px; font-size: 12.5px; color: var(--muted); margin: 2px 0 8px; flex-wrap: wrap; }
+  .numpad { display: grid; grid-template-columns: repeat(3, 76px); gap: 8px; justify-content: center; margin: 12px 0; }
+  .numpad button {
+    height: 52px; border-radius: 12px; border: 2px solid var(--line); background: var(--surface);
+    font-size: 20px; font-weight: 700; cursor: pointer;
+  }
+  .numpad button:hover { border-color: var(--teal); }
+  .code-disp {
+    text-align: center; font-size: 26px; letter-spacing: 6px; font-weight: 700;
+    background: #17302b; color: #7fe0d2; border-radius: 12px; padding: 10px; margin: 8px auto;
+    width: min(300px, 90%); font-variant-numeric: tabular-nums; min-height: 52px;
+  }
+  .safe-open { text-align: center; font-size: 64px; animation: pop .7s cubic-bezier(.2, 1.4, .4, 1); }
+
+  /* ---------- LV3: Business Simulation ---------- */
+  .tri { display: flex; gap: 12px; flex-wrap: wrap; flex: 1 1 100%; }
+  .tri .tm { flex: 1 1 140px; min-width: 130px; }
+  .tm .tm-top { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; }
+  .tm .tm-top .v { font-variant-numeric: tabular-nums; }
+  .tm .bar { height: 10px; border-radius: 99px; background: #eee6d4; overflow: hidden; margin-top: 3px; position: relative; }
+  .tm .bar i { display: block; height: 100%; border-radius: 99px; transition: width .8s cubic-bezier(.2,.8,.3,1); }
+  .tm.cash .bar i { background: var(--teal); }
+  .tm.trust .bar i { background: var(--blue); }
+  .tm.rep .bar i { background: var(--gold); }
+  .tm .goal { position: absolute; top: -3px; bottom: -3px; width: 2px; background: rgba(34,49,45,.5); }
+  .tri-note { flex: 1 1 100%; color: var(--muted); font-size: 11.5px; margin-top: -4px; }
+  .deal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 10px 0; }
+  .deal {
+    border: 2px solid var(--line); border-radius: 14px; background: var(--bg); padding: 14px 16px;
+    cursor: pointer; text-align: left; transition: border-color .12s, transform .12s;
+  }
+  .deal:hover { border-color: var(--teal); transform: translateY(-2px); }
+  .deal.sel { border-color: var(--teal); background: var(--teal-soft); }
+  .deal b { display: block; font-size: 15.5px; margin-bottom: 4px; }
+  .deal .dstat { display: flex; flex-wrap: wrap; gap: 6px; }
+  .deal .ds { font-size: 11.5px; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 6px; padding: 2px 8px; font-weight: 600; }
+  .alloc { margin: 14px 0 4px; }
+  .alloc-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; flex-wrap: wrap; }
+  .alloc-row .an { flex: 1 1 170px; font-weight: 600; font-size: 14px; }
+  .alloc-row .an small { display: block; color: var(--muted); font-weight: 400; font-size: 11.5px; }
+  .alloc-row .ctrl { display: flex; align-items: center; gap: 8px; }
+  .alloc-row .ctrl button {
+    width: 36px; height: 36px; border-radius: 10px; border: 2px solid var(--line); background: var(--surface);
+    font-size: 18px; font-weight: 700; cursor: pointer;
+  }
+  .alloc-row .ctrl button:hover { border-color: var(--teal); }
+  .alloc-row .dots { display: flex; gap: 3px; min-width: 110px; }
+  .alloc-row .dot { width: 16px; height: 16px; border-radius: 5px; background: #eee6d4; }
+  .alloc-row .dot.on { background: var(--teal); }
+  .alloc-left { text-align: center; font-weight: 700; margin: 6px 0 2px; }
+  .alloc-left.zero { color: var(--good); }
+  .qreport { background: var(--bg); border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 16px; margin-top: 12px; }
+  .qreport ul { margin: 6px 0 0; padding-left: 2px; list-style: none; }
+  .qreport li { padding: 4px 0; border-bottom: 1px dashed #e8e2d0; font-size: 13.5px; display: flex; gap: 8px; }
+  .qreport li:last-child { border-bottom: 0; }
+  .qbars { display: flex; gap: 14px; align-items: flex-end; height: 90px; margin: 12px 4px 0; }
+  .qbar { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; justify-content: flex-end; height: 100%; }
+  .qbar i { display: block; width: 70%; background: var(--teal); border-radius: 6px 6px 0 0;
+    transition: height .7s cubic-bezier(.2,.8,.3,1); }
+  .qbar small { font-size: 11px; color: var(--muted); font-weight: 600; }
+  .qbar .qv { font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  /* ---------- LEADERBOARD ---------- */
+  .board-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  .board-table th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600;
+    padding: 6px 10px; border-bottom: 1.5px solid var(--line); }
+  .board-table td { padding: 9px 10px; border-bottom: 1px solid #efeadb; font-size: 14.5px; }
+  .board-table td.rk { font-weight: 700; width: 48px; font-variant-numeric: tabular-nums; }
+  .board-table td.st { font-size: 13px; white-space: nowrap; color: #7a5600; }
+  .board-table td.tt { font-weight: 700; color: var(--teal); font-variant-numeric: tabular-nums; }
+  .board-table tr.me td { background: var(--gold-soft); }
+  .board-msg { color: var(--muted); }
+
+  /* ---------- END ---------- */
+  .endcard { text-align: center; padding: 10px 0 0; }
+  .badge {
+    display: inline-flex; flex-direction: column; align-items: center; gap: 4px;
+    background: var(--gold-soft); border: 2px solid var(--gold); border-radius: 20px;
+    padding: 18px 34px; margin: 10px 0 6px; animation: pop .6s cubic-bezier(.2, 1.4, .4, 1);
+  }
+  .badge .medal { font-size: 52px; }
+  .badge .name { font-weight: 700; font-size: 20px; color: #7a5600; font-family: "IBM Plex Sans Thai", sans-serif; }
+  .end-stats { color: var(--muted); margin: 6px 0 2px; }
+  .verdict { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 10px 0; }
+  .vd { border-radius: 12px; padding: 10px 16px; font-weight: 700; font-size: 14px; }
+  .vd.pass { background: var(--good-bg); color: var(--good); }
+  .vd.fail { background: var(--bad-bg); color: var(--bad); }
+  .lesson {
+    text-align: left; background: var(--surface); border: 1.5px solid var(--line);
+    border-radius: 14px; padding: 14px 18px; margin: 14px 0; font-size: 14px;
+  }
+  .lesson b { color: var(--teal); }
+  .end-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
+  .gallery { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 10px 0 2px; }
+  .gallery .mini-card { cursor: pointer; }
+
+  /* ---------- effects ---------- */
+  .fly-coin { position: fixed; font-size: 20px; z-index: 70; pointer-events: none; animation: flyup 1s ease-out forwards; }
+  @keyframes flyup { 0% { opacity: 0; transform: translateY(14px) scale(.6); } 25% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-70px) scale(1.15); } }
+  .confetti { position: fixed; top: -14px; z-index: 69; font-size: 17px; pointer-events: none; animation: fall 2.8s linear forwards; }
+  @keyframes fall { to { transform: translateY(105vh) rotate(540deg); opacity: .4; } }
+  @media (prefers-reduced-motion: reduce) {
+    .fly-coin, .confetti { display: none; }
+    .scene-emoji, .fb, .badge, .kcard, .choice.shake, .chip-opt.shake, .lockc.openl, .safe-open { animation: none !important; }
+    .screen *, .world * { animation: none !important; }
+    .aa, .prop, .cbub, .subtitle, .dchip, .fw, .truck-g { opacity: 1 !important; }
+    .titlecard { animation: none !important; opacity: 1 !important; }
+    #cam { transition: none; }
+    .scrub { display: none; }
+    .tm .bar i, .qbar i { transition: none; }
+  }
+  @media (max-width: 620px) {
+    .cbub { font-size: 11px; max-width: 52%; }
+    .subtitle { font-size: 11.5px; bottom: 3%; }
+    .titlecard b { font-size: 17px; }
+    .fbar.ftop { font-size: 9px; letter-spacing: .08em; }
+    .numpad { grid-template-columns: repeat(3, 64px); }
+  }
+  .footnote { color: var(--muted); font-size: 12.5px; text-align: center; margin-top: 18px; }
+  .footnote a { color: var(--teal); }
+  [hidden] { display: none !important; }
+</style>
+
+<div class="wrap">
+  <!-- ================= HOME ================= -->
+  <section class="home" id="sc-home">
+    <div class="kicker">PCC ACADEMY · GAME 01 · BUSINESS PHILOSOPHY</div>
+    <h1>🏆 ภารกิจพิชิตซื้อซ้ำ</h1>
+    <div id="riddle-slot"></div>
+    <p class="sub">เรียนรู้ <b>ปรัชญาธุรกิจ 8 ขั้นของ PCC</b> — ไต่ 3 ระดับ: <b>รู้ → ใช้ → ได้ผล</b>
+      สะสมการ์ดความรู้ ดาว และ Badge ขึ้นลีดเดอร์บอร์ด</p>
+    <div id="social-slot"></div>
+    <div class="player-row" id="player-row"></div>
+    <div class="home-links">
+      <button class="btn-ghost" id="btn-board" type="button">🏅 ลีดเดอร์บอร์ด</button>
+      <a class="btn-ghost" href="https://jinnaphas.github.io/PCCkm/lms.html" target="_blank" rel="noopener">🎓 LMS Portal</a>
+    </div>
+    <div id="grad-banner-slot"></div>
+    <div class="levels" id="levels"></div>
+  </section>
+
+  <!-- ================= LV1: Micro-challenge + Collection ================= -->
+  <section id="sc-lv1" hidden>
+    <div class="hud">
+      <span class="lv-tag t1">BASIC · เรียนเพื่อรู้</span>
+      <span class="pill" id="deck-count">🃏 การ์ด 0/8</span>
+      <span class="streak" id="streak">🔥 สตรีค 0</span>
+      <button class="btn-ghost" id="l1-sound" type="button" hidden style="padding:6px 12px;font-size:12.5px">🔊 เสียง</button>
+      <span class="stepno" id="l1-count">ข้อ 1/8</span>
+    </div>
+    <button class="back-link" data-back>← กลับหน้าเลือกระดับ</button>
+    <div class="deck-strip" id="deck-strip"></div>
+    <div class="scene" id="quest-box"></div>
+  </section>
+
+  <!-- ================= LV2: Escape Room ================= -->
+  <section id="sc-lv2" hidden>
+    <div class="hud">
+      <span class="lv-tag t2">INTERMEDIATE · รู้แล้วนำไปใช้</span>
+      <span class="pill" id="esc-locks">🔒 เหลือ 4 ชั้น</span>
+      <span class="stepno" id="esc-miss">พลาด 0 ครั้ง</span>
+    </div>
+    <button class="back-link" data-back>← กลับหน้าเลือกระดับ</button>
+    <div class="safe-row" id="safe-row"></div>
+    <div class="scene" id="esc-box"></div>
+  </section>
+
+  <!-- ================= LV3: Business Simulation ================= -->
+  <section id="sc-lv3" hidden>
+    <div class="hud">
+      <span class="lv-tag t3">ADVANCE · ใช้งานให้ได้ผล</span>
+      <div class="tri">
+        <div class="tm cash"><div class="tm-top"><span>💵 เงินสด</span><span class="v" id="m-cash">100</span></div>
+          <div class="bar"><i id="b-cash" style="width:50%"></i><span class="goal" style="left:62%"></span></div></div>
+        <div class="tm trust"><div class="tm-top"><span>🤝 ความเชื่อมั่น</span><span class="v" id="m-trust">60</span></div>
+          <div class="bar"><i id="b-trust" style="width:60%"></i><span class="goal" style="left:65%"></span></div></div>
+        <div class="tm rep"><div class="tm-top"><span>🔁 อัตราซื้อซ้ำ</span><span class="v" id="m-rep">20%</span></div>
+          <div class="bar"><i id="b-rep" style="width:20%"></i><span class="goal" style="left:50%"></span></div></div>
+      </div>
+      <p class="tri-note">เป้าปลายปี: เงินสด ≥ 125 · เชื่อมั่น ≥ 65 · ซื้อซ้ำ ≥ 50% — การลงทุนวันนี้คือผลลัพธ์ไตรมาสหน้า</p>
+    </div>
+    <button class="back-link" data-back>← กลับหน้าเลือกระดับ</button>
+    <div class="scene" id="sim-box"></div>
+  </section>
+
+  <!-- ================= LEADERBOARD ================= -->
+  <section id="sc-board" hidden>
+    <button class="back-link" data-back>← กลับหน้าเลือกระดับ</button>
+    <div class="scene">
+      <div class="scene-head">
+        <span class="scene-emoji">🏅</span>
+        <div><div class="scene-tag">PCC ACADEMY · BUSINESS PHILOSOPHY</div>
+          <div class="scene-title">ลีดเดอร์บอร์ด — ใครสะสมดาวได้มากที่สุด</div></div>
+      </div>
+      <div id="board-body"><p class="board-msg">กำลังโหลดกระดานคะแนน…</p></div>
+      <p style="color:var(--muted);font-size:12.5px;margin-top:12px">คะแนน = ดาวรวมจาก 3 ระดับ (สูงสุด 9 ดาว) · อัปเดตเมื่อผู้เล่นผ่านด่านโดยบันทึกชื่อไว้</p>
+    </div>
+  </section>
+
+  <!-- ================= LEVEL END ================= -->
+  <section id="sc-end" hidden>
+    <div class="endcard">
+      <h2 style="font-size:25px;margin:16px 0 0" id="end-title"></h2>
+      <div class="badge"><span class="medal" id="end-medal">🥇</span><span class="name" id="end-badge"></span></div>
+      <div class="end-stats" id="end-stats"></div>
+      <div class="verdict" id="end-verdict"></div>
+    </div>
+    <div id="end-extra"></div>
+    <div class="lesson" id="end-lesson"></div>
+    <div class="end-actions">
+      <button class="btn-start" id="btn-cont"></button>
+      <button class="btn-ghost" id="btn-retry" type="button">↻ เล่นระดับนี้อีกครั้ง</button>
+      <a class="btn-ghost" target="_blank" rel="noopener"
+         href="https://jinnaphas.github.io/PCCkm/#/doc/business-philosophy">📚 เอกสารต้นทาง</a>
+    </div>
+  </section>
+
+  <p class="footnote">PCC Academy · Paradigm: Business Philosophy (ปรัชญาธุรกิจ 8 ขั้น) ·
+    <a href="https://jinnaphas.github.io/PCCkm/lms.html" target="_blank" rel="noopener">🎓 LMS Portal</a> ·
+    <a href="https://jinnaphas.github.io/PCCkm/" target="_blank" rel="noopener">Paradigm Library</a> ·
+    ความคืบหน้าเก็บในเครื่องของผู้เล่น · คะแนนขึ้นลีดเดอร์บอร์ดเมื่อตั้งชื่อ</p>
+</div>
+
+<!-- โรงหนังรางวัล: ดูฉากการ์ตูนของการ์ดที่สะสมได้ -->
+<div class="cinema-ov" id="cinema-ov" hidden>
+  <div class="cinema-box">
+    <div class="cinema-close"><button type="button" id="cinema-x">✕ ปิดโรงหนัง</button></div>
+    <div class="film" id="l1-film">
+      <div class="fbar ftop">
+        <span>🎬 PCC ORIGINAL SERIES · โรงหนังรางวัล</span>
+        <span class="ftools">
+          <button class="pbtn pico" id="l1-music" type="button" title="เพลงประกอบ/เอฟเฟกต์">🎵</button>
+          <span class="ep-no" id="ep-no">EP.1 / 8</span>
+        </span>
+      </div>
+      <div class="screen" id="scr">
+        <div class="olay" id="bub-layer"></div>
+        <div class="olay" id="chip-slot"></div>
+        <div class="olay" id="sub-slot"></div>
+        <div class="olay" id="card-slot"></div>
+        <div class="vig"></div><div class="grain"></div>
+        <div class="olay" id="fade-slot"></div>
+      </div>
+      <div class="fbar fbot">
+        <input type="range" class="scrub" id="scrub" min="0" max="7500" value="0" step="50" aria-label="เลื่อนดูฉาก">
+        <button class="pbtn" id="l1-prev" type="button" title="ตอนก่อนหน้า">⏮</button>
+        <button class="pbtn" id="l1-auto" type="button" title="เล่น/หยุดชั่วคราว">⏸</button>
+        <button class="pbtn" id="cine-sound" type="button" hidden>🔊</button>
+        <div class="segs" id="segs"></div>
+        <span class="fcount" id="l1-count2">1/8</span>
+        <button class="pbtn pnext" id="l1-next" type="button">ถัดไป ⏭</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="role-slot"></div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const mk = (cls, txt, tag) => {
+    const e = document.createElement(tag || 'span');
+    if (cls) e.className = cls;
+    if (txt !== undefined) e.textContent = txt;
+    return e;
+  };
+
+  /* ================= capabilities ================= */
+  const useCap = (name) => {
+    try { if (window.claude && typeof window.claude.use === 'function') return window.claude.use(name); } catch (_) {}
+    return Promise.resolve(null);
+  };
+  let tts = null;
+  useCap('tts').then((t) => { tts = t || null; syncSoundBtn(); wireTts(); }).catch(() => {});
+  const dbP = useCap('db').then((d) => d || null).catch(() => null);
+
+  /* ================= เสียงสังเคราะห์ ================= */
+  const AU = {
+    ctx: null, on: true, bgmNodes: null, bgmTimer: null,
+    ensure() {
+      if (!this.on) return null;
+      try {
+        if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+        if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+        return this.ctx;
+      } catch (_) { return null; }
+    },
+    env(g, t0, a, d, v) {
+      g.gain.setValueAtTime(0, t0);
+      g.gain.linearRampToValueAtTime(v, t0 + a);
+      g.gain.exponentialRampToValueAtTime(.0001, t0 + a + d);
+    },
+    tone(f, dur, type, vol, delay, f2) {
+      const c = this.ensure(); if (!c) return;
+      const t0 = c.currentTime + (delay || 0);
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(f, t0);
+      if (f2) o.frequency.exponentialRampToValueAtTime(f2, t0 + dur);
+      this.env(g, t0, .01, dur, vol || .15);
+      o.connect(g).connect(c.destination);
+      o.start(t0); o.stop(t0 + dur + .15);
+    },
+    noise(dur, vol, freq, delay) {
+      const c = this.ensure(); if (!c) return;
+      const t0 = c.currentTime + (delay || 0);
+      const len = Math.max(1, Math.floor(c.sampleRate * dur));
+      const buf = c.createBuffer(1, len, c.sampleRate);
+      const dd = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) dd[i] = Math.random() * 2 - 1;
+      const src = c.createBufferSource(); src.buffer = buf;
+      const flt = c.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.setValueAtTime(freq || 800, t0); flt.Q.value = .8;
+      const g = c.createGain(); this.env(g, t0, .01, dur, vol || .12);
+      src.connect(flt).connect(g).connect(c.destination);
+      src.start(t0); src.stop(t0 + dur + .1);
+    },
+    coin() { this.tone(880, .09, 'sine', .14); this.tone(1318, .16, 'sine', .11, .07); },
+    pop() { this.tone(430, .09, 'triangle', .15, 0, 290); },
+    whoosh() { this.noise(.3, .1, 1400); },
+    step() { this.noise(.12, .05, 480); },
+    ding() { this.tone(988, .35, 'sine', .11); this.tone(1976, .3, 'sine', .05, .02); },
+    tada() { [523, 659, 784, 1047].forEach((f, i) => this.tone(f, .3, 'triangle', .1, i * .12)); },
+    truck() { this.tone(82, 1.4, 'sawtooth', .07, 0, 58); this.tone(440, .2, 'square', .06, 1.1); this.tone(554, .3, 'square', .06, 1.25); },
+    fwx() { this.noise(.5, .13, 2400); this.tone(1200, .4, 'sine', .05, .05, 300); },
+    unlock() { this.tone(660, .12, 'square', .1); this.tone(990, .25, 'sine', .12, .1); },
+    BGM: { 's-dawn': [220, 277.18, 329.63], 's-day': [261.63, 329.63, 392], 's-gold': [233.08, 293.66, 349.23],
+           's-dusk': [220, 261.63, 311.13], 's-party': [261.63, 329.63, 392, 523.25] },
+    bgmStart(mood) {
+      this.bgmStop();
+      const c = this.ensure(); if (!c) return;
+      const freqs = this.BGM[mood] || this.BGM['s-day'];
+      const master = c.createGain();
+      master.gain.setValueAtTime(0, c.currentTime);
+      master.gain.linearRampToValueAtTime(.034, c.currentTime + 1.5);
+      master.connect(c.destination);
+      const nodes = [master];
+      freqs.forEach((f, i) => {
+        const o = c.createOscillator(); o.type = 'triangle';
+        o.frequency.value = f * (i % 2 ? 1.002 : .998);
+        const g = c.createGain(); g.gain.value = .5 / freqs.length;
+        o.connect(g).connect(master); o.start();
+        nodes.push(o);
+      });
+      this.bgmNodes = nodes;
+      if (mood === 's-party') {
+        let k = 0;
+        this.bgmTimer = setInterval(() => { if (this.on) this.tone(freqs[k % freqs.length] * 2, .18, 'sine', .045); k++; }, 320);
+      }
+    },
+    bgmStop() {
+      clearInterval(this.bgmTimer); this.bgmTimer = null;
+      if (this.bgmNodes && this.ctx) {
+        const master = this.bgmNodes[0];
+        try { master.gain.linearRampToValueAtTime(0, this.ctx.currentTime + .5); } catch (_) {}
+        this.bgmNodes.slice(1).forEach((o) => { try { o.stop(this.ctx.currentTime + .6); } catch (_) {} });
+      }
+      this.bgmNodes = null;
+    }
+  };
+
+  /* ================= เนื้อหา 8 ขั้น ================= */
+  const STEPS = [
+    { name: 'พัฒนาสินค้า', emoji: '🔬', delta: -10,
+      tale: 'ลูกค้าโรงงานอาหารต้องการตู้สวิตช์บอร์ดกันความชื้น ทีมเรา<b>ฟังความต้องการจริง</b>ก่อน แล้วจึงพัฒนาจากรุ่นเดิมที่มีอยู่ — ไม่เดาเอง ไม่ทุ่มวิจัยสิ่งที่ยังไม่มีคนซื้อ',
+      principle: 'พัฒนาจากความต้องการจริงของตลาด ไม่ใช่จากความอยากของเรา (No Risk)' },
+    { name: 'ขายได้', emoji: '🤝', delta: +20,
+      tale: 'ก่อนเดินเครื่องผลิต ทีมขายปิดดีลให้ได้ <b>PO พร้อมเงินมัดจำ 20%</b> — เงินเข้าก่อนเงินออก คือหัวใจของ Positive Cashflow',
+      principle: '"ขายได้ก่อน ค่อยผลิต" คือหัวใจของ Positive Cashflow' },
+    { name: 'ผลิต', emoji: '🏭', delta: -45,
+      tale: 'โรงงานเดินเครื่องตามแผน <b>ตรวจ QC ทุกจุด</b> — ผลิตให้ถูกตั้งแต่ครั้งแรก เพราะงานซ่อมคือต้นทุนที่มองไม่เห็น',
+      principle: 'ผลิตให้ถูกตั้งแต่ครั้งแรก งานซ่อมคือต้นทุนที่มองไม่เห็น' },
+    { name: 'ส่งงาน', emoji: '🚚', delta: -5,
+      tale: 'รถขนส่งออกเดินทาง <b>ส่งตรงเวลา เอกสารส่งมอบครบ</b> — เพราะการส่งงานที่เรียบร้อยคือประตูสู่การเก็บเงิน',
+      principle: 'ส่งมอบตรงเวลา เอกสารครบ คือประตูสู่การเก็บเงิน' },
+    { name: 'เก็บเงิน', emoji: '💰', delta: +70,
+      tale: 'ตรวจรับผ่าน ทีมบัญชี<b>วางบิลทันที</b>และตามเก็บตามงวด — เงินสดไหลกลับเข้าบริษัท เหมือนเลือดกลับเข้าสู่ร่างกาย',
+      principle: 'ขายได้แต่เก็บเงินไม่ได้ = ยังไม่ได้ขาย' },
+    { name: 'พิสูจน์กำไร', emoji: '🧮', delta: 0,
+      tale: 'ปิดต้นทุนทุกรายการ เทียบราคาขาย — <b>พิสูจน์ได้ว่าดีลนี้กำไรจริง 30</b> รู้ชัดว่าอะไรควรทำซ้ำ อะไรควรแก้',
+      principle: 'กำไรที่พิสูจน์ไม่ได้ คือกำไรที่ไว้ใจไม่ได้' },
+    { name: 'After-sale Service', emoji: '🛠', delta: -5,
+      tale: 'สามเดือนผ่านไป ทีมบริการ<b>เข้าบำรุงรักษาตามรอบ</b> โทรติดตามผล — ความไว้ใจของลูกค้าสะสมขึ้นทุกครั้งที่เราโผล่ไปก่อนปัญหา',
+      principle: 'บริการหลังการขายคือการขายครั้งถัดไปที่เริ่มแล้ว' },
+    { name: 'ซื้อซ้ำ (ถึงจะสำเร็จ)', emoji: '🔁', delta: +90,
+      tale: 'ลูกค้าขยายโรงงานเฟส 2 และ<b>กลับมาซื้อซ้ำทันที</b> — รอบนี้ไม่มีค่าพัฒนา ไม่มีค่าหาลูกค้าใหม่ กำไรดีกว่ารอบแรกมาก <b>นี่คือเส้นชัยที่แท้จริง</b>',
+      principle: 'งานจะ "สำเร็จ" ก็ต่อเมื่อลูกค้ากลับมาซื้อซ้ำ' }
+  ];
+
+  /* Micro-challenge: ข้อแรกง่ายที่สุด = ชนะครั้งแรกภายใน 60–90 วินาที */
+  const MQ = [
+    { q: 'ก่อนจะ "พัฒนาสินค้า" ขั้นแรกสุดต้องเริ่มจากอะไร?', hint: 'เสียงของใครสำคัญที่สุด?',
+      opts: ['ฟังความต้องการจริงของลูกค้า', 'ทุ่มวิจัยเทคโนโลยีล้ำที่สุด', 'ทำตามที่ทีมวิศวกรอยากทำ'] },
+    { q: '"ขายได้ก่อน ค่อย____" — เติมคำในหัวใจของ Positive Cashflow', hint: 'เงินเข้าก่อนเงินออก',
+      opts: ['ผลิต', 'โฆษณา', 'ลดราคา'] },
+    { q: 'ทำไมต้อง "ผลิตให้ถูกตั้งแต่ครั้งแรก"?', hint: 'งานแก้ (rework) กินอะไรของบริษัท?',
+      opts: ['เพราะงานซ่อมคือต้นทุนที่มองไม่เห็น', 'เพราะลูกค้าชอบของใหม่เสมอ', 'เพราะโรงงานจะได้ปิดไลน์เร็ว'] },
+    { q: 'การส่งมอบตรงเวลา เอกสารครบ เปิดประตูไปสู่ขั้นใด?', hint: 'ส่งเรียบร้อยแล้ววางอะไรได้ทันที?',
+      opts: ['เก็บเงิน', 'พัฒนาสินค้า', 'ซื้อซ้ำ'] },
+    { q: '"ขายได้แต่เก็บเงินไม่ได้" มีค่าเท่ากับอะไร?', hint: 'เงินสดคือเลือดของธุรกิจ',
+      opts: ['ยังไม่ได้ขาย', 'ได้กำไรครึ่งหนึ่ง', 'เรื่องปกติ รอไปก่อนได้'] },
+    { q: 'กำไรที่ "พิสูจน์ไม่ได้" คือกำไรแบบไหน?', hint: 'ไม่ปิดต้นทุน = ไม่รู้ความจริง',
+      opts: ['กำไรที่ไว้ใจไม่ได้', 'กำไรที่ต้องเสียภาษีเพิ่ม', 'กำไรระยะยาว'] },
+    { q: 'บริการหลังการขาย (After-sale) แท้จริงแล้วคืออะไร?', hint: 'มันคือจุดเริ่มของอะไรบางอย่าง',
+      opts: ['การขายครั้งถัดไปที่เริ่มต้นแล้ว', 'ภาระที่ต้องยอมขาดทุน', 'งานของฝ่ายช่างเท่านั้น'] },
+    { q: 'งานของ PCC จะนับว่า "สำเร็จ" เมื่อใด?', hint: 'เส้นชัยที่แท้จริงของทั้ง 8 ขั้น',
+      opts: ['เมื่อลูกค้ากลับมาซื้อซ้ำ', 'เมื่อส่งของเสร็จ', 'เมื่อเก็บเงินครบ'] }
+  ];
+  const BQ = [
+    { q: 'เงินสดของบริษัท "ฟื้น" กลับเข้ามามากที่สุดในขั้นไหน?', opts: ['เก็บเงิน', 'ผลิต', 'พัฒนาสินค้า'] },
+    { q: 'สองเสาหลักที่กำกับทุกขั้นของปรัชญาธุรกิจคือ?', opts: ['Positive Cashflow และ No Risk', 'Marketing และ Branding', 'Speed และ Scale'] },
+    { q: 'ผลิตสินค้าเก็บสต๊อกไว้ก่อนมีคำสั่งซื้อ ขัดหลักข้อใด?', opts: ['No Risk — เสี่ยงโดยไม่จำเป็น', 'After-sale Service', 'การส่งงาน'] },
+    { q: 'ทำไมกำไรรอบ "ซื้อซ้ำ" จึงดีกว่ารอบแรก?', opts: ['ไม่มีค่าพัฒนาและค่าหาลูกค้าใหม่', 'ลูกค้ายอมจ่ายแพงกว่าเสมอ', 'ต้นทุนวัสดุถูกลงเอง'] }
+  ];
+  const BOT_HIT = [true, true, false, true];
+
+  /* ================= โลกภาพยนตร์ (โรงหนังรางวัล) ================= */
+  const CINE = [
+    { sky: 's-dawn', back: '🏭', seq: [
+      { at: 0, k: 'char', side: 'l', e: 'customer' },
+      { at: .7, k: 'bub', side: 'l', t: 'อยากได้ตู้กันความชื้นครับ' },
+      { at: 1.8, k: 'fly', e: 'doc' },
+      { at: 2.0, k: 'char', side: 'r', e: 'engineer', flip: 1 },
+      { at: 3.2, k: 'bub', side: 'r', t: 'ต่อยอดจากรุ่นเดิมได้ ไม่ต้องเริ่มจากศูนย์!' },
+      { at: 4.2, k: 'fx', e: 'bulb' } ] },
+    { sky: 's-day', back: '🏢', seq: [
+      { at: 0, k: 'char', side: 'l', e: 'engineer' },
+      { at: .4, k: 'char', side: 'r', e: 'customer', flip: 1 },
+      { at: 1.3, k: 'pulse', e: 'spark' },
+      { at: 2.0, k: 'bub', side: 'r', t: 'เซ็น PO พร้อมมัดจำ 20% เลย' },
+      { at: 3.0, k: 'coins', n: 3 } ] },
+    { sky: 's-day', back: '🏭', seq: [
+      { at: 0, k: 'char', side: 'l', e: 'engineer' },
+      { at: .6, k: 'spin', e: 'gear' },
+      { at: 1.3, k: 'pops', e: 'box', n: 3 },
+      { at: 2.3, k: 'char', side: 'r', e: 'tech', flip: 1 },
+      { at: 3.1, k: 'bub', side: 'r', t: 'QC ผ่านทุกจุดตรวจ ✓' } ] },
+    { sky: 's-gold', back: '🏢', road: true, seq: [
+      { at: .2, k: 'truck' },
+      { at: 2.7, k: 'char', side: 'r', e: 'customer', flip: 1 },
+      { at: 3.4, k: 'bub', side: 'r', t: 'ของถึงตรงเวลา เอกสารครบ!' } ] },
+    { sky: 's-day', back: '🏢', seq: [
+      { at: 0, k: 'char', side: 'l', e: 'exec' },
+      { at: .7, k: 'bub', side: 'l', t: 'วางบิลทันทีวันตรวจรับครับ' },
+      { at: 1.7, k: 'fly', e: 'doc' },
+      { at: 2.6, k: 'pulse', e: 'sack' },
+      { at: 2.8, k: 'coins', n: 4 } ] },
+    { sky: 's-dusk', back: '🏢', seq: [
+      { at: 0, k: 'char', side: 'l', e: 'exec' },
+      { at: .8, k: 'spin', e: 'gear' },
+      { at: 1.8, k: 'fx', e: 'chart' },
+      { at: 2.7, k: 'bub', side: 'l', t: 'ปิดต้นทุนครบทุกรายการ… กำไรจริง 30!' } ] },
+    { sky: 's-day', back: '🏭', seq: [
+      { at: 0, k: 'char', side: 'l', e: 'tech' },
+      { at: .9, k: 'fly', e: 'doc' },
+      { at: 1.7, k: 'char', side: 'r', e: 'customer', flip: 1 },
+      { at: 2.7, k: 'bub', side: 'r', t: 'มีคนมาดูแลตลอด อุ่นใจมาก 😊' } ] },
+    { sky: 's-party', back: '🏭🏗️', seq: [
+      { at: 0, k: 'char', side: 'r', e: 'customer', flip: 1 },
+      { at: .8, k: 'bub', side: 'r', t: 'เฟส 2 มาแล้ว! สั่งเพิ่มอีก 2 ตู้' },
+      { at: 1.7, k: 'pulse', e: 'trophy' },
+      { at: 2.5, k: 'coins', n: 5 } ] }
+  ];
+  const CAMS = [[235, 255, 1.55], [760, 252, 1.5], [190, 245, 1.7], [480, 268, 1.08],
+                [735, 250, 1.45], [768, 215, 1.55], [758, 250, 1.5], [612, 232, 1.18]];
+
+  function worldSVG() {
+    let wins = '';
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 4; c++) {
+      wins += `<rect class="win" x="${724 + c * 38}" y="${146 + r * 28}" width="22" height="14" rx="2"/>`;
+    }
+    let stars = '';
+    for (let k = 0; k < 14; k++) stars += `<circle cx="${(k * 73 + 40) % 960}" cy="${18 + (k * 37) % 70}" r="${k % 3 ? 1.2 : 1.8}"/>`;
+    return `
+<svg class="world" id="world" viewBox="0 0 960 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="gDawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb37e"/><stop offset=".55" stop-color="#ffe3c2"/><stop offset="1" stop-color="#fff3e0"/></linearGradient>
+    <linearGradient id="gDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fc4ec"/><stop offset=".6" stop-color="#d8edf8"/><stop offset="1" stop-color="#f0f9ff"/></linearGradient>
+    <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9e4f"/><stop offset=".55" stop-color="#ffd9a0"/><stop offset="1" stop-color="#ffefd2"/></linearGradient>
+    <linearGradient id="gDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232f58"/><stop offset=".6" stop-color="#4d538c"/><stop offset="1" stop-color="#8d7bb0"/></linearGradient>
+    <linearGradient id="gParty" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a2a66"/><stop offset=".55" stop-color="#a4447f"/><stop offset="1" stop-color="#ff9e6b"/></linearGradient>
+    <linearGradient id="gGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe4da"/><stop offset="1" stop-color="#a9c9bb"/></linearGradient>
+    <radialGradient id="gSunGlow"><stop offset="0" stop-color="#fff7d6" stop-opacity=".9"/><stop offset="1" stop-color="#fff7d6" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g id="cam"><g id="push">
+    <rect class="sky" x="-200" y="-150" width="1360" height="460"/>
+    <g class="sunwrap"><circle class="sunglow" cx="140" cy="62" r="92" fill="url(#gSunGlow)"/><circle class="sun" cx="140" cy="62" r="26"/></g>
+    <g class="stars">${stars}</g>
+    <g class="clouds">
+      <g class="cl cl1"><ellipse cx="60" cy="48" rx="34" ry="12" fill="#fff" opacity=".85"/><ellipse cx="92" cy="42" rx="24" ry="10" fill="#fff" opacity=".85"/></g>
+      <g class="cl cl2"><ellipse cx="30" cy="86" rx="26" ry="9" fill="#fff" opacity=".7"/><ellipse cx="55" cy="81" rx="18" ry="8" fill="#fff" opacity=".7"/></g>
+      <g class="cl cl3"><ellipse cx="45" cy="24" rx="30" ry="10" fill="#fff" opacity=".8"/></g>
+    </g>
+    <path class="farp" d="M-200,300 V252 h70 v-20 h50 v20 h60 l40,-34 40,34 h80 v-26 h46 v26 h90 v-40 h40 v40 h120 l30,-24 34,24 h70 v-18 h52 v18 h90 v-30 h48 v30 h100 V300 Z"/>
+    <g class="mid">
+      <rect x="70" y="210" width="230" height="90" fill="#39554f"/>
+      <path d="M70,210 l38,-26 v26 Z M146,210 l38,-26 v26 Z M222,210 l38,-26 v26 Z" fill="#2c443f"/>
+      <rect x="86" y="228" width="34" height="24" rx="2" fill="#bedcd4"/>
+      <rect x="132" y="228" width="34" height="24" rx="2" fill="#bedcd4"/>
+      <rect x="226" y="228" width="34" height="24" rx="2" fill="#bedcd4"/>
+      <rect x="168" y="252" width="44" height="48" rx="3" fill="#243834"/>
+      <rect x="158" y="222" width="64" height="22" rx="5" fill="#0e6e63"/>
+      <text x="190" y="238" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" font-family="IBM Plex Sans Thai, sans-serif">PCC</text>
+      <rect x="272" y="156" width="18" height="54" fill="#2c443f"/>
+      <circle class="smoke" cx="281" cy="148" r="7" fill="#dfe8e4" style="animation-delay:0s"/>
+      <circle class="smoke" cx="286" cy="142" r="5" fill="#dfe8e4" style="animation-delay:-1.2s"/>
+      <circle class="smoke" cx="278" cy="138" r="4" fill="#dfe8e4" style="animation-delay:-2.4s"/>
+      <g class="phase2">
+        <rect x="604" y="215" width="6" height="85" fill="#8d9aa6"/>
+        <rect x="660" y="215" width="6" height="85" fill="#8d9aa6"/>
+        <rect x="598" y="222" width="74" height="5" fill="#aab6c0"/>
+        <rect x="598" y="256" width="74" height="5" fill="#aab6c0"/>
+        <rect x="598" y="290" width="74" height="5" fill="#aab6c0"/>
+        <rect x="628" y="120" width="7" height="180" fill="#c9a24a"/>
+        <rect x="600" y="116" width="128" height="6" fill="#c9a24a"/>
+        <g class="hook"><line x1="712" y1="122" x2="712" y2="168" stroke="#6d7a74" stroke-width="2"/><rect x="696" y="168" width="32" height="9" rx="2" fill="#8d9aa6"/></g>
+      </g>
+      <rect x="710" y="130" width="170" height="170" fill="#5b6e8c"/>
+      <rect x="704" y="122" width="182" height="10" rx="3" fill="#475873"/>
+      ${wins}
+      <rect x="774" y="268" width="42" height="32" rx="3" fill="#33415c"/>
+      <rect x="-200" y="300" width="1360" height="80" fill="url(#gGround)"/>
+      <rect x="-200" y="322" width="1360" height="34" fill="#7e8a86"/>
+      <line x1="-200" y1="339" x2="1160" y2="339" stroke="#e9e4d2" stroke-width="2.5" stroke-dasharray="22 18"/>
+    </g>
+    <g class="truck-g"><g>
+      <rect x="-62" y="-36" width="66" height="30" rx="4" fill="#0e6e63"/>
+      <text x="-29" y="-15" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="IBM Plex Sans Thai, sans-serif">PCC</text>
+      <path d="M6,-28 h20 a7,7 0 0 1 7,7 v15 h-27 Z" fill="#2f4f4a"/>
+      <rect x="10" y="-25" width="13" height="9" rx="2" fill="#bfe0da"/>
+      <circle class="whl" cx="-40" cy="0" r="8.5" fill="#202926"/><circle cx="-40" cy="0" r="3.2" fill="#8b9793"/>
+      <circle class="whl" cx="18" cy="0" r="8.5" fill="#202926"/><circle cx="18" cy="0" r="3.2" fill="#8b9793"/>
+    </g></g>
+    <g id="props"></g>
+    <g id="actors"></g>
+    <g id="fxg"></g>
+  </g></g>
+</svg>`;
+  }
+
+  const SKIN = '#f2c9a0';
+  const KINDS = {
+    engineer: { shirt: '#0e6e63', top: `<path d="M-12.65,-72.5 A13,11 0 0 1 12.65,-72.5 Z" fill="#f4c430"/><rect x="-15.5" y="-73.6" width="31" height="3.4" rx="1.7" fill="#d9a40a"/>` },
+    customer: { shirt: '#3a4a63', top: `<path d="M-12.65,-73 A13,13 0 0 1 12.65,-73 Z" fill="#2c2420"/>` },
+    tech:     { shirt: '#e0702f', top: `<path d="M-12.65,-72.5 A13,11 0 0 1 12.65,-72.5 Z" fill="#c75d20"/><rect x="1" y="-73.6" width="15" height="3.2" rx="1.6" fill="#c75d20"/>` },
+    exec:     { shirt: '#6b4d8c', top: `<path d="M-12.65,-73 A13,13 0 0 1 12.65,-73 Z" fill="#3b3042"/>` }
+  };
+  function actorBody(kind) {
+    const k = KINDS[kind] || KINDS.engineer;
+    return `<rect class="leg lg-a" x="-9.5" y="-27" width="8" height="27" rx="3.5"/>
+      <rect class="leg lg-b" x="1.5" y="-27" width="8" height="27" rx="3.5"/>
+      <rect class="torso" x="-14" y="-58" width="28" height="34" rx="9" fill="${k.shirt}"/>
+      <rect class="arm ar-b" x="-19.5" y="-54" width="7" height="25" rx="3.5" fill="${k.shirt}"/>
+      <rect class="arm ar-f" x="12.5" y="-54" width="7" height="25" rx="3.5" fill="${k.shirt}"/>
+      <circle class="head" cx="0" cy="-70" r="13" fill="${SKIN}"/>
+      ${k.top}
+      <circle class="eye" cx="-4.6" cy="-69" r="1.8"/><circle class="eye" cx="4.6" cy="-69" r="1.8"/>
+      <rect class="mouth" x="-3" y="-63.6" width="6" height="2.2" rx="1.1"/>`;
+  }
+  const ACTOR_X = { l: [195, 720, 152, 0, 690, 722, 712, 700], r: [300, 802, 252, 806, 800, 0, 804, 792] };
+  function actorSVG(a, ai, epi) {
+    const x = a.x || ACTOR_X[a.side][epi];
+    const dt = a.sayAt != null ? a.sayAt : -1;
+    const innerRight = (a.side === 'r') !== !!a.flip;
+    return `<g transform="translate(${x},318) scale(${a.flip ? -1 : 1},1)">
+      <g id="aa-${ai}" class="aa ${innerRight ? 'en-r' : ''}${dt >= 0 ? ' will-talk' : ''}" style="--d:${a.at || 0}s;${dt >= 0 ? `--dt:${dt}s;` : ''}">
+      ${actorBody(a.e)}
+      </g></g>`;
+  }
+  const PROPS = {
+    doc: `<rect x="-7" y="-9" width="14" height="18" rx="2" fill="#fff" stroke="#b9c4bf"/><path d="M-4,-4 h8 M-4,0 h8 M-4,4 h5" stroke="#9fb0a9" stroke-width="1.4" fill="none"/>`,
+    bulb: `<g stroke="#ffd54d" stroke-width="2"><line x1="-13" y1="-6" x2="-17" y2="-8"/><line x1="13" y1="-6" x2="17" y2="-8"/><line x1="0" y1="-13" x2="0" y2="-18"/></g><circle r="9" fill="#ffd54d"/><rect x="-3.5" y="8" width="7" height="5" rx="1.5" fill="#8a8f8c"/>`,
+    spark: `<path d="M0,-12 L2.6,-2.6 12,0 2.6,2.6 0,12 -2.6,2.6 -12,0 -2.6,-2.6 Z" fill="#ffd54d"/>`,
+    box: `<rect x="-10" y="-15" width="20" height="15" rx="2" fill="#c89b5a" stroke="#9c7437" stroke-width="1.4"/><path d="M0,-15 V0" stroke="#9c7437" stroke-width="1.4"/>`,
+    sack: `<path d="M-9,2 a9,9 0 1 0 18,0 a9,11 0 0 0 -18,0" fill="#8a6a46"/><rect x="-4" y="-12" width="8" height="6" rx="2" fill="#6e5236"/><text x="0" y="6" text-anchor="middle" font-size="9" font-weight="700" fill="#ffe9b0">฿</text>`,
+    trophy: `<path d="M-11,-20 h22 v7 a11,11 0 0 1 -22,0 Z" fill="#f4c430" stroke="#c89207" stroke-width="1.5"/><rect x="-2.8" y="-3" width="5.6" height="7" fill="#c89207"/><rect x="-8" y="4" width="16" height="4.5" rx="1.8" fill="#c89207"/>`
+  };
+  function gearSVG() {
+    let t = '';
+    for (let i = 0; i < 6; i++) t += `<rect x="-2.6" y="-16" width="5.2" height="7" rx="1.6" transform="rotate(${i * 60})" fill="#55665f"/>`;
+    return t + '<circle r="10.5" fill="#55665f"/><circle r="4.4" fill="#dfe8e4"/>';
+  }
+  const PROP_POS = {
+    0: { fly: [225, 252], fx: [318, 224] }, 1: { pulse: [761, 238], fly: [733, 248], coins: [795, 246] },
+    2: { spin: [196, 206], pops: [150, 298] }, 3: {},
+    4: { fly: [705, 246], pulse: [672, 294], coins: [795, 246] },
+    5: { spin: [747, 236], fx: [788, 262] },
+    6: { fly: [727, 248], }, 7: { pulse: [748, 232], coins: [788, 244] }
+  };
+  function propSVG(b, epi) {
+    const pos = (PROP_POS[epi] || {})[b.k] || [480, 250];
+    const wrap = (cls, inner, x, y, d) => `<g transform="translate(${x},${y})"><g class="prop ${cls}" style="--d:${d}s">${inner}</g></g>`;
+    if (b.k === 'fly') return wrap('pdoc', PROPS.doc, pos[0], pos[1], b.at);
+    if (b.k === 'fx') {
+      if (b.e === 'chart') {
+        const hs = [20, 32, 48], cs = ['#7fe0d2', '#ffd54d', '#f4c430'];
+        let out = '';
+        hs.forEach((h, i) => {
+          out += `<g transform="translate(${775 + i * 15},298)"><g class="prop cbar" style="--d:${b.at + i * .3}s"><rect x="-5" y="${-h}" width="11" height="${h}" rx="2" fill="${cs[i]}"/></g></g>`;
+        });
+        return out;
+      }
+      return wrap('pbulb', PROPS[b.e] || PROPS.bulb, pos[0], pos[1], b.at);
+    }
+    if (b.k === 'pulse') return wrap(b.e === 'trophy' ? 'ptrophy' : 'pspark', PROPS[b.e] || PROPS.spark, pos[0], pos[1], b.at);
+    if (b.k === 'spin') return wrap('pgear', gearSVG(), pos[0], pos[1], b.at);
+    if (b.k === 'pops') {
+      let out = '';
+      for (let i = 0; i < b.n; i++) out += wrap('pbox', PROPS.box, pos[0] + i * 26, pos[1], b.at + i * .35);
+      return out;
+    }
+    if (b.k === 'coins') {
+      let out = '';
+      for (let i = 0; i < b.n; i++) {
+        out += `<g transform="translate(${pos[0] + i * 6},${pos[1] - (i % 3) * 7})"><g class="prop pcoin" style="--d:${b.at + i * .2}s"><circle r="7" fill="#f4c430" stroke="#c89207" stroke-width="2"/><circle r="3.2" fill="none" stroke="#c89207" stroke-width="1.2"/></g></g>`;
+      }
+      return out;
+    }
+    return '';
+  }
+  function fireworksSVG() {
+    const fw = (x, y, c, fd) => {
+      let l = '';
+      for (let k = 0; k < 8; k++) {
+        const a = k * Math.PI / 4;
+        l += `<line x1="0" y1="0" x2="${(Math.cos(a) * 22).toFixed(1)}" y2="${(Math.sin(a) * 22).toFixed(1)}" stroke="${c}" stroke-width="2.5" stroke-linecap="round"/>`;
+      }
+      return `<g transform="translate(${x},${y})"><g class="fw" style="--fd:${fd}s">${l}</g></g>`;
+    };
+    return fw(380, 78, '#ffd54d', 0) + fw(545, 52, '#ff9ec2', .6) + fw(465, 112, '#7fe0d2', 1.15);
+  }
+
+  /* ================= เอนจินโรงหนังรางวัล ================= */
+  let epi = 0, l1sound = true, lastMood = '', cineToken = 0, cineMinT = null;
+  let sceneStart = 0, pausedAt = null, sfxTimers = [], scrubRaf = 0;
+  let cineNarrDone = false, cineMinDone = false;
+  const SCENE_MS = 7500;
+  const VOICES = { engineer: 'buttery', customer: 'glassy', tech: 'airy', exec: 'rounded' };
+  const plain = (h) => h.replace(/<[^>]*>/g, '');
+  const cineOpen = () => !$('cinema-ov').hidden;
+  function unlockedEps() { return Math.max(1, deck.filter(Boolean).length); }
+
+  let narrMap = [];
+  function setTalking(ci) {
+    document.querySelectorAll('#actors .aa.talking').forEach((e) => e.classList.remove('talking'));
+    if (ci >= 0) { const el = $('aa-' + ci); if (el) el.classList.add('talking'); }
+  }
+  function wireTts() {
+    if (!tts) return;
+    try {
+      tts.onLine((ev) => {
+        const id = ev && ev.id;
+        if (typeof id === 'string' && id.charAt(0) === 'c') {
+          const k = narrMap[parseInt(id.slice(1), 10)];
+          setTalking(typeof k === 'number' ? k : -1);
+        } else setTalking(-1);
+      });
+      tts.onState((ev) => { if (ev && ev.state === 'idle') setTalking(-1); });
+    } catch (_) {}
+  }
+  function nowT() { return pausedAt != null ? pausedAt : Math.max(0, performance.now() - sceneStart); }
+  function filmAnims() { try { return $('scr').getAnimations({ subtree: true }); } catch (_) { return []; } }
+  function clearSfx() { sfxTimers.forEach(clearTimeout); sfxTimers = []; }
+  function scheduleSfx(plan, fromMs, tok) {
+    clearSfx();
+    if (!AU.on) return;
+    plan.forEach((it) => {
+      const d = it.t * 1000 - fromMs;
+      if (d >= 0) sfxTimers.push(setTimeout(() => { if (tok === cineToken && pausedAt == null) it.fn(); }, d));
+    });
+  }
+  function sfxPlan(ep, i) {
+    const plan = [];
+    ep.seq.forEach((b) => {
+      if (b.k === 'char') { plan.push({ t: b.at, fn: () => AU.step() }); }
+      else if (b.k === 'bub') plan.push({ t: b.at, fn: () => AU.pop() });
+      else if (b.k === 'fly') plan.push({ t: b.at, fn: () => AU.whoosh() });
+      else if (b.k === 'coins') { for (let x = 0; x < b.n; x++) plan.push({ t: b.at + x * .2, fn: () => AU.coin() }); }
+      else plan.push({ t: b.at, fn: () => AU.ding() });
+    });
+    if (ep.sky === 's-party') [.2, .9, 1.5, 2.2].forEach((t) => plan.push({ t, fn: () => AU.fwx() }));
+    if (i === 3) plan.push({ t: .3, fn: () => AU.truck() });
+    return plan;
+  }
+  function stopNarration() {
+    cineToken += 1;
+    clearTimeout(cineMinT);
+    clearSfx();
+    cancelAnimationFrame(scrubRaf);
+    setTalking(-1);
+    const f = $('l1-film'); if (f) f.classList.remove('ls');
+    try { if (tts) tts.stop(); } catch (_) {}
+  }
+  function syncSoundBtn() {
+    [['l1-sound', '🔊 อ่านโจทย์', '🔇 ปิดเสียง'], ['cine-sound', '🔊', '🔇']].forEach(([id, on, off]) => {
+      const b = $(id); if (!b) return;
+      if (!tts) { b.hidden = true; return; }
+      b.hidden = false;
+      b.textContent = l1sound ? on : off;
+    });
+  }
+  function armMin(tok) {
+    clearTimeout(cineMinT);
+    const rem = SCENE_MS - nowT();
+    if (rem <= 0) { cineMinDone = true; maybeAdvance(tok); }
+    else cineMinT = setTimeout(() => { if (tok === cineToken) { cineMinDone = true; maybeAdvance(tok); } }, rem);
+  }
+  function tickScrub() {
+    cancelAnimationFrame(scrubRaf);
+    const loop = () => {
+      if (!cineOpen()) return;
+      $('scrub').value = Math.min(SCENE_MS, nowT());
+      scrubRaf = requestAnimationFrame(loop);
+    };
+    scrubRaf = requestAnimationFrame(loop);
+  }
+  function renderEp(i) {
+    epi = i;
+    const ep = CINE[i], s = STEPS[i];
+    const tok = ++cineToken;
+    clearTimeout(cineMinT); clearSfx();
+    cineNarrDone = false; cineMinDone = false;
+    pausedAt = null; sceneStart = performance.now();
+    const w = $('world');
+    w.setAttribute('class', 'world ' + ep.sky + (i === 3 ? ' shot4' : ''));
+    const [fx, fy, sc] = CAMS[i];
+    $('cam').style.transform = 'translate(' + (480 - sc * fx) + 'px,' + (190 - sc * fy) + 'px) scale(' + sc + ')';
+    const cast = ep.seq.filter((b) => b.k === 'char');
+    cast.forEach((a) => {
+      const bub = ep.seq.find((b) => b.k === 'bub' && b.side === a.side);
+      a.sayAt = bub ? bub.at : null;
+    });
+    $('actors').innerHTML = cast.map((a, ai) => actorSVG(a, ai, i)).join('');
+    $('props').innerHTML = ep.seq.filter((b) => b.k !== 'char' && b.k !== 'bub' && b.k !== 'truck').map((b) => propSVG(b, i)).join('');
+    $('fxg').innerHTML = ep.sky === 's-party' ? fireworksSVG() : '';
+    const bl = $('bub-layer');
+    bl.replaceChildren();
+    ep.seq.filter((b) => b.k === 'bub').forEach((b) => {
+      const bb = mk('cbub ' + (b.side === 'l' ? 'bl' : 'br'), b.t, 'div');
+      bb.style.setProperty('--d', b.at + 's');
+      bl.appendChild(bb);
+    });
+    const chip = mk('dchip ' + (s.delta > 0 ? 'up' : s.delta < 0 ? 'down' : 'zero'),
+      '🪙 ' + (s.delta > 0 ? '+' : '') + s.delta, 'div');
+    $('chip-slot').replaceChildren(chip);
+    $('sub-slot').innerHTML = '<div class="subtitle">' + s.tale + '</div>';
+    $('card-slot').innerHTML = '<div class="titlecard"><small>EPISODE ' + (i + 1) + '</small><b>' + s.emoji + ' ' + s.name + '</b></div>';
+    $('fade-slot').innerHTML = '<div class="scfade"></div>';
+    $('ep-no').textContent = 'EP.' + (i + 1) + ' / 8';
+    $('l1-count2').textContent = (i + 1) + '/8';
+    const un = unlockedEps();
+    const segs = $('segs');
+    segs.replaceChildren();
+    for (let k = 0; k < 8; k++) {
+      segs.appendChild(mk('seg' + (k >= un ? ' lockd' : k < i ? ' done' : k === i ? ' now' : '')));
+    }
+    $('l1-next').disabled = i + 1 >= un;
+    $('l1-prev').disabled = i === 0;
+    $('scrub').value = 0;
+    if (AU.on && lastMood !== ep.sky) { AU.bgmStart(ep.sky); lastMood = ep.sky; }
+    scheduleSfx(sfxPlan(ep, i), 0, tok);
+    armMin(tok);
+    tickScrub();
+    narrate(s, cast, tok);
+    $('l1-auto').textContent = '⏸';
+  }
+  function narrate(s, cast, tok) {
+    if (tts && l1sound) {
+      narrMap = [];
+      const ep = CINE[epi];
+      const lines = [{ text: 'ตอนที่ ' + (epi + 1) + ' ' + s.name + '. ' + plain(s.tale), voice: 'rounded', language: 'th', id: 'n' }];
+      (cast || []).forEach((a, ci) => {
+        const bub = ep.seq.find((b) => b.k === 'bub' && b.side === a.side);
+        if (bub) { lines.push({ text: bub.t, voice: VOICES[a.e] || 'buttery', language: 'th', id: 'c' + narrMap.length }); narrMap.push(ci); }
+      });
+      $('l1-film').classList.add('ls');
+      tts.speak(lines)
+        .then(() => { if (tok === cineToken) { cineNarrDone = true; setTalking(-1); maybeAdvance(tok); } })
+        .catch(() => { if (tok === cineToken) { cineNarrDone = true; setTalking(-1); $('l1-film').classList.remove('ls'); maybeAdvance(tok); } });
+    } else cineNarrDone = true;
+  }
+  function maybeAdvance(tok) {
+    if (tok !== cineToken || pausedAt != null || !cineNarrDone || !cineMinDone || !cineOpen()) return;
+    if (epi + 1 >= unlockedEps()) return;
+    setTimeout(() => { if (tok === cineToken && pausedAt == null && cineOpen()) { stopNarration(); renderEp(epi + 1); } }, 700);
+  }
+  function pauseFilm() {
+    if (pausedAt != null) return;
+    pausedAt = nowT();
+    filmAnims().forEach((a) => { try { a.pause(); } catch (_) {} });
+    clearTimeout(cineMinT); clearSfx();
+    try { if (tts) tts.pause(); } catch (_) {}
+    $('l1-auto').textContent = '▶';
+  }
+  function resumeFilm() {
+    if (pausedAt == null) return;
+    sceneStart = performance.now() - pausedAt;
+    pausedAt = null;
+    filmAnims().forEach((a) => { try { a.play(); } catch (_) {} });
+    try { if (tts) tts.resume(); } catch (_) {}
+    const tok = cineToken;
+    armMin(tok);
+    scheduleSfx(sfxPlan(CINE[epi], epi), nowT(), tok);
+    $('l1-auto').textContent = '⏸';
+    maybeAdvance(tok);
+  }
+  function seekFilm(ms) {
+    const playing = pausedAt == null;
+    ms = Math.max(0, Math.min(SCENE_MS, ms));
+    filmAnims().forEach((a) => { try { a.currentTime = ms; if (!playing) a.pause(); } catch (_) {} });
+    sceneStart = performance.now() - ms;
+    if (!playing) pausedAt = ms;
+    try { if (tts) tts.stop(); } catch (_) {}
+    setTalking(-1);
+    $('l1-film').classList.remove('ls');
+    cineNarrDone = true;
+    const tok = cineToken;
+    if (playing) { armMin(tok); scheduleSfx(sfxPlan(CINE[epi], epi), ms, tok); }
+    else { clearTimeout(cineMinT); clearSfx(); if (ms >= SCENE_MS) cineMinDone = true; }
+  }
+  function openCinema(i) {
+    $('cinema-ov').hidden = false;
+    if (!document.getElementById('world')) $('scr').insertAdjacentHTML('afterbegin', worldSVG());
+    if (AU.on) AU.ensure();
+    lastMood = '';
+    syncSoundBtn();
+    renderEp(Math.min(i, unlockedEps() - 1));
+  }
+  function closeCinema() {
+    stopNarration();
+    AU.bgmStop(); lastMood = '';
+    $('cinema-ov').hidden = true;
+  }
+  $('cinema-x').onclick = closeCinema;
+  $('l1-next').onclick = () => { if (epi + 1 < unlockedEps()) { stopNarration(); renderEp(epi + 1); } };
+  $('l1-prev').onclick = () => { if (epi > 0) { stopNarration(); renderEp(epi - 1); } };
+  $('l1-auto').onclick = () => { if (pausedAt == null) pauseFilm(); else resumeFilm(); };
+  $('scrub').addEventListener('input', (e) => seekFilm(+e.target.value));
+  $('l1-music').onclick = () => {
+    AU.on = !AU.on;
+    $('l1-music').textContent = AU.on ? '🎵' : '🔕';
+    if (!AU.on) { AU.bgmStop(); clearSfx(); lastMood = ''; }
+    else if (cineOpen()) { AU.ensure(); AU.bgmStart(CINE[epi].sky); lastMood = CINE[epi].sky; scheduleSfx(sfxPlan(CINE[epi], epi), nowT(), cineToken); }
+  };
+  $('cine-sound').onclick = () => {
+    l1sound = !l1sound;
+    syncSoundBtn();
+    if (!l1sound) { try { if (tts) tts.stop(); } catch (_) {} setTalking(-1); $('l1-film').classList.remove('ls'); cineNarrDone = true; maybeAdvance(cineToken); }
+    else if (cineOpen()) renderEp(epi);
+  };
+
+  /* ================= progress / player / role ================= */
+  const PKEY = 'pcc_lms_bp_v2', IDKEY = 'pcc_lms_player', DKEY = 'pcc_lms_bp_cards', RKEY = 'pcc_lms_role';
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PKEY)) || { l1: 0, l2: 0, l3: 0 }; }
+    catch (_) { return { l1: 0, l2: 0, l3: 0 }; }
+  }
+  function saveProg(p) { try { localStorage.setItem(PKEY, JSON.stringify(p)); } catch (_) {} }
+  let prog = loadProg();
+  let deck = (() => { try { const d = JSON.parse(localStorage.getItem(DKEY)); return Array.isArray(d) && d.length === 8 ? d : Array(8).fill(false); } catch (_) { return Array(8).fill(false); } })();
+  function saveDeck() { try { localStorage.setItem(DKEY, JSON.stringify(deck)); } catch (_) {} }
+  let role = (() => { try { return localStorage.getItem(RKEY) || ''; } catch (_) { return ''; } })();
+  function loadPlayer() {
+    try { const p = JSON.parse(localStorage.getItem(IDKEY)); if (p && p.id && p.name) return p; } catch (_) {}
+    return null;
+  }
+  let player = loadPlayer();
+  let uid = null, acctName = '';
+  useCap('user').then(async (u) => {
+    if (!u) return;
+    try { uid = await u.id(); } catch (_) { uid = null; }
+    if (!uid) return;
+    try { const m = await u.me(); acctName = (m && m.name) || ''; } catch (_) {}
+    if (player && player.id !== 'u-' + uid) {
+      player = { id: 'u-' + uid, name: player.name };
+      try { localStorage.setItem(IDKEY, JSON.stringify(player)); } catch (_) {}
+      pushScore();
+    }
+    renderPlayerRow();
+  }).catch(() => {});
+  function savePlayer(name) {
+    const nm = String(name || '').trim().slice(0, 24);
+    if (!nm) return;
+    player = { id: uid ? 'u-' + uid : (player ? player.id : 'p-' + Math.random().toString(36).slice(2, 10)), name: nm };
+    try { localStorage.setItem(IDKEY, JSON.stringify(player)); } catch (_) {}
+    renderPlayerRow();
+    pushScore();
+  }
+  async function pushScore() {
+    if (!player) return;
+    const d = await dbP; if (!d) return;
+    try {
+      await d.doc('scores/' + player.id).set({
+        name: player.name, l1: prog.l1 || 0, l2: prog.l2 || 0, l3: prog.l3 || 0,
+        total: (prog.l1 || 0) + (prog.l2 || 0) + (prog.l3 || 0), updatedAt: Date.now()
+      });
+    } catch (_) {}
+  }
+  function renderPlayerRow() {
+    const row = $('player-row');
+    row.replaceChildren();
+    if (player) {
+      const chip = mk('player-chip');
+      chip.append('🙋 ผู้เล่น: ');
+      chip.appendChild(mk('', player.name, 'b'));
+      const ed = mk('', 'เปลี่ยนชื่อ', 'button');
+      ed.type = 'button';
+      ed.onclick = () => { player = null; renderPlayerRow(); };
+      chip.appendChild(ed);
+      row.appendChild(chip);
+    } else {
+      const inp = mk('', undefined, 'input');
+      inp.placeholder = 'ตั้งชื่อผู้เล่น (ขึ้นลีดเดอร์บอร์ด)';
+      inp.maxLength = 24;
+      const old = loadPlayer();
+      if (old) inp.value = old.name;
+      else if (acctName) inp.value = acctName.slice(0, 24);
+      const btn = mk('mini-btn', 'บันทึกชื่อ', 'button');
+      btn.type = 'button';
+      btn.onclick = () => savePlayer(inp.value);
+      inp.onkeydown = (e) => { if (e.key === 'Enter') savePlayer(inp.value); };
+      row.append(inp, btn);
+    }
+  }
+  /* แรงจูงใจทางสังคม: เพื่อนเล่นอยู่แล้วกี่คน */
+  dbP.then(async (d) => {
+    if (!d) return;
+    try {
+      const snap = await d.collection('scores').limit(100).get();
+      const n = snap.docs.length;
+      if (n > 0) $('social-slot').appendChild(mk('social-chip', '👥 เพื่อนร่วมงาน ' + n + ' คนกำลังสะสมดาวอยู่ — มาไล่ให้ทันกัน!', 'div'));
+    } catch (_) {}
+  });
+
+  /* ================= หน้า home + ปริศนา + บทบาท ================= */
+  const SCREENS = ['sc-home', 'sc-lv1', 'sc-lv2', 'sc-lv3', 'sc-board', 'sc-end'];
+  function show(id) {
+    stopNarration();
+    stopEsc(); stopSimNothing();
+    if (!$('cinema-ov').hidden) closeCinema();
+    AU.bgmStop(); lastMood = '';
+    SCREENS.forEach((s) => { $(s).hidden = s !== id; });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function stopSimNothing() {} /* ซิมไม่มี timer ค้าง */
+  function starsTxt(n) { return n ? '★'.repeat(n) + '☆'.repeat(3 - n) : '— ยังไม่ผ่าน —'; }
+  function roleSVG(kind) {
+    return '<svg viewBox="0 0 60 104" aria-hidden="true"><g transform="translate(30,96)">' + actorBody(kind) + '</g></svg>';
+  }
+  function showRolePick(then) {
+    const ov = mk('role-ov', undefined, 'div');
+    const card = mk('role-card', undefined, 'div');
+    card.appendChild(mk('', 'เลือกตัวละครของคุณ', 'h2'));
+    card.appendChild(mk('', 'เล่นในมุมที่คุณถนัด — เปลี่ยนได้ทุกเมื่อจากหน้าแรก', 'p'));
+    const grid = mk('roles', undefined, 'div');
+    [['engineer', 'สายวิศวกร', 'ถนัดของจริง ลงหน้างาน'], ['customer', 'สายขาย/ลูกค้าสัมพันธ์', 'ถนัดปิดดีล ดูแลคน'], ['exec', 'สายการเงิน/บริหาร', 'ถนัดตัวเลข คุมเงินสด']].forEach(([k, nm, ds]) => {
+      const b = mk('role', undefined, 'button');
+      b.type = 'button';
+      b.innerHTML = roleSVG(k);
+      b.appendChild(mk('', nm, 'b'));
+      b.appendChild(mk('', ds, 'span'));
+      b.onclick = () => { role = k; try { localStorage.setItem(RKEY, k); } catch (_) {} ov.remove(); then(); };
+      grid.appendChild(b);
+    });
+    card.appendChild(grid);
+    ov.appendChild(card);
+    $('role-slot').replaceChildren(ov);
+  }
+  function renderHome() {
+    prog = loadProg();
+    renderPlayerRow();
+    /* เปิดด้วยปริศนา ไม่ใช่เนื้อหา */
+    const rs = $('riddle-slot');
+    rs.replaceChildren();
+    if (!prog.l1) {
+      const r = mk('riddle', undefined, 'div');
+      r.appendChild(mk('rq', '— ปริศนาเปิดภารกิจ —', 'div'));
+      r.appendChild(mk('', 'บริษัทหนึ่งยอดขายโตทุกปี… แต่เงินสดเกือบไม่พอจ่ายเงินเดือน แถมลูกค้าเก่าหายหมด — เขาพลาดตรงไหน?', 'h2'));
+      r.appendChild(mk('', 'คำตอบซ่อนอยู่ในวงจร 8 ขั้นของ PCC — ไขปริศนาข้อแรกได้ใน 1 นาที รับการ์ดความรู้ใบแรกทันที', 'p'));
+      const go = mk('btn-start', '🔎 เริ่มไขปริศนา', 'button');
+      go.type = 'button';
+      go.onclick = () => { AU.ensure(); role ? startL1() : showRolePick(startL1); };
+      r.appendChild(go);
+      rs.appendChild(r);
+    }
+    const defs = [
+      { k: 'l1', cls: 'c1', emoji: '🃏', name: 'Basic — เรียนเพื่อรู้', sub: 'Micro-challenge 8 ข้อสั้นๆ สะสมการ์ดความรู้ครบสำรับ ปลดล็อกโรงหนังการ์ตูน แล้วดวลควิซกับบอทพี่โปร', fmt: 'MICRO-CHALLENGE · COLLECTION & BADGE · QUIZ BATTLE', open: true },
+      { k: 'l2', cls: 'c2', emoji: '🗝', name: 'Intermediate — รู้แล้วนำไปใช้', sub: 'Escape Room: แฟ้มดีลใหญ่ถูกล็อกในเซฟ 4 ชั้น — ใช้ความรู้ไขทีละชั้น รวมถึงเส้นทางดีลที่เลือกแล้วเห็นผลตามมา', fmt: 'ESCAPE ROOM · BRANCHING SCENARIO', open: prog.l1 > 0 },
+      { k: 'l3', cls: 'c3', emoji: '📊', name: 'Advance — ใช้งานให้ได้ผล', sub: 'Business Simulation: นั่งเก้าอี้ผู้บริหาร 4 ไตรมาส เลือกดีล จัดสรรทรัพยากร แล้วเห็นผลของทุกการตัดสินใจ', fmt: 'BUSINESS SIMULATION', open: prog.l2 > 0 }
+    ];
+    const box = $('levels');
+    box.replaceChildren();
+    defs.forEach((d, i) => {
+      const card = mk('lv-card ' + d.cls + (d.open ? ' open' : ' locked'), undefined, 'div');
+      card.innerHTML = '<div class="lv-no"></div><div class="lv-emoji"></div><h3></h3><div class="lv-sub"></div><div class="lv-fmt"></div><div class="lv-stars"></div>';
+      card.querySelector('.lv-no').textContent = 'LEVEL ' + (i + 1);
+      card.querySelector('.lv-emoji').textContent = d.emoji;
+      card.querySelector('h3').textContent = d.name;
+      card.querySelector('.lv-sub').textContent = d.sub;
+      card.querySelector('.lv-fmt').textContent = d.fmt;
+      card.querySelector('.lv-stars').textContent = starsTxt(prog[d.k]);
+      card.querySelector('.lv-stars').style.color = prog[d.k] ? '#d99a06' : 'var(--muted)';
+      if (!d.open) {
+        card.appendChild(mk('lock', '🔒'));
+        const hint = mk('', 'ผ่านระดับก่อนหน้าเพื่อปลดล็อก', 'div');
+        hint.style.cssText = 'font-size:11.5px;color:var(--muted);margin-top:6px';
+        card.appendChild(hint);
+      } else {
+        card.onclick = () => { AU.ensure(); if (i === 0 && !role) showRolePick(() => startLevel(1)); else startLevel(i + 1); };
+        card.setAttribute('role', 'button');
+        card.tabIndex = 0;
+        card.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.onclick(); } };
+      }
+      box.appendChild(card);
+    });
+    const slot = $('grad-banner-slot');
+    slot.replaceChildren();
+    if (prog.l1 && prog.l2 && prog.l3) {
+      slot.appendChild(mk('grad-banner', '🎓 ยินดีด้วย! คุณจบหลักสูตร Business Philosophy ครบ 3 ระดับ — รวม ' +
+        (prog.l1 + prog.l2 + prog.l3) + '/9 ดาว', 'div'));
+    }
+  }
+  document.querySelectorAll('[data-back]').forEach((b) => { b.onclick = () => { renderHome(); show('sc-home'); }; });
+  $('btn-board').onclick = () => renderBoard();
+  function startLevel(n) { if (n === 1) startL1(); else if (n === 2) startL2(); else startL3(); }
+
+  /* ================= LV1: Micro-challenge + Collection ================= */
+  let qi = 0, firstTryOk = 0, streak = 0, bestStreak = 0, qTried = false;
+  let bi = 0, myScore = 0, botScore = 0;
+  function startL1() {
+    qi = deck.findIndex((v) => !v);
+    if (qi < 0) qi = 0;
+    if (deck.every(Boolean)) { qi = 0; deck = Array(8).fill(false); saveDeck(); } /* เล่นรอบใหม่ */
+    firstTryOk = deck.filter(Boolean).length; /* รอบต่อเนื่องนับใบที่ได้แล้ว */
+    streak = 0; bestStreak = 0;
+    show('sc-lv1');
+    renderDeckStrip();
+    renderQuest();
+  }
+  function renderDeckStrip() {
+    const strip = $('deck-strip');
+    strip.replaceChildren();
+    STEPS.forEach((s, i) => {
+      const c = mk('mini-card' + (deck[i] ? ' got' : ''), undefined, 'div');
+      if (deck[i]) {
+        c.append(mk('', s.emoji), mk('', 'EP.' + (i + 1), 'small'));
+        c.title = s.name + ' — ดูฉากในโรงหนัง';
+        c.onclick = () => openCinema(i);
+      } else {
+        c.append(mk('', '❔'), mk('', '#' + (i + 1), 'small'));
+      }
+      strip.appendChild(c);
+    });
+    $('deck-count').textContent = '🃏 การ์ด ' + deck.filter(Boolean).length + '/8';
+    $('streak').textContent = '🔥 สตรีค ' + streak;
+  }
+  function readAloud(text) {
+    if (tts && l1sound) { try { tts.stop(); tts.speak(text, { language: 'th' }).catch(() => {}); } catch (_) {} }
+  }
+  function renderQuest() {
+    qTried = false;
+    const m = MQ[qi];
+    $('l1-count').textContent = 'ข้อ ' + (qi + 1) + '/8';
+    const box = $('quest-box');
+    box.replaceChildren();
+    box.appendChild(mk('scene-tag', 'MICRO-CHALLENGE · ตอบถูกรับการ์ดความรู้ใบที่ ' + (qi + 1), 'div'));
+    const h = mk('scene-title', m.q, 'div');
+    h.style.margin = '6px 0 14px';
+    box.appendChild(h);
+    const ch = mk('choices', undefined, 'div');
+    const order = m.opts.map((_, i) => i).sort(() => Math.random() - .5);
+    order.forEach((oi) => {
+      const b = mk('choice', m.opts[oi], 'button');
+      b.type = 'button';
+      b.onclick = () => {
+        if (oi === 0) rewardCard(box);
+        else {
+          if (!qTried) { qTried = true; streak = 0; $('streak').textContent = '🔥 สตรีค 0'; }
+          b.classList.add('shake'); b.disabled = true;
+          AU.pop();
+          hint.textContent = '🤔 ยังไม่ใช่ — คำใบ้: ' + m.hint;
+        }
+      };
+      ch.appendChild(b);
+    });
+    box.appendChild(ch);
+    const hint = mk('hintline', '', 'div');
+    box.appendChild(hint);
+    $('l1-sound').onclick = () => { l1sound = !l1sound; syncSoundBtn(); if (l1sound) readAloud(m.q); };
+    readAloud('ข้อที่ ' + (qi + 1) + '. ' + m.q);
+    renderDeckStrip();
+  }
+  function rewardCard(box) {
+    const s = STEPS[qi];
+    const first = !qTried;
+    if (first) { firstTryOk = Math.min(8, firstTryOk + 1); streak += 1; bestStreak = Math.max(bestStreak, streak); }
+    deck[qi] = true;
+    saveDeck();
+    AU.coin(); AU.tada();
+    renderDeckStrip();
+    box.replaceChildren();
+    box.appendChild(mk('scene-tag', first ? '✓ ถูกตั้งแต่ครั้งแรก! ได้การ์ดความรู้' : '✓ ถูกต้อง! ได้การ์ดความรู้', 'div'));
+    const rw = mk('reward-wrap', undefined, 'div');
+    rw.innerHTML = '<div class="kcard"><div class="kface">' +
+      '<div class="kno">PCC KNOWLEDGE CARD · ' + (qi + 1) + '/8</div>' +
+      '<div class="kemo"></div><b></b><div class="kp"></div></div></div>';
+    rw.querySelector('.kemo').textContent = s.emoji;
+    rw.querySelector('b').textContent = s.name;
+    rw.querySelector('.kp').textContent = s.principle;
+    box.appendChild(rw);
+    const acts = mk('reward-acts', undefined, 'div');
+    const cine = mk('btn-ghost', '🎬 ดูฉากรางวัล EP.' + (qi + 1), 'button');
+    cine.type = 'button';
+    cine.onclick = () => openCinema(qi);
+    const next = mk('btn-next', qi === 7 ? '⚔️ ไปดวลกับบอทพี่โปร' : 'ข้อต่อไป →', 'button');
+    next.type = 'button';
+    next.onclick = () => {
+      qi += 1;
+      if (qi >= 8) startBattle();
+      else renderQuest();
+    };
+    acts.append(cine, next);
+    box.appendChild(acts);
+    next.focus();
+    for (let i = 0; i < 8; i++) {
+      const p = mk('confetti', ['🃏', '⭐', '🎉'][i % 3]);
+      p.style.left = (30 + Math.random() * 40) + 'vw';
+      p.style.animationDelay = (Math.random() * .5) + 's';
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 3500);
+    }
+  }
+  /* Quiz Battle ผลัดกันตอบ — ไม่มีนาฬิกากดดัน */
+  function startBattle() {
+    bi = 0; myScore = 0; botScore = 0;
+    renderBattle();
+  }
+  function renderBattle() {
+    $('l1-count').textContent = 'ดวล ' + (bi + 1) + '/4';
+    const box = $('quest-box');
+    box.replaceChildren();
+    box.appendChild(mk('scene-tag', '⚔️ QUIZ BATTLE — ผลัดกันตอบกับบอทพี่โปร (ไม่มีจับเวลา สบายๆ)', 'div'));
+    const bar = mk('battle-bar', undefined, 'div');
+    bar.innerHTML = '<div class="fighter me"><span>คุณ</span><span class="fscore" id="f-me"></span></div>' +
+      '<span class="vs">VS</span>' +
+      '<div class="fighter bot"><span>🤖 พี่โปร</span><span class="fscore" id="f-bot"></span></div>';
+    box.appendChild(bar);
+    bar.querySelector('#f-me').textContent = myScore;
+    bar.querySelector('#f-bot').textContent = botScore;
+    const m = BQ[bi];
+    const h = mk('scene-title', m.q, 'div');
+    h.style.margin = '4px 0 14px';
+    box.appendChild(h);
+    const ch = mk('choices', undefined, 'div');
+    const think = mk('bot-think', '', 'div');
+    let answered = false;
+    const order = m.opts.map((_, i) => i).sort(() => Math.random() - .5);
+    order.forEach((oi) => {
+      const b = mk('choice', m.opts[oi], 'button');
+      b.type = 'button';
+      b.onclick = () => {
+        if (answered) return;
+        answered = true;
+        ch.querySelectorAll('.choice').forEach((x) => { x.disabled = true; x.style.opacity = x === b ? '1' : '.5'; });
+        if (oi === 0) { myScore += 1; AU.ding(); b.style.borderColor = 'var(--good)'; b.style.background = 'var(--good-bg)'; }
+        else { AU.pop(); b.classList.add('shake'); think.textContent = 'เฉลย: ' + m.opts[0]; }
+        bar.querySelector('#f-me').textContent = myScore;
+        think.textContent = (think.textContent ? think.textContent + ' · ' : '') + '🤖 พี่โปรกำลังคิด…';
+        setTimeout(() => {
+          if (BOT_HIT[bi]) { botScore += 1; think.textContent = '🤖 พี่โปรตอบถูก!'; }
+          else think.textContent = '🤖 พี่โปรตอบพลาด! 😆';
+          bar.querySelector('#f-bot').textContent = botScore;
+          const next = mk('btn-next', bi === 3 ? '🏁 สรุปผล' : 'ข้อถัดไป →', 'button');
+          next.type = 'button';
+          next.onclick = () => { bi += 1; if (bi >= 4) finishL1(); else renderBattle(); };
+          box.appendChild(next);
+          next.focus();
+        }, 1200);
+      };
+      ch.appendChild(b);
+    });
+    box.appendChild(ch);
+    box.appendChild(think);
+    readAloud(m.q);
+  }
+  function finishL1() {
+    const st = firstTryOk >= 8 ? 3 : firstTryOk >= 6 ? 2 : 1;
+    if (st > (prog.l1 || 0)) { prog.l1 = st; saveProg(prog); pushScore(); }
+    const win = myScore >= botScore;
+    const gal = mk('gallery', undefined, 'div');
+    STEPS.forEach((s, i) => {
+      const c = mk('mini-card got', undefined, 'div');
+      c.append(mk('', s.emoji), mk('', 'EP.' + (i + 1), 'small'));
+      c.title = s.name;
+      c.onclick = () => openCinema(i);
+      gal.appendChild(c);
+    });
+    showEnd({
+      level: 1, stars: st,
+      title: 'ผ่านระดับ Basic — เรียนเพื่อรู้ ✅',
+      medal: st === 3 ? '🏆' : st === 2 ? '🥇' : '🥈',
+      badge: st === 3 ? 'Badge: นักสะสมปรัชญา (ครบสำรับไร้พลาด)' : 'Badge: นักสะสมปรัชญา',
+      stats: '⭐ ' + st + '/3 · ตอบถูกครั้งแรก ' + firstTryOk + '/8 · สตรีคสูงสุด ' + bestStreak +
+        ' · ดวลบอท ' + myScore + ':' + botScore + (win ? ' (ชนะ!)' : ''),
+      extra: gal,
+      lesson: '<b>สำรับความรู้ของคุณครบ 8 ใบ:</b> พัฒนา → ขาย → ผลิต → ส่ง → เก็บเงิน → พิสูจน์กำไร → บริการ → ซื้อซ้ำ ' +
+        'ภายใต้ <b>Positive Cashflow · No Risk</b> — แตะการ์ดเพื่อดูหนังของแต่ละขั้นได้ทุกเมื่อ ระดับถัดไป: เอาความรู้ไป "ไขเซฟ"',
+      next: prog.l2 ? 'เล่น Intermediate อีกครั้ง →' : 'ปลดล็อกแล้ว! ไป Intermediate →',
+      nextLevel: 2
+    });
+  }
+
+  /* ================= LV2: Escape Room ================= */
+  let lockIdx = 0, escMiss = 0, escToken = 0;
+  const LOCKS = [
+    { icon: '🔁', name: 'ชั้น 1 วงจร' }, { icon: '🔢', name: 'ชั้น 2 รหัสเงิน' },
+    { icon: '🧮', name: 'ชั้น 3 ต้นทุน' }, { icon: '🛤', name: 'ชั้น 4 เส้นทาง' }
+  ];
+  const BR_NODES = [
+    { emoji: '🏦', title: 'ทางแยกที่ 1 — ออเดอร์ใหญ่แลกเครดิตยาว',
+      story: 'ในแฟ้ม: ลูกค้ารายใหญ่เสนอเพิ่มออเดอร์ 2 เท่า แต่ขอเครดิต 120 วัน คุณจะเขียนคำตอบแบบไหนลงไป?',
+      choices: [
+        { t: 'รับเงื่อนไขทันที — ออเดอร์ใหญ่ขนาดนี้พลาดไม่ได้', grade: 'no', fb: 'เส้นทางนี้เจอทางตัน: เงินสดถูกแช่แข็ง 4 เดือน บริษัทต้องกู้มาหมุน — ย้อนกลับไปเลือกใหม่' },
+        { t: 'ต่อรองงวดจ่าย 30/60 วัน พร้อมหนังสือค้ำประกันการชำระ', grade: 'ok', fb: 'ประตูเปิด! ได้ทั้งออเดอร์และกระแสเงินสดที่หายใจได้' },
+        { t: 'ปฏิเสธ รับเฉพาะเงื่อนไขเดิมเท่านั้น', grade: 'mid', fb: 'ปลอดภัยแต่แฟ้มเขียนไว้ว่า "เสียลูกค้ารายนี้ให้คู่แข่งในปีถัดมา" — ย้อนกลับไปหาทางที่ดีกว่า' }
+      ] },
+    { emoji: '🔧', title: 'ทางแยกที่ 2 — เครื่องจักรเสียช่วงเร่งส่ง',
+      story: 'เครื่อง CNC หลักเสียกะทันหัน งานต้องส่งใน 5 วัน ซ่อมใช้เวลา 3 วัน',
+      choices: [
+        { t: 'ให้ไลน์สำรองเร่งทำ ข้ามจุดตรวจ QC บางจุด', grade: 'no', fb: 'ทางตัน: ของหลุด QC ไปถึงมือลูกค้า งานเคลมใหญ่ตามมา — ย้อนกลับ' },
+        { t: 'แจ้งลูกค้าตรงไปตรงมา ขอเลื่อน 3 วัน พร้อมแผนชดเชย', grade: 'ok', fb: 'ประตูเปิด! ลูกค้าไม่ชอบข่าวร้าย แต่เชื่อคนพูดความจริงพร้อมแผน' },
+        { t: 'จ้าง outsource ที่ว่างทันทีโดยไม่ตรวจโรงงานเขา', grade: 'mid', fb: 'เสี่ยงเกิน: คุณภาพควบคุมไม่ได้ แฟ้มเตือนว่าเคยพลาดมาแล้ว — ย้อนกลับ' }
+      ] },
+    { emoji: '🆘', title: 'ทางแยกที่ 3 — ลูกค้าเก่าขอความช่วยเหลือนอกสัญญา',
+      story: 'ลูกค้ารายแรกของบริษัทขอให้แก้ระบบนอกขอบเขตสัญญา — ฟรี',
+      choices: [
+        { t: 'ช่วยฟรีทุกอย่าง ลูกค้าเก่าปฏิเสธไม่ได้', grade: 'mid', fb: 'ใจดีเกิน: สร้างบรรทัดฐาน "ของฟรี" ที่จะย้อนมากัดทุกดีล — ย้อนกลับ' },
+        { t: 'ช่วยเป็นกรณีพิเศษ พร้อมเสนอสัญญาบำรุงรักษารายปี', grade: 'ok', fb: 'ประตูเปิด! น้ำใจกลายเป็นรายได้ประจำ — After-sale ที่ได้ผลจริง' },
+        { t: 'ปฏิเสธตามขอบเขตสัญญาอย่างเคร่งครัด', grade: 'no', fb: 'ทางตัน: ถูกตามกระดาษ แต่ความไว้ใจที่สะสมมาพังหมด — ย้อนกลับ' }
+      ] }
+  ];
+  let brIdx = 0;
+  function stopEsc() { escToken += 1; }
+  function startL2() {
+    lockIdx = 0; escMiss = 0; brIdx = 0;
+    show('sc-lv2');
+    renderSafe();
+    renderLock();
+  }
+  function renderSafe() {
+    const row = $('safe-row');
+    row.replaceChildren();
+    LOCKS.forEach((l, i) => {
+      const c = mk('lockc' + (i < lockIdx ? ' openl' : i === lockIdx ? ' now' : ''), undefined, 'div');
+      c.append(mk('li', i < lockIdx ? '🔓' : l.icon), document.createTextNode(l.name));
+      row.appendChild(c);
+    });
+    $('esc-locks').textContent = lockIdx >= 4 ? '🔓 เปิดครบ!' : '🔒 เหลือ ' + (4 - lockIdx) + ' ชั้น';
+    $('esc-miss').textContent = 'พลาด ' + escMiss + ' ครั้ง';
+  }
+  function escUnlock(nextFn) {
+    AU.unlock();
+    lockIdx += 1;
+    renderSafe();
+    if (lockIdx >= 4) finishL2();
+    else setTimeout(nextFn, 450);
+  }
+  function renderLock() {
+    const box = $('esc-box');
+    box.replaceChildren();
+    if (lockIdx === 0) {
+      box.appendChild(mk('scene-tag', '🗝 ESCAPE ROOM — แฟ้มดีลใหญ่ถูกล็อกในเซฟของเถ้าแก่', 'div'));
+      box.appendChild(mk('scene-title', 'ชั้นที่ 1: หมุนวงแหวนวงจรให้ถูกลำดับ', 'div'));
+      box.appendChild(mk('', 'แตะการ์ดตามลำดับปรัชญาธุรกิจ ตั้งแต่ขั้นแรกถึงขั้นสุดท้าย — ผิดเมื่อไหร่วงแหวนสั่น!', 'p'));
+      const slots = mk('slots', undefined, 'div');
+      STEPS.forEach((s, i) => {
+        const sl = mk('slot', 'ขั้นที่ ' + (i + 1), 'div');
+        sl.id = 'slot-' + i;
+        slots.appendChild(sl);
+      });
+      const pool = mk('chips-pool', undefined, 'div');
+      let place = 0;
+      STEPS.map((_, i) => i).sort(() => Math.random() - .5).forEach((i) => {
+        const b = mk('chip-opt', STEPS[i].emoji + ' ' + STEPS[i].name, 'button');
+        b.type = 'button';
+        b.onclick = () => {
+          if (i === place) {
+            const sl = $('slot-' + place);
+            sl.classList.add('filled');
+            sl.textContent = (place + 1) + '. ' + STEPS[i].name;
+            b.disabled = true;
+            place += 1;
+            AU.step();
+            if (place >= 8) escUnlock(renderLock);
+          } else {
+            escMiss += 1; renderSafe();
+            b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+            AU.pop();
+          }
+        };
+        pool.appendChild(b);
+      });
+      box.append(slots, pool);
+    } else if (lockIdx === 1) {
+      box.appendChild(mk('scene-tag', '🗝 ชั้นที่ 2: แป้นรหัสตัวเลข', 'div'));
+      box.appendChild(mk('scene-title', 'ป้ายบนเซฟเขียนว่า…', 'div'));
+      box.appendChild(mk('', '"ดีลมูลค่า 1,000,000 บาท ลูกค้าวางมัดจำ 20% — เงินที่เข้าก่อนเริ่มผลิต คือรหัสเปิดชั้นนี้"', 'p'));
+      const disp = mk('code-disp', '', 'div');
+      const pad = mk('numpad', undefined, 'div');
+      let val = '';
+      const hint = mk('hintline', '', 'div');
+      ['1','2','3','4','5','6','7','8','9','⌫','0','✓'].forEach((kk) => {
+        const b = mk('', kk, 'button');
+        b.type = 'button';
+        b.onclick = () => {
+          if (kk === '⌫') val = val.slice(0, -1);
+          else if (kk === '✓') {
+            if (val === '200000') { disp.style.color = '#8fe8a9'; escUnlock(renderLock); return; }
+            escMiss += 1; renderSafe(); AU.pop();
+            disp.classList.add('shake'); setTimeout(() => disp.classList.remove('shake'), 450);
+            if (escMiss >= 2) hint.textContent = '💡 คำใบ้: 20% ของ 1,000,000 = ?';
+            val = '';
+          } else if (val.length < 7) { val += kk; AU.step(); }
+          disp.textContent = val;
+        };
+        pad.appendChild(b);
+      });
+      box.append(disp, pad, hint);
+    } else if (lockIdx === 2) {
+      box.appendChild(mk('scene-tag', '🗝 ชั้นที่ 3: ตาชั่งต้นทุน', 'div'));
+      box.appendChild(mk('scene-title', 'ลากการ์ดขึ้นจานให้ถูกฝั่ง — ครบ 6 ใบ ตาชั่งจะสมดุลพอดี', 'div'));
+      const leg = mk('sort-legend', undefined, 'div');
+      leg.innerHTML = '<span>💼 จานซ้าย = ต้นทุนดีลนี้</span><span>🏢 จานขวา = ค่าใช้จ่ายรวมบริษัท</span><span>(ลากการ์ด หรือแตะการ์ดแล้วแตะจาน)</span>';
+      const ITEMS = [
+        { n: 'ค่าวัสดุตู้', a: true }, { n: 'ค่าแรงไลน์ผลิตดีลนี้', a: true }, { n: 'ค่าขนส่งไปหน้างาน', a: true },
+        { n: 'งานเลี้ยงปีใหม่บริษัท', a: false }, { n: 'โฆษณาภาพลักษณ์องค์กร', a: false }, { n: 'ค่าเสื่อมสำนักงานใหญ่', a: false }
+      ].sort(() => Math.random() - .5);
+      const zone = mk('bs-zone', undefined, 'div');
+      zone.innerHTML = '<div class="bs-post"></div>' +
+        '<div class="bs-beam" id="bs-beam">' +
+        '<div class="bs-arm aL"><div class="bs-rope"></div><div class="bs-pan bpA" id="bsp-A"><div class="bsp-label">💼 ต้นทุนดีลนี้</div><div class="bsp-items" id="bsi-A"></div></div></div>' +
+        '<div class="bs-arm aR"><div class="bs-rope"></div><div class="bs-pan bpB" id="bsp-B"><div class="bsp-label">🏢 ค่าใช้จ่ายรวมบริษัท</div><div class="bsp-items" id="bsi-B"></div></div></div>' +
+        '</div>';
+      const tip = mk('bs-tip', '', 'div');
+      const pool = mk('sort-pool', undefined, 'div');
+      const hint = mk('hintline', '', 'div');
+      const beam = zone.querySelector('#bs-beam');
+      const panA = zone.querySelector('#bsp-A'), panB = zone.querySelector('#bsp-B');
+      const pitA = zone.querySelector('#bsi-A'), pitB = zone.querySelector('#bsi-B');
+      let wA = 0, wB = 0, placed = 0, selected = null;
+      function tilt() {
+        const a = Math.max(-13, Math.min(13, (wB - wA) * 5));
+        beam.style.transform = 'rotate(' + a + 'deg)';
+        panA.style.transform = 'rotate(' + (-a) + 'deg)';
+        panB.style.transform = 'rotate(' + (-a) + 'deg)';
+      }
+      function place(chip, it, side) {
+        const correctSide = it.a ? 'A' : 'B';
+        if (side !== correctSide) {
+          escMiss += 1; renderSafe(); AU.pop();
+          chip.classList.remove('reject'); void chip.offsetWidth; chip.classList.add('reject');
+          hint.textContent = '⚖️ "' + it.n + '" ไม่ใช่' + (side === 'A' ? 'ต้นทุนของดีลนี้โดยตรง' : 'ค่าใช้จ่ายรวม — มันเกิดเพราะดีลนี้') + ' ลองอีกฝั่ง';
+          return;
+        }
+        chip.remove();
+        (side === 'A' ? pitA : pitB).appendChild(mk('', it.n, 'span'));
+        if (side === 'A') wA += 1; else wB += 1;
+        AU.coin();
+        hint.textContent = '';
+        tilt();
+        placed += 1;
+        if (placed >= 6) {
+          tip.className = 'bs-tip okk';
+          tip.textContent = '✨ สมดุล! แยกต้นทุนเป็น = รู้กำไรจริงของดีล';
+          AU.ding();
+          setTimeout(() => escUnlock(renderLock), 900);
+        } else {
+          tip.className = 'bs-tip';
+          tip.textContent = wA === wB ? '' : (wA > wB ? '⬅ ฝั่งดีลหนักกว่า' : 'ฝั่งบริษัทหนักกว่า ➡');
+        }
+      }
+      [[panA, 'A'], [panB, 'B']].forEach(([pz, side]) => {
+        pz.onclick = () => {
+          if (!selected) return;
+          const s = selected; selected = null;
+          s.chip.classList.remove('sel');
+          place(s.chip, s.it, side);
+        };
+      });
+      ITEMS.forEach((it) => {
+        const chip = mk('scard drg', it.n, 'button');
+        chip.type = 'button';
+        chip.addEventListener('pointerdown', (e) => {
+          if (e.button !== undefined && e.button !== 0) return;
+          const r = chip.getBoundingClientRect();
+          let moved = false;
+          const ox = e.clientX - r.left, oy = e.clientY - r.top;
+          try { chip.setPointerCapture(e.pointerId); } catch (_) {}
+          const mv = (ev) => {
+            if (!moved && Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY) < 6) return;
+            moved = true;
+            chip.classList.add('dragging');
+            chip.style.position = 'fixed';
+            chip.style.left = (ev.clientX - ox) + 'px';
+            chip.style.top = (ev.clientY - oy) + 'px';
+            chip.style.width = r.width + 'px';
+            chip.style.zIndex = '99';
+            [panA, panB].forEach((pz) => {
+              const b = pz.getBoundingClientRect();
+              pz.classList.toggle('hot', ev.clientX >= b.left && ev.clientX <= b.right && ev.clientY >= b.top && ev.clientY <= b.bottom);
+            });
+          };
+          const up = (ev) => {
+            chip.removeEventListener('pointermove', mv);
+            chip.removeEventListener('pointerup', up);
+            chip.removeEventListener('pointercancel', up);
+            chip.classList.remove('dragging');
+            panA.classList.remove('hot'); panB.classList.remove('hot');
+            const style = ['position', 'left', 'top', 'width', 'zIndex'];
+            if (moved) {
+              let side = null;
+              [[panA, 'A'], [panB, 'B']].forEach(([pz, s]) => {
+                const b = pz.getBoundingClientRect();
+                if (ev.clientX >= b.left && ev.clientX <= b.right && ev.clientY >= b.top && ev.clientY <= b.bottom) side = s;
+              });
+              style.forEach((sk) => { chip.style[sk] = ''; });
+              if (side) place(chip, it, side);
+            } else {
+              style.forEach((sk) => { chip.style[sk] = ''; });
+              if (selected && selected.chip === chip) { selected = null; chip.classList.remove('sel'); }
+              else {
+                if (selected) selected.chip.classList.remove('sel');
+                selected = { chip, it };
+                chip.classList.add('sel');
+                hint.textContent = '👆 เลือกแล้ว — แตะจานที่จะวาง';
+              }
+            }
+          };
+          chip.addEventListener('pointermove', mv);
+          chip.addEventListener('pointerup', up);
+          chip.addEventListener('pointercancel', up);
+        });
+        pool.appendChild(chip);
+      });
+      tilt();
+      box.append(leg, zone, tip, pool, hint);
+    } else {
+      const nd = BR_NODES[brIdx];
+      box.appendChild(mk('scene-tag', '🗝 ชั้นที่ 4: เส้นทางดีล — เลือกแล้วเห็นผลที่ตามมา (' + (brIdx + 1) + '/3)', 'div'));
+      const head = mk('scene-head', undefined, 'div');
+      head.innerHTML = '<span class="scene-emoji"></span><div><div class="scene-title"></div></div>';
+      head.querySelector('.scene-emoji').textContent = nd.emoji;
+      head.querySelector('.scene-title').textContent = nd.title;
+      box.appendChild(head);
+      box.appendChild(mk('scene-story', nd.story, 'p'));
+      const ch = mk('choices', undefined, 'div');
+      let done = false;
+      nd.choices.map((_, i) => i).sort(() => Math.random() - .5).forEach((idx) => {
+        const o = nd.choices[idx];
+        const b = mk('choice', o.t, 'button');
+        b.type = 'button';
+        b.onclick = () => {
+          if (done) return;
+          done = true;
+          ch.querySelectorAll('.choice').forEach((x) => { x.disabled = true; x.style.opacity = x === b ? '1' : '.5'; });
+          const fb = mk('fb ' + (o.grade === 'ok' ? 'ok' : o.grade === 'mid' ? 'mid' : 'no'), undefined, 'div');
+          fb.innerHTML = '<div class="fb-head"></div><div class="fb-body"></div>';
+          fb.querySelector('.fb-head').textContent = o.grade === 'ok' ? '✓ ประตูเปิด!' : '✗ ผลที่ตามมา…';
+          fb.querySelector('.fb-body').textContent = o.fb;
+          const next = mk('btn-next', o.grade === 'ok' ? (brIdx === 2 ? '🔓 เปิดเซฟ!' : 'เดินต่อ →') : '↩ ย้อนกลับไปตัดสินใจใหม่', 'button');
+          next.type = 'button';
+          next.onclick = () => {
+            if (o.grade === 'ok') {
+              brIdx += 1;
+              if (brIdx >= 3) escUnlock(() => {});
+              else renderLock();
+            } else { escMiss += 1; renderSafe(); renderLock(); }
+          };
+          fb.appendChild(next);
+          box.appendChild(fb);
+          next.focus();
+          if (o.grade === 'ok') AU.ding(); else AU.pop();
+        };
+        ch.appendChild(b);
+      });
+      box.appendChild(ch);
+    }
+  }
+  function finishL2() {
+    const box = $('esc-box');
+    box.replaceChildren();
+    box.appendChild(mk('safe-open', '🔓✨', 'div'));
+    AU.tada();
+    const st = escMiss <= 1 ? 3 : escMiss <= 4 ? 2 : 1;
+    if (st > (prog.l2 || 0)) { prog.l2 = st; saveProg(prog); pushScore(); }
+    setTimeout(() => {
+      showEnd({
+        level: 2, stars: st,
+        title: 'เปิดเซฟสำเร็จ — รู้แล้วนำไปใช้ ✅',
+        medal: st === 3 ? '🏆' : st === 2 ? '🥇' : '🥈',
+        badge: st === 3 ? 'Badge: นักไขรหัสมือทอง' : 'Badge: นักไขรหัสปรัชญา',
+        stats: '⭐ ' + st + '/3 · ไขครบ 4 ชั้น · พลาดรวม ' + escMiss + ' ครั้ง',
+        lesson: '<b>สิ่งที่เซฟสอน:</b> ความรู้ที่ "จำได้" ต้องหยิบมาใช้เป็น — เรียงวงจรให้ถูก คิดเลขมัดจำได้จริง ' +
+          'แยกต้นทุนไม่มั่ว และเลือกเส้นทางดีลโดย<b>มองเห็นผลที่ตามมา</b> — ระดับถัดไป: บริหารบริษัทจริงทั้งปี',
+        next: prog.l3 ? 'เล่น Advance อีกครั้ง →' : 'ปลดล็อกแล้ว! ไป Advance →',
+        nextLevel: 3
+      });
+    }, 900);
+  }
+
+  /* ================= LV3: Business Simulation ================= */
+  const GOALS = { cash: 125, trust: 65, rep: 50 };
+  let S = null;
+  function startL3() {
+    S = { q: 1, cash: 100, trust: 60, rep: 20, ar: 0, hist: [], deal: null, alloc: { qc: 0, sv: 0, col: 0 }, left: 8 };
+    show('sc-lv3');
+    renderMeters();
+    renderQuarter();
+  }
+  const clampv = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  function renderMeters() {
+    $('m-cash').textContent = Math.round(S.cash);
+    $('b-cash').style.width = clampv(S.cash / 200 * 100, 2, 100) + '%';
+    $('m-trust').textContent = Math.round(S.trust);
+    $('b-trust').style.width = clampv(S.trust, 2, 100) + '%';
+    $('m-rep').textContent = Math.round(S.rep) + '%';
+    $('b-rep').style.width = clampv(S.rep, 2, 100) + '%';
+  }
+  function dealsForQ(q) {
+    const D = {
+      1: [{ n: 'โรงงานอาหาร — ตู้กันชื้น 2 ใบ', val: 60, gp: 25, dep: 20, cr: 30 },
+          { n: 'เมกะโปรเจกต์ราชการ', val: 120, gp: 15, dep: 5, cr: 90 }],
+      2: [{ n: 'โรงพยาบาลเอกชน', val: 70, gp: 22, dep: 15, cr: 45 },
+          { n: 'ชิงงานนิคมด้วยการตัดราคา', val: 100, gp: 8, dep: 10, cr: 60 }],
+      3: [{ n: 'ลูกค้าเดิมขยายไลน์ผลิต', val: 80, gp: 28, dep: 25, cr: 30 },
+          { n: 'ส่งออกครั้งแรก (ตลาดใหม่)', val: 130, gp: 20, dep: 10, cr: 120 }],
+      4: [S.rep >= 50
+            ? { n: '⭐ ดีลซื้อซ้ำเฟส 2 (ปลดล็อกจากความไว้ใจ!)', val: 100, gp: 32, dep: 30, cr: 15 }
+            : { n: 'งานประมูลทั่วไป', val: 70, gp: 18, dep: 10, cr: 60 },
+          { n: 'ดีลเสี่ยงสูงกำไรหนา (ไม่มีมัดจำ)', val: 140, gp: 26, dep: 0, cr: 150 }]
+    };
+    return D[q];
+  }
+  function renderQuarter() {
+    S.deal = null; S.alloc = { qc: 0, sv: 0, col: 0 }; S.left = 8;
+    const box = $('sim-box');
+    box.replaceChildren();
+    box.appendChild(mk('scene-tag', '📊 BUSINESS SIMULATION · ไตรมาสที่ ' + S.q + ' / 4', 'div'));
+    box.appendChild(mk('scene-title', 'ขั้นที่ 1 — เลือกดีลของไตรมาสนี้', 'div'));
+    const grid = mk('deal-grid', undefined, 'div');
+    const deals = dealsForQ(S.q);
+    deals.forEach((d) => {
+      const b = mk('deal', undefined, 'button');
+      b.type = 'button';
+      b.appendChild(mk('', d.n, 'b'));
+      const stt = mk('dstat', undefined, 'div');
+      [['มูลค่า', d.val], ['กำไร', d.gp + '%'], ['มัดจำ', d.dep + '%'], ['เครดิต', d.cr + ' วัน']].forEach(([k2, v2]) => {
+        stt.appendChild(mk('ds', k2 + ' ' + v2));
+      });
+      b.appendChild(stt);
+      b.onclick = () => {
+        grid.querySelectorAll('.deal').forEach((x) => x.classList.remove('sel'));
+        b.classList.add('sel');
+        S.deal = d;
+        renderAlloc(box);
+      };
+      grid.appendChild(b);
+    });
+    box.appendChild(grid);
+    box.appendChild(mk('', '', 'div')).id = 'alloc-slot';
+  }
+  function renderAlloc(box) {
+    const slot = $('alloc-slot');
+    slot.replaceChildren();
+    slot.appendChild(mk('scene-title', 'ขั้นที่ 2 — จัดสรรทรัพยากร 8 แต้ม', 'div'));
+    const rows = [
+      ['qc', '🏭 คุณภาพการผลิต (QC)', 'ต่ำ = เสี่ยงเคลม เสียชื่อ'],
+      ['sv', '🛠 บริการหลังการขาย', 'สร้างความไว้ใจ → อัตราซื้อซ้ำโต'],
+      ['col', '🧾 เร่งวางบิล/เก็บเงิน', 'เงินเข้าเร็วขึ้นในไตรมาสนี้']
+    ];
+    const wrap = mk('alloc', undefined, 'div');
+    const leftLbl = mk('alloc-left', '', 'div');
+    function sync() {
+      S.left = 8 - S.alloc.qc - S.alloc.sv - S.alloc.col;
+      leftLbl.textContent = S.left === 0 ? '✓ จัดครบ 8 แต้ม — ปิดไตรมาสได้เลย' : 'เหลือ ' + S.left + ' แต้ม';
+      leftLbl.classList.toggle('zero', S.left === 0);
+      closeBtn.disabled = S.left !== 0;
+      rows.forEach(([k2]) => {
+        const dots = wrap.querySelector('[data-dots="' + k2 + '"]');
+        dots.querySelectorAll('.dot').forEach((d2, i) => d2.classList.toggle('on', i < S.alloc[k2]));
+        wrap.querySelector('[data-v="' + k2 + '"]').textContent = S.alloc[k2];
+      });
+    }
+    rows.forEach(([k2, nm, ds]) => {
+      const row = mk('alloc-row', undefined, 'div');
+      const an = mk('an', undefined, 'div');
+      an.append(document.createTextNode(nm), mk('', ds, 'small'));
+      const ctrl = mk('ctrl', undefined, 'div');
+      const minus = mk('', '−', 'button'); minus.type = 'button';
+      const plus = mk('', '+', 'button'); plus.type = 'button';
+      const vv = mk('pill', '0'); vv.setAttribute('data-v', k2);
+      const dots = mk('dots', undefined, 'div'); dots.setAttribute('data-dots', k2);
+      for (let i = 0; i < 6; i++) dots.appendChild(mk('dot'));
+      minus.onclick = () => { if (S.alloc[k2] > 0) { S.alloc[k2]--; AU.step(); sync(); } };
+      plus.onclick = () => { if (S.alloc[k2] < 6 && S.left > 0) { S.alloc[k2]++; AU.step(); sync(); } };
+      ctrl.append(minus, vv, plus, dots);
+      row.append(an, ctrl);
+      wrap.appendChild(row);
+    });
+    const closeBtn = mk('btn-next', '📦 ปิดไตรมาสที่ ' + S.q, 'button');
+    closeBtn.type = 'button';
+    closeBtn.onclick = closeQuarter;
+    slot.append(wrap, leftLbl, closeBtn);
+    sync();
+  }
+  function closeQuarter() {
+    const d = S.deal, a = S.alloc;
+    const ev = [];
+    const profit = Math.round(d.val * d.gp / 100);
+    const collectF = Math.min(1, .25 + .14 * a.col);
+    let recNow = Math.round(profit * (d.dep / 100 + (1 - d.dep / 100) * collectF));
+    let arNew = profit - recNow;
+    ev.push(['🤝', 'ปิดดีล "' + d.n + '" กำไรตามบัญชี ' + profit]);
+    ev.push(['💵', 'เก็บเงินได้จริงไตรมาสนี้ +' + recNow + ' (มัดจำ ' + d.dep + '% + เร่งเก็บ)']);
+    if (S.ar > 0) ev.push(['📥', 'ลูกหนี้งวดก่อนจ่ายเข้า +' + S.ar]);
+    if (d.cr >= 90) {
+      const f = a.col >= 3 ? .95 : .8;
+      const lost = arNew - Math.round(arNew * f);
+      if (lost > 0) ev.push(['⚠️', 'เครดิต ' + d.cr + ' วัน ลูกหนี้ยืดเวลา — ค้างรับหด −' + lost]);
+      arNew = Math.round(arNew * f);
+    }
+    let claims = 0;
+    if (a.qc >= 4) { S.trust += 3; ev.push(['✅', 'QC แน่น ส่งมอบไร้ตำหนิ ความเชื่อมั่น +3']); }
+    else if (a.qc >= 2) { claims = 4; S.trust -= 2; ev.push(['🔧', 'มีเคลมเล็กน้อย −4 · ความเชื่อมั่น −2']); }
+    else { claims = 14; S.trust -= 8; ev.push(['🚨', 'ของเสียหลุดถึงลูกค้า! เคลมใหญ่ −14 · ความเชื่อมั่น −8']); }
+    const repGain = a.sv * 4;
+    S.rep = clampv(S.rep + repGain, 0, 95);
+    S.trust = clampv(S.trust + (a.sv >= 3 ? 4 : a.sv === 0 ? -4 : 0), 0, 100);
+    ev.push([a.sv >= 3 ? '💚' : '🕳', 'บริการหลังการขาย: อัตราซื้อซ้ำ ' + (repGain >= 0 ? '+' : '') + repGain + '% → ' + Math.round(S.rep) + '%']);
+    const repBonus = Math.round(S.rep / 4);
+    if (repBonus > 0) ev.push(['🔁', 'ยอดซื้อซ้ำจากฐานลูกค้าเก่า +' + repBonus]);
+    const opex = 10;
+    ev.push(['🏢', 'ค่าใช้จ่ายดำเนินงาน −' + opex]);
+    const delta = recNow + S.ar + repBonus - opex - claims;
+    S.cash += delta;
+    S.ar = arNew;
+    S.hist.push({ q: S.q, cash: Math.round(S.cash) });
+    renderMeters();
+    if (delta >= 0) AU.coin(); else AU.pop();
+    /* รายงานไตรมาส */
+    const box = $('sim-box');
+    box.replaceChildren();
+    box.appendChild(mk('scene-tag', '📊 รายงานไตรมาสที่ ' + S.q + ' — ผลจากการตัดสินใจของคุณ', 'div'));
+    box.appendChild(mk('scene-title', (delta >= 0 ? '🟢 เงินสด +' : '🔴 เงินสด ') + delta + ' → คงเหลือ ' + Math.round(S.cash), 'div'));
+    const rep = mk('qreport', undefined, 'div');
+    const ul = mk('', undefined, 'ul');
+    ev.forEach(([ic, tx]) => {
+      const li = mk('', undefined, 'li');
+      li.append(mk('', ic), mk('', tx));
+      ul.appendChild(li);
+    });
+    rep.appendChild(ul);
+    box.appendChild(rep);
+    const bars = mk('qbars', undefined, 'div');
+    const maxC = Math.max(120, ...S.hist.map((h) => h.cash));
+    for (let qq = 1; qq <= 4; qq++) {
+      const h = S.hist.find((x) => x.q === qq);
+      const col = mk('qbar', undefined, 'div');
+      col.appendChild(mk('qv', h ? String(h.cash) : '–'));
+      const bar = mk('', undefined, 'i');
+      bar.style.height = h ? Math.max(6, h.cash / maxC * 70) + 'px' : '4px';
+      if (!h) bar.style.background = '#eee6d4';
+      col.appendChild(bar);
+      col.appendChild(mk('', 'Q' + qq, 'small'));
+      bars.appendChild(col);
+    }
+    box.appendChild(bars);
+    const next = mk('btn-next', S.q === 4 ? '🏁 สรุปผลทั้งปี' : 'ไตรมาสถัดไป →', 'button');
+    next.type = 'button';
+    next.onclick = () => {
+      S.q += 1;
+      if (S.q > 4) finishL3();
+      else { renderQuarter(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    };
+    box.appendChild(next);
+    next.focus();
+  }
+  function finishL3() {
+    const cash = Math.round(S.cash), trust = Math.round(S.trust), rep = Math.round(S.rep);
+    const pass = cash >= GOALS.cash && trust >= GOALS.trust && rep >= GOALS.rep;
+    const st = !pass ? 0 : (cash >= 150 && rep >= 55 ? 3 : cash >= 135 ? 2 : 1);
+    if (st > (prog.l3 || 0)) { prog.l3 = st; saveProg(prog); pushScore(); }
+    const verd = [
+      { lbl: '💵 เงินสด ' + cash + ' / เป้า ' + GOALS.cash, ok: cash >= GOALS.cash },
+      { lbl: '🤝 เชื่อมั่น ' + trust + ' / เป้า ' + GOALS.trust, ok: trust >= GOALS.trust },
+      { lbl: '🔁 ซื้อซ้ำ ' + rep + '% / เป้า ' + GOALS.rep + '%', ok: rep >= GOALS.rep }
+    ];
+    showEnd({
+      level: 3, stars: st, verdicts: verd,
+      title: pass ? 'ปิดปีสำเร็จ — ใช้งานให้ได้ผล ✅' : 'ปีนี้ยังไม่ถึงเป้า 😤',
+      medal: !pass ? '💪' : st === 3 ? '🏆' : st === 2 ? '🥇' : '🥈',
+      badge: !pass ? 'ลองใหม่ — ลงทุนให้ถูกจุด แล้วผลจะตามมา' :
+        st === 3 ? 'Badge: MD จำลองดีเด่นแห่งปี' : 'Badge: นักบริหารครบวงจร',
+      stats: (st ? '⭐ ' + st + '/3 · ' : '') + 'เงินสดปลายปี ' + cash + ' · ซื้อซ้ำ ' + rep + '%' + (S.rep >= 50 ? ' · ปลดล็อกดีลเฟส 2 ✓' : ''),
+      lesson: '<b>สิ่งที่ซิมสอน:</b> ทุกแต้มที่ลงใน QC และ After-sale ไม่เห็นผลทันที แต่กลับมาเป็น<b>ความเชื่อมั่นและยอดซื้อซ้ำ</b>ในไตรมาสถัดไป ' +
+        'ส่วนการเร่งเก็บเงินคือออกซิเจนของ <b>Positive Cashflow</b> — ดีลใหญ่เครดิตยาวไม่ใช่คำตอบเสมอไป ' +
+        'นี่คือปรัชญาธุรกิจ 8 ขั้นในสนามจริง: <b>งานสำเร็จเมื่อลูกค้าซื้อซ้ำ</b>',
+      next: pass ? 'กลับหน้าหลักสูตร →' : 'ลองอีกครั้ง →',
+      nextLevel: pass ? 0 : 3
+    });
+  }
+
+  /* ================= LEADERBOARD ================= */
+  async function renderBoard() {
+    show('sc-board');
+    const body = $('board-body');
+    body.replaceChildren(mk('board-msg', 'กำลังโหลดกระดานคะแนน…', 'p'));
+    const d = await dbP;
+    if (!d) {
+      body.replaceChildren(mk('board-msg',
+        'กระดานคะแนนใช้ได้เมื่อเปิดผ่าน claude.ai และเข้าสู่ระบบ — ผู้ที่เปิดจากลิงก์ภายนอกเล่นเกมได้ตามปกติ แต่ไม่เห็นกระดาน', 'p'));
+      return;
+    }
+    try {
+      const snap = await d.collection('scores').orderBy('total', 'desc').limit(100).get();
+      const rows = snap.docs.map((doc) => {
+        const r = doc.data() || {};
+        return { id: doc.id, name: String(r.name || 'ไม่ระบุชื่อ').slice(0, 24),
+          l1: r.l1 | 0, l2: r.l2 | 0, l3: r.l3 | 0, total: r.total | 0, updatedAt: r.updatedAt || 0 };
+      });
+      rows.sort((a, b) => (b.total - a.total) || (a.updatedAt - b.updatedAt));
+      if (!rows.length) {
+        body.replaceChildren(mk('board-msg', 'ยังไม่มีคะแนน — ตั้งชื่อผู้เล่นแล้วเป็นคนแรกเลย!', 'p'));
+        return;
+      }
+      const tbl = mk('board-table', undefined, 'table');
+      const thead = mk('', undefined, 'thead');
+      const hr = mk('', undefined, 'tr');
+      ['อันดับ', 'ผู้เล่น', '🃏 Basic', '🗝 Inter', '📊 Advance', 'รวม'].forEach((h) => hr.appendChild(mk('', h, 'th')));
+      thead.appendChild(hr);
+      tbl.appendChild(thead);
+      const tb = mk('', undefined, 'tbody');
+      rows.forEach((r, i) => {
+        const tr = mk((player && r.id === player.id) ? 'me' : '', undefined, 'tr');
+        tr.appendChild(mk('rk', (i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : String(i + 1)), 'td'));
+        tr.appendChild(mk('', r.name, 'td'));
+        tr.appendChild(mk('st', starsTxt(Math.max(0, Math.min(3, r.l1))), 'td'));
+        tr.appendChild(mk('st', starsTxt(Math.max(0, Math.min(3, r.l2))), 'td'));
+        tr.appendChild(mk('st', starsTxt(Math.max(0, Math.min(3, r.l3))), 'td'));
+        tr.appendChild(mk('tt', r.total + '/9 ⭐', 'td'));
+        tb.appendChild(tr);
+      });
+      tbl.appendChild(tb);
+      body.replaceChildren(tbl);
+    } catch (_) {
+      body.replaceChildren(mk('board-msg', 'โหลดกระดานคะแนนไม่สำเร็จ — ลองใหม่อีกครั้ง', 'p'));
+    }
+  }
+
+  /* ================= END ================= */
+  function showEnd(o) {
+    show('sc-end');
+    $('end-title').textContent = o.title;
+    $('end-medal').textContent = o.medal;
+    $('end-badge').textContent = o.badge;
+    $('end-stats').textContent = o.stats;
+    const vb = $('end-verdict');
+    vb.replaceChildren();
+    (o.verdicts || []).forEach((v) => {
+      vb.appendChild(mk('vd ' + (v.ok ? 'pass' : 'fail'), (v.ok ? '✓ ' : '✗ ') + v.lbl));
+    });
+    const ex = $('end-extra');
+    ex.replaceChildren();
+    if (o.extra) ex.appendChild(o.extra);
+    $('end-lesson').innerHTML = o.lesson;
+    const cont = $('btn-cont');
+    cont.textContent = o.next;
+    cont.onclick = () => {
+      if (o.nextLevel === 0 || (o.nextLevel === 2 && !prog.l1) || (o.nextLevel === 3 && !prog.l2)) { renderHome(); show('sc-home'); }
+      else startLevel(o.nextLevel);
+    };
+    $('btn-retry').onclick = () => startLevel(o.level);
+    if (o.stars >= 1 && o.medal !== '💪') {
+      const pieces = ['🎉', '🃏', '⭐', '🎊', '💚'];
+      for (let i = 0; i < 24; i++) {
+        const p = mk('confetti', pieces[i % pieces.length]);
+        p.style.left = (Math.random() * 100) + 'vw';
+        p.style.animationDelay = (Math.random() * 1.2) + 's';
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 4500);
+      }
+      AU.tada();
+    }
+  }
+
+  renderHome();
+  if (location.hash === '#board') renderBoard();
+  window.addEventListener('hashchange', () => { if (location.hash === '#board') renderBoard(); });
+})();
+</script>
+
+<script>
+/* ===== พี่มาสคอต PCC — โค้ชให้กำลังใจ (PRECISE mascot coach) ===== */
+(() => {
+  'use strict';
+  const css = [
+    '.pzc { position: fixed; right: 12px; bottom: 12px; z-index: 90; display: flex; align-items: flex-end; gap: 7px; pointer-events: none; }',
+    '.pzc-b { background: #fff; border: 2px solid #0e6e63; border-radius: 14px 14px 2px 14px; padding: 9px 13px;',
+    '  font-size: 13.5px; font-weight: 600; color: #15302b; max-width: 215px; line-height: 1.5;',
+    '  box-shadow: 0 6px 18px rgba(14,110,99,.18); opacity: 0; transform: translateY(8px) scale(.9);',
+    '  transition: opacity .3s, transform .3s cubic-bezier(.2,1.3,.4,1); }',
+    '.pzc.show .pzc-b { opacity: 1; transform: none; }',
+    '.pzc-av { width: 60px; height: auto; flex: 0 0 auto; filter: drop-shadow(0 4px 8px rgba(0,0,0,.18));',
+    '  opacity: 0; transform: translateY(12px); transition: opacity .35s, transform .35s; }',
+    '.pzc.show .pzc-av { opacity: 1; transform: translateY(0); }',
+    '.pzc.cheer .pzc-av { animation: pzc-jump .55s ease; }',
+    '@keyframes pzc-jump { 35% { transform: translateY(-14px); } }',
+    '.pzc-eye { transform-box: fill-box; transform-origin: center; animation: pzc-blink 5.4s infinite; }',
+    '@keyframes pzc-blink { 0%, 90%, 100% { transform: scaleY(1); } 93.5% { transform: scaleY(.08); } }',
+    '.pzc-star { opacity: 0; }',
+    '.pzc.joy .pzc-star { opacity: 1; } .pzc.joy .pzc-deye { opacity: 0; }',
+    '@media (prefers-reduced-motion: reduce) { .pzc-av, .pzc-eye { animation: none !important; } }'
+  ].join('\n');
+  const st = document.createElement('style');
+  st.textContent = css;
+  document.head.appendChild(st);
+
+  const host = document.createElement('div');
+  host.className = 'pzc';
+  host.setAttribute('aria-hidden', 'true');
+  host.innerHTML =
+    '<div class="pzc-b"></div>' +
+    '<svg class="pzc-av" viewBox="40 0 155 140">' +
+    '<defs><linearGradient id="pzcF" x1="0" y1="1" x2="1" y2="0">' +
+    '<stop offset="0" stop-color="#1550ae"/><stop offset="1" stop-color="#2f86df"/></linearGradient>' +
+    '<radialGradient id="pzcS" cx="50%" cy="38%" r="75%">' +
+    '<stop offset="0" stop-color="#fff2e2"/><stop offset="100%" stop-color="#ffdcbb"/></radialGradient></defs>' +
+    '<path d="M62 80 C62 46 84 30 110 30 C136 30 158 46 158 80 C158 102 148 116 128 121 C116 124 104 124 92 121 C72 116 62 102 62 80 Z" fill="url(#pzcS)"/>' +
+    '<path d="M58 80 C52 40 78 10 110 10 C138 10 157 26 161 46 C166 32 175 20 187 14 C181 28 179 40 182 52 C175 46 168 50 165 58 C164 66 162 74 158 80 C144 60 76 60 58 80 Z" fill="url(#pzcF)"/>' +
+    '<path d="M66 76 C64 44 86 18 110 18 C132 18 149 32 153 50 C157 40 163 31 171 26 C167 37 166 45 168 54 C163 50 158 53 156 59 C155 67 153 73 150 78 C138 60 80 60 66 76 Z" fill="#3b9be8" opacity=".85"/>' +
+    '<path d="M84 26 C94 18 110 16 122 20 C111 22 99 29 92 40 C88 33 86 29 84 26 Z" fill="#8fd4ff" opacity=".9"/>' +
+    '<rect x="54" y="72" width="14" height="24" rx="7" fill="#16233d"/>' +
+    '<rect x="152" y="72" width="14" height="24" rx="7" fill="#16233d"/>' +
+    '<rect x="68" y="60" width="84" height="32" rx="13" fill="#152a4e" stroke="#9fd8ff" stroke-width="2.4"/>' +
+    '<g class="pzc-eye"><circle class="pzc-deye" cx="93" cy="73" r="5" fill="#7ff3ff"/>' +
+    '<path class="pzc-star" d="M93 65.8 L95 70.8 L100 72.8 L95 74.8 L93 79.8 L91 74.8 L86 72.8 L91 70.8 Z" fill="#ffe27a"/></g>' +
+    '<g class="pzc-eye" style="animation-delay:.07s"><circle class="pzc-deye" cx="127" cy="73" r="5" fill="#7ff3ff"/>' +
+    '<path class="pzc-star" d="M127 65.8 L129 70.8 L134 72.8 L129 74.8 L127 79.8 L125 74.8 L120 72.8 L125 70.8 Z" fill="#ffe27a"/></g>' +
+    '<text x="110" y="89" text-anchor="middle" font-size="7" font-weight="700" letter-spacing="1.4" fill="#dff1ff" font-family="sans-serif">PRECISE</text>' +
+    '<circle cx="82" cy="101" r="5" fill="#ffc09a" opacity=".75"/>' +
+    '<circle cx="138" cy="101" r="5" fill="#ffc09a" opacity=".75"/>' +
+    '<path d="M94 101 C100 111 120 111 126 101 C120 117 100 117 94 101 Z" fill="#7c3a2d"/>' +
+    '<path d="M96 102.5 C103 108 117 108 124 102.5 C117 107.5 103 107.5 96 102.5 Z" fill="#fff"/>' +
+    '</svg>';
+  document.body.appendChild(host);
+  const bubble = host.querySelector('.pzc-b');
+
+  let hideT = 0;
+  function say(msg, opt) {
+    opt = opt || {};
+    bubble.textContent = msg;
+    host.classList.add('show');
+    host.classList.toggle('joy', !!opt.joy);
+    if (opt.cheer) { host.classList.remove('cheer'); void host.offsetWidth; host.classList.add('cheer'); }
+    clearTimeout(hideT);
+    hideT = setTimeout(() => host.classList.remove('show', 'joy', 'cheer'), opt.hold || 4200);
+  }
+
+  const GREETS = [
+    'สะดวกไหมครับ 👋 ไปเก็บดาวกันเลย!',
+    'สู้ๆครับ วันนี้ปิดจ๊อบให้ได้นะ!',
+    'กำลังไปครับ! พร้อมเมื่อไหร่เริ่มได้เลย'
+  ];
+  setTimeout(() => say(GREETS[Math.floor(Math.random() * GREETS.length)]), 1400);
+
+  let cd = 0;
+  function cheerStars(n) {
+    const now = Date.now();
+    if (now - cd < 2600) return;
+    cd = now;
+    const msg = n >= 3 ? 'ยอดเยี่ยม! ⭐⭐⭐ ปิดจ๊อบสวยงามครับ'
+      : n === 2 ? 'เก่งมากครับ! อีกนิดเดียวถึง 3 ดาว'
+      : n === 1 ? 'ผ่านแล้วครับ รอบหน้าเอา 3 ดาวนะ'
+      : 'สู้ๆครับ ลองใหม่อีกครั้งได้เลย!';
+    say(msg, { joy: n >= 2, cheer: true, hold: 5200 });
+  }
+  const mo = new MutationObserver((muts) => {
+    for (const mu of muts) {
+      for (const nd of mu.addedNodes) {
+        if (nd.nodeType !== 1 || nd.closest && nd.closest('.pzc')) continue;
+        const m = (nd.textContent || '').match(/⭐\s*([0-3])\/3/);
+        if (m) { cheerStars(+m[1]); return; }
+        if (nd.classList && nd.classList.contains('confetti')) { cheerStars(3); return; }
+      }
+    }
+  });
+  mo.observe(document.body, { childList: true, subtree: true });
+})();
+</script>

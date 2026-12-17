@@ -5546,6 +5546,42 @@
           "note": "เวอร์ชันแรก"
         }
       ]
+    },
+    {
+      "id": "organization-design",
+      "title": "Organization Design",
+      "description": "",
+      "categoryId": "g1-strategy",
+      "tags": [],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g1-strategy/organization-design/v1-messageImage_1797239716735.jpg",
+          "name": "messageImage_1797239716735.jpg",
+          "type": "jpg",
+          "size": 121972
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-17T06:27:28.484Z",
+      "createdBy": "JPP",
+      "updatedAt": "2026-12-17T06:27:28.484Z",
+      "updatedBy": "JPP",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g1-strategy/organization-design/v1-messageImage_1797239716735.jpg",
+              "name": "messageImage_1797239716735.jpg"
+            }
+          ],
+          "updatedAt": "2026-12-17T06:27:28.484Z",
+          "updatedBy": "JPP",
+          "note": "เวอร์ชันแรก"
+        }
+      ]
     }
   ]
 }

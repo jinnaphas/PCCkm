@@ -5422,6 +5422,58 @@
           "note": "อัพเดตข้อมูล"
         }
       ]
+    },
+    {
+      "id": "sc-ai-amxpy6b12mlun",
+      "title": "เจรจาข้อเสนอ ZTT Factory 4.0 ของ PEM: ปิดช่องว่าง 7 ล้าน กับ 3 ล้าน ด้วยเงื่อนไขผลลัพธ์ที่วัดได้",
+      "description": "ช่องว่าง 4 ล้านบาทระหว่างราคาที่ ZTT เสนอ (7 ล้าน) กับงบที่ PEM ต้องการ (3 ล้าน) ไม่ได้เป็นแค่เรื่องต่อรองราคา แต่มีต้นเหตุเป็นทอด ดังนี้ (1) ขอบเขตงาน (Scope) ยังไม่ถูกแยกให้ชัด เพราะทีมภายใน (OD) ทำบางส่วนไปแล้ว จึงเสี่ยงจ่ายซ้ำ (2) ยังไม่มีการนิยาม End ว่า Factory 4.0 ต้องสร้าง Outcome อะไร วัดเป",
+      "categoryId": "scenario-solutions",
+      "tags": [
+        "Scenario Studio",
+        "จาก claude.ai",
+        "Business Model"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/scenario-solutions/sc-ai-amxpy6b12mlun/v1-report.html",
+          "name": "report.html",
+          "type": "html",
+          "size": 43072
+        },
+        {
+          "kind": "file",
+          "path": "assets/scenario-solutions/sc-ai-amxpy6b12mlun/v1-report.md",
+          "name": "report.md",
+          "type": "md",
+          "size": 36630
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-16T09:48:02.774Z",
+      "createdBy": "Scenario Studio (claude.ai)",
+      "updatedAt": "2026-12-17T01:30:00.000Z",
+      "updatedBy": "Scenario Studio (claude.ai)",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/scenario-solutions/sc-ai-amxpy6b12mlun/v1-report.html",
+              "name": "report.html"
+            },
+            {
+              "kind": "file",
+              "path": "assets/scenario-solutions/sc-ai-amxpy6b12mlun/v1-report.md",
+              "name": "report.md"
+            }
+          ],
+          "updatedAt": "2026-12-17T01:30:00.000Z",
+          "updatedBy": "Scenario Studio (claude.ai)",
+          "note": "sync จากคลัง Scenario Studio บน claude.ai"
+        }
+      ]
     }
   ]
 }

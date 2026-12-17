@@ -716,17 +716,29 @@
     if (/^(หยุดฟัง|เลิกฟัง|ปิดโหมดประชุม)/.test(rest.toLowerCase())) return { stop: true };
     return { q: rest };
   }
+  let meetNeedTap = false;
   function meetResume(delay) {
     if (!handsFree || !dict) return;
     clearTimeout(meetTimer);
-    meetTimer = setTimeout(() => {
-      if (!handsFree) return;
-      if (state !== 'idle') { meetResume(500); return; }
-      dict.start().catch(() => {
-        $('hint').textContent = 'ระบบหยุดไมค์ต่อเนื่อง — แตะวงแหวนหนึ่งครั้งเพื่อฟังต่อ (โหมดประชุมยังเปิดอยู่)';
-      });
-    }, delay || 600);
+    meetTimer = setTimeout(() => meetTry(0), delay || 600);
   }
+  function meetTry(n) {
+    if (!handsFree || state === 'listening') return;
+    if (state !== 'idle') { meetTimer = setTimeout(() => meetTry(n), 500); return; }
+    dict.start().catch(() => {
+      if (n < 6) { meetTimer = setTimeout(() => meetTry(n + 1), 800); return; }
+      meetNeedTap = true;
+      $('orb-state').textContent = '👆 แตะที่ไหนก็ได้หนึ่งครั้ง เพื่อเปิดหูต่อ';
+      $('hint').textContent = 'เบราว์เซอร์ขอให้แตะหน้าจอหนึ่งครั้งก่อนเปิดไมค์รอบใหม่ — โหมดประชุมยังเปิดอยู่';
+    });
+  }
+  function meetGesture(e) {
+    if (!meetNeedTap || !handsFree || !dict || state !== 'idle') return;
+    if (e.target && e.target.closest && e.target.closest('#btn-meet, #btn-mic, #orb, #ask, .send')) return;
+    meetNeedTap = false;
+    dict.start().catch(() => { meetNeedTap = true; });
+  }
+  document.addEventListener('pointerdown', meetGesture, true);
   function speakLine(t) {
     if (tts) { try { tts.stop(); tts.speak(t, { language: 'th', voice: SPEECH_VOICE, rate: SPEECH_RATE }).catch(() => {}); } catch (_) {} }
   }
@@ -756,6 +768,7 @@
       dict.start().catch(() => setMeet(false));
     } else {
       clearTimeout(meetIdle);
+      meetNeedTap = false;
       if (hintDefault) $('hint').textContent = hintDefault;
       if (state === 'listening' && dict) dict.stop();
     }
@@ -780,6 +793,7 @@
       dict.onState(({ state: s }) => {
         if (s === 'listening') {
           setState('listening');
+          meetNeedTap = false;
           if (handsFree) $('orb-state').textContent = 'โหมดประชุม — เรียก "Kitty" แล้วถามได้เลย';
         } else if (state === 'listening') {
           // หยุดฟังแล้ว → ส่งสิ่งที่ได้ยินไปถาม

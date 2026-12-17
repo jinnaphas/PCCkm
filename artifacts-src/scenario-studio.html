@@ -703,7 +703,7 @@
       <span class="wr-chip" id="wr-chip-mic">ไมค์ <b>—</b></span>
       <span class="wr-chip" id="wr-chip-voice">เสียงตอบ <b>—</b></span>
       <button class="wr-chip wr-chip-btn" id="wr-btn-meet" type="button" hidden
-        title="เปิดหูต่อเนื่อง — เรียก 'เปรซ' หรือ 'ผู้ช่วย' นำหน้าคำถาม ไม่ต้องกดอีก · พูด 'หยุดฟัง' เพื่อปิด">🎙♾ โหมดประชุม</button>
+        title="เปิดหูต่อเนื่อง — เรียก 'Kitty' นำหน้าคำถาม ไม่ต้องกดอีก · พูด 'หยุดฟัง' เพื่อปิด">🎙♾ โหมดประชุม</button>
       <button class="wr-chip wr-chip-btn" id="wr-exit" type="button">ออกจากโหมด ✕</button>
     </div>
   </header>
@@ -1386,7 +1386,7 @@
   const wrActive = () => { const w = $('wr-root'); return w && !w.hidden; };
   /* ---------- โหมดประชุม (War Room): เปิดหูต่อเนื่อง เรียกชื่อแล้วถามได้เลย ---------- */
   let wrHandsFree = false, wrMeetTimer = 0, wrMeetIdle = 0, wrHintDefault = '';
-  const WR_WAKES = ['เปรซ', 'เปรส', 'พรีไซส์', 'พรีไซต์', 'precise', 'น้องเปรซ', 'ผู้ช่วย'];
+  const WR_WAKES = ['kitty', 'คิตตี้', 'คิตตี', 'คิดตี้', 'กิตตี้'];
   function wrWakeMatch(q) {
     const low = q.toLowerCase();
     if (/^(หยุดฟัง|เลิกฟัง|ปิดโหมดประชุม)/.test(low)) return { stop: true };
@@ -1426,7 +1426,7 @@
       if (!buf) return;
       if (wrWakeMatch(buf)) { dict.stop(); return; }
       wrFinal = ''; wrPartial = '';
-      $('wr-orb-state').textContent = 'โหมดประชุม — เรียก "เปรซ" แล้วถามได้เลย';
+      $('wr-orb-state').textContent = 'โหมดประชุม — เรียก "Kitty" แล้วถามได้เลย';
     }, 1800);
   }
   function wrSetMeet(on) {
@@ -1437,7 +1437,7 @@
     const h = wrHintEl();
     if (on) {
       if (h && !wrHintDefault) wrHintDefault = h.textContent;
-      if (h) h.textContent = 'โหมดประชุมเปิดอยู่ — พูด "เปรซ" หรือ "ผู้ช่วย" นำหน้าคำถาม ระบบตอบเฉพาะที่ถูกเรียกชื่อ · พูด "หยุดฟัง" เพื่อปิดโหมด';
+      if (h) h.textContent = 'โหมดประชุมเปิดอยู่ — พูด "Kitty" (คิตตี้) นำหน้าคำถาม ระบบตอบเฉพาะที่ถูกเรียกชื่อ · พูด "หยุดฟัง" เพื่อปิดโหมด';
       if (tts) tts.stop();
       wrFinal = ''; wrPartial = '';
       dict.start().catch(() => wrSetMeet(false));
@@ -1474,7 +1474,7 @@
       if (wrActive()) {
         if (state === 'listening') {
           wrSetState('listening');
-          if (wrHandsFree) $('wr-orb-state').textContent = 'โหมดประชุม — เรียก "เปรซ" แล้วถามได้เลย';
+          if (wrHandsFree) $('wr-orb-state').textContent = 'โหมดประชุม — เรียก "Kitty" แล้วถามได้เลย';
         } else if (wrState === 'listening') {
           const q = (wrFinal + ' ' + wrPartial).trim();
           wrFinal = ''; wrPartial = '';

@@ -1,7 +1,7 @@
 {
   "source": "https://claude.ai/artifact/RrWL1j6hSXa8fSH1ZiCQ6Q",
-  "sourceVersion": "1797330939-059a",
-  "lastChecked": "2026-12-16T02:15:00.000Z",
+  "sourceVersion": "1797487910-3915",
+  "lastChecked": "2026-12-17T06:45:00.000Z",
   "items": {
     "img/cs-corporate-governance-charter.jpg": "corporate-governance-charter",
     "img/coo-price-differentiation.png": "price-differentiation-segments",
@@ -55,6 +55,8 @@
     "img/levels-of-strategy.png": "level-of-strategy",
     "img/realized-strategy.jpg": "strategy-cycle-flow",
     "img/strategy-ends-ways-means.jpg": "end-way-mean",
-    "img/holding-company-basic-memory.png": "creating-holding-operating-companies"
+    "img/holding-company-basic-memory.png": "creating-holding-operating-companies",
+    "img/variable-vs-fixed-costs.jpg": "variable-vs-fixed-costs",
+    "img/capitalism.png": "capitalism-transformation"
   }
 }

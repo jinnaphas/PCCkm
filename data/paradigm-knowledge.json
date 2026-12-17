@@ -714,7 +714,7 @@
     "capitalism-transformation": {
       "title": "Capitalism Transformation",
       "verified": true,
-      "principle": "วิวัฒน์ของทุนนิยม: Industrial (ขายสินค้า) → Platform (จับคู่คุณค่า เก็บค่าธรรมเนียม/ข้อมูล) → Ecosystem (ผู้เล่นหลายฝ่ายเสริมมูลค่ากัน) — ใช้เลือกโมเดลธุรกิจให้ตรงคลื่นและวางจังหวะเปลี่ยนผ่าน"
+      "principle": "วิวัฒนาการทุนนิยม 4 ยุค: (1) Industrial Capitalism — Product=Asset ขายสินค้า Value Chain เส้นตรง (ศตวรรษ 18–20), (2) Platform Capitalism — Platform=Asset เชื่อมต่อผู้ใช้ ทรัพยากรหลักคือข้อมูล เครือข่าย ซอฟต์แวร์ (2000s–2025), (3) Ecosystem Capitalism — Ecosystem=Advantage สร้างและขยายระบบนิเวศด้วยพาร์ทเนอร์ มาตรฐาน ความเชื่อมั่น (2025–2035), (4) Intelligence Capitalism — Intelligence=Asset สร้าง AI และระบบอัจฉริยะอัตโนมัติ ทรัพยากรหลักคือ Data, AI Models, Knowledge (2035–2040+) · \"From Product to Platform, to Ecosystem, to Intelligence — องค์กรที่อยู่รอดคือองค์กรที่ปรับตัวได้เร็วกว่าคู่แข่ง\" · ทางเลือกเชิงกลยุทธ์ของ PCC: Option 1 เป็น Platform Owner (Smart Infrastructure Platform แบบ Google/Amazon/Uber — เหมาะสำหรับสร้างฐานและควบคุมข้อมูล), Option 2 เป็น Ecosystem Orchestrator (เชื่อม 11 Smart Segments แบบ Apple/Tencent/Microsoft/Grab — เติบโตแบบก้าวผ่านด้วย Ecosystem), Option 3 เป็น Intelligence Owner (AI Operating Company แบบ OpenAI/NVIDIA/Palantir/Bosch — อนาคตของการสร้างความได้เปรียบเหนือคู่แข่งอย่างยั่งยืน) — เลือกเส้นทางเดียวหรือผสมผสานตามวิสัยทัศน์และความพร้อม · Roadmap 4 ระยะ 2026–2040: Phase 1 Digital Foundation (2026–27 สร้างรากฐานดิจิทัลและข้อมูล) → Phase 2 Platform Building (2028–30 สร้างแพลตฟอร์มและหารายได้จากแพลตฟอร์ม) → Phase 3 Ecosystem Expansion (2031–35 ขยายระบบนิเวศและพาร์ทเนอร์) → Phase 4 Intelligence Leadership (2036–40 นำด้วย AI และระบบอัตโนมัติ) · End Vision 2040+: PCC เป็น Platform-Driven AI & Automation Ecosystem Orchestrator for Smart Infrastructure"
     },
     "moat-คูเมือง": {
       "title": "Moat (คูเมือง)",
@@ -1025,6 +1025,26 @@
       "title": "คู่มือการใช้งาน Paradigm Library",
       "verified": true,
       "principle": "คู่มือการใช้งานระบบ Paradigm Library: ค้นหา เปิดดู เพิ่ม/อัพเดตเอกสาร และกติกา Knowledge Management ของทีม"
+    },
+    "budgeting-master-data-flow": {
+      "title": "Budgeting Master Data Flow",
+      "verified": true,
+      "principle": "ผังการไหลของข้อมูลงบประมาณของ Precise (Option 3): ฝั่งรายได้เริ่มจาก PMIS (CTR → QTN → OQ → OI ตามลูกค้าโฟกัส รายเดือน/รายปี) ทำ Invoicing Projection · ฝั่งต้นทุนแยก Product Cost — DM วัตถุดิบตาม BOM×แผนผลิต, DL ค่าแรงตรงตาม Man-Hour, OH โสหุ้ยการผลิตตาม Production-Hour โดยแต่ละตัวมี Plan เทียบ Actual เป็น Variance เข้า Inventory/งบกำไรขาดทุน — และ Period Cost (ค่าใช้จ่ายขาย-บริการ และบริหาร) · เชื่อมงบดุล (วัตถุดิบ → WIP → COGM → Inventory) เข้างบกำไรขาดทุน: Revenue − Cost from Sales = Gross Margin → หัก Selling/Admin = EBIT → หัก Finance Cost/ภาษี = กำไรสุทธิ · ทำ Projection รายเดือนแบบ Target/Projection/Actual ทั้งระดับ Company และ drill-down ราย Business พร้อมฉาก Worst Case / Most Likely และใช้ข้อมูลย้อนหลัง 2 ปีเป็น Guide โดยผู้รับผิดชอบรายหมวด · KPI ธุรกิจ: Gross Margin %, Asset Turnover, Free time ของ DL&OH · KPI บริษัท: NPAT margin, ROE, Interest Coverage, NPAT ต่อพนักงาน"
+    },
+    "five-pillar-of-tqm": {
+      "title": "Five Pillars of TQM",
+      "verified": true,
+      "principle": "เสา 5 ต้นของ TQM: Product · Process · Organization · Leadership · Commitment — สินค้า (Product) คือจุดโฟกัสของเป้าหมายองค์กร แต่คุณภาพสินค้าเกิดไม่ได้หากขาดคุณภาพในกระบวนการผลิต/ปฏิบัติงาน (Process), กระบวนการมีคุณภาพไม่ได้หากขาดองค์กรและโครงสร้างองค์กร (Organization) ที่เหมาะสม, องค์กรไร้ความหมายหากขาดผู้นำ (Leadership) ที่เหมาะสม และความมุ่งมั่น (Commitment) ที่แข็งแกร่งจากล่างขึ้นบนคือเสาหลักที่ค้ำเสาที่เหลือทุกต้น — เสาแต่ละต้นพึ่งพาอีก 4 ต้น หากต้นใดต้นหนึ่งอ่อนแอ ทั้งหมดก็อ่อนแอตามไปด้วย"
+    },
+    "organization-design": {
+      "title": "Organization Design",
+      "verified": true,
+      "principle": "การออกแบบองค์กร: พฤติกรรมที่องค์กรต้องการ (Behaviors) ถูกหล่อหลอมด้วย 4 องค์ประกอบหลัก — (1) Organizational Structure สายการรายงาน span of control และจำนวนชั้นบังคับบัญชา ซึ่งกำหนดอำนาจและ chain of command, (2) Roles & Responsibilities การตีความความรับผิดชอบรายบุคคลและร่วมกัน เพื่อสร้าง teamwork และความร่วมมือ, (3) Individual Talent ชุดทักษะและแรงจูงใจที่ถูกต้องสำหรับแต่ละบทบาท, (4) Organizational Enablers สภาพแวดล้อมที่เอื้อ เช่น กระบวนการตัดสินใจ performance management และ talent management — ใช้องค์ประกอบ OD เหล่านี้จัดองค์กรใหม่เพื่อส่งเสริมพฤติกรรมที่ต้องการ"
+    },
+    "variable-vs-fixed-costs": {
+      "title": "Variable vs Fixed Costs",
+      "verified": true,
+      "principle": "ต้นทุนคงที่ vs ต้นทุนผันแปร: Fixed (ค่าเช่า ประกัน เงินเดือนประจำ) เป็นเส้นราบ มาทุกเดือนไม่ว่าขายได้เท่าไร · Variable (วัตถุดิบ ค่าขนส่ง cloud และ token) โตตามจำนวนหน่วยที่ขาย · จุดที่เส้นรายได้ตัดเส้นต้นทุนรวมคือ Break-even — ต้นทุนคงที่คือรั้วที่ต้องข้าม และ Contribution Margin (ราคาขายลบต้นทุนผันแปรต่อหน่วย) ของทุกการขายคือสิ่งที่พาข้าม · มุมยุค AI: data centre เป็น fixed ของเจ้าของ แต่มิเตอร์ต่อ query เป็น variable ของผู้ใช้"
     }
   },
   "usageGuide": {

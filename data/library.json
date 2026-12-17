@@ -835,7 +835,7 @@
     {
       "id": "capitalism-transformation",
       "title": "Capitalism Transformation",
-      "description": "",
+      "description": "วิวัฒนาการทุนนิยม 4 ยุค (Industrial → Platform → Ecosystem → Intelligence) พร้อม Strategic Options 3 ทางของ PCC และ Roadmap 4 ระยะ 2026–2040 สู่ Intelligence Leadership",
       "categoryId": "g1-paradigm",
       "tags": [
         "Industrial",
@@ -845,16 +845,23 @@
       "attachments": [
         {
           "kind": "file",
+          "path": "assets/strategy-bmd/capitalism-transformation/v2-Capitalism.png",
+          "name": "Capitalism.png",
+          "type": "png",
+          "size": 347224
+        },
+        {
+          "kind": "file",
           "path": "assets/strategy-bmd/capitalism-transformation/v1-Capitalism.jpg",
           "name": "Capitalism.jpg",
           "type": "jpg",
           "size": 347224
         }
       ],
-      "version": 1,
+      "version": 2,
       "createdAt": "2026-07-10T03:10:59.499Z",
       "createdBy": "JPP",
-      "updatedAt": "2026-07-10T03:10:59.499Z",
+      "updatedAt": "2026-12-17T06:45:00.000Z",
       "updatedBy": "JPP",
       "history": [
         {
@@ -869,6 +876,19 @@
           "updatedAt": "2026-07-10T03:10:59.499Z",
           "updatedBy": "JPP",
           "note": "เวอร์ชันแรก"
+        },
+        {
+          "version": 2,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/strategy-bmd/capitalism-transformation/v2-Capitalism.png",
+              "name": "Capitalism.png"
+            }
+          ],
+          "updatedAt": "2026-12-17T06:45:00.000Z",
+          "updatedBy": "JPP",
+          "note": "อัปเดตจาก LMS–KMS Artifact: เพิ่มยุคที่ 4 Intelligence Capitalism + Strategic Options + Roadmap 2026–2040"
         }
       ]
     },
@@ -5478,7 +5498,7 @@
     {
       "id": "budgeting-master-data-flow",
       "title": "Budgeting Master Data Flow",
-      "description": "",
+      "description": "ผังการไหลข้อมูลงบประมาณทั้งระบบของ Precise: PMIS → Revenue Projection · Product Cost (DM/DL/OH Plan-Actual-Variance) + Period Cost · เชื่อมงบดุล-งบกำไรขาดทุน · Projection รายเดือน Target/Projection/Actual พร้อม KPI ธุรกิจและบริษัท",
       "categoryId": "g1-strategy",
       "tags": [],
       "attachments": [
@@ -5514,7 +5534,7 @@
     {
       "id": "five-pillar-of-tqm",
       "title": "Five Pillar of TQM",
-      "description": "",
+      "description": "เสา 5 ต้นของ TQM: Product · Process · Organization · Leadership · Commitment — เสาแต่ละต้นพึ่งพากัน ต้นใดอ่อนแอ ทั้งหมดอ่อนแอตาม",
       "categoryId": "g1-strategy",
       "tags": [],
       "attachments": [
@@ -5550,7 +5570,7 @@
     {
       "id": "organization-design",
       "title": "Organization Design",
-      "description": "",
+      "description": "พฤติกรรมองค์กรถูกหล่อหลอมด้วย 4 องค์ประกอบ: Organizational Structure · Roles & Responsibilities · Individual Talent · Organizational Enablers — ใช้ OD elements จัดองค์กรเพื่อส่งเสริมพฤติกรรมที่ต้องการ",
       "categoryId": "g1-strategy",
       "tags": [],
       "attachments": [
@@ -5580,6 +5600,45 @@
           "updatedAt": "2026-12-17T06:27:28.484Z",
           "updatedBy": "JPP",
           "note": "เวอร์ชันแรก"
+        }
+      ]
+    },
+    {
+      "id": "variable-vs-fixed-costs",
+      "title": "Variable vs Fixed Costs",
+      "description": "ต้นทุนคงที่ (Fixed: ค่าเช่า ประกัน เงินเดือนประจำ) เป็นเส้นราบ ส่วนต้นทุนผันแปร (Variable: วัตถุดิบ ค่าขนส่ง cloud และ token) โตตามหน่วยขาย — จุดที่รายได้ตัดต้นทุนรวมคือ Break-even และ Contribution Margin ต่อหน่วยคือตัวพาข้ามรั้วต้นทุนคงที่",
+      "categoryId": "g4-paradigm",
+      "tags": [
+        "CFO",
+        "COO"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g4-paradigm/variable-vs-fixed-costs/v1-variable-vs-fixed-costs.jpg",
+          "name": "variable-vs-fixed-costs.jpg",
+          "type": "jpg",
+          "size": 224073
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-17T06:45:00.000Z",
+      "createdBy": "JPP",
+      "updatedAt": "2026-12-17T06:45:00.000Z",
+      "updatedBy": "JPP",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g4-paradigm/variable-vs-fixed-costs/v1-variable-vs-fixed-costs.jpg",
+              "name": "variable-vs-fixed-costs.jpg"
+            }
+          ],
+          "updatedAt": "2026-12-17T06:45:00.000Z",
+          "updatedBy": "JPP",
+          "note": "นำเข้าจาก LMS–KMS Artifact (จัดตามสายงาน)"
         }
       ]
     }

@@ -1401,18 +1401,29 @@
     return { q: rest };
   }
   const wrHintEl = () => document.querySelector('.wr-hint');
+  let wrMeetNeedTap = false;
   function wrMeetResume(delay) {
     if (!wrHandsFree || !dict) return;
     clearTimeout(wrMeetTimer);
-    wrMeetTimer = setTimeout(() => {
-      if (!wrHandsFree || !wrActive()) return;
-      if (wrState !== 'idle') { wrMeetResume(500); return; }
-      dict.start().catch(() => {
-        const h = wrHintEl();
-        if (h) h.textContent = 'ระบบหยุดไมค์ต่อเนื่อง — แตะวงแหวนหนึ่งครั้งเพื่อฟังต่อ (โหมดประชุมยังเปิดอยู่)';
-      });
-    }, delay || 600);
+    wrMeetTimer = setTimeout(() => wrMeetTry(0), delay || 600);
   }
+  function wrMeetTry(n) {
+    if (!wrHandsFree || !wrActive() || wrState === 'listening') return;
+    if (wrState !== 'idle') { wrMeetTimer = setTimeout(() => wrMeetTry(n), 500); return; }
+    dict.start().catch(() => {
+      if (n < 6) { wrMeetTimer = setTimeout(() => wrMeetTry(n + 1), 800); return; }
+      wrMeetNeedTap = true;
+      $('wr-orb-state').textContent = '👆 แตะที่ไหนก็ได้หนึ่งครั้ง เพื่อเปิดหูต่อ';
+      const h = wrHintEl();
+      if (h) h.textContent = 'เบราว์เซอร์ขอให้แตะหน้าจอหนึ่งครั้งก่อนเปิดไมค์รอบใหม่ — โหมดประชุมยังเปิดอยู่';
+    });
+  }
+  document.addEventListener('pointerdown', (e) => {
+    if (!wrMeetNeedTap || !wrHandsFree || !dict || !wrActive() || wrState !== 'idle') return;
+    if (e.target && e.target.closest && e.target.closest('#wr-btn-meet, #wr-btn-mic, #wr-orb, #wr-ask, .wr-send')) return;
+    wrMeetNeedTap = false;
+    dict.start().catch(() => { wrMeetNeedTap = true; });
+  }, true);
   function wrSpeakLine(t) {
     if (tts) { try { tts.stop(); tts.speak(t, { language: 'th', voice: SPEECH_VOICE, rate: SPEECH_RATE }).catch(() => {}); } catch (_) {} }
   }
@@ -1443,6 +1454,7 @@
       dict.start().catch(() => wrSetMeet(false));
     } else {
       clearTimeout(wrMeetIdle);
+      wrMeetNeedTap = false;
       if (h && wrHintDefault) h.textContent = wrHintDefault;
       if (wrState === 'listening' && dict) dict.stop();
     }
@@ -1474,6 +1486,7 @@
       if (wrActive()) {
         if (state === 'listening') {
           wrSetState('listening');
+          wrMeetNeedTap = false;
           if (wrHandsFree) $('wr-orb-state').textContent = 'โหมดประชุม — เรียก "Kitty" แล้วถามได้เลย';
         } else if (wrState === 'listening') {
           const q = (wrFinal + ' ' + wrPartial).trim();

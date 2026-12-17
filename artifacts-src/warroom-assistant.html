@@ -359,6 +359,8 @@
       <span class="chip">องค์ความรู้ <b id="chip-k">กำลังโหลด…</b></span>
       <span class="chip" id="chip-mic">ไมค์ <b>—</b></span>
       <span class="chip" id="chip-voice">เสียงตอบ <b>—</b></span>
+      <button class="chip chip-btn" id="btn-meet" type="button" hidden
+        title="เปิดหูต่อเนื่อง — เรียก 'เปรซ' หรือ 'ผู้ช่วย' นำหน้าคำถาม ไม่ต้องกดอีก · พูด 'หยุดฟัง' เพื่อปิด">🎙♾ โหมดประชุม</button>
       <button class="chip chip-btn" id="btn-present" type="button" title="แสดง/ซ่อนแผนภาพ">🗺 แผนภาพ</button>
       <a class="chip" style="text-decoration:none" href="https://claude.ai/artifact/HMnTNgriXRG61ZMotzYMbg#warroom" title="เวอร์ชันรวมกับ Scenario Studio — ส่งบทสนทนาไปวิเคราะห์เต็มได้ในหน้าเดียว">⭐ เวอร์ชันรวมใหม่</a>
     </div>
@@ -698,20 +700,80 @@
       $('hint').textContent = 'การถามตอบ AI เปิดให้เฉพาะบัญชี claude.ai ที่อยู่ในองค์กรเดียวกับเจ้าของระบบ — ถ้าคุณเป็นพนักงาน PCC แต่เห็นข้อความนี้ แปลว่าบัญชีของคุณยังไม่ถูกเชิญเข้าองค์กร โปรดติดต่อผู้ดูแลระบบ (ถ้าเปิดนอก claude.ai ให้กลับไปเปิดลิงก์ใน claude.ai)';
     }
   })();
+  /* ---------- โหมดประชุม: เปิดหูต่อเนื่อง เรียกชื่อแล้วถามได้เลย ---------- */
+  let handsFree = false, meetTimer = 0, hintDefault = '';
+  const WAKES = ['เปรซ', 'เปรส', 'พรีไซส์', 'พรีไซต์', 'precise', 'น้องเปรซ', 'ผู้ช่วย'];
+  function wakeMatch(q) {
+    const low = q.toLowerCase();
+    if (/^(หยุดฟัง|เลิกฟัง|ปิดโหมดประชุม)/.test(low)) return { stop: true };
+    let best = -1, bl = 0;
+    WAKES.forEach((w) => {
+      const i = low.indexOf(w);
+      if (i >= 0 && i <= 14 && (best < 0 || i < best)) { best = i; bl = w.length; }
+    });
+    if (best < 0) return null;
+    const rest = q.slice(best + bl).replace(/^[\s,.!?ๆ]*(ครับ|คะ|ค่ะ|ช่วย)?[\s,]*/, '').trim();
+    if (/^(หยุดฟัง|เลิกฟัง|ปิดโหมดประชุม)/.test(rest.toLowerCase())) return { stop: true };
+    return { q: rest };
+  }
+  function meetResume(delay) {
+    if (!handsFree || !dict) return;
+    clearTimeout(meetTimer);
+    meetTimer = setTimeout(() => {
+      if (!handsFree) return;
+      if (state !== 'idle') { meetResume(500); return; }
+      dict.start().catch(() => {
+        $('hint').textContent = 'ระบบหยุดไมค์ต่อเนื่อง — แตะวงแหวนหนึ่งครั้งเพื่อฟังต่อ (โหมดประชุมยังเปิดอยู่)';
+      });
+    }, delay || 600);
+  }
+  function speakLine(t) {
+    if (tts) { try { tts.stop(); tts.speak(t, { language: 'th', voice: SPEECH_VOICE, rate: SPEECH_RATE }).catch(() => {}); } catch (_) {} }
+  }
+  function setMeet(on) {
+    handsFree = on;
+    clearTimeout(meetTimer);
+    $('btn-meet').classList.toggle('pinned', on);
+    $('btn-meet').textContent = on ? '🎙♾ โหมดประชุม: เปิดอยู่' : '🎙♾ โหมดประชุม';
+    if (on) {
+      if (!hintDefault) hintDefault = $('hint').textContent;
+      $('hint').textContent = 'โหมดประชุมเปิดอยู่ — พูด "เปรซ" หรือ "ผู้ช่วย" นำหน้าคำถาม ระบบตอบเฉพาะที่ถูกเรียกชื่อ · พูด "หยุดฟัง" เพื่อปิดโหมด';
+      if (tts) tts.stop();
+      micFinal = ''; micPartial = '';
+      dict.start().catch(() => setMeet(false));
+    } else {
+      if (hintDefault) $('hint').textContent = hintDefault;
+      if (state === 'listening' && dict) dict.stop();
+    }
+  }
+
   (async () => {
     dict = window.claude && window.claude.use ? await window.claude.use('dictation') : null;
     $('chip-mic').innerHTML = dict ? 'ไมค์ <b>พร้อม</b>' : 'ไมค์ <b>ไม่รองรับที่นี่ — ใช้พิมพ์แทน</b>';
     $('chip-mic').className = 'chip ' + (dict ? 'on' : 'off');
     if (!dict) { $('btn-mic').hidden = true; }
     else {
+      $('btn-meet').hidden = false;
+      $('btn-meet').onclick = () => setMeet(!handsFree);
       dict.onPartial(({ text }) => { micPartial = text; $('orb-state').textContent = '“' + (micFinal + text).slice(-60) + '”'; });
       dict.onFinal(({ text }) => { micFinal += (micFinal ? ' ' : '') + text; micPartial = ''; });
       dict.onState(({ state: s }) => {
-        if (s === 'listening') setState('listening');
-        else if (state === 'listening') {
+        if (s === 'listening') {
+          setState('listening');
+          if (handsFree) $('orb-state').textContent = 'โหมดประชุม — เรียก "เปรซ" แล้วถามได้เลย';
+        } else if (state === 'listening') {
           // หยุดฟังแล้ว → ส่งสิ่งที่ได้ยินไปถาม
           const q = (micFinal + ' ' + micPartial).trim();
           micFinal = ''; micPartial = '';
+          if (handsFree) {
+            const m = q ? wakeMatch(q) : null;
+            if (m && m.stop) { setMeet(false); setState('idle'); speakLine('ปิดโหมดประชุมแล้วครับ'); return; }
+            if (m && m.q && m.q.length >= 4) { ask(m.q); return; }
+            if (m) { setState('idle'); speakLine('ครับ ว่ามาได้เลยครับ'); meetResume(1200); return; }
+            setState('idle');
+            meetResume(400); // ไม่ได้เรียกชื่อผู้ช่วย → ฟังต่อเงียบๆ
+            return;
+          }
           if (q) ask(q); else setState('idle');
         }
       });
@@ -982,6 +1044,7 @@
       donePresent();
       if (tts) await speakSynced(clean, ids);
       else setState('idle');
+      meetResume(700);
     } catch (e) {
       turns.pop();
       if (!presentPinned) { clearTimeout(presentHideTimer); $('present').hidden = true; }
@@ -990,6 +1053,7 @@
         : e && e.code === 'rate_limited' ? 'ถามถี่เกินไปหรือโควตาเต็ม — พักครู่แล้วลองใหม่'
         : 'ขัดข้องชั่วคราว — ลองถามอีกครั้ง';
       setState('idle');
+      meetResume(900);
     }
   }
 

@@ -471,6 +471,13 @@
   .wr-mic-big { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--wracc2);
     background: var(--wrbg2); color: var(--wrfg); font-size: 20px; cursor: pointer; flex: 0 0 auto; }
   .wr-root[data-state="listening"] .wr-mic-big { background: #4e120b; border-color: #ff6b5e; }
+  .wr-root .att-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .wr-root .att-chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--wracc2);
+    background: rgba(14,110,99,.15); border-radius: 999px; padding: 4px 12px; font-size: 12.5px; color: var(--wrfg); }
+  .wr-root .att-chip img { width: 26px; height: 26px; object-fit: cover; border-radius: 6px; }
+  .wr-root .att-chip button { background: none; border: 0; color: var(--wrmut); cursor: pointer; font-size: 12px; }
+  .wr-root .srcs { font-size: 11.5px; color: var(--wrmut); margin-top: 6px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .wr-root .srcs a { color: var(--wracc); text-decoration: none; border-bottom: 1px dotted var(--wracc2); }
   #wr-ask { flex: 1; min-width: 160px; background: var(--wrbg2); color: var(--wrfg);
     border: 1px solid var(--wrline); border-radius: 12px; padding: 12px 15px; font: inherit; }
   .wr-send { background: var(--wracc2); color: #eafffb; border: 0; border-radius: 12px;
@@ -736,6 +743,8 @@
       <span class="wr-chip">องค์ความรู้ <b id="wr-chip-k">กำลังโหลด…</b></span>
       <span class="wr-chip" id="wr-chip-mic">ไมค์ <b>—</b></span>
       <span class="wr-chip" id="wr-chip-voice">เสียงตอบ <b>—</b></span>
+      <button class="wr-chip wr-chip-btn" id="wr-btn-web" type="button" hidden
+        title="ให้ Kitty ค้นข้อมูลล่าสุดจากเว็บเมื่อจำเป็น (ช้าลงเล็กน้อย) — หรือพูดนำหน้าว่า 'ค้นเว็บ'">🌐 ค้นเว็บ: ปิด</button>
       <button class="wr-chip wr-chip-btn" id="wr-btn-meet" type="button" hidden
         title="เปิดหูต่อเนื่อง — เรียก 'Kitty' นำหน้าคำถาม ไม่ต้องกดอีก · พูด 'หยุดฟัง' เพื่อปิด">🎙♾ โหมดประชุม</button>
       <button class="wr-chip wr-chip-btn" id="wr-exit" type="button">ออกจากโหมด ✕</button>
@@ -903,8 +912,12 @@
       </div>
     </aside>
   </div>
+  <div class="att-row" id="wr-att-row" hidden style="padding:8px 6px 0"></div>
   <footer class="wr-bottom">
     <button class="wr-mic-big" id="wr-btn-mic" title="พูด (Space)" aria-label="พูดกับผู้ช่วย">🎙</button>
+    <button class="wr-mic-big" id="wr-btn-att" type="button" style="font-size:18px"
+      title="แนบรูป (เช่น ถ่ายกระดาน/กราฟ) หรือไฟล์ข้อความ ให้ Kitty ดูประกอบ" aria-label="แนบรูปหรือไฟล์">📎</button>
+    <input type="file" id="wr-att-file" hidden multiple accept="image/png,image/jpeg,image/webp,image/gif,.txt,.csv,.md">
     <input id="wr-ask" type="text" placeholder="หรือพิมพ์คำถามที่นี่…" autocomplete="off">
     <button class="wr-send" id="wr-btn-send" type="button">ถาม</button>
     <button class="wr-deep-btn" id="wr-deep" type="button" title="นำบทสนทนาไปใส่เป็นโจทย์ใน Scenario Studio">🧭 วิเคราะห์เต็มรูปแบบจากบทสนทนานี้</button>
@@ -1745,8 +1758,86 @@
   loadKnowledge();
   (async () => {
     sampleFn = window.claude && window.claude.use ? await window.claude.use('sample') : null;
-    if (!sampleFn) $('no-sample').hidden = false;
+    if (!sampleFn) { $('no-sample').hidden = false; return; }
+    if (sampleFn.limits) {
+      try {
+        const lim = await sampleFn.limits();
+        wrWebOK = !!(lim && lim.webSearch);
+        wrImgOK = !!(lim && lim.images);
+      } catch (_) {}
+    }
+    if (wrWebOK) {
+      $('wr-btn-web').hidden = false;
+      $('wr-btn-web').onclick = () => {
+        wrWebOn = !wrWebOn;
+        $('wr-btn-web').classList.toggle('pinned', wrWebOn);
+        $('wr-btn-web').textContent = wrWebOn ? '🌐 ค้นเว็บ: เปิด' : '🌐 ค้นเว็บ: ปิด';
+      };
+    }
   })();
+
+  /* ---------- War Room: ค้นเว็บ + ไฟล์แนบ ---------- */
+  let wrWebOn = false, wrWebOK = false, wrImgOK = false;
+  const wrAtts = [];
+  function wrRenderAtts() {
+    const row = $('wr-att-row');
+    if (!row) return;
+    row.replaceChildren();
+    row.hidden = wrAtts.length === 0;
+    wrAtts.forEach((a, i) => {
+      const c = document.createElement('span');
+      c.className = 'att-chip';
+      if (a.kind === 'image') {
+        const im = document.createElement('img');
+        im.src = a.url; im.alt = '';
+        c.appendChild(im);
+      } else c.append('📄 ');
+      c.append(String(a.name || '').slice(0, 24));
+      const x = document.createElement('button');
+      x.type = 'button'; x.textContent = '✕'; x.title = 'เอาออก';
+      x.onclick = () => { if (a.url) URL.revokeObjectURL(a.url); wrAtts.splice(i, 1); wrRenderAtts(); };
+      c.appendChild(x);
+      row.appendChild(c);
+    });
+  }
+  function wrClearAtts() {
+    wrAtts.forEach((a) => { if (a.url) URL.revokeObjectURL(a.url); });
+    wrAtts.length = 0;
+    wrRenderAtts();
+  }
+  $('wr-btn-att').onclick = () => $('wr-att-file').click();
+  $('wr-att-file').onchange = async () => {
+    for (const f of [...$('wr-att-file').files]) {
+      if (/^image\//.test(f.type)) {
+        if (!wrImgOK) { wrAddMsg('ai', 'บัญชีนี้ยังส่งรูปให้ AI ไม่ได้ — แนบไฟล์ข้อความ (.txt .csv .md) ได้'); continue; }
+        if (wrAtts.filter((a) => a.kind === 'image').length >= 4) continue;
+        wrAtts.push({ kind: 'image', name: f.name, blob: f, url: URL.createObjectURL(f) });
+      } else {
+        try {
+          const t = await f.text();
+          wrAtts.push({ kind: 'text', name: f.name, text: t.slice(0, 12000) });
+        } catch (_) {}
+      }
+    }
+    $('wr-att-file').value = '';
+    wrRenderAtts();
+  };
+  function wrShowSources(holder, sources) {
+    if (!sources || !sources.length) return;
+    const row = document.createElement('div');
+    row.className = 'srcs';
+    row.append('🌐 แหล่งอ้างอิง:');
+    sources.slice(0, 5).forEach((s2) => {
+      const u = String((s2 && s2.url) || '');
+      if (!/^https:\/\//.test(u)) return;
+      const a = document.createElement('a');
+      a.href = u; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = String((s2 && s2.title) || u).slice(0, 60);
+      row.appendChild(a);
+    });
+    holder.appendChild(row);
+    wrScroll();
+  }
   (async () => {
     downloads = window.claude && window.claude.use ? await window.claude.use('downloads') : null;
   })();
@@ -1815,6 +1906,7 @@
       '- ไม่ใช้ markdown ไม่ใช้หัวข้อ ไม่ใช้สัญลักษณ์พิเศษ — ข้อความล้วนที่อ่านออกเสียงได้ทันที',
       '- เขียนเพื่อการพูด: ประโยคสั้น หนึ่งใจความต่อประโยค จบประโยคด้วยคำลงท้ายหรือจุดแล้วเว้นวรรคทุกครั้ง เรียงความคิดต่อเนื่องเป็นลำดับ ไม่ใช้วงเล็บ เครื่องหมายทับ หรือตัวย่อที่อ่านออกเสียงยาก คำศัพท์อังกฤษแทรกได้เป็นธรรมชาติแต่ให้จบความในประโยคไทย ตัวเลขเขียนแบบอ่านง่าย',
       '- วิเคราะห์เชิงโครงสร้าง ไม่โทษตัวบุคคล',
+      '- ถ้าผู้ใช้แนบรูปภาพหรือไฟล์ ให้อ่านและอ้างอิงเนื้อหานั้นในการตอบโดยตรง',
       '- ปิดท้ายคำตอบด้วย 3 บรรทัดนี้เสมอ (ระบบใช้ภายใน จะถูกตัดออกก่อนอ่านเสียง): บรรทัดแรก [[PARADIGMS: id1, id2]] ใส่ id ของ Paradigm ที่อ้างในคำตอบ 1-3 ตัว ใช้ id จากรายการองค์ความรู้เท่านั้น ห้ามแต่งเอง · บรรทัดที่สอง [[NEXT: คำถามต่อยอด 1 | คำถามต่อยอด 2 | คำถามต่อยอด 3]] คำถามสั้นไม่เกิน 12 คำต่อข้อ ที่ผู้บริหารน่าจะอยากถามต่อจากคำตอบนี้ · บรรทัดที่สาม [[MOOD: joy]] ถ้าคำตอบเป็นโอกาส ข่าวดี หรือเชิงบวก, [[MOOD: serious]] ถ้าเป็นความเสี่ยง คำเตือน หรือเรื่องที่ต้องระวังจริงจัง, [[MOOD: neutral]] นอกเหนือจากนั้น'
     ].join('\n');
   }
@@ -1975,23 +2067,35 @@
     if (!K) { wrAddMsg('ai', 'องค์ความรู้กำลังโหลด — รอสักครู่แล้วลองอีกครั้ง'); wrSetState('idle'); return; }
     if (wrState === 'thinking') return;
     if (tts) tts.stop();
-    wrAddMsg('user', q);
+    const wantWeb = wrWebOK && (wrWebOn || /^\s*(ค้นเว็บ|ค้นข้อมูล|หาข้อมูลล่าสุด)/.test(q));
+    const imgs = wrAtts.filter((a) => a.kind === 'image').map((a) => a.blob);
+    const txts = wrAtts.filter((a) => a.kind === 'text');
+    let userContent = q;
+    if (txts.length) userContent += '\n\n[ไฟล์แนบจากผู้ใช้ — ใช้ประกอบการตอบ]\n' + txts.map((a) => '--- ' + a.name + ' ---\n' + a.text).join('\n');
+    if (imgs.length) userContent += '\n\n(ผู้ใช้แนบรูปภาพ ' + imgs.length + ' รูป — ดูรูปประกอบการตอบ)';
+    wrAddMsg('user', q + (wrAtts.length ? '  📎' + wrAtts.length : '') + (wantWeb ? '  🌐' : ''));
     const bubble = wrAddMsg('ai', '…');
     wrSetState('thinking');
     wrCtl = new AbortController();
-    wrTurns.push({ role: 'user', content: q });
+    wrTurns.push({ role: 'user', content: userContent });
     try {
-      const { text } = await sampleFn([{ role: 'user', content: wrRulesText() }, ...wrTurns.slice(-10)], {
+      const res = await sampleFn([{ role: 'user', content: wrRulesText() }, ...wrTurns.slice(-10)], {
         cache: false,
         signal: wrCtl.signal,
+        ...(wantWeb ? { webSearch: true } : {}),
+        ...(imgs.length ? { images: imgs } : {}),
         onText: ({ text: t }) => { bubble.textContent = t.split('[[')[0]; wrScroll(); }
       });
+      const text = res.text;
+      const sources = res.sources || [];
+      wrClearAtts();
       const { clean, ids, nexts, mood } = wrExtractPids(text);
       $('wr-root').dataset.mood = mood;
       wrTurns.push({ role: 'assistant', content: clean });
       bubble.textContent = clean;
       wrShowCards(ids);
       wrShowSuggestions(nexts, bubble.parentElement);
+      wrShowSources(bubble.parentElement, sources);
       if (tts) await wrSpeakSynced(clean, ids);
       else wrSetState('idle');
       wrMeetResume(700);

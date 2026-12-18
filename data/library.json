@@ -5693,6 +5693,42 @@
           "note": "sync จากคลัง Scenario Studio บน claude.ai"
         }
       ]
+    },
+    {
+      "id": "หลักเกณฑ์การลงทุนของ-set",
+      "title": "หลักเกณฑ์การลงทุนของ SET",
+      "description": "",
+      "categoryId": "g1-strategy",
+      "tags": [],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g1-strategy/หลักเกณฑ์การลงทุนของ-set/v1-Set_Investment_25_.jpg",
+          "name": "Set Investment 25%.jpg",
+          "type": "jpg",
+          "size": 88806
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-18T04:03:54.034Z",
+      "createdBy": "JPP",
+      "updatedAt": "2026-12-18T04:03:54.034Z",
+      "updatedBy": "JPP",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g1-strategy/หลักเกณฑ์การลงทุนของ-set/v1-Set_Investment_25_.jpg",
+              "name": "Set Investment 25%.jpg"
+            }
+          ],
+          "updatedAt": "2026-12-18T04:03:54.034Z",
+          "updatedBy": "JPP",
+          "note": "เวอร์ชันแรก"
+        }
+      ]
     }
   ]
 }

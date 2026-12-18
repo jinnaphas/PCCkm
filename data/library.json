@@ -5641,6 +5641,58 @@
           "note": "นำเข้าจาก LMS–KMS Artifact (จัดตามสายงาน)"
         }
       ]
+    },
+    {
+      "id": "sc-ai-amxrbv0poog0g",
+      "title": "Utility Key Account Matrix: ปรับองค์กรขายตาม Revenue Stream × Buyer ของ 3 การไฟฟ้า เพื่อขยายแบบ Vertical Integration บน SGAM สู่ Platform & Ecosystem",
+      "description": "ทิศทางของผู้บริหารถูกต้องในหลักการ คือขยายจากการขายสินค้าข้ามโดเมนแบบ Horizontal ไปสู่การส่งมอบโซลูชันครบชั้นแบบ Vertical ตาม SGAM Zones และ Interoperability Layers ให้ buyer ของ 3 การไฟฟ้า แต่โครงสร้างที่เสนอยังมีช่องว่างเชิงระบบ 4 จุดที่ต่อเนื่องกัน (1) องค์กรเดิมออกแบบจากฝั่ง Supply (โดเมน SGAM) ",
+      "categoryId": "scenario-solutions",
+      "tags": [
+        "Scenario Studio",
+        "จาก claude.ai",
+        "Business Model"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/scenario-solutions/sc-ai-amxrbv0poog0g/v1-report.html",
+          "name": "report.html",
+          "type": "html",
+          "size": 62012
+        },
+        {
+          "kind": "file",
+          "path": "assets/scenario-solutions/sc-ai-amxrbv0poog0g/v1-report.md",
+          "name": "report.md",
+          "type": "md",
+          "size": 55462
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-17T08:58:56.989Z",
+      "createdBy": "Scenario Studio (claude.ai)",
+      "updatedAt": "2026-12-18T01:10:44.276Z",
+      "updatedBy": "Scenario Studio (claude.ai)",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/scenario-solutions/sc-ai-amxrbv0poog0g/v1-report.html",
+              "name": "report.html"
+            },
+            {
+              "kind": "file",
+              "path": "assets/scenario-solutions/sc-ai-amxrbv0poog0g/v1-report.md",
+              "name": "report.md"
+            }
+          ],
+          "updatedAt": "2026-12-18T01:10:44.276Z",
+          "updatedBy": "Scenario Studio (claude.ai)",
+          "note": "sync จากคลัง Scenario Studio บน claude.ai"
+        }
+      ]
     }
   ]
 }

@@ -180,7 +180,8 @@
   .stage[data-state="thinking"] .core { animation: breathe 1.6s ease-in-out infinite; }
   @media (prefers-reduced-motion: reduce) {
     .r1, .r2, .r3, .core, .cv-head, .cv-eye, .cv-pupils, .cv-hand, .cv-mouth-open, .cv-smile, .av,
-    .mv-flame, .mv-scan, .mv-wave rect, .mv-dots circle, .mv-spark, .mv-wavehand, .mv-visor, .mv-dstar { animation: none !important; }
+    .mv-flame, .mv-scan, .mv-wave rect, .mv-dots circle, .mv-spark, .mv-wavehand, .mv-visor, .mv-dstar,
+    .sonar, .mv-zzz { animation: none !important; }
   }
 
   .hint-line { color: var(--muted); font-size: 13.5px; text-align: center; max-width: 46ch; }
@@ -346,6 +347,58 @@
   .att-chip button:hover { color: var(--listen); }
   .srcs { font-size: 11.5px; color: var(--muted); margin-top: 6px; display: flex; gap: 10px; flex-wrap: wrap; }
   .srcs a { color: var(--accent); text-decoration: none; border-bottom: 1px dotted var(--accent-dim); }
+
+  /* ---- โหมดจอใหญ่ (Kiosk) ---- */
+  .stage.kiosk .panel, .stage.kiosk .hint-line, .stage.kiosk #ask, .stage.kiosk .send,
+  .stage.kiosk .deep, .stage.kiosk #btn-att, .stage.kiosk .att-row { display: none !important; }
+  .stage.kiosk .orb-wrap { width: min(430px, 56vw); }
+  .kiosk-answer { display: none; }
+  .stage.kiosk .kiosk-answer { display: block; font-size: clamp(19px, 2.2vw, 28px); line-height: 1.75;
+    color: var(--fg); max-width: 74ch; max-height: 32vh; overflow-y: auto; text-align: center;
+    padding: 0 20px; white-space: pre-wrap; }
+
+  /* ---- คลื่นเสียงรอบวงแหวนตอนฟัง ---- */
+  .sonar { position: absolute; inset: 10%; border-radius: 50%; border: 2.5px solid transparent;
+    pointer-events: none; opacity: 0; }
+  .stage[data-state="listening"] .sonar { border-color: rgba(255,107,94,.55); animation: sonar 1.8s ease-out infinite; }
+  .stage[data-state="listening"].talking .sonar { animation-duration: .85s; border-color: rgba(255,213,77,.65); }
+  .sonar.s2 { animation-delay: .6s !important; }
+  .sonar.s3 { animation-delay: 1.2s !important; }
+  @keyframes sonar { 0% { transform: scale(.78); opacity: .95; } 100% { transform: scale(1.22); opacity: 0; } }
+
+  /* ---- วาบ + ติ๊ง เมื่อได้ยินชื่อ Kitty ---- */
+  .stage.wakeflash .core { box-shadow: 0 0 95px rgba(255,213,77,.6), inset 0 0 40px rgba(0,0,0,.45); }
+  .stage.wakeflash .r3 { border-top-color: #ffd54d; }
+
+  /* ---- Mascot เดินเข้าฉากตอนเปิดหน้า ---- */
+  .av { animation: walkin 1.5s cubic-bezier(.3,.9,.4,1) .25s both; }
+  @keyframes walkin { 0% { transform: translateX(-125%) rotate(-5deg); } 55% { transform: translateX(5%) rotate(2deg); }
+    80% { transform: translateX(-2%) rotate(-1deg); } 100% { transform: translateX(0) rotate(0); } }
+
+  /* ---- บรรยากาศตามเวลา ---- */
+  .stage[data-tod="morning"] .core { background: radial-gradient(circle at 50% 22%, #41411f, #15270f 60%, #081108 100%); }
+  .stage[data-tod="morning"] .r3 { border-top-color: #ffd54d; }
+  .stage[data-tod="evening"] .core { background: radial-gradient(circle at 50% 22%, #3a2a4a, #1d1430 62%, #0a0712 100%); }
+  .stage[data-tod="night"] .core { background: radial-gradient(circle at 50% 22%, #101c33, #0a1222 62%, #04070e 100%); }
+  .mv-deye { transform-box: fill-box; transform-origin: center; transition: transform .4s; }
+  .stage[data-tod="night"][data-state="idle"] .mv-deye { transform: scaleY(.5); }
+  .mv-zzz { opacity: 0; }
+  .stage[data-tod="night"][data-state="idle"] .mv-zzz { opacity: 1; animation: zzz 2.6s ease-in-out infinite; }
+  @keyframes zzz { 0%,100% { transform: translateY(0); opacity: .35; } 50% { transform: translateY(-6px); opacity: 1; } }
+
+  /* ---- การ์ดแชร์คำตอบ ---- */
+  .share-btn-row { margin-top: 8px; }
+  .share-btn-row button { border: 1px solid var(--line); background: none; color: var(--muted);
+    border-radius: 999px; padding: 5px 13px; font: inherit; font-size: 12px; cursor: pointer; }
+  .share-btn-row button:hover { color: var(--accent); border-color: var(--accent-dim); }
+  .share-ov { position: fixed; inset: 0; z-index: 60; background: rgba(2,6,5,.82);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; }
+  .share-ov img { max-width: min(680px, 94vw); max-height: 72vh; border-radius: 14px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+  .share-ov .share-acts { display: flex; gap: 10px; }
+  .share-ov .share-acts button { border: 1.5px solid var(--accent); background: rgba(14,110,99,.3); color: #eafffb;
+    border-radius: 10px; padding: 10px 18px; font: inherit; font-weight: 700; cursor: pointer; }
+  .share-ov .share-tip { color: var(--muted); font-size: 12.5px; text-align: center; }
   .deep:hover { color: var(--accent); }
 
   /* มือถือ: ซ้อนแนวตั้ง, orb เล็กลง */
@@ -372,6 +425,8 @@
         title="เปิดหูต่อเนื่อง — เรียก 'Kitty' นำหน้าคำถาม ไม่ต้องกดอีก · พูด 'หยุดฟัง' เพื่อปิด">🎙♾ โหมดประชุม</button>
       <button class="chip chip-btn" id="btn-web" type="button" hidden
         title="ให้ Kitty ค้นข้อมูลล่าสุดจากเว็บเมื่อจำเป็น (ช้าลงเล็กน้อย) — หรือพูดนำหน้าว่า 'ค้นเว็บ'">🌐 ค้นเว็บ: ปิด</button>
+      <button class="chip chip-btn" id="btn-kiosk" type="button"
+        title="โหมดจอใหญ่สำหรับห้องประชุม — ซ่อนแชท ขยายคำตอบ เต็มจอ">🖥 จอใหญ่</button>
       <button class="chip chip-btn" id="btn-present" type="button" title="แสดง/ซ่อนแผนภาพ">🗺 แผนภาพ</button>
       <a class="chip" style="text-decoration:none" href="https://claude.ai/artifact/HMnTNgriXRG61ZMotzYMbg#warroom" title="เวอร์ชันรวมกับ Scenario Studio — ส่งบทสนทนาไปวิเคราะห์เต็มได้ในหน้าเดียว">⭐ เวอร์ชันรวมใหม่</a>
     </div>
@@ -384,6 +439,9 @@
         <div class="ring r1"></div>
         <div class="ring r2"></div>
         <div class="ring r3"></div>
+        <div class="sonar s1"></div>
+        <div class="sonar s2"></div>
+        <div class="sonar s3"></div>
         <div class="core">
           <svg class="av" viewBox="0 0 220 198" aria-hidden="true">
             <defs>
@@ -518,6 +576,7 @@
                 <path d="M100 103 C106 99.8 114 99.8 120 103 L120 105 C114 102.2 106 102.2 100 105 Z" fill="#fff"/>
                 <ellipse cx="110" cy="111" rx="5.6" ry="2.8" fill="#b05a4a"/>
               </g>
+              <text class="mv-zzz" x="176" y="36" font-size="16" fill="#9fd8ff">💤</text>
             </g>
             <!-- sparkles -->
             <g fill="#aee9ff">
@@ -529,6 +588,7 @@
           <span class="st" id="orb-state">พร้อมรับคำถาม</span>
         </div>
       </div>
+      <div class="kiosk-answer" id="kiosk-answer"></div>
       <p class="hint-line" id="hint">แตะวงแหวน หรือกด <b>Space</b> แล้วถามได้เลย —
         ผู้ช่วยรู้จัก Paradigm ทั้ง <b id="k-count">72</b> เรื่องของ PCC และจะตอบพร้อมอ้างอิงว่าใช้หลักการไหน</p>
       <div class="ptrail" id="ptrail" hidden><span class="ptrail-label">🧭 เส้นทางความรู้ของการประชุมนี้</span></div>
@@ -696,7 +756,10 @@
   const stage = $('stage');
 
   let K = null, kContext = '';
-  let sampleFn = null, dict = null, tts = null;
+  let sampleFn = null, dict = null, tts = null, downloadsCap = null;
+  (async () => {
+    try { if (window.claude && window.claude.use) downloadsCap = await window.claude.use('downloads'); } catch (_) {}
+  })();
   let state = 'idle';         // idle | listening | thinking | speaking
   let turns = [];             // บทสนทนา (หน้าเป็นคนเก็บ)
   let ctl = null;
@@ -713,6 +776,54 @@
     stage.dataset.state = s;
     if (s !== 'idle') delete stage.dataset.pose;
     $('orb-state').textContent = STATE_TXT[s] || '';
+  }
+
+  /* ---------- บรรยากาศตามเวลา ---------- */
+  (function () {
+    const h = new Date().getHours();
+    const tod = (h >= 5 && h < 11) ? 'morning' : (h >= 18 && h < 22) ? 'evening' : (h >= 22 || h < 5) ? 'night' : '';
+    if (!tod) return;
+    stage.dataset.tod = tod;
+    STATE_TXT.idle = tod === 'morning' ? 'อรุณสวัสดิ์ครับ ☀️ พร้อมรับคำถาม'
+      : tod === 'evening' ? 'สวัสดียามเย็นครับ 🌆 พร้อมรับคำถาม'
+      : 'ดึกแล้วนะครับ 🌙 แต่พร้อมรับคำถามเสมอ';
+    $('orb-state').textContent = STATE_TXT.idle;
+  })();
+
+  /* ---------- โหมดจอใหญ่ (Kiosk) ---------- */
+  let kioskOn = false;
+  $('btn-kiosk').onclick = () => {
+    kioskOn = !kioskOn;
+    stage.classList.toggle('kiosk', kioskOn);
+    $('btn-kiosk').classList.toggle('pinned', kioskOn);
+    try {
+      if (kioskOn && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+      else if (!kioskOn && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    } catch (_) {}
+  };
+
+  /* ---------- เสียงติ๊งเมื่อได้ยินชื่อ Kitty ---------- */
+  let dingCtx = null;
+  function ding() {
+    try {
+      const C = window.AudioContext || window.webkitAudioContext;
+      if (C) {
+        if (!dingCtx) dingCtx = new C();
+        if (dingCtx.state === 'suspended') dingCtx.resume().catch(() => {});
+        const t0 = dingCtx.currentTime;
+        [[988, 0], [1319, .09]].forEach(([f, d2]) => {
+          const o = dingCtx.createOscillator(), g = dingCtx.createGain();
+          o.type = 'sine'; o.frequency.value = f;
+          g.gain.setValueAtTime(0, t0 + d2);
+          g.gain.linearRampToValueAtTime(.17, t0 + d2 + .01);
+          g.gain.exponentialRampToValueAtTime(.0001, t0 + d2 + .28);
+          o.connect(g).connect(dingCtx.destination);
+          o.start(t0 + d2); o.stop(t0 + d2 + .32);
+        });
+      }
+    } catch (_) {}
+    stage.classList.add('wakeflash');
+    setTimeout(() => stage.classList.remove('wakeflash'), 700);
   }
 
   /* ---------- ชุดเทศกาล + ท่าพิเศษสุ่มตอนว่าง ---------- */
@@ -832,8 +943,94 @@
     holder.appendChild(row);
     $('feed').scrollTop = $('feed').scrollHeight;
   }
+
+  /* ---------- การ์ดแชร์คำตอบเป็นภาพ ---------- */
+  function wrapCanvasText(c2, text, maxW) {
+    const out = [];
+    let line = '';
+    for (const ch of String(text).replace(/\s+/g, ' ')) {
+      const t = line + ch;
+      if (c2.measureText(t).width > maxW && line) { out.push(line); line = ch === ' ' ? '' : ch; }
+      else line = t;
+    }
+    if (line.trim()) out.push(line);
+    return out;
+  }
+  function shareCard(q, a, ids) {
+    const W = 1080, P = 64;
+    const cv = document.createElement('canvas');
+    cv.width = W; cv.height = 100;
+    const c2 = cv.getContext('2d');
+    const fontQ = '600 34px "IBM Plex Sans Thai","Noto Sans Thai",sans-serif';
+    const fontA = '400 29px "Noto Sans Thai",sans-serif';
+    const aa = String(a).slice(0, 650) + (String(a).length > 650 ? '…' : '');
+    c2.font = fontQ;
+    const qLines = wrapCanvasText(c2, 'ถาม: ' + String(q).slice(0, 200), W - P * 2).slice(0, 4);
+    c2.font = fontA;
+    const aLines = wrapCanvasText(c2, aa, W - P * 2).slice(0, 16);
+    const titles = (ids || []).map((id) => (K && K.paradigms[id] && K.paradigms[id].title) || id).join(' · ');
+    const H = 190 + qLines.length * 50 + 34 + aLines.length * 46 + 130;
+    cv.width = W; cv.height = H;
+    const g = c2.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#0d2a26'); g.addColorStop(1, '#051b17');
+    c2.fillStyle = g; c2.fillRect(0, 0, W, H);
+    c2.strokeStyle = '#22d3b8'; c2.lineWidth = 5;
+    c2.strokeRect(12, 12, W - 24, H - 24);
+    c2.fillStyle = '#22d3b8';
+    c2.font = '700 23px "IBM Plex Sans Thai",sans-serif';
+    c2.fillText('🎙 PCC WAR ROOM · PARADIGM ASSISTANT', P, 92);
+    let y = 168;
+    c2.fillStyle = '#ffd54d'; c2.font = fontQ;
+    qLines.forEach((L) => { c2.fillText(L, P, y); y += 50; });
+    y += 26;
+    c2.fillStyle = '#eafffb'; c2.font = fontA;
+    aLines.forEach((L) => { c2.fillText(L, P, y); y += 46; });
+    c2.fillStyle = '#5f7a74'; c2.font = '400 20px "Noto Sans Thai",sans-serif';
+    c2.fillText(('🤖 คำตอบจาก AI · ' + new Date().toLocaleDateString('th-TH')
+      + (titles ? ' · อ้างอิง: ' + titles : '')).slice(0, 90), P, H - 58);
+    const url = cv.toDataURL('image/png');
+    const ov = document.createElement('div');
+    ov.className = 'share-ov';
+    const img = document.createElement('img');
+    img.src = url; img.alt = 'การ์ดคำตอบ';
+    const acts = document.createElement('div');
+    acts.className = 'share-acts';
+    const dl = document.createElement('button');
+    dl.type = 'button'; dl.textContent = '💾 บันทึกรูป';
+    dl.onclick = () => {
+      cv.toBlob(async (blob) => {
+        if (downloadsCap && blob) {
+          try { await downloadsCap.save({ filename: 'pcc-warroom-card.png', data: blob }); return; } catch (_) {}
+        }
+        const aEl = document.createElement('a');
+        aEl.href = url; aEl.download = 'pcc-warroom-card.png';
+        document.body.appendChild(aEl); aEl.click(); aEl.remove();
+      }, 'image/png');
+    };
+    const cls = document.createElement('button');
+    cls.type = 'button'; cls.textContent = 'ปิด ✕';
+    cls.onclick = () => ov.remove();
+    acts.append(dl, cls);
+    const tip = document.createElement('div');
+    tip.className = 'share-tip';
+    tip.textContent = 'ถ้าปุ่มบันทึกไม่ทำงาน: คลิกขวา (หรือกดค้างบนมือถือ) ที่รูป แล้วเลือกบันทึกรูปภาพ';
+    ov.append(img, acts, tip);
+    ov.onclick = (e) => { if (e.target === ov) ov.remove(); };
+    document.body.appendChild(ov);
+  }
+  function addShareBtn(holder, q, a, ids) {
+    const row = document.createElement('div');
+    row.className = 'share-btn-row';
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = '🖼 แชร์เป็นการ์ดภาพ';
+    b.onclick = () => shareCard(q, a, ids);
+    row.appendChild(b);
+    holder.appendChild(row);
+  }
+
   /* ---------- โหมดประชุม: เปิดหูต่อเนื่อง เรียกชื่อแล้วถามได้เลย ---------- */
-  let handsFree = false, meetTimer = 0, meetIdle = 0, hintDefault = '';
+  let handsFree = false, meetTimer = 0, meetIdle = 0, hintDefault = '', talkKick = 0, wakeDinged = false;
   const WAKES = ['kitty', 'คิตตี้', 'คิตตี', 'คิดตี้', 'กิตตี้'];
   function wakeMatch(q) {
     const low = q.toLowerCase();
@@ -884,6 +1081,7 @@
       if (!buf) return;
       if (wakeMatch(buf)) { dict.stop(); return; }
       micFinal = ''; micPartial = '';
+      wakeDinged = false;
       $('orb-state').textContent = 'โหมดประชุม — เรียก "Kitty" แล้วถามได้เลย';
     }, 1800);
   }
@@ -916,9 +1114,13 @@
       $('btn-meet').onclick = () => setMeet(!handsFree);
       dict.onPartial(({ text }) => {
         micPartial = text;
+        stage.classList.add('talking');
+        clearTimeout(talkKick);
+        talkKick = setTimeout(() => stage.classList.remove('talking'), 380);
         const buf = micFinal + (micFinal ? ' ' : '') + text;
-        const tag = handsFree && wakeMatch(buf.trim()) ? '🎯 ' : '';
-        $('orb-state').textContent = tag + '“' + buf.slice(-60) + '”';
+        const got = handsFree && wakeMatch(buf.trim());
+        if (got && !wakeDinged) { wakeDinged = true; ding(); }
+        $('orb-state').textContent = (got ? '🎯 ' : '') + '“' + buf.slice(-60) + '”';
         meetHeard();
       });
       dict.onFinal(({ text }) => { micFinal += (micFinal ? ' ' : '') + text; micPartial = ''; meetHeard(); });
@@ -926,9 +1128,11 @@
         if (s === 'listening') {
           setState('listening');
           meetNeedTap = false;
+          wakeDinged = false;
           if (handsFree) $('orb-state').textContent = 'โหมดประชุม — เรียก "Kitty" แล้วถามได้เลย';
         } else if (state === 'listening') {
           // หยุดฟังแล้ว → ส่งสิ่งที่ได้ยินไปถาม
+          wakeDinged = false;
           const q = (micFinal + ' ' + micPartial).trim();
           micFinal = ''; micPartial = '';
           if (handsFree) {
@@ -1208,7 +1412,12 @@
         signal: ctl.signal,
         ...(wantWeb ? { webSearch: true } : {}),
         ...(imgs.length ? { images: imgs } : {}),
-        onText: ({ text: t }) => { bubble.textContent = t.split('[[')[0]; $('feed').scrollTop = $('feed').scrollHeight; }
+        onText: ({ text: t }) => {
+          const vis = t.split('[[')[0];
+          bubble.textContent = vis;
+          $('kiosk-answer').textContent = vis;
+          $('feed').scrollTop = $('feed').scrollHeight;
+        }
       });
       const text = res.text;
       const sources = res.sources || [];
@@ -1217,9 +1426,11 @@
       stage.dataset.mood = mood;
       turns.push({ role: 'assistant', content: clean });
       bubble.textContent = clean;
+      $('kiosk-answer').textContent = clean;
       showCards(ids);
       showSuggestions(nexts, bubble.parentElement);
       showSources(bubble.parentElement, sources);
+      addShareBtn(bubble.parentElement, q, clean, ids);
       donePresent();
       if (tts) await speakSynced(clean, ids);
       else setState('idle');
@@ -1270,6 +1481,7 @@
     $('feed').querySelectorAll('.msg').forEach((m) => m.remove());
     $('feed-empty').hidden = false;
     $('pcards').replaceChildren();
+    $('kiosk-answer').textContent = '';
     setState('idle');
   };
 })();

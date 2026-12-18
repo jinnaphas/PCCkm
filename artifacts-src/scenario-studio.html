@@ -478,6 +478,53 @@
   .wr-root .att-chip button { background: none; border: 0; color: var(--wrmut); cursor: pointer; font-size: 12px; }
   .wr-root .srcs { font-size: 11.5px; color: var(--wrmut); margin-top: 6px; display: flex; gap: 10px; flex-wrap: wrap; }
   .wr-root .srcs a { color: var(--wracc); text-decoration: none; border-bottom: 1px dotted var(--wracc2); }
+
+  /* ---- โหมดจอใหญ่ (Kiosk) War Room ---- */
+  .wr-root.kiosk .wr-panel, .wr-root.kiosk .wr-hint, .wr-root.kiosk #wr-ask, .wr-root.kiosk .wr-send,
+  .wr-root.kiosk #wr-btn-att, .wr-root.kiosk #wr-att-row, .wr-root.kiosk .wr-deep-btn { display: none !important; }
+  .wr-root.kiosk .wr-orb { width: min(420px, 56vw); }
+  .wr-kiosk-answer { display: none; }
+  .wr-root.kiosk .wr-kiosk-answer { display: block; font-size: clamp(19px, 2.2vw, 28px); line-height: 1.75;
+    color: var(--wrfg); max-width: 74ch; max-height: 32vh; overflow-y: auto; text-align: center;
+    padding: 0 20px; white-space: pre-wrap; }
+  /* ---- คลื่นเสียงรอบวงแหวนตอนฟัง ---- */
+  .wr-root .sonar { position: absolute; inset: 10%; border-radius: 50%; border: 2.5px solid transparent;
+    pointer-events: none; opacity: 0; }
+  .wr-root[data-state="listening"] .sonar { border-color: rgba(255,107,94,.55); animation: sonar 1.8s ease-out infinite; }
+  .wr-root[data-state="listening"].talking .sonar { animation-duration: .85s; border-color: rgba(255,213,77,.65); }
+  .wr-root .sonar.s2 { animation-delay: .6s !important; }
+  .wr-root .sonar.s3 { animation-delay: 1.2s !important; }
+  @keyframes sonar { 0% { transform: scale(.78); opacity: .95; } 100% { transform: scale(1.22); opacity: 0; } }
+  /* ---- วาบเมื่อได้ยินชื่อ Kitty ---- */
+  .wr-root.wakeflash .wr-core { box-shadow: 0 0 95px rgba(255,213,77,.6), inset 0 0 40px rgba(0,0,0,.45); }
+  .wr-root.wakeflash .wr-r3 { border-top-color: #ffd54d; }
+  /* ---- Mascot เดินเข้าฉาก ---- */
+  .wr-av { animation: walkin 1.5s cubic-bezier(.3,.9,.4,1) .25s both; }
+  @keyframes walkin { 0% { transform: translateX(-125%) rotate(-5deg); } 55% { transform: translateX(5%) rotate(2deg); }
+    80% { transform: translateX(-2%) rotate(-1deg); } 100% { transform: translateX(0) rotate(0); } }
+  /* ---- บรรยากาศตามเวลา ---- */
+  .wr-root[data-tod="morning"] .wr-core { background: radial-gradient(circle at 50% 22%, #41411f, #15270f 60%, #081108 100%); }
+  .wr-root[data-tod="morning"] .wr-r3 { border-top-color: #ffd54d; }
+  .wr-root[data-tod="evening"] .wr-core { background: radial-gradient(circle at 50% 22%, #3a2a4a, #1d1430 62%, #0a0712 100%); }
+  .wr-root[data-tod="night"] .wr-core { background: radial-gradient(circle at 50% 22%, #101c33, #0a1222 62%, #04070e 100%); }
+  .mv-deye { transform-box: fill-box; transform-origin: center; transition: transform .4s; }
+  .wr-root[data-tod="night"][data-state="idle"] .mv-deye { transform: scaleY(.5); }
+  .mv-zzz { opacity: 0; }
+  .wr-root[data-tod="night"][data-state="idle"] .mv-zzz { opacity: 1; animation: zzz 2.6s ease-in-out infinite; }
+  @keyframes zzz { 0%,100% { transform: translateY(0); opacity: .35; } 50% { transform: translateY(-6px); opacity: 1; } }
+  /* ---- การ์ดแชร์คำตอบ (War Room) ---- */
+  .wr-root .share-btn-row { margin-top: 8px; }
+  .wr-root .share-btn-row button { border: 1px solid var(--wrline); background: none; color: var(--wrmut);
+    border-radius: 999px; padding: 5px 13px; font: inherit; font-size: 12px; cursor: pointer; }
+  .wr-root .share-btn-row button:hover { color: var(--wracc); border-color: var(--wracc2); }
+  .share-ov { position: fixed; inset: 0; z-index: 80; background: rgba(2,6,5,.82);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; }
+  .share-ov img { max-width: min(680px, 94vw); max-height: 72vh; border-radius: 14px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+  .share-ov .share-acts { display: flex; gap: 10px; }
+  .share-ov .share-acts button { border: 1.5px solid #22d3b8; background: rgba(14,110,99,.35); color: #eafffb;
+    border-radius: 10px; padding: 10px 18px; font: inherit; font-weight: 700; cursor: pointer; }
+  .share-ov .share-tip { color: #9fb6b0; font-size: 12.5px; text-align: center; }
   #wr-ask { flex: 1; min-width: 160px; background: var(--wrbg2); color: var(--wrfg);
     border: 1px solid var(--wrline); border-radius: 12px; padding: 12px 15px; font: inherit; }
   .wr-send { background: var(--wracc2); color: #eafffb; border: 0; border-radius: 12px;
@@ -494,7 +541,8 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .wr-r1, .wr-r2, .wr-r3, .wr-core, .wr-av, .cv-head, .cv-eye, .cv-pupils, .cv-hand, .cv-mouth-open, .cv-smile,
-    .mv-flame, .mv-scan, .mv-wave rect, .mv-dots circle, .mv-spark, .mv-wavehand, .mv-visor, .mv-dstar { animation: none !important; }
+    .mv-flame, .mv-scan, .mv-wave rect, .mv-dots circle, .mv-spark, .mv-wavehand, .mv-visor, .mv-dstar,
+    .wr-root .sonar, .mv-zzz { animation: none !important; }
   }
 
   [hidden] { display: none !important; }
@@ -745,6 +793,8 @@
       <span class="wr-chip" id="wr-chip-voice">เสียงตอบ <b>—</b></span>
       <button class="wr-chip wr-chip-btn" id="wr-btn-web" type="button" hidden
         title="ให้ Kitty ค้นข้อมูลล่าสุดจากเว็บเมื่อจำเป็น (ช้าลงเล็กน้อย) — หรือพูดนำหน้าว่า 'ค้นเว็บ'">🌐 ค้นเว็บ: ปิด</button>
+      <button class="wr-chip wr-chip-btn" id="wr-btn-kiosk" type="button"
+        title="โหมดจอใหญ่สำหรับห้องประชุม — ซ่อนแชท ขยายคำตอบ เต็มจอ">🖥 จอใหญ่</button>
       <button class="wr-chip wr-chip-btn" id="wr-btn-meet" type="button" hidden
         title="เปิดหูต่อเนื่อง — เรียก 'Kitty' นำหน้าคำถาม ไม่ต้องกดอีก · พูด 'หยุดฟัง' เพื่อปิด">🎙♾ โหมดประชุม</button>
       <button class="wr-chip wr-chip-btn" id="wr-exit" type="button">ออกจากโหมด ✕</button>
@@ -757,6 +807,9 @@
         <div class="wr-ring wr-r1"></div>
         <div class="wr-ring wr-r2"></div>
         <div class="wr-ring wr-r3"></div>
+        <div class="sonar s1"></div>
+        <div class="sonar s2"></div>
+        <div class="sonar s3"></div>
         <div class="wr-core">
           <svg class="wr-av" viewBox="0 0 220 198" aria-hidden="true">
             <defs>
@@ -884,6 +937,7 @@
                 <path d="M100 103 C106 99.8 114 99.8 120 103 L120 105 C114 102.2 106 102.2 100 105 Z" fill="#fff"/>
                 <ellipse cx="110" cy="111" rx="5.6" ry="2.8" fill="#b05a4a"/>
               </g>
+              <text class="mv-zzz" x="176" y="36" font-size="16" fill="#9fd8ff">💤</text>
             </g>
             <g fill="#aee9ff">
               <path class="mv-spark s1" d="M44 48 L46 53 L51 55 L46 57 L44 62 L42 57 L37 55 L42 53 Z"/>
@@ -894,6 +948,7 @@
           <span class="wr-st" id="wr-orb-state">พร้อมรับคำถาม</span>
         </div>
       </div>
+      <div class="wr-kiosk-answer" id="wr-kiosk-answer"></div>
       <p class="wr-hint">แตะวงแหวน หรือกด <b>Space</b> แล้วถามได้เลย — ผู้ช่วยรู้จัก Paradigm ทั้ง <b id="wr-k-count">72</b> เรื่องของ PCC</p>
       <div class="ptrail" id="wr-ptrail" hidden><span class="ptrail-label">🧭 เส้นทางความรู้ของการประชุมนี้</span></div>
     </div>
@@ -1487,6 +1542,7 @@
       if (!buf) return;
       if (wrWakeMatch(buf)) { dict.stop(); return; }
       wrFinal = ''; wrPartial = '';
+      wrWakeDinged = false;
       $('wr-orb-state').textContent = 'โหมดประชุม — เรียก "Kitty" แล้วถามได้เลย';
     }, 1800);
   }
@@ -1522,7 +1578,14 @@
     $('wr-btn-meet').onclick = () => wrSetMeet(!wrHandsFree);
     const ta = $('f-problem');
     dict.onPartial(({ text }) => {
-      if (wrActive()) { wrPartial = text; wrHeard(); wrMeetHeard(); }
+      if (wrActive()) {
+        wrPartial = text;
+        $('wr-root').classList.add('talking');
+        clearTimeout(wrTalkKick);
+        wrTalkKick = setTimeout(() => $('wr-root').classList.remove('talking'), 380);
+        if (wrHandsFree && !wrWakeDinged && wrWakeMatch((wrFinal + wrPartial).trim())) { wrWakeDinged = true; wrDing(); }
+        wrHeard(); wrMeetHeard();
+      }
       else ta.value = micBase + micFinal + text;
     });
     dict.onFinal(({ text }) => {
@@ -1537,8 +1600,10 @@
         if (state === 'listening') {
           wrSetState('listening');
           wrMeetNeedTap = false;
+          wrWakeDinged = false;
           if (wrHandsFree) $('wr-orb-state').textContent = 'โหมดประชุม — เรียก "Kitty" แล้วถามได้เลย';
         } else if (wrState === 'listening') {
+          wrWakeDinged = false;
           const q = (wrFinal + ' ' + wrPartial).trim();
           wrFinal = ''; wrPartial = '';
           if (wrHandsFree) {
@@ -1864,6 +1929,139 @@
     if (s !== 'idle') delete $('wr-root').dataset.pose;
     $('wr-orb-state').textContent = WR_TXT[s] || '';
   }
+  /* ---------- บรรยากาศตามเวลา (War Room) ---------- */
+  (function () {
+    const h = new Date().getHours();
+    const tod = (h >= 5 && h < 11) ? 'morning' : (h >= 18 && h < 22) ? 'evening' : (h >= 22 || h < 5) ? 'night' : '';
+    if (!tod) return;
+    $('wr-root').dataset.tod = tod;
+    WR_TXT.idle = tod === 'morning' ? 'อรุณสวัสดิ์ครับ ☀️ พร้อมรับคำถาม'
+      : tod === 'evening' ? 'สวัสดียามเย็นครับ 🌆 พร้อมรับคำถาม'
+      : 'ดึกแล้วนะครับ 🌙 แต่พร้อมรับคำถามเสมอ';
+    $('wr-orb-state').textContent = WR_TXT.idle;
+  })();
+
+  /* ---------- โหมดจอใหญ่ (Kiosk) ---------- */
+  let wrKioskOn = false;
+  $('wr-btn-kiosk').onclick = () => {
+    wrKioskOn = !wrKioskOn;
+    $('wr-root').classList.toggle('kiosk', wrKioskOn);
+    $('wr-btn-kiosk').classList.toggle('pinned', wrKioskOn);
+    try {
+      if (wrKioskOn && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+      else if (!wrKioskOn && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    } catch (_) {}
+  };
+
+  /* ---------- เสียงติ๊งเมื่อได้ยินชื่อ Kitty ---------- */
+  let wrDingCtx = null, wrTalkKick = 0, wrWakeDinged = false;
+  function wrDing() {
+    try {
+      const C = window.AudioContext || window.webkitAudioContext;
+      if (C) {
+        if (!wrDingCtx) wrDingCtx = new C();
+        if (wrDingCtx.state === 'suspended') wrDingCtx.resume().catch(() => {});
+        const t0 = wrDingCtx.currentTime;
+        [[988, 0], [1319, .09]].forEach(([f, d2]) => {
+          const o = wrDingCtx.createOscillator(), g = wrDingCtx.createGain();
+          o.type = 'sine'; o.frequency.value = f;
+          g.gain.setValueAtTime(0, t0 + d2);
+          g.gain.linearRampToValueAtTime(.17, t0 + d2 + .01);
+          g.gain.exponentialRampToValueAtTime(.0001, t0 + d2 + .28);
+          o.connect(g).connect(wrDingCtx.destination);
+          o.start(t0 + d2); o.stop(t0 + d2 + .32);
+        });
+      }
+    } catch (_) {}
+    $('wr-root').classList.add('wakeflash');
+    setTimeout(() => $('wr-root').classList.remove('wakeflash'), 700);
+  }
+
+  /* ---------- การ์ดแชร์คำตอบเป็นภาพ (War Room) ---------- */
+  function wrWrapCanvasText(c2, text, maxW) {
+    const out = [];
+    let line = '';
+    for (const ch of String(text).replace(/\s+/g, ' ')) {
+      const t = line + ch;
+      if (c2.measureText(t).width > maxW && line) { out.push(line); line = ch === ' ' ? '' : ch; }
+      else line = t;
+    }
+    if (line.trim()) out.push(line);
+    return out;
+  }
+  function wrShareCard(q, a, ids) {
+    const W = 1080, P = 64;
+    const cv = document.createElement('canvas');
+    cv.width = W; cv.height = 100;
+    const c2 = cv.getContext('2d');
+    const fontQ = '600 34px "IBM Plex Sans Thai","Noto Sans Thai",sans-serif';
+    const fontA = '400 29px "Noto Sans Thai",sans-serif';
+    const aa = String(a).slice(0, 650) + (String(a).length > 650 ? '…' : '');
+    c2.font = fontQ;
+    const qLines = wrWrapCanvasText(c2, 'ถาม: ' + String(q).slice(0, 200), W - P * 2).slice(0, 4);
+    c2.font = fontA;
+    const aLines = wrWrapCanvasText(c2, aa, W - P * 2).slice(0, 16);
+    const titles = (ids || []).map((id) => (K && K.paradigms[id] && K.paradigms[id].title) || id).join(' · ');
+    const H = 190 + qLines.length * 50 + 34 + aLines.length * 46 + 130;
+    cv.width = W; cv.height = H;
+    const g = c2.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#0d2a26'); g.addColorStop(1, '#051b17');
+    c2.fillStyle = g; c2.fillRect(0, 0, W, H);
+    c2.strokeStyle = '#22d3b8'; c2.lineWidth = 5;
+    c2.strokeRect(12, 12, W - 24, H - 24);
+    c2.fillStyle = '#22d3b8';
+    c2.font = '700 23px "IBM Plex Sans Thai",sans-serif';
+    c2.fillText('🎙 PCC WAR ROOM · PARADIGM ASSISTANT', P, 92);
+    let y = 168;
+    c2.fillStyle = '#ffd54d'; c2.font = fontQ;
+    qLines.forEach((L) => { c2.fillText(L, P, y); y += 50; });
+    y += 26;
+    c2.fillStyle = '#eafffb'; c2.font = fontA;
+    aLines.forEach((L) => { c2.fillText(L, P, y); y += 46; });
+    c2.fillStyle = '#5f7a74'; c2.font = '400 20px "Noto Sans Thai",sans-serif';
+    c2.fillText(('🤖 คำตอบจาก AI · ' + new Date().toLocaleDateString('th-TH')
+      + (titles ? ' · อ้างอิง: ' + titles : '')).slice(0, 90), P, H - 58);
+    const url = cv.toDataURL('image/png');
+    const ov = document.createElement('div');
+    ov.className = 'share-ov';
+    const img = document.createElement('img');
+    img.src = url; img.alt = 'การ์ดคำตอบ';
+    const acts = document.createElement('div');
+    acts.className = 'share-acts';
+    const dl = document.createElement('button');
+    dl.type = 'button'; dl.textContent = '💾 บันทึกรูป';
+    dl.onclick = () => {
+      cv.toBlob(async (blob) => {
+        if (downloads && blob) {
+          try { await downloads.save({ filename: 'pcc-warroom-card.png', data: blob }); return; } catch (_) {}
+        }
+        const aEl = document.createElement('a');
+        aEl.href = url; aEl.download = 'pcc-warroom-card.png';
+        document.body.appendChild(aEl); aEl.click(); aEl.remove();
+      }, 'image/png');
+    };
+    const cls = document.createElement('button');
+    cls.type = 'button'; cls.textContent = 'ปิด ✕';
+    cls.onclick = () => ov.remove();
+    acts.append(dl, cls);
+    const tip = document.createElement('div');
+    tip.className = 'share-tip';
+    tip.textContent = 'ถ้าปุ่มบันทึกไม่ทำงาน: คลิกขวา (หรือกดค้างบนมือถือ) ที่รูป แล้วเลือกบันทึกรูปภาพ';
+    ov.append(img, acts, tip);
+    ov.onclick = (e) => { if (e.target === ov) ov.remove(); };
+    document.body.appendChild(ov);
+  }
+  function wrAddShareBtn(holder, q, a, ids) {
+    const row = document.createElement('div');
+    row.className = 'share-btn-row';
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = '🖼 แชร์เป็นการ์ดภาพ';
+    b.onclick = () => wrShareCard(q, a, ids);
+    row.appendChild(b);
+    holder.appendChild(row);
+  }
+
   /* ชุดเทศกาล + ท่าพิเศษสุ่มตอนว่าง (Mascot) */
   (function () {
     const d = new Date(), m = d.getMonth() + 1, dd = d.getDate();
@@ -2084,7 +2282,12 @@
         signal: wrCtl.signal,
         ...(wantWeb ? { webSearch: true } : {}),
         ...(imgs.length ? { images: imgs } : {}),
-        onText: ({ text: t }) => { bubble.textContent = t.split('[[')[0]; wrScroll(); }
+        onText: ({ text: t }) => {
+          const vis = t.split('[[')[0];
+          bubble.textContent = vis;
+          $('wr-kiosk-answer').textContent = vis;
+          wrScroll();
+        }
       });
       const text = res.text;
       const sources = res.sources || [];
@@ -2093,9 +2296,11 @@
       $('wr-root').dataset.mood = mood;
       wrTurns.push({ role: 'assistant', content: clean });
       bubble.textContent = clean;
+      $('wr-kiosk-answer').textContent = clean;
       wrShowCards(ids);
       wrShowSuggestions(nexts, bubble.parentElement);
       wrShowSources(bubble.parentElement, sources);
+      wrAddShareBtn(bubble.parentElement, q, clean, ids);
       if (tts) await wrSpeakSynced(clean, ids);
       else wrSetState('idle');
       wrMeetResume(700);
@@ -2156,6 +2361,7 @@
     $('wr-feed').querySelectorAll('.wr-msg').forEach((m) => m.remove());
     $('wr-feed-empty').hidden = false;
     $('wr-pcards').replaceChildren();
+    $('wr-kiosk-answer').textContent = '';
     wrSetState('idle');
   };
   $('wr-exit').onclick = () => { location.hash = ''; };

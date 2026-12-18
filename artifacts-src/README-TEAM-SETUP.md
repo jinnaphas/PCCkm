@@ -22,7 +22,7 @@
 
 | ไฟล์ | ระบบ | capabilities (JSON) |
 |---|---|---|
-| `warroom-assistant.html` | War Room Assistant (Kiosk) | `{"dictation":{},"sample":{"webSearch":true,"images":true},"tts":{}}` |
+| `warroom-assistant.html` | War Room Assistant (Kiosk) | `{"dictation":{},"sample":{"webSearch":true,"images":true},"tts":{},"downloads":true}` |
 | `scenario-studio.html` | Scenario Studio + โหมด War Room | `{"dictation":{},"sample":{"webSearch":true,"images":true},"tts":{},"db":{},"downloads":true}` |
 | `lms-business-philosophy.html` | เกม 1 ปรัชญาธุรกิจ 8 ขั้น | `{"tts":{},"db":{},"user":{"scopes":["profile"]}}` |
 | `ooi-game.html` | เกม 2 Output·Outcome·Impact | `{"tts":{},"db":{},"user":{"scopes":["profile"]}}` |

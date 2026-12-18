@@ -299,7 +299,7 @@ function scExtractJson(text) {
 /* ---------- Paradigm Information Flow (conceptual view) ---------- */
 
 const SC_FLOW_SVG = `
-<svg class="pf-svg" viewBox="0 0 1080 430" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="ผังการไหลของข้อมูล: แหล่งองค์ความรู้ PCCkm และ Paradigm จาก CEO รวมเป็น Pool กลาง ส่งเข้า AI วิเคราะห์ร่วมกับปัญหาที่ผู้ใช้ใส่ ออกเป็น Report 3 Options แล้วบันทึกกลับเป็น Knowledge">
+<svg class="pf-svg" viewBox="0 0 1080 430" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="ผังการไหลของข้อมูล: แหล่งองค์ความรู้ PCCkm และ Paradigm จาก CEO รวมเป็น Pool กลาง ส่งเข้า AI วิเคราะห์ร่วมกับปัญหาที่ผู้ใช้ใส่ รวมถึงคำถามเสียงจากโหมด War Room ซึ่ง AI ตอบกลับทันทีด้วยเสียง ออกเป็น Report 3 Options แล้วบันทึกกลับเป็น Knowledge">
   <defs>
     <marker id="pf-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0 0 L10 5 L0 10 z" style="fill:var(--pf-accent)"/>
@@ -325,6 +325,8 @@ const SC_FLOW_SVG = `
   <path id="pf-p4" class="pf-flow" d="M600 292 L600 202" marker-end="url(#pf-ar)"/>
   <text class="pf-lbl" x="612" y="252" text-anchor="start">โจทย์</text>
   <path id="pf-p5" class="pf-flow" d="M660 140 L742 140" marker-end="url(#pf-ar)"/>
+  <path id="pf-p7" class="pf-flow" d="M648 190 C678 226, 695 258, 703 292" marker-end="url(#pf-ar)"/>
+  <text class="pf-lbl" x="693" y="233" text-anchor="middle">ตอบเสียง 🎙</text>
   <path id="pf-p6" class="pf-loop" d="M903 284 L903 388 Q903 402 889 402 L346 402 Q332 402 332 388 L332 202" marker-end="url(#pf-ar2)"/>
   <text class="pf-lbl-loop" x="165" y="346" text-anchor="middle">💾 Knowledge วนกลับเข้าคลัง</text>
   <text class="pf-lbl-loop" x="165" y="366" text-anchor="middle">ใช้อ้างอิงการวิเคราะห์รอบถัดไป</text>
@@ -342,7 +344,7 @@ const SC_FLOW_SVG = `
 
   <rect class="pf-pool" x="285" y="88" width="160" height="104" rx="14"/>
   <text class="pf-t" x="365" y="120" text-anchor="middle">PCCkm Pool</text>
-  <text class="pf-s" x="365" y="142" text-anchor="middle" style="font-size:12.5px">72 Paradigms</text>
+  <text class="pf-s" id="pf-count" x="365" y="142" text-anchor="middle" style="font-size:12.5px">72 Paradigms</text>
   <text class="pf-s" x="365" y="162" text-anchor="middle">มาตรฐานอ้างอิง (Standard)</text>
 
   <circle class="pf-halo" cx="600" cy="140" r="66" stroke-width="9"/>
@@ -351,16 +353,20 @@ const SC_FLOW_SVG = `
   <text class="pf-ai-text" x="600" y="150" text-anchor="middle" style="font-size:15px;font-weight:700">AI วิเคราะห์</text>
   <text class="pf-ai-text" x="600" y="169" text-anchor="middle" style="font-size:11px">ตามวิธีคิด 5 ขั้น</text>
 
-  <rect class="pf-node" x="488" y="296" width="224" height="86" rx="12"/>
-  <text class="pf-t" x="600" y="321" text-anchor="middle">ปัญหา / Use Case</text>
-  <text class="pf-s" x="600" y="340" text-anchor="middle">จากพนักงาน · ผู้บริหาร</text>
+  <rect class="pf-node" x="466" y="296" width="290" height="86" rx="12"/>
+  <text class="pf-t" x="611" y="318" text-anchor="middle">ปัญหา / Use Case</text>
+  <text class="pf-s" x="611" y="337" text-anchor="middle">จากพนักงาน · ผู้บริหาร · เสียงในห้องประชุม</text>
   <a href="#/scenario">
-    <rect class="pf-link" x="500" y="350" width="108" height="22" rx="11"/>
-    <text class="pf-link-t" x="554" y="365" text-anchor="middle">เว็บ PCCkm · API</text>
+    <rect class="pf-link" x="476" y="350" width="104" height="22" rx="11"/>
+    <text class="pf-link-t" x="528" y="365" text-anchor="middle">เว็บ PCCkm · API</text>
   </a>
   <a href="https://claude.ai/artifact/HMnTNgriXRG61ZMotzYMbg" target="_blank" rel="noopener">
-    <rect class="pf-link" x="616" y="350" width="84" height="22" rx="11"/>
-    <text class="pf-link-t" x="658" y="365" text-anchor="middle">claude.ai</text>
+    <rect class="pf-link" x="588" y="350" width="72" height="22" rx="11"/>
+    <text class="pf-link-t" x="624" y="365" text-anchor="middle">claude.ai</text>
+  </a>
+  <a href="https://claude.ai/artifact/HMnTNgriXRG61ZMotzYMbg#warroom" target="_blank" rel="noopener">
+    <rect class="pf-link" x="668" y="350" width="84" height="22" rx="11"/>
+    <text class="pf-link-t" x="710" y="365" text-anchor="middle">🎙 War Room</text>
   </a>
 
   <rect class="pf-node" x="748" y="46" width="305" height="236" rx="14"/>
@@ -382,6 +388,7 @@ const SC_FLOW_SVG = `
   <circle class="pf-dot" r="4.5"><animateMotion dur="1.6s" begin="-0.8s" repeatCount="indefinite"><mpath xlink:href="#pf-p3" href="#pf-p3"/></animateMotion></circle>
   <circle class="pf-dot" r="4.5"><animateMotion dur="1.5s" repeatCount="indefinite"><mpath xlink:href="#pf-p4" href="#pf-p4"/></animateMotion></circle>
   <circle class="pf-dot" r="4.5"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath xlink:href="#pf-p5" href="#pf-p5"/></animateMotion></circle>
+  <circle class="pf-dot" r="4.5"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath xlink:href="#pf-p7" href="#pf-p7"/></animateMotion></circle>
   <circle class="pf-dot-amb" r="4.5"><animateMotion dur="5.5s" repeatCount="indefinite"><mpath xlink:href="#pf-p6" href="#pf-p6"/></animateMotion></circle>
   <circle class="pf-dot-amb" r="4.5"><animateMotion dur="5.5s" begin="-2.7s" repeatCount="indefinite"><mpath xlink:href="#pf-p6" href="#pf-p6"/></animateMotion></circle>
 </svg>`;
@@ -411,7 +418,8 @@ function renderScenarioPage(app) {
           <div class="pf-scroll">${SC_FLOW_SVG}</div>
           <figcaption class="pf-cap">องค์ความรู้จาก PCCkm Library และ Paradigm จาก CEO รวมเป็น Pool กลางที่ PCCkm →
             AI วิเคราะห์ร่วมกับโจทย์ที่ใส่เข้ามา (ผ่านหน้านี้แบบเรียก API — พร้อมต่อยอด AI ตัวอื่นเมื่อ Scale
-            หรือผ่าน claude.ai) → ได้ Scenario Solution 3 ระดับ แล้วบันทึกกลับเป็น Knowledge ครบวงจร</figcaption>
+            ผ่าน claude.ai หรือถามด้วยเสียงในโหมด 🎙 War Room ที่เรียก "Kitty" แล้ว AI ตอบกลับทันทีพร้อมการ์ด Paradigm
+            และส่งต่อเข้าวิเคราะห์เต็มรูปแบบได้) → ได้ Scenario Solution 3 ระดับ แล้วบันทึกกลับเป็น Knowledge ครบวงจร</figcaption>
         </figure>
       </details>
 
@@ -490,6 +498,12 @@ function renderScenarioPage(app) {
 
       <div id="sc-saved"></div>
     </div>`;
+
+  // อัปเดตจำนวนองค์ความรู้ในผังตามคลังจริง
+  scLoadKnowledge().then((K) => {
+    const pc = document.getElementById('pf-count');
+    if (pc) pc.textContent = Object.keys(K.paradigms || {}).length + ' Paradigms';
+  }).catch(() => {});
 
   // โจทย์ที่ส่งต่อมาจาก War Room
   if (scPrefillProblem) {

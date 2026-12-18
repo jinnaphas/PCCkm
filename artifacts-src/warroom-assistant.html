@@ -537,6 +537,12 @@
     <marker id="pf-ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0 0 L10 5 L0 10 z" style="fill:var(--pf-amber)"/>
     </marker>
+    <linearGradient id="pfm-f" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#1550ae"/><stop offset="1" stop-color="#2f86df"/>
+    </linearGradient>
+    <radialGradient id="pfm-s" cx="50%" cy="38%" r="75%">
+      <stop offset="0" stop-color="#fff2e2"/><stop offset="100%" stop-color="#ffdcbb"/>
+    </radialGradient>
     <radialGradient id="pf-g-ai" cx="50%" cy="35%" r="80%">
       <stop offset="0%" style="stop-color:var(--pf-ai-1,#1a9d8b)"/>
       <stop offset="100%" style="stop-color:var(--pf-ai-2,#0a5248)"/>
@@ -552,12 +558,14 @@
   <text class="pf-lbl" x="243" y="143" text-anchor="middle">รวม Pool</text>
   <path id="pf-p3" class="pf-flow" d="M449 140 L528 140" marker-end="url(#pf-ar)"/>
   <text class="pf-lbl" x="489" y="126" text-anchor="middle">องค์ความรู้</text>
-  <path id="pf-p4" class="pf-flow" d="M600 292 L600 202" marker-end="url(#pf-ar)"/>
-  <text class="pf-lbl" x="612" y="252" text-anchor="start">โจทย์</text>
+  <path id="pf-p4" class="pf-flow" d="M661 292 C661 254, 640 222, 618 198" marker-end="url(#pf-ar)"/>
+  <text class="pf-lbl" x="668" y="252" text-anchor="start">โจทย์</text>
   <path id="pf-p5" class="pf-flow" d="M660 140 L742 140" marker-end="url(#pf-ar)"/>
-  <path id="pf-p7" class="pf-flow" d="M648 190 C678 226, 695 258, 703 292" marker-end="url(#pf-ar)"/>
-  <text class="pf-lbl" x="693" y="233" text-anchor="middle">ตอบเสียง 🎙</text>
-  <path id="pf-p6" class="pf-loop" d="M903 284 L903 388 Q903 402 889 402 L346 402 Q332 402 332 388 L332 202" marker-end="url(#pf-ar2)"/>
+  <path id="pf-p8" class="pf-flow" d="M505 288 C525 250, 545 220, 560 199" marker-end="url(#pf-ar)"/>
+  <text class="pf-lbl" x="556" y="252" text-anchor="start">ถาม 🎙</text>
+  <path id="pf-p7" class="pf-flow" d="M545 203 C505 232, 465 258, 438 286" marker-end="url(#pf-ar)"/>
+  <text class="pf-lbl" x="430" y="244" text-anchor="end">ตอบ 🔊</text>
+  <path id="pf-p6" class="pf-loop" d="M903 284 L903 388 Q903 402 889 402 L332 402 Q318 402 318 388 L318 202" marker-end="url(#pf-ar2)"/>
   <text class="pf-lbl-loop" x="165" y="346" text-anchor="middle">💾 Knowledge วนกลับเข้าคลัง</text>
   <text class="pf-lbl-loop" x="165" y="366" text-anchor="middle">ใช้อ้างอิงการวิเคราะห์รอบถัดไป</text>
 
@@ -583,20 +591,38 @@
   <text class="pf-ai-text" x="600" y="150" text-anchor="middle" style="font-size:15px;font-weight:700">AI วิเคราะห์</text>
   <text class="pf-ai-text" x="600" y="169" text-anchor="middle" style="font-size:11px">ตามวิธีคิด 5 ขั้น</text>
 
-  <rect class="pf-node" x="466" y="296" width="290" height="86" rx="12"/>
-  <text class="pf-t" x="611" y="318" text-anchor="middle">ปัญหา / Use Case</text>
-  <text class="pf-s" x="611" y="337" text-anchor="middle">จากพนักงาน · ผู้บริหาร · เสียงในห้องประชุม</text>
+  <a href="https://claude.ai/artifact/HMnTNgriXRG61ZMotzYMbg#warroom" target="_blank" rel="noopener">
+    <rect class="pf-pool" x="336" y="288" width="206" height="100" rx="14"/>
+    <g transform="translate(348,302) scale(0.56) translate(-58,-8)">
+      <path d="M62 80 C62 46 84 30 110 30 C136 30 158 46 158 80 C158 102 148 116 128 121 C116 124 104 124 92 121 C72 116 62 102 62 80 Z" fill="url(#pfm-s)"/>
+      <path d="M58 80 C52 40 78 10 110 10 C138 10 157 26 161 46 C166 32 175 20 187 14 C181 28 179 40 182 52 C175 46 168 50 165 58 C164 66 162 74 158 80 C144 60 76 60 58 80 Z" fill="url(#pfm-f)"/>
+      <path d="M66 76 C64 44 86 18 110 18 C132 18 149 32 153 50 C157 40 163 31 171 26 C167 37 166 45 168 54 C163 50 158 53 156 59 C155 67 153 73 150 78 C138 60 80 60 66 76 Z" fill="#3b9be8" opacity=".85"/>
+      <path d="M84 26 C94 18 110 16 122 20 C111 22 99 29 92 40 C88 33 86 29 84 26 Z" fill="#8fd4ff" opacity=".9"/>
+      <rect x="54" y="72" width="14" height="24" rx="7" fill="#16233d"/>
+      <rect x="152" y="72" width="14" height="24" rx="7" fill="#16233d"/>
+      <rect x="68" y="60" width="84" height="32" rx="13" fill="#152a4e" stroke="#9fd8ff" stroke-width="2.4"/>
+      <circle cx="93" cy="73" r="5" fill="#7ff3ff"/>
+      <circle cx="127" cy="73" r="5" fill="#7ff3ff"/>
+      <circle cx="82" cy="101" r="5" fill="#ffc09a" opacity=".75"/>
+      <circle cx="138" cy="101" r="5" fill="#ffc09a" opacity=".75"/>
+      <path d="M94 101 C100 111 120 111 126 101 C120 117 100 117 94 101 Z" fill="#7c3a2d"/>
+      <path d="M96 102.5 C103 108 117 108 124 102.5 C117 107.5 103 107.5 96 102.5 Z" fill="#fff"/>
+    </g>
+    <text class="pf-t" x="478" y="318" text-anchor="middle">🎙 War Room</text>
+    <text class="pf-s" x="478" y="340" text-anchor="middle">ถาม–ตอบด้วยเสียง</text>
+    <text class="pf-s" x="478" y="358" text-anchor="middle">เรียก "Kitty" · การ์ด Paradigm</text>
+  </a>
+
+  <rect class="pf-node" x="566" y="296" width="190" height="86" rx="12"/>
+  <text class="pf-t" x="661" y="318" text-anchor="middle">ปัญหา / Use Case</text>
+  <text class="pf-s" x="661" y="337" text-anchor="middle">จากพนักงาน · ผู้บริหาร</text>
   <a href="https://jinnaphas.github.io/PCCkm/#/scenario" target="_blank" rel="noopener">
-    <rect class="pf-link" x="476" y="350" width="104" height="22" rx="11"/>
-    <text class="pf-link-t" x="528" y="365" text-anchor="middle">เว็บ PCCkm · API</text>
+    <rect class="pf-link" x="574" y="350" width="104" height="22" rx="11"/>
+    <text class="pf-link-t" x="626" y="365" text-anchor="middle">เว็บ PCCkm · API</text>
   </a>
   <a href="https://claude.ai/artifact/HMnTNgriXRG61ZMotzYMbg" target="_blank" rel="noopener">
-    <rect class="pf-link" x="588" y="350" width="72" height="22" rx="11"/>
-    <text class="pf-link-t" x="624" y="365" text-anchor="middle">claude.ai</text>
-  </a>
-  <a href="https://claude.ai/artifact/HMnTNgriXRG61ZMotzYMbg#warroom" target="_blank" rel="noopener">
-    <rect class="pf-link" x="668" y="350" width="84" height="22" rx="11"/>
-    <text class="pf-link-t" x="710" y="365" text-anchor="middle">🎙 War Room</text>
+    <rect class="pf-link" x="684" y="350" width="64" height="22" rx="11"/>
+    <text class="pf-link-t" x="716" y="365" text-anchor="middle">claude.ai</text>
   </a>
 
   <rect class="pf-node" x="748" y="46" width="305" height="236" rx="14"/>
@@ -618,6 +644,7 @@
   <circle class="pf-dot" r="4.5"><animateMotion dur="1.6s" begin="-0.8s" repeatCount="indefinite"><mpath xlink:href="#pf-p3" href="#pf-p3"/></animateMotion></circle>
   <circle class="pf-dot" r="4.5"><animateMotion dur="1.5s" repeatCount="indefinite"><mpath xlink:href="#pf-p4" href="#pf-p4"/></animateMotion></circle>
   <circle class="pf-dot" r="4.5"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath xlink:href="#pf-p5" href="#pf-p5"/></animateMotion></circle>
+  <circle class="pf-dot" r="4.5"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath xlink:href="#pf-p8" href="#pf-p8"/></animateMotion></circle>
   <circle class="pf-dot" r="4.5"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath xlink:href="#pf-p7" href="#pf-p7"/></animateMotion></circle>
   <circle class="pf-dot-amb" r="4.5"><animateMotion dur="5.5s" repeatCount="indefinite"><mpath xlink:href="#pf-p6" href="#pf-p6"/></animateMotion></circle>
   <circle class="pf-dot-amb" r="4.5"><animateMotion dur="5.5s" begin="-2.7s" repeatCount="indefinite"><mpath xlink:href="#pf-p6" href="#pf-p6"/></animateMotion></circle>

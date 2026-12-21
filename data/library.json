@@ -1749,16 +1749,16 @@
       "attachments": [
         {
           "kind": "file",
-          "path": "assets/strategy-bmd/total-quality-management-concept-tqm/v1-TQM_Concept.jpg",
-          "name": "TQM Concept.jpg",
-          "type": "jpg",
-          "size": 97952
+          "path": "assets/g1-paradigm/total-quality-management-concept-tqm/v2-TQM_7_Factor.png",
+          "name": "TQM 7 Factor.png",
+          "type": "png",
+          "size": 1573072
         }
       ],
-      "version": 1,
+      "version": 2,
       "createdAt": "2026-07-26T08:15:51.918Z",
       "createdBy": "JPP",
-      "updatedAt": "2026-07-26T08:15:51.918Z",
+      "updatedAt": "2026-12-21T16:34:58.321Z",
       "updatedBy": "JPP",
       "history": [
         {
@@ -1773,6 +1773,19 @@
           "updatedAt": "2026-07-26T08:15:51.918Z",
           "updatedBy": "JPP",
           "note": "เวอร์ชันแรก"
+        },
+        {
+          "version": 2,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g1-paradigm/total-quality-management-concept-tqm/v2-TQM_7_Factor.png",
+              "name": "TQM 7 Factor.png"
+            }
+          ],
+          "updatedAt": "2026-12-21T16:34:58.321Z",
+          "updatedBy": "JPP",
+          "note": "อัพเดตข้อมูล"
         }
       ]
     },

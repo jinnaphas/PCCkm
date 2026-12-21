@@ -1045,6 +1045,11 @@
       "title": "Variable vs Fixed Costs",
       "verified": true,
       "principle": "ต้นทุนคงที่ vs ต้นทุนผันแปร: Fixed (ค่าเช่า ประกัน เงินเดือนประจำ) เป็นเส้นราบ มาทุกเดือนไม่ว่าขายได้เท่าไร · Variable (วัตถุดิบ ค่าขนส่ง cloud และ token) โตตามจำนวนหน่วยที่ขาย · จุดที่เส้นรายได้ตัดเส้นต้นทุนรวมคือ Break-even — ต้นทุนคงที่คือรั้วที่ต้องข้าม และ Contribution Margin (ราคาขายลบต้นทุนผันแปรต่อหน่วย) ของทุกการขายคือสิ่งที่พาข้าม · มุมยุค AI: data centre เป็น fixed ของเจ้าของ แต่มิเตอร์ต่อ query เป็น variable ของผู้ใช้"
+    },
+    "tqm-leadership-pipeline": {
+      "title": "TQM 7 ข้อ × Leadership Pipeline",
+      "verified": true,
+      "principle": "TQM 7 ข้อ (นำองค์กร · วางแผนกลยุทธ์ · มุ่งเน้นลูกค้า · วัด-วิเคราะห์-จัดการความรู้ · มุ่งเน้นบุคลากร · จัดการกระบวนการ · ผลลัพธ์) มีเจ้าภาพทุกชั้นของ Leadership Pipeline: Manage Self ทำตามมาตรฐาน+Kaizen → Manage Others คุมคุณภาพหน้างานรายวัน → Manage Function วางมาตรฐาน/KPI สายงาน → Manage Business รับผิดชอบ P&L และกระบวนการ end-to-end → Manage Group จัดสรรทุนและแพลตฟอร์มร่วม → Manage Enterprise ชี้ทิศระยะยาว — คุณภาพคือหน้าที่ของทุกชั้น ไม่ใช่ของ QC"
     }
   },
   "usageGuide": {

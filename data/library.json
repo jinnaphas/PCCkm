@@ -5921,6 +5921,58 @@
           "note": "นำเข้าจาก LMS–KMS Artifact (จัดตามสายงาน)"
         }
       ]
+    },
+    {
+      "id": "tqm-leadership-pipeline",
+      "title": "TQM 7 ข้อ × Leadership Pipeline",
+      "description": "คำนิยามองค์ประกอบ TQM ทั้ง 7 (การนำองค์กร · วางแผนเชิงกลยุทธ์ · มุ่งเน้นลูกค้าและตลาด · วัด-วิเคราะห์-จัดการความรู้ · มุ่งเน้นบุคลากร · จัดการกระบวนการ · ผลลัพธ์) พร้อมหน้าที่ของแต่ละข้อไล่ตาม Leadership Pipeline ของ PCC 6 ระดับ ตั้งแต่ Manage Self ถึง Manage Enterprise",
+      "categoryId": "g1-paradigm",
+      "tags": [
+        "TQM",
+        "Leadership Pipeline",
+        "Common"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g1-paradigm/tqm-leadership-pipeline/v1-report.html",
+          "name": "report.html",
+          "type": "html",
+          "size": 19918
+        },
+        {
+          "kind": "file",
+          "path": "assets/g1-paradigm/tqm-leadership-pipeline/v1-report.md",
+          "name": "report.md",
+          "type": "md",
+          "size": 15725
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-21T04:11:23.000Z",
+      "createdBy": "JPP + Claude",
+      "updatedAt": "2026-12-21T04:11:23.000Z",
+      "updatedBy": "JPP + Claude",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g1-paradigm/tqm-leadership-pipeline/v1-report.html",
+              "name": "report.html"
+            },
+            {
+              "kind": "file",
+              "path": "assets/g1-paradigm/tqm-leadership-pipeline/v1-report.md",
+              "name": "report.md"
+            }
+          ],
+          "updatedAt": "2026-12-21T04:11:23.000Z",
+          "updatedBy": "JPP + Claude",
+          "note": "จัดทำจากแผนผัง TQM ภาษาไทย + ผัง Leadership Pipeline (Modified 1 May 2025)"
+        }
+      ]
     }
   ]
 }

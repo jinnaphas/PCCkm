@@ -1,7 +1,7 @@
 {
   "source": "https://claude.ai/artifact/RrWL1j6hSXa8fSH1ZiCQ6Q",
-  "sourceVersion": "1797487910-3915",
-  "lastChecked": "2026-12-17T06:45:00.000Z",
+  "sourceVersion": "1797571581-b28c",
+  "lastChecked": "2026-12-21T02:37:45.000Z",
   "items": {
     "img/cs-corporate-governance-charter.jpg": "corporate-governance-charter",
     "img/coo-price-differentiation.png": "price-differentiation-segments",
@@ -57,6 +57,14 @@
     "img/strategy-ends-ways-means.jpg": "end-way-mean",
     "img/holding-company-basic-memory.png": "creating-holding-operating-companies",
     "img/variable-vs-fixed-costs.jpg": "variable-vs-fixed-costs",
-    "img/capitalism.png": "capitalism-transformation"
+    "img/capitalism.png": "capitalism-transformation",
+    "img/digital-cost-iceberg.jpg": "digital-cost-iceberg",
+    "img/org-design-two-approaches.jpg": "org-design-two-approaches",
+    "img/org-design-framework-excellence.jpg": "org-design-framework-excellence",
+    "img/org-design-principles.jpg": "org-design-principles",
+    "img/org-design-effectiveness.jpg": "org-design-effectiveness",
+    "img/tqm-overview-th.jpg": "total-quality-management-concept-tqm",
+    "img/five-pillars-tqm.jpg": "five-pillar-of-tqm",
+    "img/org-design-4-components.jpg": "organization-design"
   }
 }

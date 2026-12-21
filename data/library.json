@@ -5729,6 +5729,198 @@
           "note": "เวอร์ชันแรก"
         }
       ]
+    },
+    {
+      "id": "digital-cost-iceberg",
+      "title": "ภูเขาน้ำแข็งต้นทุนดิจิทัล (Digital Cost Iceberg)",
+      "description": "ภูเขาน้ำแข็งต้นทุนดิจิทัล: ต้นทุนที่มองเห็นเหนือผิวน้ำคือการซื้อ (Purchase) ซึ่งเป็นเพียงส่วนเล็ก ส่วนที่จมอยู่ใต้น้ำและใหญ่กว่า คือการใช้งาน (Operation) การบริการและบำรุงรักษา (Service & maintenance) ผลกระทบต่อสิ่งแวดล้อม (Environmental impact) และการปลดระวาง (Decommissioning) โดยช่วงบนเชื่อมกับ Digital Engineering (DE) และช่วงล่างเชื่อมกับ Digital Business Technology Platform (DBTP)",
+      "categoryId": "g1-paradigm",
+      "tags": [
+        "COO",
+        "Digital",
+        "Cost"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g1-paradigm/digital-cost-iceberg/v1-digital-cost-iceberg.jpg",
+          "name": "digital-cost-iceberg.jpg",
+          "type": "jpg",
+          "size": 140781
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-21T02:37:45.000Z",
+      "createdBy": "JPP",
+      "updatedAt": "2026-12-21T02:37:45.000Z",
+      "updatedBy": "JPP",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g1-paradigm/digital-cost-iceberg/v1-digital-cost-iceberg.jpg",
+              "name": "digital-cost-iceberg.jpg"
+            }
+          ],
+          "updatedAt": "2026-12-21T02:37:45.000Z",
+          "updatedBy": "JPP",
+          "note": "นำเข้าจาก LMS–KMS Artifact (จัดตามสายงาน)"
+        }
+      ]
+    },
+    {
+      "id": "org-design-two-approaches",
+      "title": "Two Ideal-Type Organization Design Approaches",
+      "description": "เปรียบเทียบแนวทางออกแบบองค์กร 2 แบบ: Mechanical System Design (โครงสร้างแนวดิ่ง งานประจำ วัฒนธรรมเข้มงวด ระบบทางการ เหมาะกับสภาพแวดล้อมที่มั่นคงและเน้นประสิทธิภาพ) กับ Natural System Design (โครงสร้างแนวราบ บทบาทที่ได้รับมอบอำนาจ วัฒนธรรมยืดหยุ่น แบ่งปันข้อมูล เหมาะกับสภาพแวดล้อมผันผวนและองค์กรแห่งการเรียนรู้)",
+      "categoryId": "g1-strategy",
+      "tags": [
+        "Organization Design"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g1-strategy/org-design-two-approaches/v1-org-design-two-approaches.jpg",
+          "name": "org-design-two-approaches.jpg",
+          "type": "jpg",
+          "size": 109072
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-21T02:37:45.000Z",
+      "createdBy": "JPP",
+      "updatedAt": "2026-12-21T02:37:45.000Z",
+      "updatedBy": "JPP",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g1-strategy/org-design-two-approaches/v1-org-design-two-approaches.jpg",
+              "name": "org-design-two-approaches.jpg"
+            }
+          ],
+          "updatedAt": "2026-12-21T02:37:45.000Z",
+          "updatedBy": "JPP",
+          "note": "นำเข้าจาก LMS–KMS Artifact (จัดตามสายงาน)"
+        }
+      ]
+    },
+    {
+      "id": "org-design-framework-excellence",
+      "title": "Framework for Excellence in Organization Design",
+      "description": "กรอบการออกแบบองค์กรให้ได้ผลเป็นเลิศ 5 ขั้น: 1 Business Model Design 2 Operating Model Design 3 Work Design 4 Job Design 5 Organization Structure Design แต่ละขั้นมีคำถามนำ เช่น เราแก้ปัญหาอะไรและสร้างคุณค่าอย่างไร จะส่งมอบและดำเนินธุรกิจอย่างไร และโครงสร้างแบบใดช่วยให้ขยายตัวได้",
+      "categoryId": "g1-strategy",
+      "tags": [
+        "Organization Design"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g1-strategy/org-design-framework-excellence/v1-org-design-framework-excellence.jpg",
+          "name": "org-design-framework-excellence.jpg",
+          "type": "jpg",
+          "size": 207790
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-21T02:37:45.000Z",
+      "createdBy": "JPP",
+      "updatedAt": "2026-12-21T02:37:45.000Z",
+      "updatedBy": "JPP",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g1-strategy/org-design-framework-excellence/v1-org-design-framework-excellence.jpg",
+              "name": "org-design-framework-excellence.jpg"
+            }
+          ],
+          "updatedAt": "2026-12-21T02:37:45.000Z",
+          "updatedBy": "JPP",
+          "note": "นำเข้าจาก LMS–KMS Artifact (จัดตามสายงาน)"
+        }
+      ]
+    },
+    {
+      "id": "org-design-principles",
+      "title": "Organization Design Principles",
+      "description": "หลักการออกแบบองค์กร 9 ข้อ แบ่ง 3 กลุ่ม: Design is System Change (1 Respect the process 2 Use minimum critical specifications 3 Create system awareness) Focus on Core Value (4 Control variance close to the work 5 Keep work whole 6 Direct information to usable location) และ Balance the Technical with the Human (7 Promote desired behavior through system elements 8 Design jobs for engagement 9 Do not refreeze)",
+      "categoryId": "g1-strategy",
+      "tags": [
+        "Organization Design"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g1-strategy/org-design-principles/v1-org-design-principles.jpg",
+          "name": "org-design-principles.jpg",
+          "type": "jpg",
+          "size": 268284
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-21T02:37:45.000Z",
+      "createdBy": "JPP",
+      "updatedAt": "2026-12-21T02:37:45.000Z",
+      "updatedBy": "JPP",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g1-strategy/org-design-principles/v1-org-design-principles.jpg",
+              "name": "org-design-principles.jpg"
+            }
+          ],
+          "updatedAt": "2026-12-21T02:37:45.000Z",
+          "updatedBy": "JPP",
+          "note": "นำเข้าจาก LMS–KMS Artifact (จัดตามสายงาน)"
+        }
+      ]
+    },
+    {
+      "id": "org-design-effectiveness",
+      "title": "Organizational Design and Organizational Effectiveness",
+      "description": "ปัจจัยนำเข้า 5 ด้าน (Strategy, Size and Life Cycle, Technology, Environment, Culture) ผ่านหลักการออกแบบองค์กร 5 ข้อ (Specialization, Coordination, Knowledge and competence, Control and commitment, Innovation and adoption) นำไปสู่ประสิทธิผลขององค์กร (Organizational Effectiveness)",
+      "categoryId": "g1-strategy",
+      "tags": [
+        "Organization Design"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g1-strategy/org-design-effectiveness/v1-org-design-effectiveness.jpg",
+          "name": "org-design-effectiveness.jpg",
+          "type": "jpg",
+          "size": 323899
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-21T02:37:45.000Z",
+      "createdBy": "JPP",
+      "updatedAt": "2026-12-21T02:37:45.000Z",
+      "updatedBy": "JPP",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g1-strategy/org-design-effectiveness/v1-org-design-effectiveness.jpg",
+              "name": "org-design-effectiveness.jpg"
+            }
+          ],
+          "updatedAt": "2026-12-21T02:37:45.000Z",
+          "updatedBy": "JPP",
+          "note": "นำเข้าจาก LMS–KMS Artifact (จัดตามสายงาน)"
+        }
+      ]
     }
   ]
 }

@@ -181,10 +181,11 @@
     { k: 'g1', ic: '🔁', nm: 'ปรัชญาธุรกิจ 8 ขั้น — ภารกิจพิชิตซื้อซ้ำ', url: 'https://claude.ai/artifact/HunBUWW5KijQnyjZ6y58hA' },
     { k: 'g2', ic: '🌳', nm: 'Output·Outcome·Impact — ภารกิจต้นไม้คุณค่า', url: 'https://claude.ai/artifact/QojWCTXrxFGbyHYKdzBZks' },
     { k: 'g3', ic: '🔍', nm: 'Scientific Problem Solving — นักสืบโรงงาน', url: 'https://claude.ai/artifact/JMCvVPfpfJEvvT5yELF8L8' },
-    { k: 'g4', ic: '⚖️', nm: 'End·Way·Mean — ศาลสมดุลแผนการ', url: 'https://claude.ai/artifact/Fc7DkcfYJKVftEoTpwXvvD' }
+    { k: 'g4', ic: '⚖️', nm: 'End·Way·Mean — ศาลสมดุลแผนการ', url: 'https://claude.ai/artifact/Fc7DkcfYJKVftEoTpwXvvD' },
+    { k: 'g5', ic: '🪜', nm: 'TQM × Leadership Pipeline — บันไดคุณภาพผู้นำ', url: 'https://claude.ai/artifact/6dSjqFNZXqbvyXUBqDhAtr' }
   ];
   const RANKS = [
-    [0, '🎒 นักเรียน Academy'], [9, '🔍 นักสืบฝึกหัด'], [18, '⚖️ ผู้พิพากษาสมดุล'], [27, '🏛 ปรมาจารย์ Paradigm']
+    [0, '🎒 นักเรียน Academy'], [9, '🔍 นักสืบฝึกหัด'], [18, '⚖️ ผู้พิพากษาสมดุล'], [27, '🏛 ปรมาจารย์ Paradigm'], [36, '🪜 ผู้นำบันไดคุณภาพ']
   ];
   function rankOf(stars) {
     let r = RANKS[0];
@@ -193,7 +194,7 @@
   }
   function nextRankAt(stars) {
     for (const [n] of RANKS) if (stars < n) return n;
-    return 36;
+    return 45;
   }
 
   /* ---------- Daily Recall question bank (จากเนื้อหา 4 Paradigm) ---------- */
@@ -355,9 +356,9 @@
       const bs = await db.doc('board/' + uid).get();
       if (bs && bs.exists) board = bs.data();
     } catch (_) {}
-    const stars = { g1: 0, g2: 0, g3: 0, g4: 0 };
+    const stars = { g1: 0, g2: 0, g3: 0, g4: 0, g5: 0 };
     if (board) GAMES.forEach((g) => { stars[g.k] = Math.max(0, Math.min(9, (board[g.k] | 0))); });
-    const total = stars.g1 + stars.g2 + stars.g3 + stars.g4;
+    const total = stars.g1 + stars.g2 + stars.g3 + stars.g4 + stars.g5;
 
     const head = mk('pp-head', undefined, 'div');
     const img = mk('', undefined, 'img');
@@ -372,7 +373,7 @@
     box.appendChild(head);
 
     const stats = mk('pp-stats', undefined, 'div');
-    [[total + '/36', '⭐ ดาวเกมรวม'], [(myDoc.streak | 0) + ' วัน', '🔥 สตรีคทวน'], [(myDoc.recallPts | 0), '🧠 คะแนนทวนสะสม']].forEach(([v, lb]) => {
+    [[total + '/45', '⭐ ดาวเกมรวม'], [(myDoc.streak | 0) + ' วัน', '🔥 สตรีคทวน'], [(myDoc.recallPts | 0), '🧠 คะแนนทวนสะสม']].forEach(([v, lb]) => {
       const s = mk('pp-stat', undefined, 'div');
       s.appendChild(mk('', v, 'b'));
       s.appendChild(mk('', lb));
@@ -519,7 +520,7 @@
       const rows = (ps.docs || []).map((d) => {
         const r = d.data() || {};
         const b = boardMap[d.id] || {};
-        const gStars = ['g1', 'g2', 'g3', 'g4'].reduce((a, k) => a + Math.max(0, Math.min(9, (b[k] | 0))), 0);
+        const gStars = ['g1', 'g2', 'g3', 'g4', 'g5'].reduce((a, k) => a + Math.max(0, Math.min(9, (b[k] | 0))), 0);
         const totalScore = gStars * 10 + (r.recallPts | 0) + (r.streak | 0);
         return { id: d.id, name: esc(r.name || 'ไม่ระบุชื่อ').slice(0, 40), dept: esc(r.dept || '').slice(0, 40),
           gStars, streak: r.streak | 0, pts: r.recallPts | 0, totalScore };
@@ -543,7 +544,7 @@
         tdName.appendChild(mk('', r.name, 'b'));
         if (r.dept) tdName.appendChild(mk('dept', r.dept));
         tr.appendChild(tdName);
-        tr.appendChild(mk('', r.gStars + '/36', 'td'));
+        tr.appendChild(mk('', r.gStars + '/45', 'td'));
         tr.appendChild(mk('', r.streak + ' วัน', 'td'));
         tr.appendChild(mk('', String(r.pts), 'td'));
         tr.appendChild(mk('tt', String(r.totalScore), 'td'));

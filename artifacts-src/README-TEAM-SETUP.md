@@ -1,6 +1,6 @@
 # คู่มือย้ายระบบขึ้น Team Workspace (ให้พนักงานใช้ไมค์/เสียง/AI ได้ครบ)
 
-โฟลเดอร์นี้คือ**ไฟล์ต้นฉบับของ Artifact ทั้ง 7 หน้า** ของ PCC Knowledge Ecosystem
+โฟลเดอร์นี้คือ**ไฟล์ต้นฉบับของ Artifact ทั้ง 8 หน้า** ของ PCC Knowledge Ecosystem
 เตรียมไว้สำหรับเผยแพร่ใหม่ภายใต้ **Team workspace** เพื่อให้สมาชิกองค์กรทุกคน
 ใช้ฟีเจอร์ AI / ไมค์ / เสียงพูด / ลีดเดอร์บอร์ด ได้ (ฟีเจอร์เหล่านี้ claude.ai
 เปิดให้เฉพาะผู้ชมที่อยู่ในองค์กรเดียวกับเจ้าของ artifact เท่านั้น)
@@ -12,7 +12,7 @@
    โดยเลือก repo `jinnaphas/PCCkm`
 3. สั่ง Claude ใน session นั้นว่า:
 
-   > อ่าน artifacts-src/README-TEAM-SETUP.md แล้วเผยแพร่ไฟล์ทั้ง 7 เป็น artifact
+   > อ่าน artifacts-src/README-TEAM-SETUP.md แล้วเผยแพร่ไฟล์ทั้ง 8 เป็น artifact
    > ตาม capabilities ที่ระบุ จากนั้นอัปเดตลิงก์เชื่อมโยงข้ามหน้าตามท้ายคู่มือ
 
 4. ได้ลิงก์ชุดใหม่แล้ว ให้ตั้งค่า Share ของทุกหน้าเป็น **Organization**
@@ -28,10 +28,11 @@
 | `ooi-game.html` | เกม 2 Output·Outcome·Impact | `{"tts":{},"db":{},"user":{"scopes":["profile"]}}` |
 | `sps-game.html` | เกม 3 Scientific Problem Solving | `{"tts":{},"db":{},"user":{"scopes":["profile"]}}` |
 | `ewm-game.html` | เกม 4 End·Way·Mean | `{"tts":{},"db":{},"user":{"scopes":["profile"]}}` |
+| `tqm-pipeline-game.html` | เกม 5 บันไดคุณภาพผู้นำ (TQM × Leadership Pipeline) | `{"tts":{},"db":{},"user":{"scopes":["profile"]}}` |
 | `arena.html` | Academy Arena (Passport/Recall/HoF) | `{"db":{"rules":[{"path":"players","read":"view","write":"admin"},{"path":"players/{self}","read":"view","write":"interact"},{"path":"board","read":"view","write":"admin"}]},"user":{"scopes":["profile"]}}` |
 
 หมายเหตุ:
-- ทั้ง 7 ไฟล์เป็นหน้าเดี่ยวจบในตัว — ไม่ต้องแนบไฟล์ประกอบ
+- ทั้ง 8 ไฟล์เป็นหน้าเดี่ยวจบในตัว — ไม่ต้องแนบไฟล์ประกอบ
   (องค์ความรู้ Paradigm ดึงสดจาก `https://jinnaphas.github.io/PCCkm/data/paradigm-knowledge.json`
   ดังนั้นเมื่อ repo อัปเดตความรู้ หน้า War Room จะได้ข้อมูลใหม่อัตโนมัติ ไม่ต้องเผยแพร่ซ้ำ)
 - Arena ใช้ db rules ตามตาราง ห้ามลดระดับ (players/board เขียนได้เฉพาะ admin
@@ -45,7 +46,8 @@
    "⭐ เวอร์ชันรวมใหม่" + ลิงก์ "วิเคราะห์เต็มรูปแบบ" (ชี้ scenario-studio)
 2. `scenario-studio.html` — `WR_GAME_MAP` (ลิงก์เกม 4 ตัว)
 3. `arena.html` — array `GAMES` (ลิงก์เกม 4 ตัว)
-4. แจ้งลิงก์ชุดใหม่กลับไปยัง session หลัก (ฝั่ง Personal) เพื่ออัปเดต
+4. `data/lms.json` — ลิงก์เกม 5 ฝังใน pipeline ทุกชั้น (`...#l=1..6`) ต้องชี้ลิงก์ใหม่
+5. แจ้งลิงก์ชุดใหม่กลับไปยัง session หลัก (ฝั่ง Personal) เพื่ออัปเดต
    `lms.html` และ `data/lms.json` บนเว็บ GitHub Pages ให้ชี้ลิงก์ใหม่
 
 ## ข้อควรรู้

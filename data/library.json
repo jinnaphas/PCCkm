@@ -1741,7 +1741,7 @@
     {
       "id": "total-quality-management-concept-tqm",
       "title": "Total Quality Management Concept (TQM)",
-      "description": "",
+      "description": "กรอบการบริหารจัดการองค์กรเพื่อผลการดำเนินงานที่ยั่งยืน 7 องค์ประกอบ: 1 การนำองค์กร · 2 การวางแผนเชิงกลยุทธ์ · 3 การมุ่งเน้นตลาดและลูกค้า · 4 การจัด การวิเคราะห์ สารสนเทศ และการจัดการความรู้ · 5 การมุ่งเน้นบุคลากร · 6 การจัดการกระบวนการ · 7 ผลลัพธ์ — พร้อมหัวข้อย่อย Drill Down และตัวชี้วัด Business Unit",
       "categoryId": "g1-paradigm",
       "tags": [
         "TQM"

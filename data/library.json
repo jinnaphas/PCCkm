@@ -1827,7 +1827,7 @@
             {
               "k": "b",
               "label": "Organization Management",
-              "doc": "organization-design"
+              "doc": "organization-management"
             },
             {
               "k": "c",
@@ -1836,7 +1836,8 @@
             },
             {
               "k": "d",
-              "label": "Priority Management (สำคัญ เร่งด่วน > ไม่สำคัญ เร่งด่วน > สำคัญ ไม่เร่งด่วน > ไม่สำคัญ ไม่เร่งด่วน)"
+              "label": "Priority Management (สำคัญ เร่งด่วน > ไม่สำคัญ เร่งด่วน > สำคัญ ไม่เร่งด่วน > ไม่สำคัญ ไม่เร่งด่วน)",
+              "doc": "priority-management"
             },
             {
               "k": "e",

@@ -1749,16 +1749,16 @@
       "attachments": [
         {
           "kind": "file",
-          "path": "assets/g1-paradigm/total-quality-management-concept-tqm/v3-TQM_7_Factor_to_Drill_Down.webp",
-          "name": "TQM 7 Factor to Drill Down.webp",
-          "type": "webp",
-          "size": 169346
+          "path": "assets/g1-paradigm/total-quality-management-concept-tqm/v4-TQM_7_Factor_drill_down_r2.png",
+          "name": "TQM 7 Factor drill down r2.png",
+          "type": "png",
+          "size": 2931271
         }
       ],
-      "version": 3,
+      "version": 4,
       "createdAt": "2026-07-26T08:15:51.918Z",
       "createdBy": "JPP",
-      "updatedAt": "2026-12-22T03:02:11.138Z",
+      "updatedAt": "2026-12-22T03:20:51.982Z",
       "updatedBy": "JPP",
       "history": [
         {
@@ -1797,6 +1797,19 @@
             }
           ],
           "updatedAt": "2026-12-22T03:02:11.138Z",
+          "updatedBy": "JPP",
+          "note": "อัพเดตข้อมูล"
+        },
+        {
+          "version": 4,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g1-paradigm/total-quality-management-concept-tqm/v4-TQM_7_Factor_drill_down_r2.png",
+              "name": "TQM 7 Factor drill down r2.png"
+            }
+          ],
+          "updatedAt": "2026-12-22T03:20:51.982Z",
           "updatedBy": "JPP",
           "note": "อัพเดตข้อมูล"
         }

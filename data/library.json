@@ -1820,7 +1820,8 @@
           "items": [
             {
               "k": "a",
-              "label": "General Management"
+              "label": "General Management",
+              "doc": "general-management"
             },
             {
               "k": "b",

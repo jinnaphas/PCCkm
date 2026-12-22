@@ -734,7 +734,7 @@
     "total-quality-management-concept-tqm": {
       "title": "Total Quality Management (TQM)",
       "verified": true,
-      "principle": "บริหารคุณภาพทั้งองค์กร: ลูกค้าเป็นศูนย์กลาง ปรับปรุงต่อเนื่องด้วย PDCA ทุกคนมีส่วนร่วม ตัดสินใจด้วยข้อมูล — คุณภาพคือระบบงาน ไม่ใช่การตรวจจับของเสียท้ายไลน์"
+      "principle": "บริหารคุณภาพทั้งองค์กร: ลูกค้าเป็นศูนย์กลาง ปรับปรุงต่อเนื่องด้วย PDCA ทุกคนมีส่วนร่วม ตัดสินใจด้วยข้อมูล — คุณภาพคือระบบงาน ไม่ใช่การตรวจจับของเสียท้ายไลน์ · Drill Down ข้อ 1 การนำองค์กร: ผู้นำต้องมีคุณสมบัติ 7 ข้อ — General Management (6 หน้าที่) · Organization Management · Portfolio Management · Priority Management (สำคัญ-เร่งด่วนก่อน) · Marginal Concept · Asset to Cash Conversion Cycle · Tricker Model — แต่ละข้อมี Paradigm ของตัวเองในคลัง เชื่อมถึงกันผ่านเอกสาร TQM"
     },
     "total-quality-control-tqc-management": {
       "title": "Total Quality Control (TQC)",
@@ -1050,6 +1050,11 @@
       "title": "TQM 7 ข้อ × Leadership Pipeline",
       "verified": true,
       "principle": "TQM 7 ข้อ (นำองค์กร · วางแผนกลยุทธ์ · มุ่งเน้นลูกค้า · วัด-วิเคราะห์-จัดการความรู้ · มุ่งเน้นบุคลากร · จัดการกระบวนการ · ผลลัพธ์) มีเจ้าภาพทุกชั้นของ Leadership Pipeline: Manage Self ทำตามมาตรฐาน+Kaizen → Manage Others คุมคุณภาพหน้างานรายวัน → Manage Function วางมาตรฐาน/KPI สายงาน → Manage Business รับผิดชอบ P&L และกระบวนการ end-to-end → Manage Group จัดสรรทุนและแพลตฟอร์มร่วม → Manage Enterprise ชี้ทิศระยะยาว — คุณภาพคือหน้าที่ของทุกชั้น ไม่ใช่ของ QC"
+    },
+    "general-management": {
+      "title": "General Management (6 หน้าที่ของผู้บริหาร)",
+      "verified": true,
+      "principle": "หน้าที่ผู้บริหารทั่วไป 6 ด้าน: Planning ตั้งเป้าหมายสั้น-ยาวและเลือกวิธีไปถึง · Organizing กำหนดตำแหน่ง หน้าที่ ความรับผิดชอบ ประสานงานข้ามคน และหาคนที่ใช่ให้แต่ละงาน · Leading กำกับงานรายวัน ช่วยแก้ปัญหา เปิดโอกาส พัฒนาทักษะ และทำให้ลูกน้องอยากทำงานให้ดีที่สุด ไม่ใช่แค่พอผ่าน · Controlling รายงานและวัดความคืบหน้าเทียบเป้า รู้สถานการณ์เพื่อเข้าแทรกแซงเมื่อองค์กรออกนอกเส้นทาง · Innovating พัฒนาไอเดียใหม่ ผสมไอเดียเก่า หยิบจากศาสตร์อื่นมาปรับใช้ และกระตุ้นให้คนอื่นสร้างนวัตกรรม · Representing เป็นตัวแทนองค์กรต่อภายนอก ภาครัฐ และผู้มีส่วนได้ส่วนเสีย — ใน TQM ของ PCC นี่คือคุณสมบัติข้อ (a) ของผู้นำใน ข้อ 1 การนำองค์กร (Leader and Team)"
     }
   },
   "usageGuide": {

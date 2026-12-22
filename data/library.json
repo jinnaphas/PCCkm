@@ -2009,7 +2009,8 @@
             },
             {
               "k": "d",
-              "label": "ESG improvement"
+              "label": "ESG improvement",
+              "doc": "esg-improvement"
             }
           ]
         }

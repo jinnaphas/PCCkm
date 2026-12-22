@@ -6400,6 +6400,42 @@
           "note": "เวอร์ชันแรก"
         }
       ]
+    },
+    {
+      "id": "teamwork",
+      "title": "Teamwork",
+      "description": "นิยามของ Teamwork",
+      "categoryId": "g1-strategy",
+      "tags": [],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g1-strategy/teamwork/v1-Teamwork.pdf",
+          "name": "Teamwork.pdf",
+          "type": "pdf",
+          "size": 301799
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-22T04:13:49.359Z",
+      "createdBy": "JPP",
+      "updatedAt": "2026-12-22T04:13:49.359Z",
+      "updatedBy": "JPP",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g1-strategy/teamwork/v1-Teamwork.pdf",
+              "name": "Teamwork.pdf"
+            }
+          ],
+          "updatedAt": "2026-12-22T04:13:49.359Z",
+          "updatedBy": "JPP",
+          "note": "เวอร์ชันแรก"
+        }
+      ]
     }
   ]
 }

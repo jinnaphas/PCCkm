@@ -497,6 +497,35 @@ function historyAttachmentLinks(h) {
   ).join('<br>');
 }
 
+/*
+ * Drill Down: เอกสารที่มี field `drilldown` (รายการหัวข้อย่อย) จะแสดงกล่องหัวข้อ
+ * ที่กดแต่ละข้อย่อยเพื่อกระโดดไปยัง Paradigm ที่เกี่ยวข้องได้ (#/doc/<id>)
+ * โครงสร้าง: [{ title, items: [{ k, label, doc }] }] — item ที่ไม่มี doc แสดงเป็นข้อความเฉยๆ
+ */
+function drilldownHtml(doc) {
+  const sections = Array.isArray(doc.drilldown) ? doc.drilldown : [];
+  if (!sections.length) return '';
+  return `
+      <section class="drilldown">
+        <h2>🔗 เจาะลึกตามหัวข้อ (Drill Down)</h2>
+        <p class="drill-hint">กดหัวข้อย่อยที่มีลิงก์ เพื่อเปิด Paradigm ที่เกี่ยวข้อง</p>
+        <div class="drill-grid">
+          ${sections.map((s) => `
+            <div class="drill-box">
+              <div class="drill-title">${escapeHtml(s.title || '')}</div>
+              <ul>
+                ${(s.items || []).map((it) => {
+                  const lbl = `${it.k ? `<b>${escapeHtml(it.k)}.</b> ` : ''}${escapeHtml(it.label || '')}`;
+                  return it.doc && docById(it.doc)
+                    ? `<li><a href="#/doc/${encodeURIComponent(it.doc)}" title="เปิด: ${escapeHtml(docById(it.doc).title)}">${lbl} ↗</a></li>`
+                    : `<li><span class="drill-plain">${lbl}</span></li>`;
+                }).join('') || '<li><span class="drill-plain">—</span></li>'}
+              </ul>
+            </div>`).join('')}
+        </div>
+      </section>`;
+}
+
 function renderDoc(app, docId) {
   const doc = docById(docId);
   if (!doc) { app.innerHTML = '<div class="empty-state">ไม่พบเอกสารนี้</div>'; return; }
@@ -542,6 +571,7 @@ function renderDoc(app, docId) {
       </header>
       <p class="doc-detail-desc">${escapeHtml(doc.description || '')}</p>
       ${llmBar}
+      ${drilldownHtml(doc)}
       <section class="attachments">
         <h2>ไฟล์แนบ</h2>
         <div class="attach-list" id="attach-list">

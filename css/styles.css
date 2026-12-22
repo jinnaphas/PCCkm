@@ -912,3 +912,21 @@ details.pf-wrap summary .pf-sub { font-weight: 400; color: var(--text-dim); font
 @media (prefers-reduced-motion: reduce) {
   .wr-r1, .wr-r2, .wr-r3, .wr-core, .wr-eye-l, .wr-eye-r, .wr-mouth { animation: none !important; }
 }
+
+/* ---------- Drill Down (เอกสารที่มี field drilldown) ---------- */
+.drilldown { margin: 18px 0 6px; }
+.drilldown h2 { font-size: 16px; margin: 0 0 2px; }
+.drill-hint { color: var(--muted, #6d7a74); font-size: 12.5px; margin: 0 0 10px; }
+.drill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+.drill-box { background: var(--surface, #fff); border: 1.5px solid var(--line, #e2e6de); border-radius: 14px; padding: 12px 14px; }
+.drill-title { font-weight: 700; font-size: 13.5px; margin-bottom: 7px; }
+.drill-box ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.drill-box li a {
+  display: block; text-decoration: none; font-size: 13px; line-height: 1.5;
+  border: 1.5px solid #cfe3df; background: #eef6f4; color: #0e6e63;
+  border-radius: 9px; padding: 6px 10px;
+}
+.drill-box li a:hover { border-color: #0e6e63; background: #e0efec; }
+.drill-box li a b { color: inherit; }
+.drill-plain { display: block; font-size: 13px; line-height: 1.5; color: var(--muted, #6d7a74);
+  border: 1.5px dashed var(--line, #e2e6de); border-radius: 9px; padding: 6px 10px; }

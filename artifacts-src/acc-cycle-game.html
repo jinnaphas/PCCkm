@@ -1,0 +1,676 @@
+<title>วงจรสินทรัพย์สู่เงินสด</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="เกม LMS ของ PCC สาย Accounting Finance สอน Asset to Cash Conversion Cycle Intellectual Capital ทุนทางปัญญา Human Capital Structural Capital Process Information Innovation Customer Capital Relationship Capital Tangible Assets Land Machinery Inventory Working Capital ESG Wealth Cash Reserve Dividends Capitalized Expensed วงจรสินทรัพย์สู่เงินสด ควิซ ลีดเดอร์บอร์ด ตามมาตรฐาน Gamification">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* PCC LMS Functional Game — Accounting & Finance (มาตรฐาน Gamification 3 ระดับ) */
+  :root {
+    --bg: #f1f3ee; --surface: #ffffff; --fg: #22312d; --muted: #6d7a74; --line: #dde3d8;
+    --teal: #0e6e63; --teal-soft: #d9ece8;
+    --gold: #d99a06; --gold-soft: #fdf1d4;
+    --good: #2e7d32; --good-bg: #e6f3e7;
+    --bad: #b3362b;  --bad-bg: #fbe9e7;
+    --blue: #1f5f8b; --blue-bg: #e3eef6;
+    --acc: #b45309; --acc-deep: #92600a;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font-family: "Noto Sans Thai", system-ui, sans-serif; font-size: 15.5px; line-height: 1.6;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0 40px;
+    background-image: radial-gradient(rgba(14, 110, 99, .06) 1.5px, transparent 1.5px);
+    background-size: 26px 26px;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; }
+  h1, h2, h3 { font-family: "IBM Plex Sans Thai", "Noto Sans Thai", sans-serif; text-wrap: balance; }
+  button { font-family: inherit; }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+    background: var(--surface); z-index: 11; }
+  .btn-start { background: var(--teal); color: #fff; border: 0; border-radius: 14px;
+    padding: 15px 38px; font-size: 18px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 6px 0 #09463f; transition: transform .08s; }
+  .btn-start:active { transform: translateY(4px); box-shadow: 0 2px 0 #09463f; }
+  .btn-next { background: var(--teal); color: #fff; border: 0; border-radius: 11px;
+    padding: 11px 26px; font-size: 15.5px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 0 #09463f; }
+  .btn-next:active { transform: translateY(3px); box-shadow: 0 1px 0 #09463f; }
+  .btn-next:disabled { opacity: .4; box-shadow: 0 4px 0 #9aa8a3; cursor: default; }
+  .btn-ghost { background: var(--surface); color: var(--teal); border: 1.5px solid var(--teal);
+    border-radius: 11px; padding: 11px 22px; font-size: 15px; font-weight: 700; cursor: pointer;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  .mini-btn { background: var(--teal); color: #fff; border: 0; border-radius: 10px; padding: 9px 18px;
+    font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: 0 3px 0 #09463f; }
+  .back-link { background: none; border: 0; color: var(--muted); font-size: 13.5px; cursor: pointer; padding: 6px 0; }
+  .back-link:hover { color: var(--teal); }
+
+  .home { text-align: center; padding: 34px 0 6px; }
+  .home .kicker { font-size: 12px; letter-spacing: .16em; color: var(--acc); font-weight: 700; }
+  .home h1 { font-size: clamp(29px, 6vw, 42px); margin: 10px 0 4px; }
+  .home .sub { color: var(--muted); max-width: 62ch; margin: 0 auto 14px; }
+  .riddle { background: linear-gradient(135deg, #16211f, var(--acc)); color: #fff; border-radius: 20px;
+    padding: 26px 24px; margin: 6px 0 20px; text-align: center; box-shadow: 0 14px 30px rgba(0,0,0,.22); }
+  .riddle .rq { font-size: 12px; letter-spacing: .22em; color: #ffffffb3; font-weight: 700; }
+  .riddle h2 { margin: 8px 0 6px; font-size: clamp(19px, 3.6vw, 26px); color: #fff; }
+  .riddle p { color: #ffffffd0; font-size: 14px; margin: 0 0 16px; }
+  .riddle .btn-start { background: #ffd54d; color: #223; box-shadow: 0 6px 0 #b38f13; }
+  .social-chip { display: inline-flex; align-items: center; gap: 7px; background: var(--surface);
+    border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 15px; font-size: 13px;
+    font-weight: 600; color: var(--muted); margin: 0 0 16px; }
+  .player-row { display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; margin: 0 0 14px; }
+  .player-row input { font: inherit; border: 1.5px solid var(--line); border-radius: 10px; padding: 9px 14px;
+    width: 220px; background: var(--surface); }
+  .player-row input:focus { outline: 2px solid var(--teal-soft); border-color: var(--teal); }
+  .player-chip { background: var(--teal-soft); border-radius: 999px; padding: 7px 16px; font-weight: 600; font-size: 14px; }
+  .player-chip button { background: none; border: 0; color: var(--teal); cursor: pointer; font-size: 12.5px; margin-left: 6px; text-decoration: underline; }
+  .home-links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 0 0 18px; }
+  .home-links .btn-ghost { padding: 9px 18px; font-size: 14px; }
+  .levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 0 0 18px; }
+  .lv-card { background: var(--surface); border: 2px solid var(--line); border-radius: 18px;
+    padding: 20px 18px 18px; text-align: left; position: relative;
+    transition: transform .15s, border-color .15s, box-shadow .15s; }
+  .lv-card.open { cursor: pointer; }
+  .lv-card.open:hover { transform: translateY(-4px); border-color: var(--teal); box-shadow: 0 12px 24px rgba(34,49,45,.1); }
+  .lv-card.locked { opacity: .62; }
+  .lv-card .lv-no { font-size: 11px; letter-spacing: .14em; font-weight: 700; }
+  .lv-card.c1 .lv-no { color: var(--good); } .lv-card.c2 .lv-no { color: var(--blue); } .lv-card.c3 .lv-no { color: var(--bad); }
+  .lv-card .lv-emoji { font-size: 38px; margin: 6px 0 2px; }
+  .lv-card h3 { margin: 0 0 2px; font-size: 18px; }
+  .lv-card .lv-sub { color: var(--muted); font-size: 13px; min-height: 42px; }
+  .lv-card .lv-fmt { font-size: 11px; color: var(--teal); font-weight: 700; margin-top: 6px; }
+  .lv-card .lv-stars { font-size: 16px; letter-spacing: 2px; margin-top: 6px; }
+  .lv-card .lock { position: absolute; top: 14px; right: 16px; font-size: 20px; }
+  .grad-banner { background: var(--gold-soft); border: 2px solid var(--gold); border-radius: 16px;
+    padding: 14px 20px; margin: 0 0 16px; font-weight: 700; color: #7a5600;
+    animation: pop .6s cubic-bezier(.2, 1.4, .4, 1); }
+
+  .quiz { padding: 26px 0 0; }
+  .q-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .q-top .q-tag { font-size: 12px; letter-spacing: .14em; font-weight: 700; color: var(--teal); }
+  .q-prog { display: flex; gap: 5px; }
+  .q-prog .dot { width: 11px; height: 11px; border-radius: 999px; background: var(--line); }
+  .q-prog .dot.hit { background: var(--good); }
+  .q-prog .dot.miss { background: var(--bad); }
+  .q-prog .dot.cur { outline: 2.5px solid var(--teal); outline-offset: 1.5px; }
+  .q-card { background: var(--surface); border: 2px solid var(--line); border-radius: 20px;
+    padding: 24px 22px 20px; margin: 14px 0 14px; box-shadow: 0 10px 24px rgba(34,49,45,.06); }
+  .q-card .q-text { font-size: clamp(17px, 3vw, 21px); font-weight: 700; margin: 0 0 16px; }
+  .opts { display: grid; gap: 10px; }
+  .opt { border: 2px solid var(--line); border-radius: 14px; background: var(--bg); cursor: pointer;
+    padding: 13px 16px; text-align: left; font-size: 15.5px; font-weight: 600;
+    transition: border-color .12s, transform .12s; }
+  .opt:hover { border-color: var(--teal); transform: translateY(-1px); }
+  .opt.pick-ok { border-color: var(--good); background: var(--good-bg); }
+  .opt.pick-bad { border-color: var(--bad); background: var(--bad-bg); }
+  .opt.reveal { border-color: var(--good); }
+  .opt:disabled { cursor: default; }
+  .teach { border-radius: 14px; padding: 13px 16px; margin: 12px 0 0; font-size: 14px; display: none; }
+  .teach.ok { display: block; background: var(--good-bg); border: 1.5px solid var(--good); }
+  .teach.bad { display: block; background: var(--bad-bg); border: 1.5px solid var(--bad); }
+  .teach b { display: block; margin-bottom: 2px; }
+  .q-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+
+  .board { padding: 26px 0 0; }
+  .board h2 { margin: 0 0 4px; }
+  .board .b-sub { color: var(--muted); font-size: 13.5px; margin: 0 0 14px; }
+  .board-msg { color: var(--muted); background: var(--surface); border: 1.5px dashed var(--line);
+    border-radius: 14px; padding: 18px; text-align: center; }
+  .board-table { width: 100%; border-collapse: collapse; background: var(--surface);
+    border-radius: 16px; overflow: hidden; box-shadow: 0 8px 22px rgba(34,49,45,.07); }
+  .board-table th { background: var(--teal); color: #fff; font-size: 13px; padding: 10px 10px; text-align: left; }
+  .board-table td { padding: 10px 10px; border-top: 1px solid var(--line); font-size: 14px; }
+  .board-table tr.me td { background: var(--gold-soft); font-weight: 700; }
+  .board-table .rk { width: 52px; font-weight: 700; }
+  .board-table .st { white-space: nowrap; letter-spacing: 1px; color: var(--gold); }
+  .board-table .tt { font-weight: 700; white-space: nowrap; }
+  .end { text-align: center; padding: 40px 0 0; }
+  .end .medal { font-size: 64px; animation: pop .6s cubic-bezier(.2, 1.4, .4, 1); }
+  .end h2 { font-size: clamp(24px, 5vw, 32px); margin: 8px 0 4px; }
+  .end .badge { display: inline-block; background: var(--gold-soft); border: 2px solid var(--gold);
+    color: #7a5600; border-radius: 999px; padding: 7px 20px; font-weight: 700; margin: 6px 0 10px; }
+  .end .stats { color: var(--muted); margin: 0 0 12px; }
+  .end .lesson { background: var(--surface); border: 2px solid var(--line); border-radius: 16px;
+    padding: 16px 18px; max-width: 560px; margin: 0 auto 16px; text-align: left; font-size: 14.5px; }
+  .end .acts { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 0 0 18px; }
+  .confetti { position: fixed; top: -4vh; font-size: 22px; z-index: 80; pointer-events: none;
+    animation: fall 3.4s linear forwards; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(540deg); opacity: .4; } }
+  @keyframes pop { 0% { transform: scale(.4); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+<body>
+<div class="wrap">
+
+  <section id="sc-home" class="home">
+    <div class="kicker">PCC LMS · FUNCTIONAL · ACCOUNTING & FINANCE 01</div>
+    <h1>💰 วงจรสินทรัพย์สู่เงินสด</h1>
+    <p class="sub">Asset to Cash Conversion Cycle — ทุนทางปัญญา (จับต้องไม่ได้) หนุนสินทรัพย์จับต้องได้ เพื่อสร้าง Wealth ภายใต้ ESG แล้วหมุนเงินสดกลับมาลงทุนต่อ</p>
+    <div id="riddle-slot"></div>
+    <div id="grad-banner-slot"></div>
+    <div id="social-slot"></div>
+    <div class="player-row" id="player-row"></div>
+    <div class="levels" id="levels"></div>
+    <div class="home-links">
+      <a class="btn-ghost" href="#board" id="lnk-board">🏅 ลีดเดอร์บอร์ด</a>
+      <a class="btn-ghost" href="https://jinnaphas.github.io/PCCkm/index.html#/doc/intellectual-capital" target="_blank" rel="noopener">📚 อ่านเนื้อหา</a>
+      <a class="btn-ghost" href="https://jinnaphas.github.io/PCCkm/lms.html" target="_blank" rel="noopener">🎓 กลับ LMS</a>
+    </div>
+  </section>
+
+  <section id="sc-quiz" class="quiz" hidden>
+    <button class="back-link" id="q-back">← กลับหน้าหลัก</button>
+    <div class="q-top">
+      <span class="q-tag" id="q-tag"></span>
+      <div class="q-prog" id="q-prog"></div>
+    </div>
+    <div class="q-card">
+      <p class="q-text" id="q-text"></p>
+      <div class="opts" id="q-opts"></div>
+      <div class="teach" id="q-teach"></div>
+    </div>
+    <div class="q-foot">
+      <span style="color:var(--muted);font-size:13px" id="q-count"></span>
+      <button class="btn-next" id="q-next" disabled>ข้อถัดไป →</button>
+    </div>
+  </section>
+
+  <section id="sc-board" class="board" hidden>
+    <button class="back-link" id="b-back">← กลับหน้าหลัก</button>
+    <h2>🏅 ลีดเดอร์บอร์ด — วงจรสินทรัพย์สู่เงินสด</h2>
+    <p class="b-sub">ดาวจาก 3 ด่าน (เต็ม 9 ⭐) — ตั้งชื่อผู้เล่นที่หน้าแรกเพื่อขึ้นกระดาน</p>
+    <div id="board-body"></div>
+  </section>
+
+  <section id="sc-end" class="end" hidden>
+    <div class="medal" id="end-medal"></div>
+    <h2 id="end-title"></h2>
+    <div class="badge" id="end-badge"></div>
+    <p class="stats" id="end-stats"></p>
+    <div class="lesson" id="end-lesson"></div>
+    <div class="acts">
+      <button class="btn-next" id="btn-cont"></button>
+      <button class="btn-ghost" id="btn-retry">🔁 เล่นด่านนี้อีกครั้ง</button>
+    </div>
+  </section>
+
+</div>
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const mk = (cls, txt, tag) => {
+    const e = document.createElement(tag || 'span');
+    if (cls) e.className = cls;
+    if (txt !== undefined) e.textContent = txt;
+    return e;
+  };
+  const useCap = (name) => {
+    try { if (window.claude && typeof window.claude.use === 'function') return window.claude.use(name); } catch (_) {}
+    return Promise.resolve(null);
+  };
+  let tts = null;
+  useCap('tts').then((t) => { tts = t || null; }).catch(() => {});
+  const dbP = useCap('db').then((d) => d || null).catch(() => null);
+
+  const AU = {
+    ctx: null,
+    ensure() {
+      try {
+        if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+        if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+        return this.ctx;
+      } catch (_) { return null; }
+    },
+    tone(f, dur, type, vol, delay, f2) {
+      const c = this.ensure(); if (!c) return;
+      const t0 = c.currentTime + (delay || 0);
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(f, t0);
+      if (f2) o.frequency.exponentialRampToValueAtTime(f2, t0 + dur);
+      g.gain.setValueAtTime(0, t0);
+      g.gain.linearRampToValueAtTime(vol || .14, t0 + .01);
+      g.gain.exponentialRampToValueAtTime(.0001, t0 + dur + .01);
+      o.connect(g).connect(c.destination);
+      o.start(t0); o.stop(t0 + dur + .1);
+    },
+    coin() { this.tone(880, .09, 'sine', .14); this.tone(1318, .16, 'sine', .11, .07); },
+    buzz() { this.tone(220, .18, 'square', .07, 0, 170); },
+    tada() { [523, 659, 784, 1047].forEach((f, i) => this.tone(f, .3, 'triangle', .1, i * .12)); }
+  };
+  function readAloud(text) {
+    if (tts) { try { tts.stop(); tts.speak(text, { language: 'th' }).catch(() => {}); } catch (_) {} }
+  }
+
+  /* ---------- เนื้อหาจากเอกสารจริงใน Paradigm Library ---------- */
+  const QDATA = [
+    [{ q: 'ทักษะ ความรู้ และความสามารถของพนักงาน คือทุนชนิดไหน?', o: ['Human Capital', 'Structural Capital', 'Customer Capital', 'Tangible Assets'], c: 0, t: 'Human Capital — ทุนมนุษย์ คือทุนทางปัญญาตัวแรกในผัง Asset to Cash Conversion Cycle' },
+     { q: 'Process capital · Information capital · Innovation capital เป็นส่วนประกอบของทุนชนิดไหน?', o: ['Structural Capital (Organization)', 'Human Capital', 'Relationship Capital', 'Customer Capital'], c: 0, t: 'Structural Capital ขององค์กร ประกอบด้วย Process + Information + Innovation capital' },
+     { q: 'ความสัมพันธ์กับพันธมิตรธุรกิจ ภาครัฐ นักลงทุน และสาธารณะ คือทุนชนิดไหน?', o: ['Relationship Capital', 'Customer Capital', 'Human Capital', 'Working Capital'], c: 0, t: 'Relationship Capital — ครอบคลุม Partnership, Government & Industry, Stakeholder & Investor, Public, Legal & ethical issue' },
+     { q: 'ที่ดิน เครื่องจักร สินค้าคงคลัง และลูกหนี้การค้า จัดเป็นอะไร?', o: ['Tangible Assets (สินทรัพย์จับต้องได้)', 'Intangible Assets', 'Structural Capital', 'Wealth'], c: 0, t: 'Tangible Assets: Land, Machinery, Inventory, Investments, Working Capital, Accounts Receivables, Shareowner’s Equity' },
+     { q: 'ฐานลูกค้าและความสัมพันธ์กับลูกค้า คือทุนชนิดไหน?', o: ['Customer Capital', 'Relationship Capital', 'Human Capital', 'Cash Reserve'], c: 0, t: 'Customer Capital — ทุนลูกค้า หนึ่งใน 4 ทุนทางปัญญา (Human · Structural · Customer · Relationship)' },
+     { q: 'ทุนทางปัญญาทั้ง 4 ชนิด จัดเป็นสินทรัพย์ประเภทไหน?', o: ['Intangible Assets — จับต้องไม่ได้', 'Tangible Assets — จับต้องได้', 'หนี้สิน', 'ค่าใช้จ่าย'], c: 0, t: 'ทุนทางปัญญาคือ Intangible Assets ที่ต้องเตรียมให้ "พร้อม" (Readiness) ก่อนนำไปหนุนสินทรัพย์จับต้องได้' },
+     { q: 'Working Capital และ Shareowner’s Equity อยู่ในกล่องไหนของผัง?', o: ['Tangible Assets', 'Intangible Assets', 'ESG', 'Cash Reserve'], c: 0, t: 'ทั้งสองเป็นรายการใน Tangible Assets ที่ถูกนำไปใช้สร้าง Wealth' }],
+    [{ q: 'ทุนทางปัญญา (Intangible) ถูกนำไปทำอะไรกับสินทรัพย์จับต้องได้?', o: ['Utilize — ใช้งานสินทรัพย์ให้เกิดประโยชน์', 'ขายทิ้ง', 'เก็บไว้เฉยๆ', 'ตัดเป็นค่าเสื่อม'], c: 0, t: 'ผังเขียนชัด: Intangible Assets Readiness → Utilize → Tangible Assets' },
+     { q: 'Tangible Assets ถูกใช้ "For Generating" อะไร?', o: ['Wealth (ความมั่งคั่ง)', 'หนี้สิน', 'ต้นทุน', 'ภาษี'], c: 0, t: 'สินทรัพย์จับต้องได้มีไว้สร้าง Wealth — ไม่ใช่มีไว้ครอบครองเฉยๆ' },
+     { q: 'การสร้าง Wealth ในผังนี้ต้องทำภายใต้กรอบอะไร?', o: ['ESG — Environment · Social · Governance', 'KPI', 'OKR', 'BOI'], c: 0, t: 'ผังวาง ESG (environment, social, governance) คั่นกลางเส้นทางสู่ Wealth — มั่งคั่งอย่างยั่งยืนและถูกธรรมาภิบาล' },
+     { q: 'Wealth ที่สร้างได้ ส่วนหนึ่งถูกเก็บไว้เป็นอะไร?', o: ['Cash Reserve (เงินสดสำรอง)', 'สินค้าคงคลัง', 'ที่ดิน', 'ค่าใช้จ่ายค้างจ่าย'], c: 0, t: 'Wealth → Cash Reserve เพื่อเป็นเชื้อเพลิงรอบถัดไปของวงจร' },
+     { q: 'เงินสดที่นำกลับไปลงทุนใน "ทุนทางปัญญา" ผังเรียกว่าอะไร?', o: ['Expensed as investments on intangibles', 'Capitalized into more Tangible Assets', 'Paid as dividends', 'Cost from Sales'], c: 0, t: 'เส้นประจาก Cash กลับไปที่กล่องทุนทางปัญญา = Expensed as investments on intangibles เช่น ฝึกอบรม พัฒนาระบบ สร้างความสัมพันธ์' },
+     { q: 'เงินสดที่นำไปขยายสินทรัพย์จับต้องได้เพิ่ม ผังเรียกว่าอะไร?', o: ['Capitalized into more Tangible Assets', 'Expensed as investments on intangibles', 'Impairment', 'Depreciation'], c: 0, t: 'Capitalized into more Tangible Assets — ซื้อเครื่องจักร ขยายโรงงาน เพิ่ม Working Capital' },
+     { q: 'นอกจากเก็บสำรองและลงทุนต่อ Wealth ยังถูกจ่ายออกเป็นอะไรได้?', o: ['เงินปันผล (Paid as dividends)', 'ค่าปรับ', 'ภาษีย้อนหลัง', 'เงินกู้'], c: 0, t: 'Paid as dividends — คืนความมั่งคั่งให้ผู้ถือหุ้น เป็นทางออกหนึ่งของ Wealth ในผัง' }],
+    [{ q: 'บริษัทส่งวิศวกรไปอบรม Digital Engineering — เงินก้อนนี้คือขั้นไหนของวงจร?', o: ['Expensed as investments on intangibles (ลงทุนใน Human Capital)', 'Capitalized into Tangible Assets', 'Paid as dividends', 'สร้าง Customer Capital'], c: 0, t: 'อบรมคน = ลงทุนใน Human Capital ซึ่งเป็น Intangible — ผังเรียกว่า Expensed as investments on intangibles' },
+     { q: 'ซื้อเครื่องจักรใหม่เพิ่มกำลังผลิต — คือขั้นไหนของวงจร?', o: ['Capitalized into more Tangible Assets', 'Expensed on intangibles', 'Utilize', 'Cash Reserve'], c: 0, t: 'เงินสดแปลงเป็นเครื่องจักร = Capitalized into more Tangible Assets' },
+     { q: 'วางมาตรฐานกระบวนการทำงานและระบบข้อมูลใหม่ — เป็นการสร้างทุนชนิดไหน?', o: ['Structural Capital (Process + Information)', 'Customer Capital', 'Tangible Assets', 'Cash Reserve'], c: 0, t: 'กระบวนการและระบบข้อมูลคือ Process/Information capital ใน Structural Capital ขององค์กร' },
+     { q: 'เครื่องจักรดีแต่ไม่มีคนเก่งคุม ผลิตของไม่ได้คุณภาพ — ผังอธิบายว่าขาดอะไร?', o: ['Intangible Assets Readiness — ทุนทางปัญญายังไม่พร้อม', 'Tangible Assets ไม่พอ', 'Cash Reserve ต่ำ', 'ESG ไม่ผ่าน'], c: 0, t: 'ผังเริ่มที่ Intangible Assets Readiness ก่อนเสมอ — สินทรัพย์จับต้องได้จะสร้างค่าได้ต่อเมื่อทุนทางปัญญาพร้อม Utilize มัน' },
+     { q: 'โครงการกำไรดีแต่ทำลายสิ่งแวดล้อมและผิดธรรมาภิบาล — ตามผังควรทำอย่างไร?', o: ['ไม่ทำ — Wealth ต้องสร้างภายใต้กรอบ ESG เท่านั้น', 'ทำเลย กำไรมาก่อน', 'ทำแบบเงียบๆ', 'โอนให้บริษัทลูกทำแทน'], c: 0, t: 'เส้นทางสู่ Wealth ในผังผ่าน ESG — governance · environment · social เป็นเงื่อนไข ไม่ใช่ทางเลือก' },
+     { q: 'มีลูกหนี้การค้าค้างเก็บจำนวนมาก เก็บเงินช้า — กระทบขั้นไหนของวงจร?', o: ['การแปลง Tangible (AR) เป็น Cash — วงจรหมุนช้าลง', 'ไม่กระทบ เพราะบันทึกรายได้แล้ว', 'กระทบเฉพาะ ESG', 'ทำให้ Intangible ลดลง'], c: 0, t: 'Accounts Receivables เป็น Tangible Asset ที่ยังไม่เป็นเงินสด — เก็บช้าเท่าไร Cash Reserve ยิ่งเกิดช้า วงจรยิ่งหมุนช้า' },
+     { q: 'ปีนี้ Wealth เพิ่มมาก ผู้ถือหุ้นขอปันผลทั้งหมด — ข้อควรคิดตามผังคืออะไร?', o: ['ปันผลหมดจะไม่เหลือเงินหมุนกลับไปลงทุน Intangible/Tangible รอบถัดไป', 'ปันผลหมดได้ ไม่กระทบอะไร', 'ห้ามปันผลเด็ดขาด', 'ควรเก็บเป็นเงินสดทั้งหมด'], c: 0, t: 'ผังแบ่ง Wealth เป็น 3 ทาง: Cash Reserve, ปันผล, และลงทุนกลับ — ถ้าจ่ายออกหมด วงจรรอบหน้าไม่มีเชื้อเพลิง' },
+     { q: 'สรุปแก่นของ Asset to Cash Conversion Cycle คือข้อใด?', o: ['บริหารทุนทางปัญญา+สินทรัพย์ให้แปลงเป็น Cash และ Wealth ได้จริง แล้วหมุนกลับมาโตต่อ', 'สะสมสินทรัพย์ให้มากที่สุด', 'ลดค่าใช้จ่ายทุกชนิด', 'ถือเงินสดอย่างเดียวปลอดภัยสุด'], c: 0, t: 'แก่นคือ "แปลงเป็น Cash และ Wealth ได้จริง" — สินทรัพย์ที่ไม่สร้างเงินสดคือสินทรัพย์หลับ (Sleeping Asset)' }]
+  ];
+  const LESSONS = ['ทุนทางปัญญา 4 ชนิด (Human · Structural · Customer · Relationship) คือ Intangible Assets ที่ต้อง "พร้อม" ก่อน แล้วจึง Utilize ผ่านสินทรัพย์จับต้องได้', 'วงจรเต็ม: Intangible → Utilize → Tangible → สร้าง Wealth ภายใต้ ESG → Cash Reserve / ปันผล → เงินสดหมุนกลับไปลงทุนทั้งใน Intangible (Expensed) และ Tangible (Capitalized)', 'เงินสดที่ได้ไม่ใช่ปลายทาง — ผู้บริหารการเงินต้องเลือกหมุนกลับ: ลงทุนในคน/ระบบ/ความสัมพันธ์ หรือขยายสินทรัพย์ หรือคืนผู้ถือหุ้น ให้วงจรโตขึ้นทุกรอบ'];
+  const LV_META = [
+    null,
+    { tag: '🧠 ด่าน 1 · รู้จักทุน 4+1 ชนิด', pass: [7, 6, 5] },
+    { tag: '🔁 ด่าน 2 · หมุนวงจรให้ครบรอบ', pass: [7, 6, 5] },
+    { tag: '🏦 ด่าน 3 · นักบริหารสินทรัพย์', pass: [8, 7, 6] }
+  ];
+
+  /* ---------- progress / player ---------- */
+  const PKEY = 'pcc_lms_acc_v1', IDKEY = 'pcc_lms_acc_player';
+  function loadProg() {
+    try { return JSON.parse(localStorage.getItem(PKEY)) || { l1: 0, l2: 0, l3: 0 }; }
+    catch (_) { return { l1: 0, l2: 0, l3: 0 }; }
+  }
+  function saveProg(p) { try { localStorage.setItem(PKEY, JSON.stringify(p)); } catch (_) {} }
+  let prog = loadProg();
+  function loadPlayer() {
+    try { const p = JSON.parse(localStorage.getItem(IDKEY)); if (p && p.id && p.name) return p; } catch (_) {}
+    return null;
+  }
+  let player = loadPlayer();
+  let uid = null, acctName = '';
+  useCap('user').then(async (u) => {
+    if (!u) return;
+    try { uid = await u.id(); } catch (_) { uid = null; }
+    if (!uid) return;
+    try { const m = await u.me(); acctName = (m && m.name) || ''; } catch (_) {}
+    if (player && player.id !== 'u-' + uid) {
+      player = { id: 'u-' + uid, name: player.name };
+      try { localStorage.setItem(IDKEY, JSON.stringify(player)); } catch (_) {}
+      pushScore();
+    }
+    renderPlayerRow();
+  }).catch(() => {});
+  function savePlayer(name) {
+    const nm = String(name || '').trim().slice(0, 24);
+    if (!nm) return;
+    player = { id: uid ? 'u-' + uid : (player ? player.id : 'p-' + Math.random().toString(36).slice(2, 10)), name: nm };
+    try { localStorage.setItem(IDKEY, JSON.stringify(player)); } catch (_) {}
+    renderPlayerRow();
+    pushScore();
+  }
+  async function pushScore() {
+    if (!player) return;
+    const d = await dbP; if (!d) return;
+    try {
+      await d.doc('scores/' + player.id).set({
+        name: player.name, l1: prog.l1 || 0, l2: prog.l2 || 0, l3: prog.l3 || 0,
+        total: (prog.l1 || 0) + (prog.l2 || 0) + (prog.l3 || 0), updatedAt: Date.now()
+      });
+    } catch (_) {}
+  }
+  function renderPlayerRow() {
+    const row = $('player-row');
+    row.replaceChildren();
+    if (player) {
+      const chip = mk('player-chip');
+      chip.append('🙋 ผู้เล่น: ');
+      chip.appendChild(mk('', player.name, 'b'));
+      const ed = mk('', 'เปลี่ยนชื่อ', 'button');
+      ed.type = 'button';
+      ed.onclick = () => { player = null; renderPlayerRow(); };
+      chip.appendChild(ed);
+      row.appendChild(chip);
+    } else {
+      const inp = mk('', undefined, 'input');
+      inp.placeholder = 'ตั้งชื่อผู้เล่น (ขึ้นลีดเดอร์บอร์ด)';
+      inp.maxLength = 24;
+      const old = loadPlayer();
+      if (old) inp.value = old.name;
+      else if (acctName) inp.value = acctName.slice(0, 24);
+      const btn = mk('mini-btn', 'บันทึกชื่อ', 'button');
+      btn.type = 'button';
+      btn.onclick = () => savePlayer(inp.value);
+      inp.onkeydown = (e) => { if (e.key === 'Enter') savePlayer(inp.value); };
+      row.append(inp, btn);
+    }
+  }
+  dbP.then(async (d) => {
+    if (!d) return;
+    try {
+      const snap = await d.collection('scores').limit(100).get();
+      if (snap.docs.length > 0) {
+        $('social-slot').appendChild(mk('social-chip', '👥 ' + snap.docs.length + ' คนกำลังหมุนวงจรสินทรัพย์อยู่!', 'div'));
+      }
+    } catch (_) {}
+  });
+
+  /* ---------- home ---------- */
+  const SCREENS = ['sc-home', 'sc-quiz', 'sc-board', 'sc-end'];
+  function show(id) {
+    try { if (tts) tts.stop(); } catch (_) {}
+    SCREENS.forEach((s) => { $(s).hidden = s !== id; });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function starsTxt(n) { return n ? '★'.repeat(n) + '☆'.repeat(3 - n) : '— ยังไม่ผ่าน —'; }
+  function renderHome() {
+    prog = loadProg();
+    renderPlayerRow();
+    const rs = $('riddle-slot');
+    rs.replaceChildren();
+    const r = mk('riddle', undefined, 'div');
+    r.appendChild(mk('rq', 'ปริศนาเปิดด่าน', 'div'));
+    r.appendChild(mk('', 'สินทรัพย์ที่มองไม่เห็น… แปลงเป็นเงินสดได้อย่างไร?', 'h2'));
+    r.appendChild(mk('', 'ถ้าตอบได้แค่ "ขายของ" — เกมนี้จะพาดูทั้งวงจร ตั้งแต่ทุนทางปัญญาจนถึงเงินปันผล', 'p'));
+    const go = mk('btn-start', '💰 เริ่มหมุนวงจร', 'button');
+    go.type = 'button';
+    go.onclick = () => startLevel(1);
+    r.appendChild(go);
+    rs.appendChild(r);
+    const defs = [
+      { n: 1, cls: 'c1', emoji: '🧠', t: 'ด่าน 1 · รู้จักทุน 4+1 ชนิด', s: 'Basic — แยกให้ออกว่าอะไรคือทุนชนิดไหน', fmt: 'Quiz Battle · 7 ข้อ', stars: prog.l1, open: true },
+      { n: 2, cls: 'c2', emoji: '🔁', t: 'ด่าน 2 · หมุนวงจรให้ครบรอบ', s: 'Intermediate — ไล่เส้นทาง Intangible → Tangible → Wealth → Cash', fmt: 'Quiz Battle · 7 ข้อ', stars: prog.l2, open: !!prog.l1 },
+      { n: 3, cls: 'c3', emoji: '🏦', t: 'ด่าน 3 · นักบริหารสินทรัพย์', s: 'Advance — สถานการณ์จริง ตัดสินใจให้ถูกขั้นของวงจร', fmt: 'Scenario Quiz · 8 ข้อ', stars: prog.l3, open: !!prog.l2 }
+    ];
+    const box = $('levels');
+    box.replaceChildren();
+    defs.forEach((d) => {
+      const card = mk('lv-card ' + d.cls + (d.open ? ' open' : ' locked'), undefined, 'div');
+      card.appendChild(mk('lv-no', 'LEVEL ' + d.n, 'div'));
+      card.appendChild(mk('lv-emoji', d.emoji, 'div'));
+      card.appendChild(mk('', d.t, 'h3'));
+      card.appendChild(mk('lv-sub', d.s, 'div'));
+      card.appendChild(mk('lv-fmt', d.fmt, 'div'));
+      card.appendChild(mk('lv-stars', starsTxt(d.stars), 'div'));
+      if (d.open) card.onclick = () => startLevel(d.n);
+      else {
+        card.appendChild(mk('lock', '🔒', 'div'));
+        card.appendChild(mk('lv-fmt', 'ผ่านด่านก่อนหน้าเพื่อปลดล็อก', 'div'));
+      }
+      box.appendChild(card);
+    });
+    const slot = $('grad-banner-slot');
+    slot.replaceChildren();
+    if (prog.l1 && prog.l2 && prog.l3) {
+      slot.appendChild(mk('grad-banner',
+        '🏆 สุดยอด! คุณพิชิตครบ 3 ด่าน (' + (prog.l1 + prog.l2 + prog.l3) + '/9 ⭐) — วงจรสินทรัพย์สู่เงินสด อยู่ในมือคุณแล้ว'));
+    }
+  }
+
+  /* ---------- quiz engine ---------- */
+  function shuffle(a) {
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  let QZ = null;
+  function startLevel(level) {
+    if ((level === 2 && !prog.l1) || (level === 3 && !prog.l2)) return;
+    const items = shuffle(QDATA[level - 1].map((q) => {
+      const order = shuffle(q.o.map((_, i) => i));
+      return { q: q.q, opts: order.map((i) => q.o[i]), correct: order.indexOf(q.c), teach: q.t };
+    }));
+    QZ = { level, items, at: 0, hits: [] };
+    show('sc-quiz');
+    renderQ();
+  }
+  function renderQ() {
+    const m = LV_META[QZ.level];
+    const it = QZ.items[QZ.at];
+    $('q-tag').textContent = m.tag;
+    const prg = $('q-prog');
+    prg.replaceChildren();
+    QZ.items.forEach((_, i) => {
+      prg.appendChild(mk('dot' + (i < QZ.hits.length ? (QZ.hits[i] ? ' hit' : ' miss') : '') + (i === QZ.at ? ' cur' : '')));
+    });
+    $('q-text').textContent = it.q;
+    $('q-count').textContent = 'ข้อ ' + (QZ.at + 1) + ' / ' + QZ.items.length;
+    const teach = $('q-teach');
+    teach.className = 'teach';
+    teach.replaceChildren();
+    const next = $('q-next');
+    next.disabled = true;
+    next.textContent = QZ.at + 1 < QZ.items.length ? 'ข้อถัดไป →' : 'ดูผล 🏁';
+    const box = $('q-opts');
+    box.replaceChildren();
+    it.opts.forEach((lbl, oi) => {
+      const b = mk('opt', lbl, 'button');
+      b.type = 'button';
+      b.onclick = () => {
+        if (QZ.hits.length > QZ.at) return;
+        const ok = oi === it.correct;
+        QZ.hits.push(ok);
+        [...box.children].forEach((c) => { c.disabled = true; });
+        b.classList.add(ok ? 'pick-ok' : 'pick-bad');
+        if (!ok) box.children[it.correct].classList.add('reveal');
+        teach.className = 'teach ' + (ok ? 'ok' : 'bad');
+        teach.appendChild(mk('', ok ? '✓ ถูกต้อง!' : '✗ ยังไม่ใช่ — เฉลยคือ', 'b'));
+        teach.append(it.teach);
+        if (ok) AU.coin(); else AU.buzz();
+        readAloud(it.teach);
+        const prg2 = $('q-prog');
+        prg2.replaceChildren();
+        QZ.items.forEach((_, i) => {
+          prg2.appendChild(mk('dot' + (i < QZ.hits.length ? (QZ.hits[i] ? ' hit' : ' miss') : '') + (i === QZ.at ? ' cur' : '')));
+        });
+        next.disabled = false;
+        next.focus();
+      };
+      box.appendChild(b);
+    });
+  }
+  $('q-next').onclick = () => {
+    if (QZ.at + 1 < QZ.items.length) { QZ.at++; renderQ(); }
+    else finishLevel();
+  };
+  $('q-back').onclick = () => { renderHome(); show('sc-home'); };
+
+  function finishLevel() {
+    const m = LV_META[QZ.level];
+    const score = QZ.hits.filter(Boolean).length;
+    const total = QZ.items.length;
+    const stars = score >= m.pass[0] ? 3 : score >= m.pass[1] ? 2 : score >= m.pass[2] ? 1 : 0;
+    const key = 'l' + QZ.level;
+    if (stars > (prog[key] || 0)) { prog[key] = stars; saveProg(prog); pushScore(); }
+    show('sc-end');
+    $('end-medal').textContent = stars >= 3 ? '🏆' : stars === 2 ? '🥈' : stars === 1 ? '🥉' : '💪';
+    $('end-title').textContent = stars ? 'ผ่านด่าน ' + QZ.level + '!' : 'ยังไม่ผ่าน — ลองอีกครั้ง';
+    $('end-badge').textContent = '⭐ ' + stars + '/3 · ตอบถูก ' + score + '/' + total;
+    $('end-stats').textContent = 'วงจรสินทรัพย์สู่เงินสด · ' + m.tag;
+    const lesson = $('end-lesson');
+    lesson.replaceChildren();
+    lesson.appendChild(mk('', '📌 แก่นที่ต้องจำ', 'b'));
+    const p = mk('', undefined, 'p');
+    p.style.margin = '6px 0 0';
+    p.textContent = LESSONS[QZ.level - 1];
+    lesson.appendChild(p);
+    const cont = $('btn-cont');
+    if (stars && QZ.level < 3) {
+      cont.textContent = '➡️ ไปด่าน ' + (QZ.level + 1);
+      cont.onclick = () => startLevel(QZ.level + 1);
+    } else {
+      cont.textContent = '🏠 กลับหน้าหลัก';
+      cont.onclick = () => { renderHome(); show('sc-home'); };
+    }
+    const lv = QZ.level;
+    $('btn-retry').onclick = () => startLevel(lv);
+    if (stars >= 2) {
+      const pieces = ['⭐', '🎉', '💎', '📊', '🏁'];
+      for (let i = 0; i < 24; i++) {
+        const c = mk('confetti', pieces[i % pieces.length]);
+        c.style.left = (Math.random() * 100) + 'vw';
+        c.style.animationDelay = (Math.random() * 1.2) + 's';
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 4500);
+      }
+      AU.tada();
+    }
+  }
+
+  /* ---------- leaderboard ---------- */
+  async function renderBoard() {
+    show('sc-board');
+    const body = $('board-body');
+    body.replaceChildren(mk('board-msg', 'กำลังโหลดกระดานคะแนน…', 'p'));
+    const d = await dbP;
+    if (!d) {
+      body.replaceChildren(mk('board-msg',
+        'กระดานคะแนนใช้ได้เมื่อเปิดผ่าน claude.ai และเข้าสู่ระบบ — ผู้ที่เปิดจากลิงก์ภายนอกเล่นเกมได้ตามปกติ แต่ไม่เห็นกระดาน', 'p'));
+      return;
+    }
+    try {
+      const snap = await d.collection('scores').orderBy('total', 'desc').limit(100).get();
+      const rows = snap.docs.map((doc) => {
+        const r = doc.data() || {};
+        return { id: doc.id, name: String(r.name || 'ไม่ระบุชื่อ').slice(0, 24),
+          l1: r.l1 | 0, l2: r.l2 | 0, l3: r.l3 | 0, total: r.total | 0, updatedAt: r.updatedAt || 0 };
+      });
+      rows.sort((a, b) => (b.total - a.total) || (a.updatedAt - b.updatedAt));
+      if (!rows.length) {
+        body.replaceChildren(mk('board-msg', 'ยังไม่มีคะแนน — ตั้งชื่อผู้เล่นแล้วเป็นคนแรกเลย!', 'p'));
+        return;
+      }
+      const tbl = mk('board-table', undefined, 'table');
+      const thead = mk('', undefined, 'thead');
+      const hr = mk('', undefined, 'tr');
+      ['อันดับ', 'ผู้เล่น', '🧠 Basic', '🔁 Inter', '🏦 Advance', 'รวม'].forEach((h) => hr.appendChild(mk('', h, 'th')));
+      thead.appendChild(hr);
+      tbl.appendChild(thead);
+      const tb = mk('', undefined, 'tbody');
+      rows.forEach((r, i) => {
+        const tr = mk((player && r.id === player.id) ? 'me' : '', undefined, 'tr');
+        tr.appendChild(mk('rk', (i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : String(i + 1)), 'td'));
+        tr.appendChild(mk('', r.name, 'td'));
+        tr.appendChild(mk('st', starsTxt(Math.max(0, Math.min(3, r.l1))), 'td'));
+        tr.appendChild(mk('st', starsTxt(Math.max(0, Math.min(3, r.l2))), 'td'));
+        tr.appendChild(mk('st', starsTxt(Math.max(0, Math.min(3, r.l3))), 'td'));
+        tr.appendChild(mk('tt', r.total + '/9 ⭐', 'td'));
+        tb.appendChild(tr);
+      });
+      tbl.appendChild(tb);
+      body.replaceChildren(tbl);
+    } catch (_) {
+      body.replaceChildren(mk('board-msg', 'โหลดกระดานคะแนนไม่สำเร็จ — ลองใหม่อีกครั้ง', 'p'));
+    }
+  }
+  $('b-back').onclick = () => { renderHome(); show('sc-home'); location.hash = ''; };
+  $('lnk-board').onclick = (e) => { e.preventDefault(); renderBoard(); };
+
+  renderHome();
+  if (location.hash === '#board') renderBoard();
+  window.addEventListener('hashchange', () => { if (location.hash === '#board') renderBoard(); });
+})();
+</script>
+
+<script>
+/* ===== พี่มาสคอต PCC — โค้ชให้กำลังใจ (PRECISE mascot coach) ===== */
+(() => {
+  'use strict';
+  const css = [
+    '.pzc { position: fixed; right: 12px; bottom: 12px; z-index: 90; display: flex; align-items: flex-end; gap: 7px; pointer-events: none; }',
+    '.pzc-b { background: #fff; border: 2px solid #0e6e63; border-radius: 14px 14px 2px 14px; padding: 9px 13px;',
+    '  font-size: 13.5px; font-weight: 600; color: #15302b; max-width: 215px; line-height: 1.5;',
+    '  box-shadow: 0 6px 18px rgba(14,110,99,.18); opacity: 0; transform: translateY(8px) scale(.9);',
+    '  transition: opacity .3s, transform .3s cubic-bezier(.2,1.3,.4,1); }',
+    '.pzc.show .pzc-b { opacity: 1; transform: none; }',
+    '.pzc-av { width: 60px; height: auto; flex: 0 0 auto; filter: drop-shadow(0 4px 8px rgba(0,0,0,.18));',
+    '  opacity: 0; transform: translateY(12px); transition: opacity .35s, transform .35s; }',
+    '.pzc.show .pzc-av { opacity: 1; transform: translateY(0); }',
+    '.pzc.cheer .pzc-av { animation: pzc-jump .55s ease; }',
+    '@keyframes pzc-jump { 35% { transform: translateY(-14px); } }',
+    '.pzc-eye { transform-box: fill-box; transform-origin: center; animation: pzc-blink 5.4s infinite; }',
+    '@keyframes pzc-blink { 0%, 90%, 100% { transform: scaleY(1); } 93.5% { transform: scaleY(.08); } }',
+    '.pzc-star { opacity: 0; }',
+    '.pzc.joy .pzc-star { opacity: 1; } .pzc.joy .pzc-deye { opacity: 0; }',
+    '@media (prefers-reduced-motion: reduce) { .pzc-av, .pzc-eye { animation: none !important; } }'
+  ].join('\n');
+  const st = document.createElement('style');
+  st.textContent = css;
+  document.head.appendChild(st);
+
+  const host = document.createElement('div');
+  host.className = 'pzc';
+  host.setAttribute('aria-hidden', 'true');
+  host.innerHTML =
+    '<div class="pzc-b"></div>' +
+    '<svg class="pzc-av" viewBox="40 0 155 140">' +
+    '<defs><linearGradient id="pzcF" x1="0" y1="1" x2="1" y2="0">' +
+    '<stop offset="0" stop-color="#1550ae"/><stop offset="1" stop-color="#2f86df"/></linearGradient>' +
+    '<radialGradient id="pzcS" cx="50%" cy="38%" r="75%">' +
+    '<stop offset="0" stop-color="#fff2e2"/><stop offset="100%" stop-color="#ffdcbb"/></radialGradient></defs>' +
+    '<path d="M62 80 C62 46 84 30 110 30 C136 30 158 46 158 80 C158 102 148 116 128 121 C116 124 104 124 92 121 C72 116 62 102 62 80 Z" fill="url(#pzcS)"/>' +
+    '<path d="M58 80 C52 40 78 10 110 10 C138 10 157 26 161 46 C166 32 175 20 187 14 C181 28 179 40 182 52 C175 46 168 50 165 58 C164 66 162 74 158 80 C144 60 76 60 58 80 Z" fill="url(#pzcF)"/>' +
+    '<path d="M66 76 C64 44 86 18 110 18 C132 18 149 32 153 50 C157 40 163 31 171 26 C167 37 166 45 168 54 C163 50 158 53 156 59 C155 67 153 73 150 78 C138 60 80 60 66 76 Z" fill="#3b9be8" opacity=".85"/>' +
+    '<path d="M84 26 C94 18 110 16 122 20 C111 22 99 29 92 40 C88 33 86 29 84 26 Z" fill="#8fd4ff" opacity=".9"/>' +
+    '<rect x="54" y="72" width="14" height="24" rx="7" fill="#16233d"/>' +
+    '<rect x="152" y="72" width="14" height="24" rx="7" fill="#16233d"/>' +
+    '<rect x="68" y="60" width="84" height="32" rx="13" fill="#152a4e" stroke="#9fd8ff" stroke-width="2.4"/>' +
+    '<g class="pzc-eye"><circle class="pzc-deye" cx="93" cy="73" r="5" fill="#7ff3ff"/>' +
+    '<path class="pzc-star" d="M93 65.8 L95 70.8 L100 72.8 L95 74.8 L93 79.8 L91 74.8 L86 72.8 L91 70.8 Z" fill="#ffe27a"/></g>' +
+    '<g class="pzc-eye" style="animation-delay:.07s"><circle class="pzc-deye" cx="127" cy="73" r="5" fill="#7ff3ff"/>' +
+    '<path class="pzc-star" d="M127 65.8 L129 70.8 L134 72.8 L129 74.8 L127 79.8 L125 74.8 L120 72.8 L125 70.8 Z" fill="#ffe27a"/></g>' +
+    '<text x="110" y="89" text-anchor="middle" font-size="7" font-weight="700" letter-spacing="1.4" fill="#dff1ff" font-family="sans-serif">PRECISE</text>' +
+    '<circle cx="82" cy="101" r="5" fill="#ffc09a" opacity=".75"/>' +
+    '<circle cx="138" cy="101" r="5" fill="#ffc09a" opacity=".75"/>' +
+    '<path d="M94 101 C100 111 120 111 126 101 C120 117 100 117 94 101 Z" fill="#7c3a2d"/>' +
+    '<path d="M96 102.5 C103 108 117 108 124 102.5 C117 107.5 103 107.5 96 102.5 Z" fill="#fff"/>' +
+    '</svg>';
+  document.body.appendChild(host);
+  const bubble = host.querySelector('.pzc-b');
+
+  let hideT = 0;
+  function say(msg, opt) {
+    opt = opt || {};
+    bubble.textContent = msg;
+    host.classList.add('show');
+    host.classList.toggle('joy', !!opt.joy);
+    if (opt.cheer) { host.classList.remove('cheer'); void host.offsetWidth; host.classList.add('cheer'); }
+    clearTimeout(hideT);
+    hideT = setTimeout(() => host.classList.remove('show', 'joy', 'cheer'), opt.hold || 4200);
+  }
+
+  const GREETS = [
+    'สะดวกไหมครับ 👋 ไปเก็บดาวกันเลย!',
+    'สู้ๆครับ วันนี้ปิดจ๊อบให้ได้นะ!',
+    'กำลังไปครับ! พร้อมเมื่อไหร่เริ่มได้เลย'
+  ];
+  setTimeout(() => say(GREETS[Math.floor(Math.random() * GREETS.length)]), 1400);
+
+  let cd = 0;
+  function cheerStars(n) {
+    const now = Date.now();
+    if (now - cd < 2600) return;
+    cd = now;
+    const msg = n >= 3 ? 'ยอดเยี่ยม! ⭐⭐⭐ ปิดจ๊อบสวยงามครับ'
+      : n === 2 ? 'เก่งมากครับ! อีกนิดเดียวถึง 3 ดาว'
+      : n === 1 ? 'ผ่านแล้วครับ รอบหน้าเอา 3 ดาวนะ'
+      : 'สู้ๆครับ ลองใหม่อีกครั้งได้เลย!';
+    say(msg, { joy: n >= 2, cheer: true, hold: 5200 });
+  }
+  const mo = new MutationObserver((muts) => {
+    for (const mu of muts) {
+      for (const nd of mu.addedNodes) {
+        if (nd.nodeType !== 1 || nd.closest && nd.closest('.pzc')) continue;
+        const m = (nd.textContent || '').match(/⭐\s*([0-3])\/3/);
+        if (m) { cheerStars(+m[1]); return; }
+        if (nd.classList && nd.classList.contains('confetti')) { cheerStars(3); return; }
+      }
+    }
+  });
+  mo.observe(document.body, { childList: true, subtree: true });
+})();
+</script>
+</body>

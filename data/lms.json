@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "note": "ผังหลักสูตร LMS ของ PCC — แก้ไฟล์นี้เพื่อเพิ่ม/ย้ายหลักสูตร โดยไม่ต้องแก้ lms.html",
   "framework": [
     {
@@ -295,9 +295,31 @@
         "id": "g4-business-management",
         "icon": "🏛",
         "name": "Business Management & Corporate Support",
-        "desc": "บริหารองค์กร การเงิน ธรรมาภิบาล และทุนทางปัญญา",
+        "desc": "บริหารองค์กร การเงิน ธรรมาภิบาล และทุนทางปัญญา — ชุดเกม Accounting & Finance เปิดแล้ว 4 เกม (เกม 5 Set Investment รอข้อมูลเพิ่ม)",
         "cat": "#/category/g4-business-management",
-        "status": "soon"
+        "status": "live",
+        "games": [
+          {
+            "name": "วงจรสินทรัพย์สู่เงินสด (Asset to Cash)",
+            "play": "https://claude.ai/artifact/3ePp2JeD5BmBtWU7q1cHvg",
+            "read": "#/doc/intellectual-capital"
+          },
+          {
+            "name": "สายธารงบประมาณ (Budgeting Data Flow)",
+            "play": "https://claude.ai/artifact/XKB9bqAMHLez9g4pAUdK2J",
+            "read": "#/doc/budgeting-master-data-flow"
+          },
+          {
+            "name": "สามงบประสานพลัง (Wealth, Health)",
+            "play": "https://claude.ai/artifact/BLK4YpKR7XabLPsurKD8Yf",
+            "read": "#/doc/financial-statement-flow-wealth-health"
+          },
+          {
+            "name": "อาณาจักรโฮลดิ้ง (Holding Company)",
+            "play": "https://claude.ai/artifact/DPArK7qwmQtyhrGAjQi1NZ",
+            "read": "#/doc/creating-holding-operating-companies"
+          }
+        ]
       }
     ]
   }

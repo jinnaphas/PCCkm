@@ -2053,7 +2053,7 @@
     {
       "id": "supply-chain-management",
       "title": "Supply Chain Management",
-      "description": "Supply Chain Management",
+      "description": "SCM: ธุรกิจแข่งกันเป็นห่วงโซ่ ไม่ใช่รายบริษัท — บูรณาการ 8 กระบวนการข้ามเครือข่ายซัพพลายเออร์ถึงลูกค้า (CRM, SRM, Demand, Order Fulfillment, Manufacturing Flow, PD&C, Returns) งานวิจัยยืนยันยิ่งปฏิบัติเข้มข้นยิ่งได้เปรียบการแข่งขันและผลการดำเนินงานดีขึ้น",
       "categoryId": "g1-paradigm",
       "tags": [
         "SCM",

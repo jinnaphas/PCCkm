@@ -1938,7 +1938,8 @@
             },
             {
               "k": "c",
-              "label": "การทำงานเป็นทีม (Teamwork)"
+              "label": "การทำงานเป็นทีม (Teamwork)",
+              "doc": "teamwork"
             },
             {
               "k": "d",

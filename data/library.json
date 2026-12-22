@@ -1908,6 +1908,11 @@
               "k": "c",
               "label": "ส่งมอบ QCDS ที่ลูกค้าภายนอกและภายใน",
               "doc": "qcds-quality-cost-delivery"
+            },
+            {
+              "k": "d",
+              "label": "คู่มือการขายแบบ B2B — Demand Strategy (LCC / NPV / Sensitivity)",
+              "doc": "คู่มือการขายแบบ-b2b-demand-strategy"
             }
           ]
         },

@@ -3838,7 +3838,7 @@
     {
       "id": "financial-statement-flow-wealth-health",
       "title": "Financial Statement Flow (Wealth, Health)",
-      "description": "Wealth Health",
+      "description": "งบ 3 ตัวเชื่อมกัน: งบดุล (Health — สุขภาพฐานะการเงิน) ↔ งบกำไรขาดทุน (Wealth — ความมั่งคั่งจากการทำกำไร) ↔ งบกระแสเงินสด (พฤติกรรมการได้มา-ใช้ไปของเงิน) ตามผัง Assessing Company Performance",
       "categoryId": "g1-strategy",
       "tags": [
         "Wealth",

@@ -814,7 +814,7 @@
     "financial-statement-flow-wealth-health": {
       "title": "Financial Statement Flow (Wealth, Health)",
       "verified": true,
-      "principle": "งบ 3 ตัวเชื่อมกัน: งบกำไรขาดทุน (Health — ผลการดำเนินงาน) ↔ งบดุล (Wealth — ฐานะ/ความมั่งคั่ง) ↔ งบกระแสเงินสด — อ่านพร้อมกันเพื่อเห็นทั้งสุขภาพและความมั่งคั่งของธุรกิจ"
+      "principle": "งบ 3 ตัวเชื่อมกันตามผัง Assessing Company Performance ของ PCC: งบดุล (A — Health สุขภาพฐานะการเงิน: Total Asset · Liabilities · Equity และเฝ้าระวัง Sleeping/Impairment Asset) ↔ งบกำไรขาดทุน (B — Wealth ความมั่งคั่งจากความสามารถทำกำไร: รายได้ → Gross Profit → EBIT → กำไรสุทธิ) ↔ งบกระแสเงินสด (C — พฤติกรรมการได้มาและการใช้ไปของเงิน: Operating · Investing · Financing) — ต้องอ่านพร้อมกันทั้งสามงบเสมอ"
     },
     "the-new-price-profit-cost-equation": {
       "title": "The New Price/Profit/Cost Equation",

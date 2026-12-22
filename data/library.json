@@ -1830,7 +1830,8 @@
             },
             {
               "k": "c",
-              "label": "Portfolio Management"
+              "label": "Portfolio Management",
+              "doc": "portfolio-management"
             },
             {
               "k": "d",

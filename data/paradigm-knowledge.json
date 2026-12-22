@@ -849,7 +849,7 @@
     "supply-chain-management": {
       "title": "Supply Chain Management",
       "verified": true,
-      "principle": "บูรณาการ 8 กระบวนการข้ามห่วงโซ่ (Tier-2 → End Customer): CRM, SRM, Demand Management, Order Fulfillment, Manufacturing Flow, Product Development, Returns — มองทั้งโซ่ ไม่ใช่แค่แผนกตัวเอง"
+      "principle": "ธุรกิจยุคใหม่ไม่ได้แข่งกันเป็นรายบริษัทอีกต่อไป แต่แข่งกันเป็นห่วงโซ่อุปทาน — SCM คือการบูรณาการกระบวนการธุรกิจหลักข้ามเครือข่าย ซัพพลายเออร์ → ผู้ผลิต → ศูนย์กระจาย → ผู้ค้าปลีก → ลูกค้า เพื่อให้สินค้า บริการ และข้อมูลไหลดีขึ้น ลดต้นทุนทั้งระบบโดยคงระดับบริการ (Simchi-Levi; CSCMP) · กระบวนการ SCM 8 ตัว (Lambert): Customer Relationship Management · Supplier Relationship Management · Customer Service Management · Demand Management (สมดุลความต้องการลูกค้ากับขีดความสามารถของโซ่) · Order Fulfillment (นิยามความต้องการ ออกแบบเครือข่ายโลจิสติกส์ เติมเต็มคำสั่งซื้อ) · Manufacturing Flow Management (เคลื่อนสินค้าผ่านโรงงาน บริหารความยืดหยุ่นการผลิต) · Product Development & Commercialization (พัฒนาสินค้าใหม่ร่วมกับลูกค้าและซัพพลายเออร์) · Returns Management (คืนสินค้า reverse logistics) — ทุกกระบวนการมีชั้น Strategic (วางโครงสร้าง) และ Operational (งานรายวัน) · งานวิจัยเชิงประจักษ์ (AFIT 2012) ยืนยัน: ยิ่งปฏิบัติ SCM เข้มข้น (ทดสอบ SRM, Manufacturing Flow, PD&C) ยิ่งเพิ่มความได้เปรียบการแข่งขันและผลการดำเนินงานขององค์กร — แก่นคือ integration + communication + coordination ข้ามฟังก์ชันและข้ามองค์กรเพื่อสร้างคุณค่าให้ลูกค้า มองทั้งโซ่ ไม่ใช่แค่แผนกตัวเอง · ใน TQM ของ PCC คือหัวข้อ (b) ของ ข้อ 6 การจัดการกระบวนการ: เชื่อม supply chain ทั้งในและนอกองค์กรและข้ามฟังก์ชัน"
     },
     "chase-sale-operation-planning": {
       "title": "Chase Sale & Operation Planning (S&OP)",

@@ -6438,6 +6438,42 @@
           "note": "เวอร์ชันแรก"
         }
       ]
+    },
+    {
+      "id": "6-revenue-stream-type-process",
+      "title": "6 Revenue Stream Type Process",
+      "description": "6 Revenue Stream Type Process",
+      "categoryId": "g1-strategy",
+      "tags": [],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g1-strategy/6-revenue-stream-type-process/v1-6_RST_Process.png",
+          "name": "6 RST Process.png",
+          "type": "png",
+          "size": 317301
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-22T04:30:05.691Z",
+      "createdBy": "JPP",
+      "updatedAt": "2026-12-22T04:30:05.691Z",
+      "updatedBy": "JPP",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g1-strategy/6-revenue-stream-type-process/v1-6_RST_Process.png",
+              "name": "6 RST Process.png"
+            }
+          ],
+          "updatedAt": "2026-12-22T04:30:05.691Z",
+          "updatedBy": "JPP",
+          "note": "เวอร์ชันแรก"
+        }
+      ]
     }
   ]
 }

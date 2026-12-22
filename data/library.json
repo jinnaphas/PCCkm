@@ -1959,7 +1959,8 @@
           "items": [
             {
               "k": "a",
-              "label": "Digital Process"
+              "label": "Digital Process",
+              "doc": "digital-process"
             },
             {
               "k": "b",
@@ -1973,7 +1974,8 @@
             },
             {
               "k": "d",
-              "label": "BG & DS all RST process"
+              "label": "BG & DS all RST process",
+              "doc": "6-revenue-stream-type-process"
             },
             {
               "k": "e",

@@ -6598,12 +6598,19 @@
           "kind": "link",
           "url": "https://simulate.tapanapon.com/",
           "name": "Website"
+        },
+        {
+          "kind": "file",
+          "path": "assets/g1-strategy/animation-simulation-design/v2-TC-_Combustion_system.mp4",
+          "name": "TC- Combustion system.mp4",
+          "type": "mp4",
+          "size": 22025602
         }
       ],
-      "version": 1,
+      "version": 2,
       "createdAt": "2026-12-22T04:57:42.187Z",
       "createdBy": "JPP",
-      "updatedAt": "2026-12-22T04:57:42.187Z",
+      "updatedAt": "2026-12-22T04:59:24.342Z",
       "updatedBy": "JPP",
       "history": [
         {
@@ -6618,6 +6625,24 @@
           "updatedAt": "2026-12-22T04:57:42.187Z",
           "updatedBy": "JPP",
           "note": "เวอร์ชันแรก"
+        },
+        {
+          "version": 2,
+          "attachments": [
+            {
+              "kind": "link",
+              "url": "https://simulate.tapanapon.com/",
+              "name": "Website"
+            },
+            {
+              "kind": "file",
+              "path": "assets/g1-strategy/animation-simulation-design/v2-TC-_Combustion_system.mp4",
+              "name": "TC- Combustion system.mp4"
+            }
+          ],
+          "updatedAt": "2026-12-22T04:59:24.342Z",
+          "updatedBy": "JPP",
+          "note": "อัพเดตข้อมูล"
         }
       ]
     }

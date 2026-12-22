@@ -49,7 +49,7 @@
 1. `warroom-assistant.html` — `GAME_MAP` (ลิงก์เกม 4 ตัว — เกม 5 ไม่อยู่ใน map) และปุ่ม
    "⭐ เวอร์ชันรวมใหม่" + ลิงก์ "วิเคราะห์เต็มรูปแบบ" (ชี้ scenario-studio)
 2. `scenario-studio.html` — `WR_GAME_MAP` (ลิงก์เกม 4 ตัว)
-3. `arena.html` — array `GAMES` (ลิงก์เกม 5 ตัว)
+3. `arena.html` — array `GAMES` (ลิงก์เกม 9 ตัว)
 4. `data/lms.json` — ลิงก์เกม 5 ฝังใน pipeline ทุกชั้น (`...#l=1..6`) และลิงก์เกม F1–F4 ใน functional group g4-business-management ต้องชี้ลิงก์ใหม่
 5. แจ้งลิงก์ชุดใหม่กลับไปยัง session หลัก (ฝั่ง Personal) เพื่ออัปเดต
    `lms.html` และ `data/lms.json` บนเว็บ GitHub Pages ให้ชี้ลิงก์ใหม่

@@ -95,6 +95,13 @@
   .layer li a.golive { border-color: var(--gold); background: var(--gold-soft); color: #7a5600; }
   .ladder-note { color: var(--muted); font-size: 12px; margin-top: 8px; }
 
+  .fn-games { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .fn-games li a {
+    display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-size: 12.5px; font-weight: 600;
+    border: 1.5px solid var(--gold); border-radius: 999px; padding: 5px 12px; background: var(--gold-soft); color: #7a5600;
+  }
+  .fn-games li a:hover { border-color: var(--teal); }
+
   footer { margin-top: 48px; text-align: center; color: var(--muted); font-size: 12.5px; }
   .err { background: var(--bad-bg); color: var(--bad); border-radius: 12px; padding: 12px 16px; margin-top: 16px; font-weight: 600; }
   @media (prefers-reduced-motion: reduce) { .card:hover { transform: none; } }
@@ -239,8 +246,19 @@
       const r = mk('btn read', '📚 คลังความรู้สายงาน', 'a');
       r.href = 'index.html' + g.cat;
       acts.appendChild(r);
-      acts.appendChild(mk('btn dis', '🔒 เกมกำลังพัฒนา', 'span'));
+      if (!(g.games && g.games.length)) acts.appendChild(mk('btn dis', '🔒 เกมกำลังพัฒนา', 'span'));
       c.appendChild(acts);
+      if (g.games && g.games.length) {
+        const ul = mk('fn-games', undefined, 'ul');
+        g.games.forEach((it) => {
+          const li = mk('', undefined, 'li');
+          const a = mk('', '🎮 ' + it.name, 'a');
+          a.href = it.play; a.target = '_blank'; a.rel = 'noopener';
+          li.appendChild(a);
+          ul.appendChild(li);
+        });
+        c.appendChild(ul);
+      }
       $('fn-cards').appendChild(c);
     });
   }

@@ -1800,6 +1800,196 @@
           "updatedBy": "JPP",
           "note": "อัพเดตข้อมูล"
         }
+      ],
+      "drilldown": [
+        {
+          "title": "1. การนำองค์กร (Leader and Team) — คุณสมบัติ 7 ข้อ",
+          "items": [
+            {
+              "k": "a",
+              "label": "General Management"
+            },
+            {
+              "k": "b",
+              "label": "Organization Management",
+              "doc": "organization-design"
+            },
+            {
+              "k": "c",
+              "label": "Portfolio Management"
+            },
+            {
+              "k": "d",
+              "label": "Priority Management (สำคัญ เร่งด่วน > ไม่สำคัญ เร่งด่วน > สำคัญ ไม่เร่งด่วน > ไม่สำคัญ ไม่เร่งด่วน)"
+            },
+            {
+              "k": "e",
+              "label": "Marginal Concept",
+              "doc": "marginal-concept"
+            },
+            {
+              "k": "f",
+              "label": "Asset to Cash Conversion Cycle",
+              "doc": "intellectual-capital"
+            },
+            {
+              "k": "g",
+              "label": "Apply Tricker Model for Management",
+              "doc": "tricker-model"
+            }
+          ]
+        },
+        {
+          "title": "2. การวางแผนเชิงกลยุทธ์ (Strategy and Business Model)",
+          "items": [
+            {
+              "k": "a",
+              "label": "Deployment group corporate strategy, Business Model, Business Plan, Financial growth & Platform & Ecosystem capitalism direction",
+              "doc": "pcc-strategy-mapping"
+            },
+            {
+              "k": "b",
+              "label": "Mission of business",
+              "doc": "business-strategy-definition"
+            },
+            {
+              "k": "c",
+              "label": "Distinctive competence of business",
+              "doc": "distinctive-competencies"
+            },
+            {
+              "k": "d",
+              "label": "Distinctive competence of core product",
+              "doc": "core-product-end-product"
+            },
+            {
+              "k": "e",
+              "label": "Utilize maximize resources performance"
+            },
+            {
+              "k": "f",
+              "label": "Understand external reality of coopetitor of each end products - focus buyer"
+            }
+          ]
+        },
+        {
+          "title": "3. การมุ่งเน้นลูกค้าและตลาด และลูกค้าภายใน (ที่ส่งมอบงานถัดไป)",
+          "items": [
+            {
+              "k": "a",
+              "label": "Demand vs Supply > รายการ end products - focused buyer > RST > GP"
+            },
+            {
+              "k": "b",
+              "label": "Matching End Products กับ Focused Buyers ด้วย Business Philosophy 8 ขั้น และ Policy 2 ข้อ",
+              "doc": "business-philosophy"
+            },
+            {
+              "k": "c",
+              "label": "ส่งมอบ QCDS ที่ลูกค้าภายนอกและภายใน"
+            }
+          ]
+        },
+        {
+          "title": "4. การจัด การวิเคราะห์ สารสนเทศ และการจัดการความรู้ (Information System for Platform & Ecosystem Capitalism)",
+          "items": [
+            {
+              "k": "a",
+              "label": "Budgeting Master Data Flow",
+              "doc": "budgeting-master-data-flow"
+            },
+            {
+              "k": "b",
+              "label": "Financial Statement Flow (Wealth, Health)",
+              "doc": "financial-statement-flow-wealth-health"
+            }
+          ]
+        },
+        {
+          "title": "5. การมุ่งเน้นบุคลากร (Leadership Pipeline)",
+          "items": [
+            {
+              "k": "a",
+              "label": "ภาวะผู้นำทุกคน",
+              "doc": "leadership-pipeline"
+            },
+            {
+              "k": "b",
+              "label": "Learning Organization",
+              "doc": "fifth-discipline"
+            },
+            {
+              "k": "c",
+              "label": "การทำงานเป็นทีม (Teamwork)"
+            },
+            {
+              "k": "d",
+              "label": "Power of Change: Accountability & Professionalism",
+              "doc": "power-of-change"
+            },
+            {
+              "k": "e",
+              "label": "7 Thinking",
+              "doc": "7-thinking"
+            }
+          ]
+        },
+        {
+          "title": "6. การจัดการกระบวนการ (Digital Process)",
+          "items": [
+            {
+              "k": "a",
+              "label": "Digital Process"
+            },
+            {
+              "k": "b",
+              "label": "Converse supply chain inside & outside & function",
+              "doc": "supply-chain-management"
+            },
+            {
+              "k": "c",
+              "label": "AI application",
+              "doc": "bm-ai-001"
+            },
+            {
+              "k": "d",
+              "label": "BG & DS all RST process"
+            },
+            {
+              "k": "e",
+              "label": "Animation"
+            },
+            {
+              "k": "f",
+              "label": "Technology Readiness Level 6-9",
+              "doc": "technology-readiness-level-trl"
+            }
+          ]
+        },
+        {
+          "title": "7. ผลลัพธ์ (End Result)",
+          "items": [
+            {
+              "k": "a",
+              "label": "Financial Wealth, Health, Cash Flow",
+              "doc": "financial-statement-flow-wealth-health"
+            },
+            {
+              "k": "b",
+              "label": "Intangible Improvement",
+              "doc": "intellectual-capital"
+            },
+            {
+              "k": "c",
+              "label": "Tangible Improvement",
+              "doc": "intellectual-capital"
+            },
+            {
+              "k": "d",
+              "label": "ESG improvement"
+            }
+          ]
+        }
       ]
     },
     {

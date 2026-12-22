@@ -1895,7 +1895,8 @@
           "items": [
             {
               "k": "a",
-              "label": "Demand vs Supply > รายการ end products - focused buyer > RST > GP"
+              "label": "Demand vs Supply > รายการ end products - focused buyer > RST > GP",
+              "doc": "supply-chain-management"
             },
             {
               "k": "b",

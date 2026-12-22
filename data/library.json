@@ -2352,7 +2352,7 @@
     {
       "id": "scientific-problem-solving",
       "title": "Scientific Problem Solving",
-      "description": "",
+      "description": "แก้ปัญหาแบบวิทยาศาสตร์ 9 ขั้น (3 ช่วง: ฝันให้ไกล · คิดให้กว้าง · สร้างให้เห็น) — มี Paradigm ประยุกต์แยกราย Function: Business / Operation / Financial Management",
       "categoryId": "g1-paradigm",
       "tags": [
         "Problem Solving"
@@ -2384,6 +2384,28 @@
           "updatedAt": "2026-08-18T09:29:31.194Z",
           "updatedBy": "JPP",
           "note": "เวอร์ชันแรก"
+        }
+      ],
+      "drilldown": [
+        {
+          "title": "การประยุกต์รายศาสตร์ (Function-Specific SPS)",
+          "items": [
+            {
+              "k": "1",
+              "label": "Business Management Scientific Problem Solving",
+              "doc": "business-management-scientific-problem-solving"
+            },
+            {
+              "k": "2",
+              "label": "Operation Management Scientific Problem Solving",
+              "doc": "operation-management-scientific-problem-solving"
+            },
+            {
+              "k": "3",
+              "label": "Financial Management Scientific Problem Solving",
+              "doc": "financial-management-scientific-problem-solving"
+            }
+          ]
         }
       ]
     },
@@ -6752,6 +6774,159 @@
           "updatedAt": "2026-12-22T11:31:44.359Z",
           "updatedBy": "JPP",
           "note": "เวอร์ชันแรก"
+        }
+      ]
+    },
+    {
+      "id": "business-management-scientific-problem-solving",
+      "title": "Business Management Scientific Problem Solving",
+      "description": "นำวิธีแก้ปัญหาแบบวิทยาศาสตร์ 9 ขั้นของ PCC มาใช้กับโจทย์ธุรกิจและกลยุทธ์ — แพ้ประมูล ยอดขายตก ตลาดเปลี่ยน — ให้หลักฐานตัดสินทิศทางธุรกิจ ไม่ใช่ความเห็นหรือความเคยชิน",
+      "categoryId": "g1-paradigm",
+      "tags": [
+        "Scientific Problem Solving",
+        "Business Management"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g1-paradigm/business-management-scientific-problem-solving/v1-report.html",
+          "name": "report.html",
+          "type": "html",
+          "size": 6896
+        },
+        {
+          "kind": "file",
+          "path": "assets/g1-paradigm/business-management-scientific-problem-solving/v1-report.md",
+          "name": "report.md",
+          "type": "md",
+          "size": 4964
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-22T12:06:38.000Z",
+      "createdBy": "JPP + Claude",
+      "updatedAt": "2026-12-22T12:06:38.000Z",
+      "updatedBy": "JPP + Claude",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g1-paradigm/business-management-scientific-problem-solving/v1-report.html",
+              "name": "report.html"
+            },
+            {
+              "kind": "file",
+              "path": "assets/g1-paradigm/business-management-scientific-problem-solving/v1-report.md",
+              "name": "report.md"
+            }
+          ],
+          "updatedAt": "2026-12-22T12:06:38.000Z",
+          "updatedBy": "JPP + Claude",
+          "note": "พัฒนาต่อยอดจาก Paradigm: Scientific Problem Solving (9 ขั้น) สำหรับใช้ราย Function"
+        }
+      ]
+    },
+    {
+      "id": "operation-management-scientific-problem-solving",
+      "title": "Operation Management Scientific Problem Solving",
+      "description": "นำวิธีแก้ปัญหาแบบวิทยาศาสตร์ 9 ขั้นมาใช้กับปัญหาหน้างานผลิตและส่งมอบ — ของเสีย เครื่องหยุด ส่งช้า ต้นทุนบาน — แก้ที่รากเหตุด้วยข้อมูลหน้างาน ไม่ใช่โทษคนหรือแก้ตามอาการ",
+      "categoryId": "g1-paradigm",
+      "tags": [
+        "Scientific Problem Solving",
+        "Operation Management"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g1-paradigm/operation-management-scientific-problem-solving/v1-report.html",
+          "name": "report.html",
+          "type": "html",
+          "size": 6767
+        },
+        {
+          "kind": "file",
+          "path": "assets/g1-paradigm/operation-management-scientific-problem-solving/v1-report.md",
+          "name": "report.md",
+          "type": "md",
+          "size": 4830
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-22T12:06:38.000Z",
+      "createdBy": "JPP + Claude",
+      "updatedAt": "2026-12-22T12:06:38.000Z",
+      "updatedBy": "JPP + Claude",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g1-paradigm/operation-management-scientific-problem-solving/v1-report.html",
+              "name": "report.html"
+            },
+            {
+              "kind": "file",
+              "path": "assets/g1-paradigm/operation-management-scientific-problem-solving/v1-report.md",
+              "name": "report.md"
+            }
+          ],
+          "updatedAt": "2026-12-22T12:06:38.000Z",
+          "updatedBy": "JPP + Claude",
+          "note": "พัฒนาต่อยอดจาก Paradigm: Scientific Problem Solving (9 ขั้น) สำหรับใช้ราย Function"
+        }
+      ]
+    },
+    {
+      "id": "financial-management-scientific-problem-solving",
+      "title": "Financial Management Scientific Problem Solving",
+      "description": "นำวิธีแก้ปัญหาแบบวิทยาศาสตร์ 9 ขั้นมาใช้กับโจทย์การเงิน — กำไรหด เงินสดตึง ต้นทุนเกินแผน — ให้ตัวเลขจากระบบงบประมาณและงบการเงินตัดสิน ไม่ใช่ความรู้สึกว่า \"น่าจะพอไหว\"",
+      "categoryId": "g1-paradigm",
+      "tags": [
+        "Scientific Problem Solving",
+        "Financial Management"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g1-paradigm/financial-management-scientific-problem-solving/v1-report.html",
+          "name": "report.html",
+          "type": "html",
+          "size": 6848
+        },
+        {
+          "kind": "file",
+          "path": "assets/g1-paradigm/financial-management-scientific-problem-solving/v1-report.md",
+          "name": "report.md",
+          "type": "md",
+          "size": 4905
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-22T12:06:38.000Z",
+      "createdBy": "JPP + Claude",
+      "updatedAt": "2026-12-22T12:06:38.000Z",
+      "updatedBy": "JPP + Claude",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g1-paradigm/financial-management-scientific-problem-solving/v1-report.html",
+              "name": "report.html"
+            },
+            {
+              "kind": "file",
+              "path": "assets/g1-paradigm/financial-management-scientific-problem-solving/v1-report.md",
+              "name": "report.md"
+            }
+          ],
+          "updatedAt": "2026-12-22T12:06:38.000Z",
+          "updatedBy": "JPP + Claude",
+          "note": "พัฒนาต่อยอดจาก Paradigm: Scientific Problem Solving (9 ขั้น) สำหรับใช้ราย Function"
         }
       ]
     }

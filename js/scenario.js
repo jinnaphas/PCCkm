@@ -352,7 +352,7 @@ const SC_FLOW_SVG = `
 
   <rect class="pf-pool" x="285" y="88" width="160" height="104" rx="14"/>
   <text class="pf-t" x="365" y="120" text-anchor="middle">PCCkm Pool</text>
-  <text class="pf-s" id="pf-count" x="365" y="142" text-anchor="middle" style="font-size:12.5px">72 Paradigms</text>
+  <text class="pf-s" id="pf-count" x="365" y="142" text-anchor="middle" style="font-size:12.5px">94 Paradigms</text>
   <text class="pf-s" x="365" y="162" text-anchor="middle">มาตรฐานอ้างอิง (Standard)</text>
 
   <circle class="pf-halo" cx="600" cy="140" r="66" stroke-width="9"/>
@@ -876,7 +876,7 @@ ${(d.thinking || []).length ? `<h2>กระบวนการคิด (5 ข�
 <h2>Scenario Solutions — 3 ระดับ</h2>
 ${(d.options || []).map(opt).join('')}
 ${(d.verification || []).length ? `<h2>ข้อมูลที่ควรตรวจสอบก่อนตัดสินใจ</h2><div class="verify">${ul(d.verification)}</div>` : ''}
-<div class="foot">สร้างจาก Scenario Studio · PCC Knowledge Management · อ้างอิงองค์ความรู้ 72 Paradigms —
+<div class="foot">สร้างจาก Scenario Studio · PCC Knowledge Management · อ้างอิงองค์ความรู้ ${Object.keys((K && K.paradigms) || {}).length || ''} Paradigms —
 ผลวิเคราะห์เป็นข้อเสนอจาก AI โปรดตรวจสอบกับข้อมูลจริงก่อนตัดสินใจ</div>
 </body></html>`;
 }

@@ -6965,6 +6965,42 @@
           "note": "เวอร์ชันแรก"
         }
       ]
+    },
+    {
+      "id": "tqm-กรอบการจัดการองค์กร-matching-leaders",
+      "title": "TQM กรอบการจัดการองค์กร Matching Leadership Pipeline",
+      "description": "TQM กรอบการจัดการองค์กร Matching Leadership Pipeline",
+      "categoryId": "g1-strategy",
+      "tags": [],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g1-strategy/tqm-กรอบการจัดการองค์กร-matching-leaders/v1-TQM_กรอบการจัดการองค์กร_Matching_Leadership_Pipeline.pdf",
+          "name": "TQM กรอบการจัดการองค์กร Matching Leadership Pipeline.pdf",
+          "type": "pdf",
+          "size": 118103
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-23T04:42:05.817Z",
+      "createdBy": "JPP",
+      "updatedAt": "2026-12-23T04:42:05.817Z",
+      "updatedBy": "JPP",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g1-strategy/tqm-กรอบการจัดการองค์กร-matching-leaders/v1-TQM_กรอบการจัดการองค์กร_Matching_Leadership_Pipeline.pdf",
+              "name": "TQM กรอบการจัดการองค์กร Matching Leadership Pipeline.pdf"
+            }
+          ],
+          "updatedAt": "2026-12-23T04:42:05.817Z",
+          "updatedBy": "JPP",
+          "note": "เวอร์ชันแรก"
+        }
+      ]
     }
   ]
 }

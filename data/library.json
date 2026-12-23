@@ -6929,6 +6929,42 @@
           "note": "พัฒนาต่อยอดจาก Paradigm: Scientific Problem Solving (9 ขั้น) สำหรับใช้ราย Function"
         }
       ]
+    },
+    {
+      "id": "the-mission-of-business",
+      "title": "The Mission of Business",
+      "description": "The Mission of Business",
+      "categoryId": "g1-strategy",
+      "tags": [],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g1-strategy/the-mission-of-business/v1-The_Mission_of_Business.png",
+          "name": "The Mission of Business.png",
+          "type": "png",
+          "size": 1565766
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-23T04:25:34.185Z",
+      "createdBy": "JPP",
+      "updatedAt": "2026-12-23T04:25:34.185Z",
+      "updatedBy": "JPP",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g1-strategy/the-mission-of-business/v1-The_Mission_of_Business.png",
+              "name": "The Mission of Business.png"
+            }
+          ],
+          "updatedAt": "2026-12-23T04:25:34.185Z",
+          "updatedBy": "JPP",
+          "note": "เวอร์ชันแรก"
+        }
+      ]
     }
   ]
 }

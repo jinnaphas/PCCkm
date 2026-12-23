@@ -22,7 +22,7 @@
 
 | ไฟล์ | ระบบ | capabilities (JSON) |
 |---|---|---|
-| `warroom-assistant.html` | War Room Assistant (Kiosk) | `{"dictation":{},"sample":{"webSearch":true,"images":true},"tts":{},"downloads":true}` |
+| `warroom-assistant.html` | War Room Assistant (Kiosk) | `{"dictation":{},"downloads":{},"sample":{"images":true,"webSearch":true},"tts":{},"db":{"rules":[{"path":"qlog","read":"view","write":"interact"}]}}` |
 | `scenario-studio.html` | Scenario Studio + โหมด War Room | `{"dictation":{},"sample":{"webSearch":true,"images":true},"tts":{},"db":{},"downloads":true}` |
 | `lms-business-philosophy.html` | เกม 1 ปรัชญาธุรกิจ 8 ขั้น | `{"tts":{},"db":{},"user":{"scopes":["profile"]}}` |
 | `ooi-game.html` | เกม 2 Output·Outcome·Impact | `{"tts":{},"db":{},"user":{"scopes":["profile"]}}` |
@@ -45,6 +45,11 @@
   23 ธ.ค. 2026 (ส่วนเว็บหลัก jinnaphas.github.io ดึงสดจาก repo จึงอัปเดตเองเมื่อ deploy)
 - Arena ใช้ db rules ตามตาราง ห้ามลดระดับ (players/board เขียนได้เฉพาะ admin
   เพื่อกันผู้เล่นแก้คะแนนคนอื่น)
+- **Knowledge Gap Radar (เพิ่ม 23 ธ.ค. 2026):** หน้า War Room บันทึกทุกคำถาม-คำตอบลง db
+  collection `qlog` ({q, a, pids, gap, helpful, seen, ts}) + ปุ่ม 👍/👎 ใต้คำตอบ
+  → trigger รายวัน 08:44 สรุปช่องว่างความรู้/คำตอบที่ได้ 👎/คำถามซ้ำ เสนอผู้ดูแลอนุมัติก่อนเข้าคลังเสมอ
+  ⚠️ คำถามพนักงานอาจมีข้อมูลภายใน — ข้อมูลใน `qlog` ห้ามนำลง GitHub หรือที่สาธารณะ
+  ⚠️ ผู้ใช้ต้องถูกเชิญเข้า Artifact ระดับที่เขียนได้ (Contributor ขึ้นไป) log จึงจะบันทึก
 
 ## หลังเผยแพร่: อัปเดตลิงก์เชื่อมโยงข้ามหน้า (ใช้ลิงก์ชุดใหม่)
 

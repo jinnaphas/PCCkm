@@ -391,6 +391,11 @@
   .share-btn-row button { border: 1px solid var(--line); background: none; color: var(--muted);
     border-radius: 999px; padding: 5px 13px; font: inherit; font-size: 12px; cursor: pointer; }
   .share-btn-row button:hover { color: var(--accent); border-color: var(--accent-dim); }
+  .fb-row { margin-top: 6px; display: flex; gap: 8px; align-items: center; }
+  .fb-row button { border: 1px solid var(--line); background: none; color: var(--muted);
+    border-radius: 99px; padding: 3px 12px; font-size: 12.5px; cursor: pointer; font-family: inherit; }
+  .fb-row button:hover { color: var(--accent); border-color: var(--accent-dim); }
+  .fb-row .fb-done { font-size: 12.5px; color: var(--muted); }
   .share-ov { position: fixed; inset: 0; z-index: 60; background: rgba(2,6,5,.82);
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; }
   .share-ov img { max-width: min(680px, 94vw); max-height: 72vh; border-radius: 14px;
@@ -857,6 +862,38 @@
       $('chip-k').textContent = 'โหลดไม่สำเร็จ';
     }
   })();
+
+  /* ---------- Knowledge Gap Radar: db log (คำถาม-คำตอบ เก็บในฐานข้อมูลของหน้า เพื่อหา gap ความรู้) ---------- */
+  let qdb = null;
+  (async () => {
+    try { qdb = window.claude && window.claude.use ? await window.claude.use('db') : null; } catch (_) { qdb = null; }
+  })();
+  function logQA(q, a, ids) {
+    if (!qdb) return null;
+    const gap = !ids.length || /ไม่มีในคลัง|ไม่พบองค์ความรู้|ยังไม่มีองค์ความรู้|ยังไม่มี Paradigm|นอกเหนือจากคลัง/.test(a);
+    const id = 'q-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+    const row = { q: String(q).slice(0, 500), a: String(a).slice(0, 1500), pids: ids.slice(0, 8),
+      gap, helpful: null, seen: false, ts: Date.now() };
+    try { qdb.doc('qlog/' + id).set(row).catch(() => {}); } catch (_) { return null; }
+    return id;
+  }
+  function addFeedback(holder, logId) {
+    if (!qdb || !logId || !holder) return;
+    const row = document.createElement('div');
+    row.className = 'fb-row';
+    const mk = (label, val) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = label;
+      b.onclick = () => {
+        try { qdb.doc('qlog/' + logId).update({ helpful: val }).catch(() => {}); } catch (_) {}
+        row.innerHTML = '<span class="fb-done">ขอบคุณสำหรับความเห็น 🙏 ระบบจะใช้ปรับปรุงคลังความรู้</span>';
+      };
+      return b;
+    };
+    row.append(mk('👍 ตอบดี', true), mk('👎 ยังไม่ครบ', false));
+    holder.appendChild(row);
+  }
 
   /* ---------- capabilities ---------- */
   (async () => {
@@ -1431,6 +1468,7 @@
       showSuggestions(nexts, bubble.parentElement);
       showSources(bubble.parentElement, sources);
       addShareBtn(bubble.parentElement, q, clean, ids);
+      addFeedback(bubble.parentElement, logQA(q, clean, ids));
       donePresent();
       if (tts) await speakSynced(clean, ids);
       else setState('idle');

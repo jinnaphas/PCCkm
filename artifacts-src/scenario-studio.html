@@ -517,6 +517,11 @@
   .wr-root .share-btn-row button { border: 1px solid var(--wrline); background: none; color: var(--wrmut);
     border-radius: 999px; padding: 5px 13px; font: inherit; font-size: 12px; cursor: pointer; }
   .wr-root .share-btn-row button:hover { color: var(--wracc); border-color: var(--wracc2); }
+  .wr-root .fb-row { margin-top: 6px; display: flex; gap: 8px; align-items: center; }
+  .wr-root .fb-row button { border: 1px solid var(--wrline, var(--line)); background: none; color: var(--wrmut, var(--muted));
+    border-radius: 99px; padding: 3px 12px; font-size: 12.5px; cursor: pointer; font-family: inherit; }
+  .wr-root .fb-row button:hover { color: var(--wracc); border-color: var(--wracc2); }
+  .wr-root .fb-row .fb-done { font-size: 12.5px; color: var(--wrmut, var(--muted)); }
   .share-ov { position: fixed; inset: 0; z-index: 80; background: rgba(2,6,5,.82);
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; }
   .share-ov img { max-width: min(680px, 94vw); max-height: 72vh; border-radius: 14px;
@@ -2260,6 +2265,34 @@
     ov.onclick = (e) => { if (e.target === ov) ov.remove(); };
     document.body.appendChild(ov);
   }
+  /* Knowledge Gap Radar: log คำถาม-คำตอบโหมด War Room ลง db (collection qlog) */
+  function wrLogQA(q, a, ids) {
+    if (!db) return null;
+    const gap = !ids.length || /ไม่มีในคลัง|ไม่พบองค์ความรู้|ยังไม่มีองค์ความรู้|ยังไม่มี Paradigm|นอกเหนือจากคลัง/.test(a);
+    const id = 'q-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+    const row = { q: String(q).slice(0, 500), a: String(a).slice(0, 1500), pids: ids.slice(0, 8),
+      gap, helpful: null, seen: false, ts: Date.now() };
+    try { db.doc('qlog/' + id).set(row).catch(() => {}); } catch (_) { return null; }
+    return id;
+  }
+  function wrAddFeedback(holder, logId) {
+    if (!db || !logId || !holder) return;
+    const row = document.createElement('div');
+    row.className = 'fb-row';
+    const mk = (label, val) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = label;
+      b.onclick = () => {
+        try { db.doc('qlog/' + logId).update({ helpful: val }).catch(() => {}); } catch (_) {}
+        row.innerHTML = '<span class="fb-done">ขอบคุณสำหรับความเห็น 🙏 ระบบจะใช้ปรับปรุงคลังความรู้</span>';
+      };
+      return b;
+    };
+    row.append(mk('👍 ตอบดี', true), mk('👎 ยังไม่ครบ', false));
+    holder.appendChild(row);
+  }
+
   async function wrAsk(q) {
     if (!sampleFn) { wrAddMsg('ai', 'การถามตอบ AI เปิดให้เฉพาะบัญชี claude.ai ที่อยู่ในองค์กรเดียวกับเจ้าของระบบ — ถ้าคุณเป็นพนักงาน PCC แต่เห็นข้อความนี้ แปลว่าบัญชีของคุณยังไม่ถูกเชิญเข้าองค์กร โปรดติดต่อผู้ดูแลระบบ'); wrSetState('idle'); return; }
     if (!K) { wrAddMsg('ai', 'องค์ความรู้กำลังโหลด — รอสักครู่แล้วลองอีกครั้ง'); wrSetState('idle'); return; }
@@ -2301,6 +2334,7 @@
       wrShowSuggestions(nexts, bubble.parentElement);
       wrShowSources(bubble.parentElement, sources);
       wrAddShareBtn(bubble.parentElement, q, clean, ids);
+      wrAddFeedback(bubble.parentElement, wrLogQA(q, clean, ids));
       if (tts) await wrSpeakSynced(clean, ids);
       else wrSetState('idle');
       wrMeetResume(700);

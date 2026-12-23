@@ -1,6 +1,6 @@
 # คู่มือย้ายระบบขึ้น Team Workspace (ให้พนักงานใช้ไมค์/เสียง/AI ได้ครบ)
 
-โฟลเดอร์นี้คือ**ไฟล์ต้นฉบับของ Artifact ทั้ง 12 หน้า** ของ PCC Knowledge Ecosystem
+โฟลเดอร์นี้คือ**ไฟล์ต้นฉบับของ Artifact ทั้ง 11 หน้า** ของ PCC Knowledge Ecosystem
 เตรียมไว้สำหรับเผยแพร่ใหม่ภายใต้ **Team workspace** เพื่อให้สมาชิกองค์กรทุกคน
 ใช้ฟีเจอร์ AI / ไมค์ / เสียงพูด / ลีดเดอร์บอร์ด ได้ (ฟีเจอร์เหล่านี้ claude.ai
 เปิดให้เฉพาะผู้ชมที่อยู่ในองค์กรเดียวกับเจ้าของ artifact เท่านั้น)
@@ -22,7 +22,6 @@
 
 | ไฟล์ | ระบบ | capabilities (JSON) |
 |---|---|---|
-| `warroom-assistant.html` | War Room Assistant (Kiosk) | `{"dictation":{},"downloads":{},"sample":{"images":true,"webSearch":true},"tts":{},"db":{"rules":[{"path":"qlog","read":"view","write":"interact"}]}}` |
 | `scenario-studio.html` | Scenario Studio + โหมด War Room | `{"dictation":{},"downloads":{},"sample":{"images":true,"webSearch":true},"tts":{},"db":{"rules":[{"path":"qlog","read":"interact","write":"interact"}]}}` |
 | `lms-business-philosophy.html` | เกม 1 ปรัชญาธุรกิจ 8 ขั้น | `{"tts":{},"db":{},"user":{"scopes":["profile"]}}` |
 | `ooi-game.html` | เกม 2 Output·Outcome·Impact | `{"tts":{},"db":{},"user":{"scopes":["profile"]}}` |
@@ -36,7 +35,7 @@
 | `arena.html` | Academy Arena (Passport/Recall/HoF) | `{"db":{"rules":[{"path":"players","read":"view","write":"admin"},{"path":"players/{self}","read":"view","write":"interact"},{"path":"board","read":"view","write":"admin"}]},"user":{"scopes":["profile"]}}` |
 
 หมายเหตุ:
-- ทั้ง 12 ไฟล์เป็นหน้าเดี่ยวจบในตัว — ไม่ต้องแนบไฟล์ประกอบ
+- ทั้ง 11 ไฟล์เป็นหน้าเดี่ยวจบในตัว — ไม่ต้องแนบไฟล์ประกอบ
 - **สำคัญ — องค์ความรู้ Paradigm บน Artifact:** หน้า Artifact บน claude.ai เรียกเว็บภายนอกตรงๆ ไม่ได้
   ตัว Artifact ของ `warroom-assistant.html` และ `scenario-studio.html` จึงมี**ไฟล์สำเนา**
   `data/paradigm-knowledge.json` แนบอยู่ข้างเพจ และเพจอ่านจากสำเนานั้น (ไม่ได้ดึงสดจาก GitHub)
@@ -45,8 +44,9 @@
   23 ธ.ค. 2026 (ส่วนเว็บหลัก jinnaphas.github.io ดึงสดจาก repo จึงอัปเดตเองเมื่อ deploy)
 - Arena ใช้ db rules ตามตาราง ห้ามลดระดับ (players/board เขียนได้เฉพาะ admin
   เพื่อกันผู้เล่นแก้คะแนนคนอื่น)
-- **Knowledge Gap Radar (เพิ่ม 23 ธ.ค. 2026):** War Room ทั้ง 2 หน้า (warroom-assistant และ
-  โหมด War Room ใน scenario-studio) บันทึกทุกคำถาม-คำตอบลง db collection `qlog` ({q, a, pids, gap, helpful, seen, ts}) + ปุ่ม 👍/👎 ใต้คำตอบ
+- **Knowledge Gap Radar (เพิ่ม 23 ธ.ค. 2026):** โหมด War Room ใน scenario-studio
+  (หน้า War Room หนึ่งเดียวของระบบ ตั้งแต่ 23 ธ.ค. 2026 — หน้า warroom-assistant เดี่ยวถูกยุบรวมแล้ว)
+  บันทึกทุกคำถาม-คำตอบลง db collection `qlog` ({q, a, pids, gap, helpful, seen, ts}) + ปุ่ม 👍/👎 ใต้คำตอบ
   → trigger รายวัน 08:44 สรุปช่องว่างความรู้/คำตอบที่ได้ 👎/คำถามซ้ำ เสนอผู้ดูแลอนุมัติก่อนเข้าคลังเสมอ
   ⚠️ คำถามพนักงานอาจมีข้อมูลภายใน — ข้อมูลใน `qlog` ห้ามนำลง GitHub หรือที่สาธารณะ
   ⚠️ ผู้ใช้ต้องถูกเชิญเข้า Artifact ระดับที่เขียนได้ (Contributor ขึ้นไป) log จึงจะบันทึก
@@ -55,12 +55,10 @@
 
 จุดที่มีลิงก์ artifact เดิมฝังอยู่ และต้องแก้เป็นลิงก์ใหม่ก่อนเผยแพร่ซ้ำ:
 
-1. `warroom-assistant.html` — `GAME_MAP` (ลิงก์เกม 4 ตัว — เกม 5 ไม่อยู่ใน map) และปุ่ม
-   "⭐ เวอร์ชันรวมใหม่" + ลิงก์ "วิเคราะห์เต็มรูปแบบ" (ชี้ scenario-studio)
-2. `scenario-studio.html` — `WR_GAME_MAP` (ลิงก์เกม 4 ตัว)
-3. `arena.html` — array `GAMES` (ลิงก์เกม 9 ตัว)
-4. `data/lms.json` — ลิงก์เกม 5 ฝังใน pipeline ทุกชั้น (`...#l=1..6`) และลิงก์เกม F1–F4 ใน functional group g4-business-management ต้องชี้ลิงก์ใหม่
-5. แจ้งลิงก์ชุดใหม่กลับไปยัง session หลัก (ฝั่ง Personal) เพื่ออัปเดต
+1. `scenario-studio.html` — `WR_GAME_MAP` (ลิงก์เกม 4 ตัว)
+2. `arena.html` — array `GAMES` (ลิงก์เกม 9 ตัว)
+3. `data/lms.json` — ลิงก์เกม 5 ฝังใน pipeline ทุกชั้น (`...#l=1..6`) และลิงก์เกม F1–F4 ใน functional group g4-business-management ต้องชี้ลิงก์ใหม่
+4. แจ้งลิงก์ชุดใหม่กลับไปยัง session หลัก (ฝั่ง Personal) เพื่ออัปเดต
    `lms.html` และ `data/lms.json` บนเว็บ GitHub Pages ให้ชี้ลิงก์ใหม่
 
 ## ข้อควรรู้

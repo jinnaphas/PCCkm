@@ -37,8 +37,12 @@
 
 หมายเหตุ:
 - ทั้ง 12 ไฟล์เป็นหน้าเดี่ยวจบในตัว — ไม่ต้องแนบไฟล์ประกอบ
-  (องค์ความรู้ Paradigm ดึงสดจาก `https://jinnaphas.github.io/PCCkm/data/paradigm-knowledge.json`
-  ดังนั้นเมื่อ repo อัปเดตความรู้ หน้า War Room จะได้ข้อมูลใหม่อัตโนมัติ ไม่ต้องเผยแพร่ซ้ำ)
+- **สำคัญ — องค์ความรู้ Paradigm บน Artifact:** หน้า Artifact บน claude.ai เรียกเว็บภายนอกตรงๆ ไม่ได้
+  ตัว Artifact ของ `warroom-assistant.html` และ `scenario-studio.html` จึงมี**ไฟล์สำเนา**
+  `data/paradigm-knowledge.json` แนบอยู่ข้างเพจ และเพจอ่านจากสำเนานั้น (ไม่ได้ดึงสดจาก GitHub)
+  → **ทุกครั้งที่ `data/paradigm-knowledge.json` ใน repo เปลี่ยน ต้อง republish ไฟล์นี้เข้า Artifact
+  ทั้งสองหน้าด้วยเสมอ** (War Room Assistant + Scenario Studio) — เป็นกติกาอัตโนมัติที่อนุมัติไว้
+  23 ธ.ค. 2026 (ส่วนเว็บหลัก jinnaphas.github.io ดึงสดจาก repo จึงอัปเดตเองเมื่อ deploy)
 - Arena ใช้ db rules ตามตาราง ห้ามลดระดับ (players/board เขียนได้เฉพาะ admin
   เพื่อกันผู้เล่นแก้คะแนนคนอื่น)
 

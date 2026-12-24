@@ -1843,6 +1843,8 @@
     }
     if (wrWebOK) {
       $('wr-btn-web').hidden = false;
+      $('wr-btn-web').classList.toggle('pinned', wrWebOn);
+      $('wr-btn-web').textContent = wrWebOn ? '🌐 ค้นเว็บ: เปิด' : '🌐 ค้นเว็บ: ปิด';
       $('wr-btn-web').onclick = () => {
         wrWebOn = !wrWebOn;
         $('wr-btn-web').classList.toggle('pinned', wrWebOn);
@@ -1852,7 +1854,7 @@
   })();
 
   /* ---------- War Room: ค้นเว็บ + ไฟล์แนบ ---------- */
-  let wrWebOn = false, wrWebOK = false, wrImgOK = false;
+  let wrWebOn = true, wrWebOK = false, wrImgOK = false; // ค้นเว็บเปิดเป็นค่าเริ่มต้น (ปรับ 24 ธ.ค. 2026)
   const wrAtts = [];
   function wrRenderAtts() {
     const row = $('wr-att-row');

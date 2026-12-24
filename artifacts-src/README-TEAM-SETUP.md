@@ -50,6 +50,11 @@
   → trigger รายวัน 08:44 สรุปช่องว่างความรู้/คำตอบที่ได้ 👎/คำถามซ้ำ เสนอผู้ดูแลอนุมัติก่อนเข้าคลังเสมอ
   ⚠️ คำถามพนักงานอาจมีข้อมูลภายใน — ข้อมูลใน `qlog` ห้ามนำลง GitHub หรือที่สาธารณะ
   ⚠️ ผู้ใช้ต้องถูกเชิญเข้า Artifact ระดับที่เขียนได้ (Contributor ขึ้นไป) log จึงจะบันทึก
+- **Vertical AI Personas (เพิ่ม 24 ธ.ค. 2026):** โหมด War Room มีตัวเลือกศาสตร์ผู้เชี่ยวชาญ
+  (select `wr-fn`) โหลดจาก `data/personas.json` — เริ่มด้วย 🏛️ Corporate/Company Secretary
+  และ 💰 Finance Capital; persona ถูกเสียบเข้า system prompt และ log ติดแท็ก `fn`
+  → ตัว Artifact ต้องแนบ `data/personas.json` ข้างเพจ (แบบเดียวกับไฟล์ความรู้)
+  และ**ทุกครั้งที่ personas.json ใน repo เปลี่ยน ต้อง republish เข้า Artifact ด้วย**
 
 ## หลังเผยแพร่: อัปเดตลิงก์เชื่อมโยงข้ามหน้า (ใช้ลิงก์ชุดใหม่)
 

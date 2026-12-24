@@ -522,6 +522,7 @@
     border-radius: 99px; padding: 3px 12px; font-size: 12.5px; cursor: pointer; font-family: inherit; }
   .wr-root .fb-row button:hover { color: var(--wracc); border-color: var(--wracc2); }
   .wr-root .fb-row .fb-done { font-size: 12.5px; color: var(--wrmut, var(--muted)); }
+  select#wr-fn { appearance: none; -webkit-appearance: none; }
   .share-ov { position: fixed; inset: 0; z-index: 80; background: rgba(2,6,5,.82);
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; }
   .share-ov img { max-width: min(680px, 94vw); max-height: 72vh; border-radius: 14px;
@@ -796,6 +797,10 @@
       <span class="wr-chip">องค์ความรู้ <b id="wr-chip-k">กำลังโหลด…</b></span>
       <span class="wr-chip" id="wr-chip-mic">ไมค์ <b>—</b></span>
       <span class="wr-chip" id="wr-chip-voice">เสียงตอบ <b>—</b></span>
+      <select class="wr-chip wr-chip-btn" id="wr-fn" hidden
+        title="เลือกศาสตร์ผู้เชี่ยวชาญ (Vertical AI) — องค์รวมคือ War Room ปกติ">
+        <option value="all">🧭 องค์รวม</option>
+      </select>
       <button class="wr-chip wr-chip-btn" id="wr-btn-web" type="button" hidden
         title="ให้ Kitty ค้นข้อมูลล่าสุดจากเว็บเมื่อจำเป็น (ช้าลงเล็กน้อย) — หรือพูดนำหน้าว่า 'ค้นเว็บ'">🌐 ค้นเว็บ: ปิด</button>
       <button class="wr-chip wr-chip-btn" id="wr-btn-kiosk" type="button"
@@ -2101,6 +2106,7 @@
       'คุณคือ Paradigm Assistant ของ PCC ในห้อง War Room — ที่ปรึกษาเสียงสำหรับผู้บริหาร',
       'องค์ความรู้ Paradigm ของ PCC (id | ชื่อ | หลักการ):',
       paradigmLines(),
+      wrPersonaBlock(),
       '',
       'กติกาการตอบ:',
       '- ตอบภาษาไทย แบบพูดฟังรู้เรื่อง ความยาวประมาณ 150-200 คำ ปรับตามความซับซ้อน: คำถามง่ายตอบกระชับ คำถามเชิงลึกอธิบายเหตุผลและยกตัวอย่างให้ครบ (คำตอบจะถูกอ่านออกเสียง)',
@@ -2265,13 +2271,47 @@
     ov.onclick = (e) => { if (e.target === ov) ov.remove(); };
     document.body.appendChild(ov);
   }
+
+  /* ---------- Vertical AI: Persona ราย Function ---------- */
+  let PERSONAS = null, wrFn = 'all';
+  (async () => {
+    try {
+      const r = await fetch('https://jinnaphas.github.io/PCCkm/data/personas.json');
+      PERSONAS = await r.json();
+      const sel = document.getElementById('wr-fn');
+      if (sel && PERSONAS && PERSONAS.personas) {
+        Object.entries(PERSONAS.personas).forEach(([id, p]) => {
+          const o = document.createElement('option');
+          o.value = id;
+          o.textContent = (p.emoji ? p.emoji + ' ' : '') + (p.name || id);
+          sel.appendChild(o);
+        });
+        sel.hidden = false;
+        sel.onchange = () => { wrFn = sel.value || 'all'; };
+      }
+    } catch (_) {}
+  })();
+  function wrPersonaBlock() {
+    const p = (PERSONAS && PERSONAS.personas && wrFn !== 'all') ? PERSONAS.personas[wrFn] : null;
+    if (!p) return '';
+    const L = ['', 'โหมดผู้เชี่ยวชาญประจำศาสตร์: ' + (p.name || wrFn),
+      'บทบาทของคุณในโหมดนี้: ' + (p.role || ''),
+      'วิธีคิดหลักของศาสตร์นี้: ' + (p.thinking || '')];
+    if (p.paradigms && p.paradigms.deep) L.push('ให้ความสำคัญและอ้างอิง Paradigm ชุดนี้ก่อนเสมอเมื่อเกี่ยวข้อง: ' + p.paradigms.deep.join(', '));
+    if (p.always_ask && p.always_ask.length) L.push('ประเด็นที่ต้องชวนตรวจหรือถามกลับเสมอเมื่อเกี่ยวข้อง: ' + p.always_ask.join(' | '));
+    if (p.guards && p.guards.length) L.push('ข้อควรระวังของศาสตร์นี้ (ต้องปฏิบัติเคร่งครัด): ' + p.guards.join(' | '));
+    (p.examples || []).forEach((e) => { if (e && e.q && e.a) L.push('ตัวอย่างแนวการตอบที่ดี — คำถาม: ' + e.q + ' — แนวตอบ: ' + e.a); });
+    L.push('');
+    return L.join('\n');
+  }
+
   /* Knowledge Gap Radar: log คำถาม-คำตอบโหมด War Room ลง db (collection qlog) */
   function wrLogQA(q, a, ids) {
     if (!db) return null;
     const gap = !ids.length || /ไม่มีในคลัง|ไม่พบองค์ความรู้|ยังไม่มีองค์ความรู้|ยังไม่มี Paradigm|นอกเหนือจากคลัง/.test(a);
     const id = 'q-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
     const row = { q: String(q).slice(0, 500), a: String(a).slice(0, 1500), pids: ids.slice(0, 8),
-      gap, helpful: null, seen: false, ts: Date.now() };
+      gap, helpful: null, seen: false, fn: wrFn, ts: Date.now() };
     try { db.doc('qlog/' + id).set(row).catch(() => {}); } catch (_) { return null; }
     return id;
   }

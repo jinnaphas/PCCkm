@@ -390,6 +390,31 @@
   .wr-root[data-fn="corporate-secretary"] .pa-cs,
   .wr-root[data-fn="finance-capital"] .pa-fin,
   .wr-root[data-fn="business-manager"] .pa-bm { display: block; }
+  /* Persona switch: walk-in + sparkles + ring tint */
+  @keyframes wr-swapout { to { transform: translateX(-135%); opacity: 0; } }
+  @keyframes wr-walkin {
+    0% { transform: translateX(135%); opacity: 0; }
+    8% { opacity: 1; }
+    16% { transform: translateX(104%) translateY(-7px); }
+    32% { transform: translateX(76%) translateY(0); }
+    48% { transform: translateX(50%) translateY(-7px); }
+    64% { transform: translateX(26%) translateY(0); }
+    80% { transform: translateX(8%) translateY(-5px); }
+    92% { transform: translateX(-2%) translateY(2px); }
+    100% { transform: translateX(0) translateY(0); }
+  }
+  .wr-av.wr-swapout { animation: wr-swapout .38s ease-in forwards; }
+  .wr-av.wr-walkin { animation: wr-walkin 1.15s ease-out; }
+  .wr-spark { position: absolute; z-index: 3; pointer-events: none; font-size: 15px;
+    animation: wr-sparkpop 1.1s ease-out forwards; }
+  @keyframes wr-sparkpop { 0% { transform: scale(.4); opacity: 0; } 25% { opacity: 1; }
+    100% { transform: scale(1.5) translateY(-26px); opacity: 0; } }
+  .wr-root[data-fn="corporate-secretary"] .wr-r1::before { background: #a78bfa; box-shadow: 0 0 12px #a78bfa; }
+  .wr-root[data-fn="corporate-secretary"] .wr-r2 { border-color: rgba(167,139,250,.4); }
+  .wr-root[data-fn="finance-capital"] .wr-r1::before { background: #f2c94c; box-shadow: 0 0 12px #f2c94c; }
+  .wr-root[data-fn="finance-capital"] .wr-r2 { border-color: rgba(242,201,76,.4); }
+  .wr-root[data-fn="business-manager"] .wr-r1::before { background: #64b5f6; box-shadow: 0 0 12px #64b5f6; }
+  .wr-root[data-fn="business-manager"] .wr-r2 { border-color: rgba(100,181,246,.45); }
   /* Seasonal / time-of-day sky */
   .wr-orb-zone { position: relative; }
   .wr-orb-zone > :not(.wr-sky):not(.wr-sky-chip) { position: relative; z-index: 1; }
@@ -2251,7 +2276,7 @@
         const ttl = ((K.paradigms[id] && K.paradigms[id].title) || '').trim().toLowerCase();
         return ttl && low.includes(ttl);
       });
-      return { text: t, id: 'wr' + i, language: 'th', voice: SPEECH_VOICE, rate: SPEECH_RATE };
+      return { text: t, id: 'wr' + i, language: 'th', voice: wrVoice(), rate: SPEECH_RATE };
     });
     try { await tts.speak(lines); } catch (_) {}
     wrLitCards([]);
@@ -2326,7 +2351,7 @@
       const spk = document.createElement('button');
       spk.type = 'button';
       spk.textContent = '🔊 อ่านให้ฟัง';
-      spk.onclick = () => { try { tts.stop(); tts.speak(((p.title || id) + '. ' + (p.principle || '')).slice(0, 1990), { language: 'th', voice: SPEECH_VOICE, rate: SPEECH_RATE }).catch(() => {}); } catch (_) {} };
+      spk.onclick = () => { try { tts.stop(); tts.speak(((p.title || id) + '. ' + (p.principle || '')).slice(0, 1990), { language: 'th', voice: wrVoice(), rate: SPEECH_RATE }).catch(() => {}); } catch (_) {} };
       acts.appendChild(spk);
     }
     const close = document.createElement('button');
@@ -2357,8 +2382,7 @@
         sel.hidden = false;
         sel.onchange = () => {
           wrFn = sel.value || 'all';
-          const r = document.getElementById('wr-root');
-          if (r) r.dataset.fn = wrFn;
+          wrPersonaSwap(wrFn);
         };
       }
     } catch (_) {}
@@ -2403,6 +2427,51 @@
     };
     row.append(mk('👍 ตอบดี', true), mk('👎 ยังไม่ครบ', false));
     holder.appendChild(row);
+  }
+
+  /* ---------- Persona switch: เดินเข้า + ทักทาย + เสียงประจำศาสตร์ ---------- */
+  const WR_PGREET = {
+    all: 'กลับสู่โหมดองค์รวมครับ มองครบทุกศาสตร์ ถามได้เลย',
+    'corporate-secretary': 'สวัสดีครับ โหมดเลขานุการบริษัทพร้อมแล้ว เรื่องบอร์ด มติ และธรรมาภิบาล ถามได้เลยครับ',
+    'finance-capital': 'โหมดการเงินพร้อมครับ งบสามตัว งบประมาณ การลงทุน จัดมาได้เลยครับ',
+    'business-manager': 'โหมดผู้จัดการธุรกิจพร้อมครับ อยากชนะดีลไหน เล่ามาเลยครับ'
+  };
+  const WR_PVOICE = { 'corporate-secretary': 'rounded', 'finance-capital': 'glassy', 'business-manager': 'airy' };
+  function wrVoice() { return WR_PVOICE[wrFn] || SPEECH_VOICE; }
+  function wrSparkle() {
+    const orb = document.getElementById('wr-orb');
+    if (!orb) return;
+    for (let k = 0; k < 9; k++) {
+      const sp = document.createElement('span');
+      sp.className = 'wr-spark';
+      sp.textContent = k % 3 ? '✨' : '⭐';
+      sp.style.left = (14 + Math.random() * 72) + '%';
+      sp.style.top = (16 + Math.random() * 64) + '%';
+      sp.style.animationDelay = (Math.random() * 0.4) + 's';
+      orb.appendChild(sp);
+      setTimeout(() => sp.remove(), 1700);
+    }
+  }
+  function wrPersonaSwap(fn) {
+    const r = document.getElementById('wr-root');
+    const av = document.querySelector('.wr-av');
+    if (!r) return;
+    if (!av) { r.dataset.fn = fn; return; }
+    av.classList.remove('wr-walkin', 'wr-swapout');
+    void av.getBoundingClientRect();
+    av.classList.add('wr-swapout');
+    setTimeout(() => {
+      r.dataset.fn = fn;
+      av.classList.remove('wr-swapout');
+      void av.getBoundingClientRect();
+      av.classList.add('wr-walkin');
+      wrSparkle();
+      setTimeout(() => av.classList.remove('wr-walkin'), 1300);
+    }, 390);
+    const greet = WR_PGREET[fn] || WR_PGREET.all;
+    const kio = document.getElementById('wr-kiosk-answer');
+    if (kio) kio.textContent = greet;
+    if (tts) { try { tts.stop(); tts.speak(greet, { language: 'th', voice: WR_PVOICE[fn] || SPEECH_VOICE, rate: SPEECH_RATE }).catch(() => {}); } catch (_) {} }
   }
 
   /* ---------- ท้องฟ้าตามฤดูกาลและช่วงเวลา ---------- */

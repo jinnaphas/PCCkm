@@ -390,6 +390,8 @@
   .wr-root[data-fn="corporate-secretary"] .pa-cs,
   .wr-root[data-fn="finance-capital"] .pa-fin,
   .wr-root[data-fn="business-manager"] .pa-bm { display: block; }
+  .wr-root[data-fn="human-resources"] .pa-hr,
+  .wr-root[data-fn="strategy"] .pa-st { display: block; }
   /* Persona switch: walk-in + sparkles + ring tint */
   @keyframes wr-swapout { to { transform: translateX(-135%); opacity: 0; } }
   @keyframes wr-walkin {
@@ -415,6 +417,10 @@
   .wr-root[data-fn="finance-capital"] .wr-r2 { border-color: rgba(242,201,76,.4); }
   .wr-root[data-fn="business-manager"] .wr-r1::before { background: #64b5f6; box-shadow: 0 0 12px #64b5f6; }
   .wr-root[data-fn="business-manager"] .wr-r2 { border-color: rgba(100,181,246,.45); }
+  .wr-root[data-fn="human-resources"] .wr-r1::before { background: #81c784; box-shadow: 0 0 12px #81c784; }
+  .wr-root[data-fn="human-resources"] .wr-r2 { border-color: rgba(129,199,132,.45); }
+  .wr-root[data-fn="strategy"] .wr-r1::before { background: #f06292; box-shadow: 0 0 12px #f06292; }
+  .wr-root[data-fn="strategy"] .wr-r2 { border-color: rgba(240,98,146,.45); }
   /* Seasonal / time-of-day sky */
   .wr-orb-zone { position: relative; }
   .wr-orb-zone > :not(.wr-sky):not(.wr-sky-chip):not(.wr-scene) { position: relative; z-index: 1; }
@@ -424,6 +430,8 @@
   .wr-root[data-fn="corporate-secretary"] .scn-cs,
   .wr-root[data-fn="finance-capital"] .scn-fin,
   .wr-root[data-fn="business-manager"] .scn-bm { display: block; animation: wr-scenein 1.2s ease .35s forwards; }
+  .wr-root[data-fn="human-resources"] .scn-hr,
+  .wr-root[data-fn="strategy"] .scn-st { display: block; animation: wr-scenein 1.2s ease .35s forwards; }
   @keyframes wr-scenein { from { opacity: 0; transform: translateY(14px); } to { opacity: .4; transform: translateY(0); } }
   .wr-sky { position: absolute; inset: 10px; border-radius: 20px; overflow: hidden;
     pointer-events: none; z-index: 0; transition: background 1.2s ease; }
@@ -635,7 +643,7 @@
     <summary>🔄 Paradigm Information Flow <span class="pf-sub">— ระบบทำงานอย่างไร (กดเพื่อย่อ/ขยาย)</span></summary>
     <figure style="margin:0">
       <div class="pf-scroll">
-      <svg class="pf-svg" viewBox="0 0 1080 430" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="ผังการไหลของข้อมูล: แหล่งองค์ความรู้ PCCkm และ Paradigm จาก CEO รวมเป็น Pool กลาง ส่งเข้า AI วิเคราะห์ร่วมกับปัญหาที่ผู้ใช้ใส่ โดยเลือกโหมดได้ 4 โหมด: องค์รวม หรือ Vertical AI ผู้เชี่ยวชาญราย Function (Company Secretary, Finance Capital, Business Manager) รวมถึงคำถามเสียงจากโหมด War Room ซึ่ง AI ตอบกลับทันทีด้วยเสียง ออกเป็น Report 3 Options แล้วบันทึกกลับเป็น Knowledge">
+      <svg class="pf-svg" viewBox="0 0 1080 430" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="ผังการไหลของข้อมูล: แหล่งองค์ความรู้ PCCkm และ Paradigm จาก CEO รวมเป็น Pool กลาง ส่งเข้า AI วิเคราะห์ร่วมกับปัญหาที่ผู้ใช้ใส่ โดยเลือกโหมดได้ 6 โหมด: องค์รวม หรือ Vertical AI ผู้เชี่ยวชาญราย Function (Company Secretary, Finance Capital, Business Manager, Human Resources, Strategy) รวมถึงคำถามเสียงจากโหมด War Room ซึ่ง AI ตอบกลับทันทีด้วยเสียง ออกเป็น Report 3 Options แล้วบันทึกกลับเป็น Knowledge">
   <defs>
     <marker id="pf-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0 0 L10 5 L0 10 z" style="fill:var(--pf-accent)"/>
@@ -656,7 +664,7 @@
   </defs>
 
   <text class="pf-zone" x="127" y="26" text-anchor="middle">① แหล่งองค์ความรู้</text>
-  <text class="pf-zone" x="600" y="26" text-anchor="middle">② AI ประมวลผล</text>
+  <text class="pf-zone" x="600" y="16" text-anchor="middle">② AI ประมวลผล</text>
   <text class="pf-zone" x="900" y="26" text-anchor="middle">③ REPORT ANALYSIS</text>
 
   <path id="pf-p1" class="pf-flow" d="M225 79 C262 79, 250 118, 281 118" marker-end="url(#pf-ar)"/>
@@ -693,15 +701,19 @@
 
   <circle class="pf-halo" cx="600" cy="140" r="66" stroke-width="9"/>
   <g id="pf-vai-modes">
-    <rect class="pf-node" x="395" y="44" width="80" height="28" rx="14" style="stroke:#8a978f"/>
-    <text x="435" y="63" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#53655f">🧭 องค์รวม</text>
-    <rect class="pf-node" x="483" y="44" width="58" height="28" rx="14" style="stroke:#7c4dbe"/>
-    <text x="512" y="63" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#7c4dbe">🏛️ CS</text>
-    <rect class="pf-node" x="549" y="44" width="80" height="28" rx="14" style="stroke:#b26a00"/>
-    <text x="589" y="63" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#b26a00">💰 Finance</text>
-    <rect class="pf-node" x="637" y="44" width="88" height="28" rx="14" style="stroke:#1565c0"/>
-    <text x="681" y="63" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#1565c0">🎯 Business</text>
-    <path d="M560 72 C560 80, 586 78, 596 85" style="stroke:#8a978f;stroke-width:1.4;stroke-dasharray:3 3;fill:none"/>
+    <rect class="pf-node" x="395" y="26" width="80" height="26" rx="13" style="stroke:#8a978f"/>
+    <text x="435" y="43" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#53655f">🧭 องค์รวม</text>
+    <rect class="pf-node" x="483" y="26" width="54" height="26" rx="13" style="stroke:#7c4dbe"/>
+    <text x="510" y="43" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#7c4dbe">🏛️ CS</text>
+    <rect class="pf-node" x="545" y="26" width="78" height="26" rx="13" style="stroke:#b26a00"/>
+    <text x="584" y="43" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#b26a00">💰 Finance</text>
+    <rect class="pf-node" x="395" y="56" width="86" height="26" rx="13" style="stroke:#1565c0"/>
+    <text x="438" y="73" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#1565c0">🎯 Business</text>
+    <rect class="pf-node" x="489" y="56" width="54" height="26" rx="13" style="stroke:#2e7d32"/>
+    <text x="516" y="73" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#2e7d32">👥 HR</text>
+    <rect class="pf-node" x="551" y="56" width="86" height="26" rx="13" style="stroke:#ad1457"/>
+    <text x="594" y="73" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#ad1457">♟️ Strategy</text>
+    <path d="M560 82 C560 88, 580 86, 594 92" style="stroke:#8a978f;stroke-width:1.4;stroke-dasharray:3 3;fill:none"/>
   </g>
   <circle cx="600" cy="140" r="56" fill="url(#pf-g-ai)"/>
   <text class="pf-ai-text" x="600" y="126" text-anchor="middle" style="font-size:20px">🤖</text>
@@ -709,7 +721,7 @@
   <text class="pf-ai-text" x="600" y="169" text-anchor="middle" style="font-size:11px">ตามวิธีคิด 5 ขั้น</text>
   <g>
     <rect x="648" y="88" width="62" height="21" rx="10.5" style="fill:var(--pf-amber, #d99a06)"/>
-    <text x="679" y="103" text-anchor="middle" style="font-size:10.5px;font-weight:800;fill:#fff">4 โหมด</text>
+    <text x="679" y="103" text-anchor="middle" style="font-size:10.5px;font-weight:800;fill:#fff">6 โหมด</text>
   </g>
 
   <a href="https://claude.ai/artifact/HMnTNgriXRG61ZMotzYMbg#warroom" target="_blank" rel="noopener">
@@ -942,6 +954,30 @@
             <path d="M148 74 V46 M148 46 L172 54 L148 62"/>
           </g>
         </svg>
+        <svg class="wr-scn scn-hr" viewBox="0 0 400 150" preserveAspectRatio="xMidYMax slice">
+          <g fill="none" stroke="#81c784" stroke-width="2">
+            <circle cx="60" cy="98" r="10"/><path d="M44 150 C44 122 76 122 76 150"/>
+            <circle cx="96" cy="88" r="12"/><path d="M76 150 C76 114 116 114 116 150"/>
+            <circle cx="134" cy="98" r="10"/><path d="M118 150 C118 122 150 122 150 150"/>
+          </g>
+          <g stroke="#81c784" stroke-width="1.8" fill="rgba(129,199,132,.10)">
+            <rect x="280" y="54" width="44" height="22" rx="4"/>
+            <rect x="248" y="106" width="40" height="22" rx="4"/>
+            <rect x="316" y="106" width="40" height="22" rx="4"/>
+            <path d="M302 76 V92 M268 92 H336 M268 92 V106 M336 92 V106" fill="none"/>
+          </g>
+        </svg>
+        <svg class="wr-scn scn-st" viewBox="0 0 400 150" preserveAspectRatio="xMidYMax slice">
+          <g fill="none" stroke="#f06292" stroke-width="2">
+            <path d="M36 150 L96 94 L140 118 L198 62"/>
+            <circle cx="96" cy="94" r="3.5"/><circle cx="140" cy="118" r="3.5"/>
+            <path d="M198 62 V38 M198 38 H220 V50 H198"/>
+          </g>
+          <g stroke="#f06292" stroke-width="1.8" fill="rgba(240,98,146,.10)">
+            <path d="M300 150 V122 L292 114 V96 H306 V104 H314 V96 H328 V104 H336 V96 H350 V114 L342 122 V150 Z"/>
+            <path d="M284 150 H358" fill="none"/>
+          </g>
+        </svg>
       </div>
       <div class="pcards" id="wr-pcards"></div>
       <div class="wr-orb" id="wr-orb" role="button" tabindex="0" aria-label="แตะเพื่อพูดกับผู้ช่วย">
@@ -1106,6 +1142,20 @@
                 <circle cx="141" cy="162" r="8.5" fill="#fff" stroke="#c62828" stroke-width="2"/>
                 <circle cx="141" cy="162" r="4.6" fill="none" stroke="#c62828" stroke-width="2"/>
                 <circle cx="141" cy="162" r="1.7" fill="#c62828"/>
+              </g>
+              <g class="mv-pa pa-hr">
+                <path d="M103 130 L110 152 M117 130 L110 152" stroke="#2e7d32" stroke-width="2.4" fill="none"/>
+                <rect x="101" y="152" width="18" height="13" rx="2" fill="#eaf7ea" stroke="#2e7d32" stroke-width="1.6"/>
+                <circle cx="106" cy="157" r="2" fill="#2e7d32"/>
+                <path d="M110.5 155.5 H115.5 M110.5 158.5 H115.5 M104.5 161.5 H115.5" stroke="#66bb6a" stroke-width="1.1" fill="none"/>
+                <path d="M141 157 c-1.6,-3 -6,-1.7 -6,1.4 c0,2.7 3.6,4.9 6,6.4 c2.4,-1.5 6,-3.7 6,-6.4 c0,-3.1 -4.4,-4.4 -6,-1.4 Z" fill="#e57373" stroke="#c62828" stroke-width="1"/>
+              </g>
+              <g class="mv-pa pa-st">
+                <path d="M103 132 L110 138 L117 132 L113.5 129 L106.5 129 Z" fill="#ad1457"/>
+                <path d="M110 138 L105 158 L110 170 L115 158 Z" fill="#d81b60"/>
+                <circle cx="141" cy="162" r="8.5" fill="#fde7ef" stroke="#ad1457" stroke-width="1.8"/>
+                <path d="M141 155.5 L144 162 L141 168.5 L138 162 Z" fill="#ad1457"/>
+                <circle cx="141" cy="162" r="1.6" fill="#fff"/>
               </g>
             </g>
           </svg>
@@ -2554,9 +2604,11 @@
     all: 'กลับสู่โหมดองค์รวมครับ มองครบทุกศาสตร์ ถามได้เลย',
     'corporate-secretary': 'สวัสดีครับ โหมดเลขานุการบริษัทพร้อมแล้ว เรื่องบอร์ด มติ และธรรมาภิบาล ถามได้เลยครับ',
     'finance-capital': 'โหมดการเงินพร้อมครับ งบสามตัว งบประมาณ การลงทุน จัดมาได้เลยครับ',
-    'business-manager': 'โหมดผู้จัดการธุรกิจพร้อมครับ อยากชนะดีลไหน เล่ามาเลยครับ'
+    'business-manager': 'โหมดผู้จัดการธุรกิจพร้อมครับ อยากชนะดีลไหน เล่ามาเลยครับ',
+    'human-resources': 'โหมดบุคคลและองค์กรพร้อมครับ เรื่องคน ทีม และโครงสร้างองค์กร ปรึกษาได้เลยครับ',
+    'strategy': 'โหมดนักกลยุทธ์พร้อมครับ อยากวางหมากเรื่องไหน เริ่มกันเลยครับ'
   };
-  const WR_PVOICE = { 'corporate-secretary': 'rounded', 'finance-capital': 'glassy', 'business-manager': 'airy' };
+  const WR_PVOICE = { 'corporate-secretary': 'rounded', 'finance-capital': 'glassy', 'business-manager': 'airy', 'human-resources': 'peachy', 'strategy': 'smoky' };
   function wrVoice() { return WR_PVOICE[wrFn] || SPEECH_VOICE; }
   function wrSparkle() {
     const orb = document.getElementById('wr-orb');

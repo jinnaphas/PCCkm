@@ -299,7 +299,7 @@ function scExtractJson(text) {
 /* ---------- Paradigm Information Flow (conceptual view) ---------- */
 
 const SC_FLOW_SVG = `
-<svg class="pf-svg" viewBox="0 0 1080 430" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="ผังการไหลของข้อมูล: แหล่งองค์ความรู้ PCCkm และ Paradigm จาก CEO รวมเป็น Pool กลาง ส่งเข้า AI วิเคราะห์ร่วมกับปัญหาที่ผู้ใช้ใส่ โดยเลือกโหมดได้ 4 โหมด: องค์รวม หรือ Vertical AI ผู้เชี่ยวชาญราย Function (Company Secretary, Finance Capital, Business Manager) รวมถึงคำถามเสียงจากโหมด War Room ซึ่ง AI ตอบกลับทันทีด้วยเสียง ออกเป็น Report 3 Options แล้วบันทึกกลับเป็น Knowledge">
+<svg class="pf-svg" viewBox="0 0 1080 430" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="ผังการไหลของข้อมูล: แหล่งองค์ความรู้ PCCkm และ Paradigm จาก CEO รวมเป็น Pool กลาง ส่งเข้า AI วิเคราะห์ร่วมกับปัญหาที่ผู้ใช้ใส่ โดยเลือกโหมดได้ 6 โหมด: องค์รวม หรือ Vertical AI ผู้เชี่ยวชาญราย Function (Company Secretary, Finance Capital, Business Manager, Human Resources, Strategy) รวมถึงคำถามเสียงจากโหมด War Room ซึ่ง AI ตอบกลับทันทีด้วยเสียง ออกเป็น Report 3 Options แล้วบันทึกกลับเป็น Knowledge">
   <defs>
     <marker id="pf-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0 0 L10 5 L0 10 z" style="fill:var(--pf-accent)"/>
@@ -320,7 +320,7 @@ const SC_FLOW_SVG = `
   </defs>
 
   <text class="pf-zone" x="127" y="26" text-anchor="middle">① แหล่งองค์ความรู้</text>
-  <text class="pf-zone" x="600" y="26" text-anchor="middle">② AI ประมวลผล</text>
+  <text class="pf-zone" x="600" y="16" text-anchor="middle">② AI ประมวลผล</text>
   <text class="pf-zone" x="900" y="26" text-anchor="middle">③ REPORT ANALYSIS</text>
 
   <path id="pf-p1" class="pf-flow" d="M225 79 C262 79, 250 118, 281 118" marker-end="url(#pf-ar)"/>
@@ -357,15 +357,19 @@ const SC_FLOW_SVG = `
 
   <circle class="pf-halo" cx="600" cy="140" r="66" stroke-width="9"/>
   <g id="pf-vai-modes">
-    <rect class="pf-node" x="395" y="44" width="80" height="28" rx="14" style="stroke:#8a978f"/>
-    <text x="435" y="63" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#53655f">🧭 องค์รวม</text>
-    <rect class="pf-node" x="483" y="44" width="58" height="28" rx="14" style="stroke:#7c4dbe"/>
-    <text x="512" y="63" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#7c4dbe">🏛️ CS</text>
-    <rect class="pf-node" x="549" y="44" width="80" height="28" rx="14" style="stroke:#b26a00"/>
-    <text x="589" y="63" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#b26a00">💰 Finance</text>
-    <rect class="pf-node" x="637" y="44" width="88" height="28" rx="14" style="stroke:#1565c0"/>
-    <text x="681" y="63" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#1565c0">🎯 Business</text>
-    <path d="M560 72 C560 80, 586 78, 596 85" style="stroke:#8a978f;stroke-width:1.4;stroke-dasharray:3 3;fill:none"/>
+    <rect class="pf-node" x="395" y="26" width="80" height="26" rx="13" style="stroke:#8a978f"/>
+    <text x="435" y="43" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#53655f">🧭 องค์รวม</text>
+    <rect class="pf-node" x="483" y="26" width="54" height="26" rx="13" style="stroke:#7c4dbe"/>
+    <text x="510" y="43" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#7c4dbe">🏛️ CS</text>
+    <rect class="pf-node" x="545" y="26" width="78" height="26" rx="13" style="stroke:#b26a00"/>
+    <text x="584" y="43" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#b26a00">💰 Finance</text>
+    <rect class="pf-node" x="395" y="56" width="86" height="26" rx="13" style="stroke:#1565c0"/>
+    <text x="438" y="73" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#1565c0">🎯 Business</text>
+    <rect class="pf-node" x="489" y="56" width="54" height="26" rx="13" style="stroke:#2e7d32"/>
+    <text x="516" y="73" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#2e7d32">👥 HR</text>
+    <rect class="pf-node" x="551" y="56" width="86" height="26" rx="13" style="stroke:#ad1457"/>
+    <text x="594" y="73" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#ad1457">♟️ Strategy</text>
+    <path d="M560 82 C560 88, 580 86, 594 92" style="stroke:#8a978f;stroke-width:1.4;stroke-dasharray:3 3;fill:none"/>
   </g>
   <circle cx="600" cy="140" r="56" fill="url(#pf-g-ai)"/>
   <text class="pf-ai-text" x="600" y="126" text-anchor="middle" style="font-size:20px">🤖</text>
@@ -373,7 +377,7 @@ const SC_FLOW_SVG = `
   <text class="pf-ai-text" x="600" y="169" text-anchor="middle" style="font-size:11px">ตามวิธีคิด 5 ขั้น</text>
   <g>
     <rect x="648" y="88" width="62" height="21" rx="10.5" style="fill:var(--pf-amber, #d99a06)"/>
-    <text x="679" y="103" text-anchor="middle" style="font-size:10.5px;font-weight:800;fill:#fff">4 โหมด</text>
+    <text x="679" y="103" text-anchor="middle" style="font-size:10.5px;font-weight:800;fill:#fff">6 โหมด</text>
   </g>
 
   <a href="https://claude.ai/artifact/HMnTNgriXRG61ZMotzYMbg#warroom" target="_blank" rel="noopener">

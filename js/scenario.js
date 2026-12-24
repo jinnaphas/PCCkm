@@ -299,7 +299,7 @@ function scExtractJson(text) {
 /* ---------- Paradigm Information Flow (conceptual view) ---------- */
 
 const SC_FLOW_SVG = `
-<svg class="pf-svg" viewBox="0 0 1080 430" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="ผังการไหลของข้อมูล: แหล่งองค์ความรู้ PCCkm และ Paradigm จาก CEO รวมเป็น Pool กลาง ส่งเข้า AI วิเคราะห์ร่วมกับปัญหาที่ผู้ใช้ใส่ รวมถึงคำถามเสียงจากโหมด War Room ซึ่ง AI ตอบกลับทันทีด้วยเสียง ออกเป็น Report 3 Options แล้วบันทึกกลับเป็น Knowledge">
+<svg class="pf-svg" viewBox="0 0 1080 430" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="ผังการไหลของข้อมูล: แหล่งองค์ความรู้ PCCkm และ Paradigm จาก CEO รวมเป็น Pool กลาง ส่งเข้า AI สองชั้น (Horizontal AI องค์รวม และ Vertical AI ผู้เชี่ยวชาญราย Function: Company Secretary, Finance Capital, Business Manager) วิเคราะห์ร่วมกับปัญหาที่ผู้ใช้ใส่ รวมถึงคำถามเสียงจากโหมด War Room ซึ่ง AI ตอบกลับทันทีด้วยเสียง ออกเป็น Report 3 Options แล้วบันทึกกลับเป็น Knowledge">
   <defs>
     <marker id="pf-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0 0 L10 5 L0 10 z" style="fill:var(--pf-accent)"/>
@@ -326,15 +326,15 @@ const SC_FLOW_SVG = `
   <path id="pf-p1" class="pf-flow" d="M225 79 C262 79, 250 118, 281 118" marker-end="url(#pf-ar)"/>
   <path id="pf-p2" class="pf-flow" d="M225 183 C262 183, 250 161, 281 159" marker-end="url(#pf-ar)"/>
   <text class="pf-lbl" x="243" y="143" text-anchor="middle">รวม Pool</text>
-  <path id="pf-p3" class="pf-flow" d="M449 140 L528 140" marker-end="url(#pf-ar)"/>
+  <path id="pf-p3" class="pf-flow" d="M449 140 L531 140" marker-end="url(#pf-ar)"/>
   <text class="pf-lbl" x="489" y="126" text-anchor="middle">องค์ความรู้</text>
-  <path id="pf-p4" class="pf-flow" d="M661 292 C661 254, 640 222, 618 198" marker-end="url(#pf-ar)"/>
-  <text class="pf-lbl" x="668" y="252" text-anchor="start">โจทย์</text>
-  <path id="pf-p5" class="pf-flow" d="M660 140 L742 140" marker-end="url(#pf-ar)"/>
-  <path id="pf-p8" class="pf-flow" d="M505 288 C525 250, 545 220, 560 199" marker-end="url(#pf-ar)"/>
-  <text class="pf-lbl" x="556" y="252" text-anchor="start">ถาม 🎙</text>
-  <path id="pf-p7" class="pf-flow" d="M545 203 C505 232, 465 258, 438 286" marker-end="url(#pf-ar)"/>
-  <text class="pf-lbl" x="430" y="244" text-anchor="end">ตอบ 🔊</text>
+  <path id="pf-p4" class="pf-flow" d="M661 292 C661 278, 656 270, 651 262" marker-end="url(#pf-ar)"/>
+  <text class="pf-lbl" x="668" y="278" text-anchor="start">โจทย์</text>
+  <path id="pf-p5" class="pf-flow" d="M724 110 L742 128" marker-end="url(#pf-ar)"/>
+  <path id="pf-p8" class="pf-flow" d="M505 288 C522 278, 545 270, 566 261" marker-end="url(#pf-ar)"/>
+  <text class="pf-lbl" x="548" y="283" text-anchor="start">ถาม 🎙</text>
+  <path id="pf-p7" class="pf-flow" d="M556 260 C516 268, 472 276, 440 285" marker-end="url(#pf-ar)"/>
+  <text class="pf-lbl" x="462" y="264" text-anchor="end">ตอบ 🔊</text>
   <path id="pf-p6" class="pf-loop" d="M903 284 L903 388 Q903 402 889 402 L332 402 Q318 402 318 388 L318 202" marker-end="url(#pf-ar2)"/>
   <text class="pf-lbl-loop" x="165" y="346" text-anchor="middle">💾 Knowledge วนกลับเข้าคลัง</text>
   <text class="pf-lbl-loop" x="165" y="366" text-anchor="middle">ใช้อ้างอิงการวิเคราะห์รอบถัดไป</text>
@@ -356,10 +356,22 @@ const SC_FLOW_SVG = `
   <text class="pf-s" x="365" y="162" text-anchor="middle">มาตรฐานอ้างอิง (Standard)</text>
 
   <circle class="pf-halo" cx="600" cy="140" r="66" stroke-width="9"/>
-  <circle cx="600" cy="140" r="56" fill="url(#pf-g-ai)"/>
-  <text class="pf-ai-text" x="600" y="126" text-anchor="middle" style="font-size:20px">🤖</text>
-  <text class="pf-ai-text" x="600" y="150" text-anchor="middle" style="font-size:15px;font-weight:700">AI วิเคราะห์</text>
-  <text class="pf-ai-text" x="600" y="169" text-anchor="middle" style="font-size:11px">ตามวิธีคิด 5 ขั้น</text>
+  <g id="pf-vai-stack">
+    <rect x="536" y="58" width="188" height="200" rx="16" fill="none" style="stroke:var(--pf-accent);stroke-width:2"/>
+    <rect x="546" y="70" width="168" height="58" rx="12" fill="url(#pf-g-ai)"/>
+    <text class="pf-ai-text" x="630" y="92" text-anchor="middle" style="font-size:12.5px;font-weight:700">🤖 Horizontal AI · องค์รวม</text>
+    <text class="pf-ai-text" x="630" y="110" text-anchor="middle" style="font-size:9.5px">มองครบทุกศาสตร์ · วิธีคิด 5 ขั้น</text>
+    <path d="M630 128 L630 141" style="stroke:var(--pf-accent);stroke-width:2" marker-end="url(#pf-ar)"/>
+    <text class="pf-lbl" x="638" y="139" text-anchor="start" style="font-size:9.5px">เจาะลึก</text>
+    <rect x="546" y="146" width="168" height="108" rx="12" style="fill:var(--accent-soft, #e8f2ef);stroke:var(--pf-accent);stroke-width:1.2"/>
+    <text x="630" y="161" text-anchor="middle" style="font-size:9px;font-weight:700;fill:var(--pf-accent)">VERTICAL AI · ผู้เชี่ยวชาญราย FUNCTION</text>
+    <rect class="pf-node" x="554" y="168" width="152" height="24" rx="8"/>
+    <text class="pf-s" x="630" y="184" text-anchor="middle" style="font-size:10.5px">🏛️ Company Secretary</text>
+    <rect class="pf-node" x="554" y="196" width="152" height="24" rx="8"/>
+    <text class="pf-s" x="630" y="212" text-anchor="middle" style="font-size:10.5px">💰 Finance Capital</text>
+    <rect class="pf-node" x="554" y="224" width="152" height="24" rx="8"/>
+    <text class="pf-s" x="630" y="240" text-anchor="middle" style="font-size:10.5px">🎯 Business Manager</text>
+  </g>
 
   <a href="https://claude.ai/artifact/HMnTNgriXRG61ZMotzYMbg#warroom" target="_blank" rel="noopener">
     <rect class="pf-pool" x="336" y="288" width="206" height="100" rx="14"/>

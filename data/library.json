@@ -7001,6 +7001,110 @@
           "note": "เวอร์ชันแรก"
         }
       ]
+    },
+    {
+      "id": "sc-ai-amy00lo5z8gpq",
+      "title": "หา Target Market ของเว็บไซต์ B2B อุปกรณ์ไฟฟ้าแบบ Graybar ในตลาดเดิมของไทย: จาก 4 สมมติฐานสู่ Focused Buyer ที่ชนะได้จริง",
+      "description": "โจทย์จริงไม่ใช่ 'ใครคือลูกค้า' เพราะตลาดอุปกรณ์ไฟฟ้าในไทยเป็น Existing Market ที่ลูกค้ารู้จักสินค้าและมีคู่แข่งเต็มแล้ว โจทย์คือ 'กลุ่มลูกค้าไหนที่เรายังชนะได้ ซื้อซ้ำ และเก็บเงินได้' สายเหตุรากเริ่มจาก (1) ยังไม่มีหลักฐานตลาด มีเพียงสมมติฐาน 4 กลุ่ม ซึ่งนำไปสู่ (2) การมองเว็บไซต์เป็นตัวผลิตภัณฑ์ ทั",
+      "categoryId": "scenario-solutions",
+      "tags": [
+        "Scenario Studio",
+        "จาก claude.ai",
+        "Marketing"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/scenario-solutions/sc-ai-amy00lo5z8gpq/v1-report.html",
+          "name": "report.html",
+          "type": "html",
+          "size": 62753
+        },
+        {
+          "kind": "file",
+          "path": "assets/scenario-solutions/sc-ai-amy00lo5z8gpq/v1-report.md",
+          "name": "report.md",
+          "type": "md",
+          "size": 56083
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-24T05:41:40.000Z",
+      "createdBy": "Scenario Studio (claude.ai)",
+      "updatedAt": "2026-12-24T05:41:40.000Z",
+      "updatedBy": "Scenario Studio (claude.ai)",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/scenario-solutions/sc-ai-amy00lo5z8gpq/v1-report.html",
+              "name": "report.html"
+            },
+            {
+              "kind": "file",
+              "path": "assets/scenario-solutions/sc-ai-amy00lo5z8gpq/v1-report.md",
+              "name": "report.md"
+            }
+          ],
+          "updatedAt": "2026-12-24T05:41:40.000Z",
+          "updatedBy": "Scenario Studio (claude.ai)",
+          "note": "นำเข้าอัตโนมัติจาก Scenario Studio"
+        }
+      ]
+    },
+    {
+      "id": "sc-ai-amy0hzv4mo0uf",
+      "title": "ปลดคอขวดการเงินไอทีของกลุ่ม: ปรับโครงสร้าง Financial Flow สู่ PDE ด้วยงบกลางที่มีวินัยและธรรมาภิบาล",
+      "description": "คอขวดไม่ได้เกิดจากตัวบุคคล แต่เกิดจากโครงสร้างรายได้และการไหลของเงินที่ออกแบบไว้ขัดกันเอง ห่วงโซ่รากเหตุมีดังนี้ (1) PDE ถูกตั้งเป้าให้ทำกำไรเอง โดยมีรายได้ภายใน 80% และต้องหารายได้ภายนอกอีก 20% มาปิดต้นทุน (2) ต้นทุนคงที่ของ PDE (คน ไลเซนส์ โครงสร้างพื้นฐาน) ไม่มีแหล่งเงินที่แน่นอน (3) เมื่อรายได้ภ",
+      "categoryId": "scenario-solutions",
+      "tags": [
+        "Scenario Studio",
+        "จาก claude.ai",
+        "Business Model"
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/scenario-solutions/sc-ai-amy0hzv4mo0uf/v1-report.html",
+          "name": "report.html",
+          "type": "html",
+          "size": 65926
+        },
+        {
+          "kind": "file",
+          "path": "assets/scenario-solutions/sc-ai-amy0hzv4mo0uf/v1-report.md",
+          "name": "report.md",
+          "type": "md",
+          "size": 59505
+        }
+      ],
+      "version": 1,
+      "createdAt": "2026-12-24T05:41:40.000Z",
+      "createdBy": "Scenario Studio (claude.ai)",
+      "updatedAt": "2026-12-24T05:41:40.000Z",
+      "updatedBy": "Scenario Studio (claude.ai)",
+      "history": [
+        {
+          "version": 1,
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/scenario-solutions/sc-ai-amy0hzv4mo0uf/v1-report.html",
+              "name": "report.html"
+            },
+            {
+              "kind": "file",
+              "path": "assets/scenario-solutions/sc-ai-amy0hzv4mo0uf/v1-report.md",
+              "name": "report.md"
+            }
+          ],
+          "updatedAt": "2026-12-24T05:41:40.000Z",
+          "updatedBy": "Scenario Studio (claude.ai)",
+          "note": "นำเข้าอัตโนมัติจาก Scenario Studio"
+        }
+      ]
     }
   ]
 }

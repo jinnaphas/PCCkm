@@ -864,7 +864,7 @@
     "total-customer-solution-process-tcs-proc": {
       "title": "Total Customer Solution Process (TCS)",
       "verified": true,
-      "principle": "กระบวนการขายแบบ Total Customer Solution: วิเคราะห์ปัญหาลูกค้าทั้งระบบ → ออกแบบโซลูชันรวม → ส่งมอบ → ดูแลต่อเนื่อง — ขายผลลัพธ์ของลูกค้า ไม่ใช่ขายของทีละชิ้น"
+      "principle": "กระบวนการขายแบบ Total Customer Solution: วิเคราะห์ปัญหาลูกค้าทั้งระบบ → ออกแบบโซลูชันรวม → ส่งมอบ → ดูแลต่อเนื่อง — ขายผลลัพธ์ของลูกค้า ไม่ใช่ขายของทีละชิ้น · โครงกลยุทธ์ TCS สรุปเป็น 4 ชั้น: (1) ตำแหน่งยุทธศาสตร์ — TCS คือตำแหน่งที่ 2 ใน Delta Model (Best Product → Total Customer Solution → System Lock-in) เป็นบันไดสู่การล็อกระบบนิเวศ · (2) ขั้นตอนขาย 8 ขั้น (ตาม 6 Revenue Stream Type Process สาย TCS & System Lock-in): Prospecting → Diagnosing → Designing Solution → Establishing Value → Accessing Decision Makers → Proposing → Negotiating → Following Up — มุ่งผูกลูกค้าด้วย Customer Integration และมาตรฐานเฉพาะ · (3) กลยุทธ์สร้าง Demand 5 ข้อ (ตาม B2B Demand Strategy): ใช้ Insight นำการขาย (Challenger) · แปลงภาษาเทคนิคเป็นภาษาการเงิน (LCC/ROI) · ลดความเสี่ยงการตัดสินใจ (Pilot/PoC, เปลี่ยน CAPEX เป็น OPEX/PPA พร้อม SLA) · ติดอาวุธให้ Champion · Social Proof & Site Visit · (4) เครื่องมือหน้างาน: TCS Factsheet (ปัญหา-โซลูชัน-ผลลัพธ์-หลักฐาน)"
     },
     "tcs-factsheet": {
       "title": "TCS Factsheet",

@@ -55,6 +55,16 @@
   และ 💰 Finance Capital; persona ถูกเสียบเข้า system prompt และ log ติดแท็ก `fn`
   → ตัว Artifact ต้องแนบ `data/personas.json` ข้างเพจ (แบบเดียวกับไฟล์ความรู้)
   และ**ทุกครั้งที่ personas.json ใน repo เปลี่ยน ต้อง republish เข้า Artifact ด้วย**
+- **Learning Loop (เพิ่ม 26 ธ.ค. 2026):** War Room พัฒนาต่อเนื่องด้วย 4 กลไก —
+  (1) **FAQ Bank** `data/warroom-faq.json`: คำตอบมาตรฐานที่ผ่านการรับรอง ถูกเสียบเข้า
+  system prompt (กรองตาม persona ได้) — แนบข้างเพจ Artifact และ **republish ทุกครั้งที่แก้**
+  เพิ่ม/แก้ FAQ ได้เฉพาะเมื่อผู้ดูแลอนุมัติ (ข้อเสนอมาจากรอบ Gap Radar)
+  (2) **Persona Scorecard**: รอบ Gap Radar รายวันสรุปสถิติราย persona (จำนวนคำถาม % 👍 gap)
+  (3) **Golden Answers**: คำตอบที่ได้ 👍 ถูกเสนอเป็นตัวอย่างสอน (examples ใน personas.json
+  หรือ FAQ) เมื่อผู้ดูแลอนุมัติ (4) **Weekly Digest**: trigger รายสัปดาห์ (จันทร์เช้า) สรุปการใช้งาน
+  Paradigm ที่ถูกอ้างบ่อย/ไม่เคยถูกใช้ และสัญญาณว่าควรเปิด Persona ใหม่
+  → หน้า War Room ยังมีกติกา Cross-Persona Consult: คำถามคาบเกี่ยวหลายศาสตร์
+  จะปิดท้ายด้วย "มุมมองเพิ่มเติมจาก <ศาสตร์อื่น>" สั้นๆ
 
 ## หลังเผยแพร่: อัปเดตลิงก์เชื่อมโยงข้ามหน้า (ใช้ลิงก์ชุดใหม่)
 

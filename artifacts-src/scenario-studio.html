@@ -2307,12 +2307,28 @@
     wrScroll();
     return t;
   }
+  function wrFaqBlock() {
+    if (!WR_FAQ || !Array.isArray(WR_FAQ.faqs) || !WR_FAQ.faqs.length) return '';
+    const rel = WR_FAQ.faqs.filter((f) => f && f.q && f.a && (!f.persona || f.persona === 'all' || f.persona === wrFn));
+    if (!rel.length) return '';
+    const L = ['', 'คำถามยอดฮิตที่ผ่านการรับรองแล้ว (FAQ Bank) — ถ้าคำถามของผู้ใช้ตรงหรือใกล้เคียงข้อใด ให้ตอบตามแนวคำตอบนั้นเป็นหลัก แล้วค่อยเสริมรายละเอียดตามบริบท:'];
+    rel.forEach((f) => L.push('FAQ: ' + f.q + ' — แนวตอบ: ' + f.a));
+    L.push('');
+    return L.join('\n');
+  }
+  function wrConsultLine() {
+    if (!PERSONAS || !PERSONAS.personas) return '';
+    const names = Object.values(PERSONAS.personas).map((p) => (p.emoji ? p.emoji + ' ' : '') + (p.name || '')).filter(Boolean);
+    if (!names.length) return '';
+    return '- ถ้าคำถามคาบเกี่ยวศาสตร์อื่นอย่างชัดเจน (' + names.join(', ') + ') ให้เพิ่มย่อหน้าปิดท้ายสั้นๆ ไม่เกิน 2 ประโยค ขึ้นต้นว่า มุมมองเพิ่มเติมจาก ตามด้วยชื่อศาสตร์นั้น เพื่อให้ผู้ถามเห็นมุมของผู้เชี่ยวชาญศาสตร์อื่นด้วย';
+  }
   function wrRulesText() {
     return [
       'คุณคือ Paradigm Assistant ของ PCC ในห้อง War Room — ที่ปรึกษาเสียงสำหรับผู้บริหาร',
       'องค์ความรู้ Paradigm ของ PCC (id | ชื่อ | หลักการ):',
       paradigmLines(),
       wrPersonaBlock(),
+      wrFaqBlock(),
       '',
       'กติกาการตอบ:',
       '- ตอบภาษาไทย แบบพูดฟังรู้เรื่อง ความยาวประมาณ 150-200 คำ ปรับตามความซับซ้อน: คำถามง่ายตอบกระชับ คำถามเชิงลึกอธิบายเหตุผลและยกตัวอย่างให้ครบ (คำตอบจะถูกอ่านออกเสียง)',
@@ -2321,6 +2337,7 @@
       '- ไม่ใช้ markdown ไม่ใช้หัวข้อ ไม่ใช้สัญลักษณ์พิเศษ — ข้อความล้วนที่อ่านออกเสียงได้ทันที',
       '- เขียนเพื่อการพูด: ประโยคสั้น หนึ่งใจความต่อประโยค จบประโยคด้วยคำลงท้ายหรือจุดแล้วเว้นวรรคทุกครั้ง เรียงความคิดต่อเนื่องเป็นลำดับ ไม่ใช้วงเล็บ เครื่องหมายทับ หรือตัวย่อที่อ่านออกเสียงยาก คำศัพท์อังกฤษแทรกได้เป็นธรรมชาติแต่ให้จบความในประโยคไทย ตัวเลขเขียนแบบอ่านง่าย',
       '- วิเคราะห์เชิงโครงสร้าง ไม่โทษตัวบุคคล',
+      wrConsultLine(),
       '- ถ้าผู้ใช้แนบรูปภาพหรือไฟล์ ให้อ่านและอ้างอิงเนื้อหานั้นในการตอบโดยตรง',
       '- ปิดท้ายคำตอบด้วย 3 บรรทัดนี้เสมอ (ระบบใช้ภายใน จะถูกตัดออกก่อนอ่านเสียง): บรรทัดแรก [[PARADIGMS: id1, id2]] ใส่ id ของ Paradigm ที่อ้างในคำตอบ 1-3 ตัว ใช้ id จากรายการองค์ความรู้เท่านั้น ห้ามแต่งเอง · บรรทัดที่สอง [[NEXT: คำถามต่อยอด 1 | คำถามต่อยอด 2 | คำถามต่อยอด 3]] คำถามสั้นไม่เกิน 12 คำต่อข้อ ที่ผู้บริหารน่าจะอยากถามต่อจากคำตอบนี้ · บรรทัดที่สาม [[MOOD: joy]] ถ้าคำตอบเป็นโอกาส ข่าวดี หรือเชิงบวก, [[MOOD: serious]] ถ้าเป็นความเสี่ยง คำเตือน หรือเรื่องที่ต้องระวังจริงจัง, [[MOOD: neutral]] นอกเหนือจากนั้น'
     ].join('\n');
@@ -2479,11 +2496,12 @@
   }
 
   /* ---------- Vertical AI: Persona ราย Function ---------- */
-  let PERSONAS = null, wrFn = 'all';
+  let PERSONAS = null, WR_FAQ = null, wrFn = 'all';
   (async () => {
     try {
       const r = await fetch('https://jinnaphas.github.io/PCCkm/data/personas.json');
       PERSONAS = await r.json();
+      try { const rf = await fetch('https://jinnaphas.github.io/PCCkm/data/warroom-faq.json'); if (rf.ok) WR_FAQ = await rf.json(); } catch (_) {}
       const sel = document.getElementById('wr-fn');
       if (sel && PERSONAS && PERSONAS.personas) {
         Object.entries(PERSONAS.personas).forEach(([id, p]) => {

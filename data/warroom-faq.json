@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-26",
+  "note": "FAQ Bank ของ War Room — คำตอบมาตรฐานที่ผ่านการรับรองจากรอบ Gap Radar เพิ่ม/แก้ได้เฉพาะเมื่อผู้ใช้อนุมัติเท่านั้น (ทุกครั้งที่แก้ไฟล์นี้ต้อง republish เข้า Artifact Scenario Studio ด้วย)",
+  "faqs": [
+    {
+      "id": "faq-tcs-strategy",
+      "persona": "all",
+      "q": "กลยุทธ์การขายแบบ TCS มีอะไรบ้าง / TCS มีกี่รูปแบบ",
+      "a": "โครงกลยุทธ์ TCS ของ PCC สรุปเป็น 4 ชั้น ชั้นแรกคือตำแหน่งยุทธศาสตร์ TCS เป็นตำแหน่งที่สองใน Delta Model ระหว่าง Best Product กับ System Lock-in ชั้นที่สองคือขั้นตอนขาย 8 ขั้น Prospecting, Diagnosing, Designing Solution, Establishing Value, Accessing Decision Makers, Proposing, Negotiating และ Following Up ชั้นที่สามคือกลยุทธ์สร้าง Demand 5 ข้อจาก B2B Demand Strategy ได้แก่ ใช้ Insight นำการขาย แปลงภาษาเทคนิคเป็นภาษาการเงิน ลดความเสี่ยงการตัดสินใจ ติดอาวุธให้ Champion และ Social Proof กับ Site Visit ชั้นที่สี่คือเครื่องมือหน้างาน TCS Factsheet",
+      "source": "gap-radar 24-25 ธ.ค. 2026 (ถามซ้ำหลายครั้ง)",
+      "approvedAt": "2026-12-26"
+    },
+    {
+      "id": "faq-bm-paradigms",
+      "persona": "all",
+      "q": "Business Manager ควรรู้หลักการหรือ Paradigm อะไรบ้าง",
+      "a": "เริ่มจากสี่เสาหลักของผู้จัดการธุรกิจ คือ The Mission of Business, Business Philosophy แปดขั้นกับ Policy สองข้อ Positive Cashflow และ No Risk, Business Model Canvas และ Distinctive Competencies จากนั้นต่อด้วยชุดลึกประจำโหมด ได้แก่ Business Management Scientific Problem Solving, Delta Model, Market Type, B2B Demand Strategy, Coopetitors Model, Platform Capitalism 6 Revenue Streams, Tendering Flow, Bid Tender Proposals, New Price Profit Cost Equation, TCS Factsheet, S&OP, Moat, Marginal Concept, Feasibility Paradigm และ Buffett Check แนะนำให้เริ่มเรียนจาก Business Philosophy ก่อนแล้วไล่ตามเสา",
+      "source": "gap-radar 25 ธ.ค. 2026 (ถามซ้ำ 3 ครั้ง)",
+      "approvedAt": "2026-12-26"
+    },
+    {
+      "id": "faq-cross-team",
+      "persona": "human-resources",
+      "q": "ทีมข้ามแผนกควรตั้งเป้าหมาย ให้รางวัล และเลือกหัวหน้าอย่างไร",
+      "a": "ตั้งเป้าหมายร่วมที่วัดถึงผลลัพธ์ตาม Output Outcome Impact และให้น้ำหนักมากกว่าเป้าของฝ่ายตัวเอง แยกเป้าเป็นสองชั้นคือชั้นทีมและชั้นบทบาท รางวัลส่วนใหญ่ผูกกับผลงานทีมตามหลัก Organization Management และผู้นำแต่ละฝ่ายต้องมีตัวชี้วัดร่วมกัน ส่วนหัวหน้าทีมควรมาจากฝ่ายที่รับผิดชอบผลลัพธ์หลักของงาน มีทักษะทำงานข้ามฝ่าย และมีอำนาจจริงในการจัดลำดับงาน โดยยึดหลัก one person one boss",
+      "source": "gap-radar 24 ธ.ค. 2026 (คำถามต่อเนื่อง 4 ข้อ)",
+      "approvedAt": "2026-12-26"
+    }
+  ]
+}

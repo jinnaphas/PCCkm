@@ -7105,6 +7105,46 @@
           "note": "นำเข้าอัตโนมัติจาก Scenario Studio"
         }
       ]
+    },
+    {
+      "id": "performance-criteria",
+      "title": "Performance Criteria (BASIC MEMORY)",
+      "description": "BASIC MEMORY คือพื้นฐานของการต่อยอดทางความคิด: ถ้าระบบองค์กรมีประสิทธิผล (Effective) มีประสิทธิภาพ (Efficient) และผลผลิตตรงตามข้อกำหนด (Quality: ทำสิ่งที่ถูกต้องให้ทันเวลา ใช้ทรัพยากรพอเหมาะ ทำให้ถูกวิธีตั้งแต่ครั้งแรก) ก็จะเกิดผลิตภาพ (Productive) ซึ่งต้องรักษาคุณภาพชีวิตการทำงาน (Quality of work life) และนวัตกรรม (Innovation) เพื่อให้เกิดกำไรและความสามารถในการจัดสรรงบประมาณ (Profitability/budgetability) นำไปสู่ความเป็นเลิศ ความอยู่รอด และการเติบโต (Excellence, Survival, Growth)",
+      "categoryId": "g4-paradigm",
+      "tags": [
+        "BASIC MEMORY",
+        "Performance",
+        "COO"
+      ],
+      "version": 1,
+      "createdAt": "2026-12-26T13:30:00.000Z",
+      "createdBy": "LMS-KMS (CEO)",
+      "updatedAt": "2026-12-26T13:30:00.000Z",
+      "updatedBy": "LMS-KMS (CEO)",
+      "history": [
+        {
+          "version": 1,
+          "updatedAt": "2026-12-26T13:30:00.000Z",
+          "updatedBy": "LMS-KMS (CEO)",
+          "note": "นำเข้าจาก LMS–KMS Artifact",
+          "attachments": [
+            {
+              "kind": "file",
+              "path": "assets/g4-paradigm/performance-criteria/v1-performance-criteria.jpg",
+              "name": "Performance Criteria (BASIC MEMORY).jpg"
+            }
+          ]
+        }
+      ],
+      "attachments": [
+        {
+          "kind": "file",
+          "path": "assets/g4-paradigm/performance-criteria/v1-performance-criteria.jpg",
+          "name": "Performance Criteria (BASIC MEMORY).jpg",
+          "type": "jpg",
+          "size": 279284
+        }
+      ]
     }
   ]
 }

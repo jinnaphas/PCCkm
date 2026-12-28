@@ -299,7 +299,7 @@ function scExtractJson(text) {
 /* ---------- Paradigm Information Flow (conceptual view) ---------- */
 
 const SC_FLOW_SVG = `
-<svg class="pf-svg" viewBox="0 0 1080 430" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="ผังการไหลของข้อมูล: แหล่งองค์ความรู้ PCCkm และ Paradigm จาก CEO รวมเป็น Pool กลาง ส่งเข้า AI วิเคราะห์ร่วมกับปัญหาที่ผู้ใช้ใส่ โดยเลือกโหมดได้ 6 โหมด: องค์รวม หรือ Vertical AI ผู้เชี่ยวชาญราย Function (Company Secretary, Finance Capital, Business Manager, Human Resources, Strategy) รวมถึงคำถามเสียงจากโหมด War Room ซึ่ง AI ตอบกลับทันทีด้วยเสียง ออกเป็น Report 3 Options แล้วบันทึกกลับเป็น Knowledge">
+<svg class="pf-svg" viewBox="0 0 1080 430" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="ผังการไหลของข้อมูล: แหล่งองค์ความรู้ PCCkm และ Paradigm จาก CEO รวมเป็น Pool กลาง ส่งเข้า AI วิเคราะห์ร่วมกับปัญหาที่ผู้ใช้ใส่ โดยเลือกโหมดได้ 6 โหมด: องค์รวม หรือ Vertical AI ผู้เชี่ยวชาญราย Function (Company Secretary, Finance Capital, Business Manager, Human Resources, Strategy & Business Development) รวมถึงคำถามเสียงจากโหมด War Room ซึ่ง AI ตอบกลับทันทีด้วยเสียง ออกเป็น Report 3 Options แล้วบันทึกกลับเป็น Knowledge">
   <defs>
     <marker id="pf-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0 0 L10 5 L0 10 z" style="fill:var(--pf-accent)"/>
@@ -367,8 +367,8 @@ const SC_FLOW_SVG = `
     <text x="438" y="73" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#1565c0">🎯 Business</text>
     <rect class="pf-node" x="489" y="56" width="54" height="26" rx="13" style="stroke:#2e7d32"/>
     <text x="516" y="73" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#2e7d32">👥 HR</text>
-    <rect class="pf-node" x="551" y="56" width="86" height="26" rx="13" style="stroke:#ad1457"/>
-    <text x="594" y="73" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#ad1457">♟️ Strategy</text>
+    <rect class="pf-node" x="551" y="56" width="104" height="26" rx="13" style="stroke:#ad1457"/>
+    <text x="603" y="73" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#ad1457">♟️ Strategy·BD</text>
     <path d="M560 82 C560 88, 580 86, 594 92" style="stroke:#8a978f;stroke-width:1.4;stroke-dasharray:3 3;fill:none"/>
   </g>
   <circle cx="600" cy="140" r="56" fill="url(#pf-g-ai)"/>

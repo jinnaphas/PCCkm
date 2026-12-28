@@ -7184,6 +7184,46 @@
           "name": "ตารางฉบับเต็ม: เอกสารภายใน — ติดต่อ Compliance"
         }
       ]
+    },
+    {
+      "id": "company-doa-pcc",
+      "title": "Company Delegation of Authority (Com-DOA) — PCC ระดับบริษัท",
+      "description": "สรุปตารางอำนาจอนุมัติระดับบริษัทของ บมจ. พรีไซซ คอร์ปอเรชั่น (Holding) ฉบับ Active 2569: ผู้อนุมัติ 9 ระดับ BOD/AC/NRC/EC/CEO/President/VP/CSM/SSM, ธุรกรรม 18 หมวดพร้อมเกณฑ์วงเงิน, หลักเกณฑ์ทั่วไป 6 ข้อ และจุดเชื่อมโยงกับ Cor-DOA (ขัดแย้งให้ยึด Cor-DOA) — ตัวเลขวงเงินยืนยันกับฉบับเต็ม (เอกสารภายใน) ที่ Compliance",
+      "categoryId": "g4-paradigm",
+      "tags": [
+        "CS",
+        "Governance",
+        "DOA",
+        "อำนาจอนุมัติ",
+        "Com-DOA"
+      ],
+      "version": 1,
+      "createdAt": "2026-12-28T16:30:00.000Z",
+      "createdBy": "JPP",
+      "updatedAt": "2026-12-28T16:30:00.000Z",
+      "updatedBy": "JPP",
+      "history": [
+        {
+          "version": 1,
+          "updatedAt": "2026-12-28T16:30:00.000Z",
+          "updatedBy": "JPP",
+          "note": "เวอร์ชันแรก — สรุปโครงสร้างจากฉบับ Active 2569 (ไฟล์เต็มเป็นเอกสารภายใน ไม่เผยแพร่)",
+          "attachments": [
+            {
+              "kind": "link",
+              "url": "https://jinnaphas.github.io/PCCkm/#",
+              "name": "ตารางฉบับเต็ม: เอกสารภายใน — ติดต่อ Compliance"
+            }
+          ]
+        }
+      ],
+      "attachments": [
+        {
+          "kind": "link",
+          "url": "https://jinnaphas.github.io/PCCkm/#",
+          "name": "ตารางฉบับเต็ม: เอกสารภายใน — ติดต่อ Compliance"
+        }
+      ]
     }
   ]
 }

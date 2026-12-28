@@ -299,7 +299,7 @@ function scExtractJson(text) {
 /* ---------- Paradigm Information Flow (conceptual view) ---------- */
 
 const SC_FLOW_SVG = `
-<svg class="pf-svg" viewBox="0 0 1080 430" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="ผังการไหลของข้อมูล: แหล่งองค์ความรู้ PCCkm และ Paradigm จาก CEO รวมเป็น Pool กลาง ส่งเข้า AI วิเคราะห์ร่วมกับปัญหาที่ผู้ใช้ใส่ โดยเลือกโหมดได้ 6 โหมด: องค์รวม หรือ Vertical AI ผู้เชี่ยวชาญราย Function (Company Secretary, Finance Capital, Business Manager, Human Resources, Strategy & Business Development) รวมถึงคำถามเสียงจากโหมด War Room ซึ่ง AI ตอบกลับทันทีด้วยเสียง ออกเป็น Report 3 Options แล้วบันทึกกลับเป็น Knowledge">
+<svg class="pf-svg" viewBox="0 0 1080 430" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="ผังการไหลของข้อมูล: แหล่งองค์ความรู้ PCCkm และ Paradigm จาก CEO รวมเป็น Pool กลาง ส่งเข้า AI วิเคราะห์ร่วมกับปัญหาที่ผู้ใช้ใส่ โดยเลือกโหมดได้ 7 โหมด: องค์รวม หรือ Vertical AI ผู้เชี่ยวชาญราย Function (Company Secretary, Finance Capital, Business Manager, Human Resources, Strategy & Business Development, Risk Governance & Compliance) รวมถึงคำถามเสียงจากโหมด War Room ซึ่ง AI ตอบกลับทันทีด้วยเสียง ออกเป็น Report 3 Options แล้วบันทึกกลับเป็น Knowledge">
   <defs>
     <marker id="pf-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0 0 L10 5 L0 10 z" style="fill:var(--pf-accent)"/>
@@ -363,6 +363,8 @@ const SC_FLOW_SVG = `
     <text x="510" y="43" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#7c4dbe">🏛️ CS</text>
     <rect class="pf-node" x="545" y="26" width="78" height="26" rx="13" style="stroke:#b26a00"/>
     <text x="584" y="43" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#b26a00">💰 Finance</text>
+    <rect class="pf-node" x="631" y="26" width="58" height="26" rx="13" style="stroke:#00796b"/>
+    <text x="660" y="43" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#00796b">🛡️ RGC</text>
     <rect class="pf-node" x="395" y="56" width="86" height="26" rx="13" style="stroke:#1565c0"/>
     <text x="438" y="73" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#1565c0">🎯 Business</text>
     <rect class="pf-node" x="489" y="56" width="54" height="26" rx="13" style="stroke:#2e7d32"/>
@@ -377,7 +379,7 @@ const SC_FLOW_SVG = `
   <text class="pf-ai-text" x="600" y="169" text-anchor="middle" style="font-size:11px">ตามวิธีคิด 5 ขั้น</text>
   <g>
     <rect x="648" y="88" width="62" height="21" rx="10.5" style="fill:var(--pf-amber, #d99a06)"/>
-    <text x="679" y="103" text-anchor="middle" style="font-size:10.5px;font-weight:800;fill:#fff">6 โหมด</text>
+    <text x="679" y="103" text-anchor="middle" style="font-size:10.5px;font-weight:800;fill:#fff">7 โหมด</text>
   </g>
 
   <a href="https://claude.ai/artifact/HMnTNgriXRG61ZMotzYMbg#warroom" target="_blank" rel="noopener">

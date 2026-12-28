@@ -7145,6 +7145,45 @@
           "size": 279284
         }
       ]
+    },
+    {
+      "id": "corporate-doa",
+      "title": "Corporate Delegation of Authority (Cor-DOA) — โครงสร้างและหลักการ",
+      "description": "สรุปโครงสร้างตารางอำนาจอนุมัติระดับ Corporate ของกลุ่ม PCC: ผู้อนุมัติ SH/BOD/AC/NRC/EC/CEO/President และฝั่งบริษัทย่อย, รหัสอำนาจ ส-ห-อ-ท-สทก-สทล, หลักเกณฑ์ทั่วไป, ธุรกรรม 19 หมวด, ความสัมพันธ์ Cor-DOA กับ Com-DOA และอำนาจทบทวนนโยบาย 41 ฉบับ — ตัวเลขวงเงินดูจากตารางฉบับเต็ม (เอกสารภายใน) กับ Compliance",
+      "categoryId": "g4-paradigm",
+      "tags": [
+        "CS",
+        "Governance",
+        "DOA",
+        "อำนาจอนุมัติ"
+      ],
+      "version": 1,
+      "createdAt": "2026-12-28T10:30:00.000Z",
+      "createdBy": "JPP",
+      "updatedAt": "2026-12-28T10:30:00.000Z",
+      "updatedBy": "JPP",
+      "history": [
+        {
+          "version": 1,
+          "updatedAt": "2026-12-28T10:30:00.000Z",
+          "updatedBy": "JPP",
+          "note": "เวอร์ชันแรก — สรุปโครงสร้างจากฉบับ Active 2569 (ไฟล์เต็มเป็นเอกสารภายใน ไม่เผยแพร่)",
+          "attachments": [
+            {
+              "kind": "link",
+              "url": "https://jinnaphas.github.io/PCCkm/#",
+              "name": "ตารางฉบับเต็ม: เอกสารภายใน — ติดต่อ Compliance"
+            }
+          ]
+        }
+      ],
+      "attachments": [
+        {
+          "kind": "link",
+          "url": "https://jinnaphas.github.io/PCCkm/#",
+          "name": "ตารางฉบับเต็ม: เอกสารภายใน — ติดต่อ Compliance"
+        }
+      ]
     }
   ]
 }

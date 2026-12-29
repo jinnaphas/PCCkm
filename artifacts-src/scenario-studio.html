@@ -250,6 +250,20 @@
     padding: 2px 10px; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
   .hist-row .h-date { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
   .hist-empty { color: var(--muted); font-size: 14px; margin-top: 8px; }
+  .hist-count { color: var(--muted); font-weight: 500; font-size: 12.5px; margin-left: 6px; }
+  .hist-head input[type="search"] { flex: 1; min-width: 180px; background: var(--surface); color: var(--fg);
+    border: 1px solid var(--line); border-radius: 10px; padding: 7px 12px; font: inherit; font-size: 13.5px; }
+  .hist-head input[type="search"]:focus { outline: none; border-color: var(--accent); }
+  .hist-fns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .hist-fn-chip { border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer;
+    border-radius: 999px; padding: 5px 13px; font: inherit; font-size: 13px; }
+  .hist-fn-chip:hover { border-color: var(--accent); }
+  .hist-fn-chip.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  .hist-fn-chip small { color: var(--muted); font-weight: 500; }
+  .hist-group { margin: 16px 0 4px; font-size: 13px; font-weight: 700; color: var(--muted);
+    display: flex; align-items: center; gap: 8px; }
+  .hist-group::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .hist-row .h-fn { font-size: 15px; }
 
   .verify {
     background: var(--med-bg); border-radius: 12px; padding: 14px 18px; margin-top: 10px;
@@ -875,9 +889,11 @@
 
   <section class="hist" id="hist" hidden>
     <div class="hist-head">
-      <div class="section-label" style="margin:0">คลังผลวิเคราะห์ — อ่านย้อนหลัง</div>
+      <div class="section-label" style="margin:0">คลังผลวิเคราะห์ — อ่านย้อนหลัง <span class="hist-count" id="hist-count"></span></div>
+      <input id="hist-q" type="search" placeholder="🔍 ค้นหาชื่อเรื่อง โจทย์ หมวดหมู่…" autocomplete="off">
       <select id="hist-filter"><option value="">ทุกหมวด</option></select>
     </div>
+    <div class="hist-fns" id="hist-fns"></div>
     <div id="hist-list"></div>
   </section>
 
@@ -1918,6 +1934,7 @@
 
   /* ---------- คลังบันทึกย้อนหลัง (db) + ดาวน์โหลดรายงาน (downloads) ---------- */
   let db = null, downloads = null, histEntries = [], lastMeta = null;
+  let studioFn = 'all', histQ = '', histFn = '';
 
   async function downloadReport() {
     if (!lastResult || !downloads) return;
@@ -1940,6 +1957,7 @@
       await db.collection('analyses').doc(id).set({
         title: String(lastResult.title || 'ผลการวิเคราะห์ Scenario'),
         category: cat,
+        fn: studioFn,
         createdAt: new Date().toISOString(),
         problem: String((lastMeta && lastMeta.problem) || '').slice(0, 4000),
         data: lastResult
@@ -1955,8 +1973,8 @@
     const sel = $('hist-filter');
     const filter = sel.value;
     const cats = [];
-    histEntries.forEach((e) => { if (e.category && cats.indexOf(e.category) < 0) cats.push(e.category); });
-    cats.sort();
+    histEntries.forEach((e) => { const c = histNormCat(e.category); if (c && cats.indexOf(c) < 0) cats.push(c); });
+    cats.sort((a, b) => a.localeCompare(b, 'th'));
     sel.replaceChildren();
     const all = document.createElement('option');
     all.value = ''; all.textContent = 'ทุกหมวด';
@@ -1966,23 +1984,101 @@
       o.value = c; o.textContent = c; o.selected = c === filter;
       sel.appendChild(o);
     });
+
+    // ชิปกรองตาม Persona (โหมดเดียวกับ War Room)
+    const fnsIn = [];
+    histEntries.forEach((e) => { const f = e.fn || 'all'; if (fnsIn.indexOf(f) < 0) fnsIn.push(f); });
+    fnsIn.sort((a, b) => {
+      const ia = HIST_FN_ORDER.indexOf(a), ib = HIST_FN_ORDER.indexOf(b);
+      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+    });
+    const chips = $('hist-fns');
+    chips.replaceChildren();
+    const mkChip = (val, label, count) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'hist-fn-chip' + ((histFn || '') === val ? ' on' : '');
+      b.textContent = label + ' ';
+      const s = document.createElement('small'); s.textContent = '(' + count + ')';
+      b.appendChild(s);
+      b.onclick = () => { histFn = val; renderHistory(); };
+      chips.appendChild(b);
+    };
+    mkChip('', '🗂️ ทั้งหมด', histEntries.length);
+    fnsIn.forEach((f) => {
+      const m = histFnMeta(f);
+      const n = histEntries.filter((e) => (e.fn || 'all') === f).length;
+      mkChip(f, m.emoji + ' ' + m.short, n);
+    });
+
+    const q = histQ.trim().toLowerCase();
+    const match = (e) => {
+      if (histFn && (e.fn || 'all') !== histFn) return false;
+      if (filter && histNormCat(e.category) !== filter) return false;
+      if (!q) return true;
+      const hay = [e.title, e.category, e.problem,
+        e.data && e.data.analysis && e.data.analysis.summary]
+        .map((x) => String(x || '').toLowerCase()).join(' ');
+      return q.split(/\s+/).every((w) => !w || hay.indexOf(w) >= 0);
+    };
+    const shown = histEntries.filter(match);
+    $('hist-count').textContent = histEntries.length
+      ? (shown.length === histEntries.length
+        ? 'ทั้งหมด ' + histEntries.length + ' รายการ'
+        : 'แสดง ' + shown.length + ' จาก ' + histEntries.length + ' รายการ')
+      : '';
     const list = $('hist-list');
     list.replaceChildren();
-    const shown = histEntries.filter((e) => !filter || e.category === filter);
     if (!shown.length) {
       list.appendChild(el('div', 'hist-empty', histEntries.length
-        ? 'ไม่มีรายการในหมวดนี้'
+        ? 'ไม่พบรายการที่ตรงเงื่อนไข — ลองล้างคำค้นหรือเปลี่ยนตัวกรอง'
         : 'ยังไม่มีผลวิเคราะห์ที่บันทึกไว้ — กด "บันทึกเก็บไว้อ่านย้อนหลัง" หลังวิเคราะห์เสร็จ'));
       return;
     }
-    shown.forEach((e) => {
+    const addRow = (e) => {
       const row = el('div', 'hist-row');
+      row.appendChild(el('span', 'h-fn', histFnMeta(e.fn || 'all').emoji));
       row.appendChild(el('span', 'h-title', String(e.title || 'ไม่มีชื่อ')));
-      if (e.category) row.appendChild(el('span', 'h-cat', String(e.category)));
+      const c = histNormCat(e.category);
+      if (c) row.appendChild(el('span', 'h-cat', c));
       row.appendChild(el('span', 'h-date', String(e.createdAt || '').slice(0, 10)));
       row.onclick = () => openEntry(e);
       list.appendChild(row);
-    });
+    };
+    if (!histFn && !q && !filter) {
+      fnsIn.forEach((f) => {
+        const grp = shown.filter((e) => (e.fn || 'all') === f);
+        if (!grp.length) return;
+        const m = histFnMeta(f);
+        list.appendChild(el('div', 'hist-group', m.emoji + ' ' + m.name + ' · ' + grp.length + ' รายการ'));
+        grp.forEach(addRow);
+      });
+    } else {
+      shown.forEach(addRow);
+    }
+  }
+
+  const HIST_FN_ORDER = ['all', 'corporate-secretary', 'finance-capital', 'business-manager',
+    'human-resources', 'strategy', 'risk-governance-compliance'];
+  const HIST_FN_FALLBACK = {
+    all: { emoji: '🧭', name: 'องค์รวม', short: 'องค์รวม' },
+    'corporate-secretary': { emoji: '🏛️', name: 'Corporate / Company Secretary', short: 'CS' },
+    'finance-capital': { emoji: '💰', name: 'Finance & Capital', short: 'Finance' },
+    'business-manager': { emoji: '🎯', name: 'Business Manager', short: 'Business' },
+    'human-resources': { emoji: '👥', name: 'Human Resources', short: 'HR' },
+    strategy: { emoji: '♟️', name: 'Strategy & Business Development', short: 'Strategy·BD' },
+    'risk-governance-compliance': { emoji: '🛡️', name: 'Risk, Governance & Compliance', short: 'RGC' }
+  };
+  function histFnMeta(fn) {
+    const id = fn || 'all';
+    const fb = HIST_FN_FALLBACK[id];
+    const p = (typeof PERSONAS !== 'undefined') && PERSONAS && PERSONAS.personas && PERSONAS.personas[id];
+    if (p) return { emoji: p.emoji || (fb && fb.emoji) || '🗂️', name: p.name || id, short: (fb && fb.short) || p.name || id };
+    return fb || { emoji: '🗂️', name: id, short: id };
+  }
+  // ตัดสระ/วรรณยุกต์ที่พิมพ์หลงหน้าชื่อหมวด เช่น "ฺัBusiness Model" → "Business Model"
+  function histNormCat(c) {
+    return String(c || '').replace(/^[\s\u0E31\u0E33-\u0E3A\u0E47-\u0E4E\u0E4D]+/, '').trim();
   }
 
   function openEntry(e) {
@@ -2055,6 +2151,7 @@
   $('save-go').onclick = saveEntry;
   $('btn-report').onclick = downloadReport;
   $('hist-filter').onchange = renderHistory;
+  $('hist-q').oninput = (ev) => { histQ = ev.target.value; renderHistory(); };
 
   loadKnowledge();
   (async () => {
@@ -2831,6 +2928,7 @@
   $('wr-exit').onclick = () => { location.hash = ''; };
   $('wr-deep').onclick = () => {
     if (wrTurns.length) $('f-problem').value = wrCompose();
+    studioFn = wrFn;
     location.hash = '';
     setTimeout(() => {
       $('input-panel').scrollIntoView({ behavior: 'smooth' });

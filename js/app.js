@@ -327,7 +327,7 @@ function renderSidebar(autoExpand = false) {
       <a class="side-link" href="#/scenario"><span class="side-icon">🧭</span><span class="side-name">Scenario Studio</span></a>
     </div>
     <div class="side-item side-home">
-      <a class="side-link" href="https://claude.ai/artifact/HMnTNgriXRG61ZMotzYMbg#warroom" target="_blank" rel="noopener" title="เปิด War Room บน claude.ai (เสียงเสถียร ไม่ต้องมี API key)"><span class="side-icon">🛰</span><span class="side-name">War Room Assistant ↗</span></a>
+      <a class="side-link" href="https://claude.ai/artifact/MTiFBG4H27d5PhFyVdX13C#warroom" target="_blank" rel="noopener" title="เปิด War Room บน claude.ai (เสียงเสถียร ไม่ต้องมี API key)"><span class="side-icon">🛰</span><span class="side-name">War Room Assistant ↗</span></a>
     </div>
     <div class="side-item side-home">
       <a class="side-link" href="lms.html" title="PCC Academy — LMS Portal (Common · Leadership Pipeline · Functional)"><span class="side-icon">🎓</span><span class="side-name">PCC Academy (LMS)</span></a>

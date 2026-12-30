@@ -6,7 +6,7 @@
 
 const SC_KEY_STORAGE = 'pl_scenario_api_key';
 const SC_MODEL = 'claude-opus-5-5';
-const SC_ARTIFACT_URL = 'https://claude.ai/artifact/HMnTNgriXRG61ZMotzYMbg';
+const SC_ARTIFACT_URL = 'https://claude.ai/artifact/MTiFBG4H27d5PhFyVdX13C';
 
 let scKnowledge = null;   // paradigm-knowledge.json (โหลดครั้งเดียว)
 let scPrefillProblem = ''; // โจทย์ที่ส่งต่อมาจาก War Room (เติมให้ครั้งเดียวตอนเปิดหน้า)
@@ -382,7 +382,7 @@ const SC_FLOW_SVG = `
     <text x="679" y="103" text-anchor="middle" style="font-size:10.5px;font-weight:800;fill:#fff">7 โหมด</text>
   </g>
 
-  <a href="https://claude.ai/artifact/HMnTNgriXRG61ZMotzYMbg#warroom" target="_blank" rel="noopener">
+  <a href="https://claude.ai/artifact/MTiFBG4H27d5PhFyVdX13C#warroom" target="_blank" rel="noopener">
     <rect class="pf-pool" x="336" y="288" width="206" height="100" rx="14"/>
     <g transform="translate(348,302) scale(0.56) translate(-58,-8)">
       <path d="M62 80 C62 46 84 30 110 30 C136 30 158 46 158 80 C158 102 148 116 128 121 C116 124 104 124 92 121 C72 116 62 102 62 80 Z" fill="url(#pfm-s)"/>
@@ -411,7 +411,7 @@ const SC_FLOW_SVG = `
     <rect class="pf-link" x="574" y="350" width="104" height="22" rx="11"/>
     <text class="pf-link-t" x="626" y="365" text-anchor="middle">เว็บ PCCkm · API</text>
   </a>
-  <a href="https://claude.ai/artifact/HMnTNgriXRG61ZMotzYMbg" target="_blank" rel="noopener">
+  <a href="https://claude.ai/artifact/MTiFBG4H27d5PhFyVdX13C" target="_blank" rel="noopener">
     <rect class="pf-link" x="684" y="350" width="64" height="22" rx="11"/>
     <text class="pf-link-t" x="716" y="365" text-anchor="middle">claude.ai</text>
   </a>

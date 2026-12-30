@@ -99,7 +99,7 @@ function renderWarroomPage(app) {
         <span class="wr-chip">องค์ความรู้ <b id="wr-chip-k">กำลังโหลด…</b></span>
         <span class="wr-chip" id="wr-chip-mic">ไมค์ <b>—</b></span>
         <button class="wr-chip wr-chip-btn" id="wr-btn-present" type="button">🗺 แผนภาพ</button>
-        <a class="wr-chip" href="https://claude.ai/artifact/HMnTNgriXRG61ZMotzYMbg#warroom" target="_blank" rel="noopener" title="เวอร์ชัน claude.ai — เสียงเสถียรกว่า ไม่ต้องมี API key">☁️ เปิดบน claude.ai</a>
+        <a class="wr-chip" href="https://claude.ai/artifact/MTiFBG4H27d5PhFyVdX13C#warroom" target="_blank" rel="noopener" title="เวอร์ชัน claude.ai — เสียงเสถียรกว่า ไม่ต้องมี API key">☁️ เปิดบน claude.ai</a>
       </div>
     </div>
 

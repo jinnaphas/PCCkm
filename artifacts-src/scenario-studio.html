@@ -1922,6 +1922,112 @@
       + '</body></html>';
   }
 
+  /* ---------- Fallback เสียงเบราว์เซอร์ (Web Speech API) — ใช้เมื่อ capability เสียงของ Claude ไม่เปิดให้ผู้ชมคนนั้น ---------- */
+  function bttsVoice() {
+    let vs = [];
+    try { vs = speechSynthesis.getVoices() || []; } catch (_) {}
+    return vs.find((v) => /^th/i.test(v.lang) && /google|premium|natural|siri/i.test(v.name))
+      || vs.find((v) => /^th/i.test(v.lang)) || null;
+  }
+  function bttsChunks(text) {
+    const out = [];
+    let cur = '';
+    String(text || '').split(/\s+/).forEach((w) => {
+      if (!w) return;
+      if (cur && (cur.length + w.length + 1) > 170) { out.push(cur); cur = w; }
+      else cur = cur ? cur + ' ' + w : w;
+    });
+    if (cur) out.push(cur);
+    const flat = [];
+    out.forEach((t) => {
+      if (t.length > 300) { for (let p = 0; p < t.length; p += 200) flat.push(t.slice(p, p + 200)); }
+      else flat.push(t);
+    });
+    return flat.length ? flat : [''];
+  }
+  function makeBrowserTts() {
+    if (!('speechSynthesis' in window) || !window.SpeechSynthesisUtterance) return null;
+    try { speechSynthesis.getVoices(); } catch (_) { return null; }
+    const H = { line: [], state: [] };
+    let speaking = false, seq = 0;
+    const emit = (k, p) => H[k].forEach((f) => { try { f(p); } catch (_) {} });
+    const setSpeak = (on) => { if (speaking !== on) { speaking = on; emit('state', { state: on ? 'speaking' : 'idle' }); } };
+    setInterval(() => { if (speaking) { try { speechSynthesis.resume(); } catch (_) {} } }, 4000);
+    return {
+      isBrowser: true,
+      onLine(f) { H.line.push(f); },
+      onState(f) { H.state.push(f); },
+      stop() { seq++; try { speechSynthesis.cancel(); } catch (_) {} setSpeak(false); },
+      speak(lines, opts) {
+        const arr = [];
+        (Array.isArray(lines) ? lines : [lines]).forEach((l) => {
+          const o = typeof l === 'string' ? { text: l } : (l || {});
+          bttsChunks(o.text).forEach((t, i) => arr.push({ text: t, id: i === 0 ? o.id : null, rate: o.rate }));
+        });
+        const my = ++seq;
+        try { speechSynthesis.cancel(); } catch (_) {}
+        return new Promise((resolve) => {
+          setSpeak(true);
+          let i = 0;
+          const next = () => {
+            if (my !== seq) { resolve(); return; }
+            if (i >= arr.length) { setSpeak(false); resolve(); return; }
+            const L = arr[i++];
+            if (L.id != null) emit('line', { id: L.id });
+            const u = new SpeechSynthesisUtterance(L.text);
+            const v = bttsVoice();
+            if (v) u.voice = v;
+            u.lang = 'th-TH';
+            u.rate = L.rate || (opts && opts.rate) || 1;
+            u.onend = () => setTimeout(next, 60);
+            u.onerror = () => setTimeout(next, 60);
+            try { speechSynthesis.speak(u); } catch (_) { next(); }
+          };
+          next();
+        });
+      },
+    };
+  }
+  function makeBrowserDict() {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) return null;
+    const H = { partial: [], final: [], state: [] };
+    const emit = (k, p) => H[k].forEach((f) => { try { f(p); } catch (_) {} });
+    let rec = null, listening = false;
+    return {
+      isBrowser: true,
+      onPartial(f) { H.partial.push(f); },
+      onFinal(f) { H.final.push(f); },
+      onState(f) { H.state.push(f); },
+      start() {
+        return new Promise((resolve, reject) => {
+          if (listening) { resolve(); return; }
+          try { rec = new SR(); } catch (e) { reject({ code: 'no_mic' }); return; }
+          rec.lang = 'th-TH';
+          rec.continuous = true;
+          rec.interimResults = true;
+          rec.onresult = (ev) => {
+            let interim = '';
+            for (let i = ev.resultIndex; i < ev.results.length; i++) {
+              const r = ev.results[i];
+              if (r.isFinal) emit('final', { text: String(r[0].transcript || '').trim() });
+              else interim += r[0].transcript;
+            }
+            if (interim) emit('partial', { text: interim });
+          };
+          rec.onstart = () => { listening = true; emit('state', { state: 'listening' }); resolve(); };
+          rec.onerror = (ev) => {
+            const c = ev && ev.error;
+            if (!listening) reject({ code: (c === 'not-allowed' || c === 'service-not-allowed') ? 'not_granted' : (c || 'error') });
+          };
+          rec.onend = () => { if (listening) { listening = false; emit('state', { state: 'idle' }); } };
+          try { rec.start(); } catch (_) { reject({ code: 'error' }); }
+        });
+      },
+      stop() { try { if (rec) rec.stop(); } catch (_) {} },
+    };
+  }
+
   /* ---------- พูดแทนพิมพ์ (dictation) + ฟังสรุปผล (tts) ---------- */
   let dict = null, dictOn = false, micBase = '', micFinal = '';
   let tts = null, ttsSpeaking = false;
@@ -1974,7 +2080,14 @@
     dict.start().catch(() => { wrMeetNeedTap = true; });
   }, true);
   function wrSpeakLine(t) {
-    if (tts) { try { tts.stop(); tts.speak(t, { language: 'th', voice: SPEECH_VOICE, rate: SPEECH_RATE }).catch(() => {}); } catch (_) {} }
+    if (tts) {
+      try {
+        tts.stop();
+        tts.speak(t, { language: 'th', voice: SPEECH_VOICE, rate: SPEECH_RATE }).catch((e) => {
+          if (e && e.code === 'not_granted' && ttsSwapToBrowser()) tts.speak(t, { language: 'th', rate: SPEECH_RATE }).catch(() => {});
+        });
+      } catch (_) {}
+    }
   }
   function wrMeetHeard() {
     /* จับจังหวะ "พูดจบ": เงียบ ~2 วินาทีหลังเสียงล่าสุด → ถ้าเรียกชื่อไว้ ส่งคำถามทันที ไม่ต้องรอไมค์ปิดเอง */
@@ -2001,7 +2114,10 @@
       if (h) h.textContent = 'โหมดประชุมเปิดอยู่ — พูด "วอร์รูม" หรือ "Kitty" นำหน้าคำถาม ระบบตอบเฉพาะที่ถูกเรียกชื่อ · พูด "หยุดฟัง" เพื่อปิดโหมด';
       if (tts) tts.stop();
       wrFinal = ''; wrPartial = '';
-      dict.start().catch(() => wrSetMeet(false));
+      dict.start().catch((e) => {
+        if (e && e.code === 'not_granted' && dictSwapToBrowser()) dict.start().catch(() => wrSetMeet(false));
+        else wrSetMeet(false);
+      });
     } else {
       clearTimeout(wrMeetIdle);
       wrMeetNeedTap = false;
@@ -2009,19 +2125,31 @@
       if (wrState === 'listening' && dict) dict.stop();
     }
   }
+  function dictSwapToBrowser() {
+    const b = makeBrowserDict();
+    if (!b) return false;
+    dict = b;
+    wireDict(dict);
+    $('wr-chip-mic').innerHTML = 'ไมค์ <b>พร้อม (เสียงเบราว์เซอร์)</b>';
+    return true;
+  }
   (async () => {
     dict = window.claude && window.claude.use ? await window.claude.use('dictation') : null;
+    if (!dict) dict = makeBrowserDict();
     if (!dict) {
       $('btn-mic').hidden = true;
       $('wr-btn-mic').hidden = true;
       $('wr-chip-mic').innerHTML = 'ไมค์ <b>ไม่รองรับที่นี่ — ใช้พิมพ์</b>';
       return;
     }
-    $('wr-chip-mic').innerHTML = 'ไมค์ <b>พร้อม</b>';
+    $('wr-chip-mic').innerHTML = dict.isBrowser ? 'ไมค์ <b>พร้อม (เสียงเบราว์เซอร์)</b>' : 'ไมค์ <b>พร้อม</b>';
     $('wr-btn-meet').hidden = false;
     $('wr-btn-meet').onclick = () => wrSetMeet(!wrHandsFree);
+    wireDict(dict);
+  })();
+  function wireDict(d) {
     const ta = $('f-problem');
-    dict.onPartial(({ text }) => {
+    d.onPartial(({ text }) => {
       if (wrActive()) {
         wrPartial = text;
         $('wr-root').classList.add('talking');
@@ -2032,14 +2160,14 @@
       }
       else ta.value = micBase + micFinal + text;
     });
-    dict.onFinal(({ text }) => {
+    d.onFinal(({ text }) => {
       if (wrActive()) { wrFinal += (wrFinal ? ' ' : '') + text; wrHeard(); wrMeetHeard(); }
       else {
         micFinal += (micFinal && !/\s$/.test(micFinal) ? ' ' : '') + text;
         ta.value = micBase + micFinal;
       }
     });
-    dict.onState(({ state }) => {
+    d.onState(({ state }) => {
       if (wrActive()) {
         if (state === 'listening') {
           wrSetState('listening');
@@ -2063,7 +2191,7 @@
         }
       } else { dictOn = state === 'listening'; micBtnUpdate(); }
     });
-  })();
+  }
   $('btn-mic').onclick = () => {
     if (!dict) return;
     if (dictOn) { dict.stop(); return; }
@@ -2071,7 +2199,10 @@
     micBase = ta.value ? ta.value.replace(/\s+$/, '') + ' ' : '';
     micFinal = '';
     dict.start().catch((e) => {
-      if (e && e.code === 'not_granted') $('btn-mic').hidden = true;
+      if (e && e.code === 'not_granted') {
+        if (dictSwapToBrowser()) dict.start().catch(() => {});
+        else $('btn-mic').hidden = true;
+      }
       else $('status').textContent = 'เริ่มฟังเสียงไม่ได้ — ลองอีกครั้ง';
     });
   };
@@ -2100,11 +2231,9 @@
   function speakBtnUpdate() {
     $('btn-speak').textContent = ttsSpeaking ? '⏹ หยุดอ่าน' : '🔊 ฟังสรุปผล';
   }
-  (async () => {
-    tts = window.claude && window.claude.use ? await window.claude.use('tts') : null;
-    $('wr-chip-voice').innerHTML = tts ? 'เสียงตอบ <b>พร้อม</b>' : 'เสียงตอบ <b>ปิด (ข้อความ)</b>';
-    if (tts) { try { tts.onLine(({ id }) => wrLitCards(wrLineMap[id] || [])); } catch (_) {} }
-    if (tts) tts.onState(({ state }) => {
+  function wireTts(t) {
+    try { t.onLine(({ id }) => wrLitCards(wrLineMap[id] || [])); } catch (_) {}
+    t.onState(({ state }) => {
       ttsSpeaking = state === 'speaking';
       speakBtnUpdate();
       if (wrActive()) {
@@ -2112,6 +2241,23 @@
         else if (wrState === 'speaking') wrSetState('idle');
       }
     });
+  }
+  function ttsSwapToBrowser() {
+    const b = makeBrowserTts();
+    if (!b) return false;
+    tts = b;
+    wireTts(tts);
+    $('wr-chip-voice').innerHTML = 'เสียงตอบ <b>พร้อม (เสียงเบราว์เซอร์)</b>';
+    $('btn-speak').hidden = false;
+    return true;
+  }
+  (async () => {
+    tts = window.claude && window.claude.use ? await window.claude.use('tts') : null;
+    if (!tts) tts = makeBrowserTts();
+    $('wr-chip-voice').innerHTML = tts
+      ? (tts.isBrowser ? 'เสียงตอบ <b>พร้อม (เสียงเบราว์เซอร์)</b>' : 'เสียงตอบ <b>พร้อม</b>')
+      : 'เสียงตอบ <b>ปิด (ข้อความ)</b>';
+    if (tts) wireTts(tts);
   })();
   $('btn-speak').onclick = async () => {
     if (!tts || !lastResult) return;
@@ -2119,7 +2265,10 @@
     try {
       await tts.speak(speechLines(lastResult).map((text) => ({ text, language: 'th', voice: SPEECH_VOICE, rate: SPEECH_RATE })));
     } catch (e) {
-      if (e && e.code === 'not_granted') $('btn-speak').hidden = true;
+      if (e && e.code === 'not_granted') {
+        if (ttsSwapToBrowser()) { try { await tts.speak(speechLines(lastResult).map((text) => ({ text, language: 'th', rate: SPEECH_RATE }))); } catch (_) {} }
+        else $('btn-speak').hidden = true;
+      }
       else if (e && e.code === 'busy') $('status').textContent = 'กำลังฟังไมค์อยู่ — หยุดไมค์ก่อนแล้วลองอีกครั้ง';
     }
   };
@@ -2826,7 +2975,9 @@
       });
       return { text: t, id: 'wr' + i, language: 'th', voice: wrVoice(), rate: SPEECH_RATE };
     });
-    try { await tts.speak(lines); } catch (_) {}
+    try { await tts.speak(lines); } catch (e) {
+      if (e && e.code === 'not_granted' && ttsSwapToBrowser()) { try { await tts.speak(lines); } catch (_) {} }
+    }
     wrLitCards([]);
     if (wrState === 'speaking') wrSetState('idle');
   }
@@ -3383,6 +3534,7 @@
     if (tts) tts.stop();
     wrFinal = ''; wrPartial = '';
     dict.start().catch((e) => {
+      if (e && e.code === 'not_granted' && dictSwapToBrowser()) { dict.start().catch(() => wrSetState('idle')); return; }
       wrSetState('idle');
       wrAddMsg('ai', e && e.code === 'not_granted'
         ? 'ยังไม่อนุญาตใช้ไมค์ให้หน้านี้ — ลองกดไมค์อีกครั้งแล้วกด Allow'

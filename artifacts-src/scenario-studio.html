@@ -1926,6 +1926,7 @@
 
   /* ---------- ตัววินิจฉัยเสียง: บันทึกสถานะ capability + permission ลง db (diag/last) ---------- */
   (async () => {
+    await new Promise((r) => setTimeout(r, 2000)); /* รอให้สคริปต์ทั้งหน้าประกาศตัวแปรเสร็จก่อน */
     if (!(window.claude && window.claude.use)) return;
     for (let i = 0; i < 10 && !(dict && tts); i++) await new Promise((r) => setTimeout(r, 1500));
     let st = null;

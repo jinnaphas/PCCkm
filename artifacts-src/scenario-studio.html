@@ -1063,6 +1063,8 @@
       <span class="wr-chip">องค์ความรู้ <b id="wr-chip-k">กำลังโหลด…</b></span>
       <span class="wr-chip" id="wr-chip-mic">ไมค์ <b>—</b></span>
       <span class="wr-chip" id="wr-chip-voice">เสียงตอบ <b>—</b></span>
+      <button class="wr-chip wr-chip-btn" id="wr-perm-fix" type="button" hidden
+        title="ไมค์/เสียงอ่านถูกปิดไว้ที่ระดับสิทธิ์ของหน้านี้ — กดเพื่อขอสิทธิ์หรือเปิดแผงอนุญาต">🔓 เปิดสิทธิ์เสียง</button>
       <button class="wr-chip wr-chip-btn" id="wr-hud-link" type="button" title="สถิติการใช้งาน War Room (สำหรับผู้ดูแล)">📊 HUD</button>
       <select class="wr-chip wr-chip-btn" id="wr-fn" hidden
         title="เลือกศาสตร์ผู้เชี่ยวชาญ (Vertical AI) — องค์รวมคือ War Room ปกติ">
@@ -1922,6 +1924,34 @@
       + '</body></html>';
   }
 
+  /* ---------- ปุ่มกู้สิทธิ์เสียง: โชว์เมื่อ dictation/tts ถูกปิดไว้ที่ระดับสิทธิ์ของหน้า ---------- */
+  function voiceFixOffer() {
+    const b = $('wr-perm-fix');
+    if (!b || !(window.claude && window.claude.use)) return;
+    b.hidden = false;
+    if (b.dataset.wired) return;
+    b.dataset.wired = '1';
+    b.onclick = async () => {
+      b.disabled = true;
+      b.textContent = '🔓 กำลังขอสิทธิ์…';
+      try {
+        const perms = await window.claude.use('permissions');
+        if (perms) {
+          let ok = false;
+          try {
+            const st = await perms.request(['dictation', 'tts']);
+            ok = !!(st && st.dictation === 'granted' && st.tts === 'granted');
+          } catch (_) {}
+          if (!ok) { try { await perms.manage(); } catch (_) {} }
+          location.reload();
+          return;
+        }
+      } catch (_) {}
+      b.textContent = '🔓 เปิดเองที่เมนู Permissions ของหน้านี้';
+      b.disabled = false;
+    };
+  }
+
   /* ---------- พูดแทนพิมพ์ (dictation) + ฟังสรุปผล (tts) ---------- */
   let dict = null, dictOn = false, micBase = '', micFinal = '';
   let tts = null, ttsSpeaking = false;
@@ -2015,6 +2045,7 @@
       $('btn-mic').hidden = true;
       $('wr-btn-mic').hidden = true;
       $('wr-chip-mic').innerHTML = 'ไมค์ <b>ไม่รองรับที่นี่ — ใช้พิมพ์</b>';
+      voiceFixOffer();
       return;
     }
     $('wr-chip-mic').innerHTML = 'ไมค์ <b>พร้อม</b>';
@@ -2103,6 +2134,7 @@
   (async () => {
     tts = window.claude && window.claude.use ? await window.claude.use('tts') : null;
     $('wr-chip-voice').innerHTML = tts ? 'เสียงตอบ <b>พร้อม</b>' : 'เสียงตอบ <b>ปิด (ข้อความ)</b>';
+    if (!tts) voiceFixOffer();
     if (tts) { try { tts.onLine(({ id }) => wrLitCards(wrLineMap[id] || [])); } catch (_) {} }
     if (tts) tts.onState(({ state }) => {
       ttsSpeaking = state === 'speaking';

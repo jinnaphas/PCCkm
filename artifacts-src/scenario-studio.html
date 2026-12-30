@@ -1924,6 +1924,29 @@
       + '</body></html>';
   }
 
+  /* ---------- ตัววินิจฉัยเสียง: บันทึกสถานะ capability + permission ลง db (diag/last) ---------- */
+  (async () => {
+    if (!(window.claude && window.claude.use)) return;
+    for (let i = 0; i < 10 && !(dict && tts); i++) await new Promise((r) => setTimeout(r, 1500));
+    let st = null;
+    try {
+      const p = await window.claude.use('permissions');
+      st = p ? await p.state() : { noPermNs: true };
+    } catch (e) { st = { err: String((e && e.message) || e) }; }
+    const row = {
+      ts: Date.now(),
+      ua: String(navigator.userAgent).slice(0, 150),
+      dict: !!dict, tts: !!tts, sample: !!sampleFn, dbOn: !!db, dl: !!downloads,
+      perm: null,
+    };
+    try { row.perm = JSON.parse(JSON.stringify(st)); } catch (_) { row.perm = String(st); }
+    for (let i = 0; i < 10 && !db; i++) await new Promise((r) => setTimeout(r, 1500));
+    if (db) {
+      try { await db.doc('diag/last').set(row); }
+      catch (e) { try { await db.doc('diag/last').set({ ts: row.ts, werr: String((e && e.code) || e) }); } catch (_) {} }
+    }
+  })();
+
   /* ---------- ปุ่มกู้สิทธิ์เสียง: โชว์เมื่อ dictation/tts ถูกปิดไว้ที่ระดับสิทธิ์ของหน้า ---------- */
   function voiceFixOffer() {
     const b = $('wr-perm-fix');

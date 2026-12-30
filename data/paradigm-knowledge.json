@@ -11,7 +11,11 @@
       "Paradigm Competency Map (Draft): https://claude.ai/artifact/8h6EWuBvFEigwvYi7612ws",
       "Job Family × PCF × Paradigm: https://claude.ai/artifact/HCfQ72DhavHFK67xsPhrjg"
     ],
-    "verificationNote": "paradigm ที่ verified=false สรุปหลักการจากชื่อ/แท็กของเอกสารหรือทฤษฎีสากล ยังไม่ได้อ่านเนื้อในเอกสารจริง — รอเจ้าของ Paradigm ยืนยัน"
+    "verificationNote": "paradigm ที่ verified=false สรุปหลักการจากชื่อ/แท็กของเอกสารหรือทฤษฎีสากล ยังไม่ได้อ่านเนื้อในเอกสารจริง — รอเจ้าของ Paradigm ยืนยัน",
+    "lastChangedPids": [
+      "corporate-doa",
+      "company-doa-pcc"
+    ]
   },
   "proficiencyScale": {
     "A": {

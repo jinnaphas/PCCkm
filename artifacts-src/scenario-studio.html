@@ -668,6 +668,35 @@
   .hud-recent-t { color: #5f7a74; flex: 0 0 92px; }
   .hud-recent-q { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .hud-note { font-size: 11.5px; color: #5f7a74; }
+  .hud-clock { font-weight: 700; font-size: 15px; letter-spacing: .05em; color: #d9efe9; }
+  #hud-brief, #hud-tv { font: inherit; background: none; border: 1px solid #0e6e63; color: #22d3b8;
+    border-radius: 999px; padding: 5px 14px; cursor: pointer; letter-spacing: 0; }
+  #hud-brief:disabled { opacity: .5; }
+  .hud-lock { position: fixed; inset: 0; z-index: 85; background: #070d0c; display: flex;
+    align-items: center; justify-content: center; }
+  .hud-lock-box { display: flex; flex-direction: column; gap: 12px; width: min(320px, 90vw);
+    background: #0b1513; border: 1px solid #1b2f2b; border-radius: 16px; padding: 26px; text-align: center; }
+  .hud-lock-t { font-weight: 800; }
+  .hud-lock-box input { font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid #1b2f2b;
+    background: #101d1a; color: #d9efe9; text-align: center; letter-spacing: .2em; }
+  .hud-lock-box button { font: inherit; font-weight: 700; padding: 10px; border-radius: 10px; cursor: pointer;
+    border: 1px solid #22d3b8; background: #22d3b8; color: #0c1410; }
+  .hud-kri-row { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; border-bottom: 1px dashed #1b2f2b; }
+  .hud-kri-l { font-size: 18px; line-height: 1.3; }
+  .hud-kri-i b { font-size: 13.5px; }
+  .hud-form { margin-top: 14px; border-top: 1px solid #1b2f2b; padding-top: 10px; }
+  .hud-form-t { font-size: 12px; color: #9db8b1; font-weight: 700; margin: 8px 0 6px; }
+  .hud-form-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hud-form-row input, .hud-form-row select { font: inherit; font-size: 12.5px; padding: 7px 10px;
+    border-radius: 9px; border: 1px solid #1b2f2b; background: #101d1a; color: #d9efe9; min-width: 0; flex: 1 1 130px; }
+  .hud-form-row button { font: inherit; font-size: 12.5px; font-weight: 700; padding: 7px 16px; border-radius: 9px;
+    cursor: pointer; border: 1px solid #0e6e63; background: rgba(34,211,184,.12); color: #22d3b8; flex: 0 0 auto; }
+  .hud-tv-on { font-size: 17px; }
+  .hud-tv-on .hud-card b { font-size: 40px; }
+  .hud-tv-on .hud-clock { font-size: 24px; }
+  .hud-tv-on .hud-bar-l { font-size: 15px; }
+  .hud-tv-on .hud-bar-t { height: 14px; }
+  .hud-tv-on .hud-form, .hud-tv-on .hud-note { display: none; }
   .wrdoa { position: fixed; inset: 0; z-index: 90; background: rgba(8,14,11,.55); backdrop-filter: blur(3px);
     display: flex; align-items: center; justify-content: center; padding: 18px; }
   .wrdoa-box { width: min(620px, 96vw); max-height: 88vh; overflow: auto; background: var(--wrbg, #101b15);
@@ -976,8 +1005,19 @@
 
 <div class="hud-root" id="hud-root" hidden>
   <header class="hud-top">📊 WAR ROOM HUD <small>· LIVE</small>
+    <span class="hud-clock" id="hud-clock"></span>
     <span id="hud-upd"></span>
+    <button id="hud-brief" type="button" title="ให้ Jarvis อ่านสรุปสถานการณ์ด้วยเสียง">🔊 Briefing</button>
+    <button id="hud-tv" type="button" title="โหมดจอใหญ่สำหรับห้องประชุม">📺 TV</button>
     <button id="hud-exit" type="button">ออกจาก HUD</button></header>
+  <div class="hud-lock" id="hud-lock" hidden>
+    <div class="hud-lock-box">
+      <div class="hud-lock-t">🔒 หน้า HUD สำหรับผู้ดูแลระบบ</div>
+      <input id="hud-code" type="password" placeholder="ใส่รหัสผ่าน" autocomplete="off">
+      <button id="hud-code-go" type="button">เข้าสู่ HUD</button>
+      <p class="hud-note" id="hud-code-msg"></p>
+    </div>
+  </div>
   <div class="hud-grid">
     <div class="hud-card"><div class="hud-k">คำถามวันนี้</div><b id="hud-today">–</b></div>
     <div class="hud-card"><div class="hud-k">7 วันล่าสุด</div><b id="hud-week">–</b></div>
@@ -989,6 +1029,29 @@
     <section class="hud-sec"><h3>Paradigm ที่ถูกใช้บ่อย (7 วัน)</h3><div id="hud-pids"></div></section>
   </div>
   <section class="hud-sec"><h3>ระดับความมั่นใจของคำตอบ (7 วัน)</h3><div id="hud-conf"></div></section>
+  <section class="hud-sec"><h3>📈 KRI Tracker — ตัวชี้วัดเตือนภัย</h3>
+    <div id="hud-kri"></div>
+    <div class="hud-form">
+      <div class="hud-form-t">เพิ่มตัวชี้วัด</div>
+      <div class="hud-form-row">
+        <input id="kri-name" placeholder="ชื่อตัวชี้วัด เช่น NPAT Growth (%)">
+        <select id="kri-dir"><option value="gte">ไม่ต่ำกว่า (ยิ่งสูงยิ่งดี)</option><option value="lte">ไม่เกิน (ยิ่งต่ำยิ่งดี)</option></select>
+        <input id="kri-y" type="number" step="any" placeholder="เกณฑ์เหลือง">
+        <input id="kri-r" type="number" step="any" placeholder="เกณฑ์แดง">
+        <input id="kri-own" placeholder="เจ้าของ (ระบุตำแหน่ง)">
+        <button id="kri-add" type="button">เพิ่ม</button>
+      </div>
+      <div class="hud-form-t">บันทึกค่ารายเดือน</div>
+      <div class="hud-form-row">
+        <select id="kri-sel"></select>
+        <input id="kri-month" type="month">
+        <input id="kri-val" type="number" step="any" placeholder="ค่า">
+        <button id="kri-save" type="button">บันทึกค่า</button>
+      </div>
+      <p class="hud-note">ค่าเกณฑ์ให้กำหนดตามที่ผู้บริหาร/BOD อนุมัติ — ระบุเจ้าของเป็นตำแหน่งเท่านั้น ไม่ใส่ชื่อบุคคล</p>
+    </div>
+  </section>
+  <section class="hud-sec"><h3>🔔 คำตอบที่อาจล้าสมัย</h3><div id="hud-stale"></div></section>
   <section class="hud-sec"><h3>คำถามล่าสุด</h3><div id="hud-recent"></div></section>
   <p class="hud-note">ข้อมูลจาก qlog ของหน้านี้ — คำถามพนักงานอาจมีข้อมูลภายใน ใช้เพื่อการดูแลระบบเท่านั้น ห้ามนำไปเผยแพร่ภายนอก</p>
 </div>
@@ -1872,7 +1935,7 @@
   const wrActive = () => { const w = $('wr-root'); return w && !w.hidden; };
   /* ---------- โหมดประชุม (War Room): เปิดหูต่อเนื่อง เรียกชื่อแล้วถามได้เลย ---------- */
   let wrHandsFree = false, wrMeetTimer = 0, wrMeetIdle = 0, wrHintDefault = '';
-  const WR_WAKES = ['kitty', 'คิตตี้', 'คิตตี', 'คิดตี้', 'กิตตี้'];
+  const WR_WAKES = ['วอร์รูม', 'วอรูม', 'วอร์รุม', 'วอรุม', 'warroom', 'war room', 'kitty', 'คิตตี้', 'คิตตี', 'คิดตี้', 'กิตตี้'];
   function wrWakeMatch(q) {
     const low = q.toLowerCase();
     if (/^(หยุดฟัง|เลิกฟัง|ปิดโหมดประชุม)/.test(low)) return { stop: true };
@@ -1935,7 +1998,7 @@
     const h = wrHintEl();
     if (on) {
       if (h && !wrHintDefault) wrHintDefault = h.textContent;
-      if (h) h.textContent = 'โหมดประชุมเปิดอยู่ — พูด "Kitty" (คิตตี้) นำหน้าคำถาม ระบบตอบเฉพาะที่ถูกเรียกชื่อ · พูด "หยุดฟัง" เพื่อปิดโหมด';
+      if (h) h.textContent = 'โหมดประชุมเปิดอยู่ — พูด "วอร์รูม" หรือ "Kitty" นำหน้าคำถาม ระบบตอบเฉพาะที่ถูกเรียกชื่อ · พูด "หยุดฟัง" เพื่อปิดโหมด';
       if (tts) tts.stop();
       wrFinal = ''; wrPartial = '';
       dict.start().catch(() => wrSetMeet(false));
@@ -2600,6 +2663,15 @@
         try { await wrRoundTable(q, a); } finally { rt.textContent = '🤝 ความเห็นโต๊ะกลม'; rt.disabled = false; }
       };
       row.appendChild(rt);
+      const db2 = document.createElement('button');
+      db2.type = 'button';
+      db2.textContent = '🥊 โต้วาที 2 ฝ่าย';
+      db2.title = 'ให้สองศาสตร์ที่มุมต่างกันที่สุดโต้กันสองรอบ แล้วสรุปคำตัดสิน';
+      db2.onclick = async () => {
+        db2.disabled = true; db2.textContent = '🥊 กำลังโต้วาที…';
+        try { await wrDebate(q, a); } finally { db2.textContent = '🥊 โต้วาที 2 ฝ่าย'; db2.disabled = false; }
+      };
+      row.appendChild(db2);
     }
     holder.appendChild(row);
   }
@@ -2648,6 +2720,15 @@
     if (!names.length) return '';
     return '- ถ้าคำถามคาบเกี่ยวศาสตร์อื่นอย่างชัดเจน (' + names.join(', ') + ') ให้เพิ่มย่อหน้าปิดท้ายสั้นๆ ไม่เกิน 2 ประโยค ขึ้นต้นว่า มุมมองเพิ่มเติมจาก ตามด้วยชื่อศาสตร์นั้น เพื่อให้ผู้ถามเห็นมุมของผู้เชี่ยวชาญศาสตร์อื่นด้วย';
   }
+  function wrCaseBlock() {
+    if (!histEntries || !histEntries.length) return '';
+    const lines = histEntries.slice(0, 20).map((e) => {
+      const sum = String((e.data && e.data.analysis && e.data.analysis.summary) || e.problem || '').slice(0, 180);
+      return e.id + ' :: ' + String(e.title || '').slice(0, 90) + ' :: ' + String(e.createdAt || '').slice(0, 10) + ' :: ' + sum;
+    });
+    return ['', 'คลังเคสที่เคยวิเคราะห์เต็มรูปแบบแล้ว (id :: ชื่อเคส :: วันที่ :: สรุปย่อ):', lines.join('\n'),
+      '- ถ้าโจทย์ของผู้ใช้ตรงหรือต่อเนื่องกับเคสใด ให้พูดในคำตอบว่าเรื่องนี้เคยวิเคราะห์เต็มรูปแบบไว้แล้ว อ้างชื่อเคสและวันที่ แล้วเพิ่มบรรทัด [[CASE: id]] ต่อท้ายคำตอบ (ระบบจะแสดงปุ่มเปิดเคสให้) ถ้าไม่เกี่ยวข้องห้ามใส่'].join('\n');
+  }
   function wrRulesText() {
     return [
       'คุณคือ Paradigm Assistant ของ PCC ในห้อง War Room — ที่ปรึกษาเสียงสำหรับผู้บริหาร',
@@ -2655,6 +2736,7 @@
       paradigmLines(),
       wrPersonaBlock(),
       wrFaqBlock(),
+      wrCaseBlock(),
       '',
       'กติกาการตอบ:',
       '- ตอบภาษาไทย แบบพูดฟังรู้เรื่อง ความยาวประมาณ 150-200 คำ ปรับตามความซับซ้อน: คำถามง่ายตอบกระชับ คำถามเชิงลึกอธิบายเหตุผลและยกตัวอย่างให้ครบ (คำตอบจะถูกอ่านออกเสียง)',
@@ -2686,6 +2768,8 @@
       g.split('|').forEach((x) => { x = x.trim(); if (x) nexts.push(x.slice(0, 90)); });
       return '';
     });
+    let caseId = null;
+    clean = clean.replace(/\[\[\s*CASE\s*:\s*([A-Za-z0-9_-]+)\s*\]\]/gi, (m, g) => { caseId = g.trim(); return ''; });
     let route = null;
     clean = clean.replace(/\[\[\s*ROUTE\s*:([^\]]*)\]\]/gi, (m, g) => {
       const seg = g.split('|');
@@ -2709,7 +2793,7 @@
       });
       ids = [...new Set(ids)];
     }
-    return { clean, ids: ids.slice(0, 3), nexts: nexts.slice(0, 3), mood, route };
+    return { clean, ids: ids.slice(0, 3), nexts: nexts.slice(0, 3), mood, route, caseId };
   }
   /* ---------- เสียง sync การ์ด + ปุ่มถามต่อ (War Room) ---------- */
   let wrLineMap = {};
@@ -3265,7 +3349,7 @@
       const text = res.text;
       const sources = res.sources || [];
       wrClearAtts();
-      const { clean, ids, nexts, mood, route } = wrExtractPids(text);
+      const { clean, ids, nexts, mood, route, caseId } = wrExtractPids(text);
       $('wr-root').dataset.mood = mood;
       wrTurns.push({ role: 'assistant', content: clean });
       bubble.textContent = clean;
@@ -3277,6 +3361,7 @@
       const conf = wrConfLevel(clean, ids);
       wrAddConf(bubble.parentElement, conf);
       wrAddRoute(bubble.parentElement, route, conf, q, clean, ids);
+      wrAddCaseCard(bubble.parentElement, caseId);
       wrAddFeedback(bubble.parentElement, wrLogQA(q, clean, ids, conf, route));
       if (tts) await wrSpeakSynced(clean, ids);
       else wrSetState('idle');
@@ -3352,6 +3437,97 @@
     }, 150);
   };
 
+  /* ---------- Jarvis เฟส 2: Case-Aware — การ์ดเปิดเคสจากคลังผลวิเคราะห์ ---------- */
+  function wrAddCaseCard(holder, caseId) {
+    if (!holder || !caseId) return;
+    const e = (histEntries || []).find((x) => x.id === caseId);
+    if (!e) return;
+    const card = el('div', 'wr-route');
+    card.appendChild(el('div', 'wr-route-t', '📂 เคสที่เกี่ยวข้องในคลัง: ' + String(e.title || caseId)));
+    card.appendChild(el('div', 'wr-route-w', 'วิเคราะห์เต็มรูปแบบไว้เมื่อ ' + String(e.createdAt || '').slice(0, 10) + (e.category ? ' · หมวด ' + histNormCat(e.category) : '')));
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'wr-route-copy';
+    b.textContent = '📖 เปิดเคสเต็ม';
+    b.onclick = () => {
+      location.hash = '';
+      setTimeout(() => { try { openEntry(e); } catch (_) {} }, 200);
+    };
+    card.appendChild(b);
+    holder.appendChild(card);
+  }
+
+  /* ---------- Jarvis เฟส 2: Debate Mode — สองศาสตร์โต้กันก่อนสรุปมติ ---------- */
+  function wrDebatePrompt(q, a) {
+    const pp = (PERSONAS && PERSONAS.personas) || {};
+    const blocks = Object.entries(pp).map(([id, p]) => {
+      const deep = ((p.paradigms && p.paradigms.deep) || []).slice(0, 6)
+        .map((pid) => (K.paradigms[pid] && K.paradigms[pid].title) || pid).join(', ');
+      return id + ' :: ' + (p.emoji || '') + ' ' + (p.name || '') + ' :: ' + String(p.role || '').slice(0, 220) + ' :: Paradigm เด่น: ' + deep;
+    }).join('\n');
+    return ['คุณคือผู้ดำเนินการโต้วาทีเชิงบริหารของ PCC War Room',
+      'รายชื่อผู้เชี่ยวชาญ (id :: ชื่อ :: บทบาท :: Paradigm เด่น):', blocks, '',
+      'องค์ความรู้ Paradigm ของ PCC (id | ชื่อ | หลักการ):', paradigmLines(), '',
+      'ประเด็นตัดสินใจ: ' + q,
+      a ? 'ข้อมูลประกอบจากคำตอบก่อนหน้า: ' + String(a).slice(0, 1200) : '', '',
+      'เลือกผู้เชี่ยวชาญ 2 คนที่มุมมองต่างกันที่สุดในประเด็นนี้ คนแรกเป็นฝ่ายเสนอ (เชิงรุก) คนที่สองเป็นฝ่ายแย้ง (เชิงระวัง) โต้กันสองรอบแล้วปิดด้วยคำตัดสิน',
+      'แต่ละช่วงไม่เกิน 70 คำ ภาษาพูด อ้างชื่อ Paradigm แทรกในเนื้อหา ไม่พาดพิงตัวบุคคล',
+      'รูปแบบคำตอบ เคร่งครัดตามนี้เท่านั้น:',
+      '[[R1: id ฝ่ายเสนอ]]', 'ข้อเสนอ...', '[[R2: id ฝ่ายแย้ง]]', 'คำแย้ง...', '[[R3: id ฝ่ายเสนอ]]', 'คำตอบแย้ง...', '[[VERDICT]]',
+      'คำตัดสิน: ข้อสรุป เงื่อนไขที่ทั้งสองฝ่ายเห็นพ้อง และขั้นถัดไป'
+    ].filter((x) => x !== '').join('\n');
+  }
+  const WR_DEBATE_LABEL = { R1: '⚔️ ข้อเสนอ', R2: '🛡️ คำแย้ง', R3: '⚔️ ตอบแย้ง' };
+  async function wrDebate(q, a) {
+    if (!sampleFn || !K) return;
+    if (tts) tts.stop();
+    const bubble = wrAddMsg('ai', '🥊 เวทีโต้วาทีกำลังเริ่ม…');
+    wrSetState('thinking');
+    try {
+      const res = await sampleFn([{ role: 'user', content: wrDebatePrompt(q, a) }], { cache: false });
+      const text = res.text || '';
+      const sp = text.split(/\[\[\s*VERDICT\s*\]\]/i);
+      const verdict = (sp[1] || '').trim();
+      bubble.textContent = '';
+      const wrap = el('div', 'wr-rt');
+      const re = /\[\[\s*(R1|R2|R3)\s*:\s*([a-z\-]+)[^\]]*\]\]([\s\S]*?)(?=\[\[|$)/g;
+      let m, count = 0;
+      while ((m = re.exec(sp[0] || '')) && count < 5) {
+        const round = m[1].toUpperCase();
+        const pid = m[2].trim();
+        const body = m[3].trim();
+        if (!body) continue;
+        const p = (PERSONAS && PERSONAS.personas && PERSONAS.personas[pid]) || null;
+        const box = el('div', 'wr-rt-p');
+        box.style.borderLeftColor = WR_RT_TINT[pid] || 'var(--wracc)';
+        box.appendChild(el('b', '', (WR_DEBATE_LABEL[round] || round) + ' — ' + (p && p.emoji ? p.emoji + ' ' : '') + ((p && p.name) || pid)));
+        box.appendChild(el('div', '', body));
+        wrap.appendChild(box);
+        count++;
+      }
+      if (verdict) {
+        const sb = el('div', 'wr-rt-s');
+        sb.appendChild(el('b', '', '⚖️ คำตัดสิน'));
+        sb.appendChild(el('div', '', verdict));
+        wrap.appendChild(sb);
+      }
+      if (!count && !verdict) bubble.textContent = text.trim() || 'เวทีโต้วาทีไม่ตอบ — ลองอีกครั้ง';
+      else bubble.appendChild(wrap);
+      const ids = wrExtractPids(text).ids;
+      wrShowCards(ids);
+      wrAddFeedback(bubble.parentElement, wrLogQA('[โต้วาที] ' + q, verdict || text.slice(0, 1200), ids, null, null));
+      wrScroll();
+      if (tts && verdict) {
+        wrSetState('speaking');
+        try { await tts.speak(verdict.slice(0, 1800), { language: 'th', rate: SPEECH_RATE }); } catch (_) {}
+      }
+      wrSetState('idle');
+    } catch (_) {
+      bubble.textContent = 'เวทีโต้วาทีขัดข้อง — ลองอีกครั้ง';
+      wrSetState('idle');
+    }
+  }
+
   /* ---------- Jarvis เฟส 1: โต๊ะกลมผู้เชี่ยวชาญ (Multi-Persona Round Table) ---------- */
   const WR_RT_TINT = { 'corporate-secretary': '#a78bfa', 'finance-capital': '#f2c94c', 'business-manager': '#64b5f6',
     'human-resources': '#81c784', strategy: '#f06292', 'risk-governance-compliance': '#4db6ac' };
@@ -3422,9 +3598,34 @@
   }
 
   /* ---------- Jarvis เฟส 1: HUD Dashboard (#hud) ---------- */
-  let hudRows = [], hudSub = false;
+  let hudRows = [], hudSub = false, hudKriRows = [], hudAuthed = false;
+  const HUD_CODE_HASH = '6841dc3d1b8310dec5ac6c52cc99e44f88f81a130a32ebc64ab2e7e3848626ed';
+  function hudGate() {
+    if (hudAuthed) return true;
+    try { if (sessionStorage.getItem('pcc-hud-ok') === '1') { hudAuthed = true; return true; } } catch (_) {}
+    return false;
+  }
+  async function hudTryCode() {
+    const v = $('hud-code').value;
+    $('hud-code-msg').textContent = 'กำลังตรวจ…';
+    let ok = false;
+    try {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v));
+      ok = Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('') === HUD_CODE_HASH;
+    } catch (_) {}
+    if (ok) {
+      hudAuthed = true;
+      try { sessionStorage.setItem('pcc-hud-ok', '1'); } catch (_) {}
+      $('hud-code-msg').textContent = '';
+      $('hud-code').value = '';
+      hudStart();
+    } else $('hud-code-msg').textContent = 'รหัสไม่ถูกต้อง';
+  }
   function hudStart() {
-    if (hudSub || !db) { hudRender(); return; }
+    const lock = $('hud-lock');
+    if (!hudGate()) { lock.hidden = false; setTimeout(() => { try { $('hud-code').focus(); } catch (_) {} }, 80); return; }
+    lock.hidden = true;
+    if (hudSub || !db) { hudRender(); hudKriRender(); return; }
     hudSub = true;
     try {
       db.collection('qlog').orderBy('ts', 'desc').limit(400).onSnapshot((snap) => {
@@ -3432,6 +3633,94 @@
         hudRender();
       });
     } catch (_) {}
+    try {
+      db.collection('kri').orderBy('updatedAt', 'desc').limit(100).onSnapshot((snap) => {
+        hudKriRows = snap.docs.map((s) => Object.assign({ id: s.id }, s.data()));
+        hudKriRender();
+      });
+    } catch (_) {}
+  }
+  function kriStatus(k) {
+    const months = Object.keys(k.values || {}).sort();
+    if (!months.length) return { light: '◽', last: null, months };
+    const mlast = months[months.length - 1];
+    const v = Number(k.values[mlast]);
+    const y = Number(k.yellow), r = Number(k.red);
+    let light = '🟢';
+    if (k.dir === 'lte') { if (v >= r) light = '🔴'; else if (v >= y) light = '🟡'; }
+    else { if (v <= r) light = '🔴'; else if (v <= y) light = '🟡'; }
+    return { light, last: v, month: mlast, months };
+  }
+  function hudKriRender() {
+    const holder = $('hud-kri');
+    const sel = $('kri-sel');
+    if (!holder || $('hud-root').hidden) return;
+    holder.replaceChildren();
+    sel.replaceChildren();
+    if (!hudKriRows.length) holder.textContent = 'ยังไม่มีตัวชี้วัด — เพิ่มจากฟอร์มด้านล่าง (เช่น NPAT Growth, อัตราเช่าพื้นที่, DSO)';
+    hudKriRows.forEach((k) => {
+      const st = kriStatus(k);
+      const row = el('div', 'hud-kri-row');
+      row.appendChild(el('span', 'hud-kri-l', st.light));
+      const info = el('div', 'hud-kri-i');
+      info.appendChild(el('b', '', String(k.name || k.id)));
+      info.appendChild(el('div', 'hud-k', (st.last == null ? 'ยังไม่มีค่า' : 'ล่าสุด ' + st.month + ' = ' + st.last)
+        + ' · เกณฑ์' + (k.dir === 'lte' ? 'ไม่เกิน' : 'ไม่ต่ำกว่า') + ': เหลือง ' + k.yellow + ' · แดง ' + k.red
+        + (k.owner ? ' · เจ้าของ: ' + k.owner : '')));
+      if (st.months.length > 1) info.appendChild(el('div', 'hud-k', 'ย้อนหลัง: ' + st.months.slice(-6).map((mm) => mm.slice(2) + '=' + k.values[mm]).join(' · ')));
+      row.appendChild(info);
+      holder.appendChild(row);
+      const o = document.createElement('option');
+      o.value = k.id; o.textContent = k.name || k.id;
+      sel.appendChild(o);
+    });
+  }
+  function hudStaleRender() {
+    const holder = $('hud-stale');
+    if (!holder) return;
+    holder.replaceChildren();
+    const meta = (K && K.meta) || {};
+    const changed = Array.isArray(meta.lastChangedPids) ? meta.lastChangedPids : [];
+    const cut = Date.parse(meta.updatedAt || '') || 0;
+    const stale = hudRows.filter((r) => {
+      if (!r.ts || r.ts >= cut) return false;
+      const ps = r.pids || [];
+      if (!ps.length) return false;
+      return changed.length ? ps.some((p) => changed.indexOf(p) >= 0) : true;
+    });
+    if (!cut) { holder.textContent = 'คลังยังไม่ระบุวันอัปเดต'; return; }
+    if (!stale.length) { holder.textContent = 'ไม่มี — คำตอบที่อ้างคลังทั้งหมดใหม่กว่าคลังเวอร์ชันล่าสุด (' + (meta.updatedAt || '') + ')'; return; }
+    holder.appendChild(el('div', 'hud-k', 'คลังอัปเดต ' + meta.updatedAt + (changed.length ? ' (เรื่องที่แก้: ' + changed.join(', ') + ')' : '')
+      + ' — มีคำตอบก่อนหน้านั้นที่อ้างเรื่องเดียวกัน ' + stale.length + ' รายการ แนะนำให้ถามซ้ำเพื่อรับคำตอบจากคลังล่าสุด'));
+    stale.slice(0, 5).forEach((r) => {
+      const line = el('div', 'hud-recent-row');
+      line.appendChild(el('span', 'hud-recent-t', new Date(r.ts).toLocaleDateString('th-TH')));
+      line.appendChild(el('span', 'hud-recent-q', String(r.q || '').slice(0, 90)));
+      holder.appendChild(line);
+    });
+  }
+  function hudBriefText() {
+    const day0 = new Date(); day0.setHours(0, 0, 0, 0);
+    const yrows = hudRows.filter((r) => r.ts >= day0.getTime() - 864e5 && r.ts < day0.getTime());
+    const wk = hudRows.filter((r) => r.ts >= Date.now() - 7 * 864e5);
+    const fns = {};
+    wk.forEach((r) => { const f = r.fn || 'all'; fns[f] = (fns[f] || 0) + 1; });
+    const top = Object.entries(fns).sort((a, b) => b[1] - a[1])[0];
+    const L = ['สวัสดีครับ สรุปสถานการณ์ War Room'];
+    L.push('เมื่อวานมีคำถาม ' + yrows.length + ' รายการ รวมเจ็ดวันล่าสุด ' + wk.length + ' รายการ');
+    if (top) L.push('ศาสตร์ที่ถูกใช้มากที่สุดคือ ' + histFnMeta(top[0]).name + ' จำนวน ' + top[1] + ' ครั้ง');
+    const up = wk.filter((r) => r.helpful === true).length;
+    const dn = wk.filter((r) => r.helpful === false).length;
+    L.push('ผลตอบรับ ตอบดี ' + up + ' ครั้ง ยังไม่ครบ ' + dn + ' ครั้ง');
+    const gap = wk.filter((r) => r.gap).length;
+    if (gap) L.push('มีคำถามที่คลังยังไม่มีองค์ความรู้ ' + gap + ' รายการ ควรส่งเอกสารเพิ่มเข้าคลัง');
+    const reds = hudKriRows.filter((k) => kriStatus(k).light === '🔴');
+    const yels = hudKriRows.filter((k) => kriStatus(k).light === '🟡');
+    if (reds.length) L.push('ตัวชี้วัดเตือนภัยสถานะแดง ' + reds.length + ' ตัว ได้แก่ ' + reds.map((k) => k.name).join(' และ ') + ' ควรทบทวนแผนทันที');
+    else if (yels.length) L.push('ตัวชี้วัดเตือนภัยสถานะเหลือง ' + yels.length + ' ตัว ได้แก่ ' + yels.map((k) => k.name).join(' และ '));
+    else if (hudKriRows.length) L.push('ตัวชี้วัดเตือนภัยทุกตัวอยู่ในเกณฑ์ปกติ');
+    L.push('ขอให้เป็นวันที่ดีครับ');
+    return L.join(' · ').replace(/ · /g, ' ');
   }
   function hudBar(holder, label, n, max) {
     const row = el('div', 'hud-bar');
@@ -3488,9 +3777,49 @@
       rec.appendChild(line);
     });
     $('hud-upd').textContent = 'อัปเดต ' + new Date().toLocaleTimeString('th-TH');
+    hudStaleRender();
   }
   $('hud-exit').onclick = () => { location.hash = ''; };
   $('wr-hud-link').onclick = () => { location.hash = 'hud'; };
+  $('hud-code-go').onclick = hudTryCode;
+  $('hud-code').addEventListener('keydown', (ev) => { if (ev.key === 'Enter') hudTryCode(); });
+  $('hud-tv').onclick = () => { $('hud-root').classList.toggle('hud-tv-on'); };
+  setInterval(() => {
+    const c = $('hud-clock');
+    if (c && !$('hud-root').hidden) c.textContent = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+  }, 15000);
+  $('hud-brief').onclick = async () => {
+    const t = hudBriefText();
+    const b = $('hud-brief');
+    if (tts) {
+      b.disabled = true;
+      try { await tts.speak(t.slice(0, 1900), { language: 'th', rate: SPEECH_RATE }); } catch (_) {}
+      b.disabled = false;
+    } else alert(t);
+  };
+  $('kri-add').onclick = async () => {
+    if (!db) return;
+    const name = $('kri-name').value.trim();
+    const yv = $('kri-y').value, rv = $('kri-r').value;
+    if (!name || yv === '' || rv === '') { $('kri-name').focus(); return; }
+    const id = 'k' + Date.now().toString(36);
+    try {
+      await db.doc('kri/' + id).set({ name, dir: $('kri-dir').value, yellow: Number(yv), red: Number(rv),
+        owner: $('kri-own').value.trim(), values: {}, updatedAt: Date.now() });
+      $('kri-name').value = ''; $('kri-y').value = ''; $('kri-r').value = ''; $('kri-own').value = '';
+    } catch (_) {}
+  };
+  $('kri-save').onclick = async () => {
+    if (!db) return;
+    const id = $('kri-sel').value;
+    const mth = $('kri-month').value;
+    const val = $('kri-val').value;
+    if (!id || !mth || val === '') return;
+    const k = hudKriRows.find((x) => x.id === id);
+    const values = Object.assign({}, (k && k.values) || {});
+    values[mth] = Number(val);
+    try { await db.doc('kri/' + id).update({ values, updatedAt: Date.now() }); $('kri-val').value = ''; } catch (_) {}
+  };
 
   function wrSyncMode() {
     const h = location.hash.replace(/^#/, '');

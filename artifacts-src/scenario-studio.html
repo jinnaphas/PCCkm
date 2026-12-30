@@ -2031,6 +2031,7 @@
   /* ---------- พูดแทนพิมพ์ (dictation) + ฟังสรุปผล (tts) ---------- */
   let dict = null, dictOn = false, micBase = '', micFinal = '';
   let tts = null, ttsSpeaking = false;
+  let dictDeny = 0, ttsDeny = 0; /* not_granted ครั้งแรก = รอผู้ใช้กด Allow; 2 ครั้งติดค่อยสลับไปเสียงเบราว์เซอร์ */
 
   function micBtnUpdate() {
     const b = $('btn-mic');
@@ -2084,7 +2085,7 @@
       try {
         tts.stop();
         tts.speak(t, { language: 'th', voice: SPEECH_VOICE, rate: SPEECH_RATE }).catch((e) => {
-          if (e && e.code === 'not_granted' && ttsSwapToBrowser()) tts.speak(t, { language: 'th', rate: SPEECH_RATE }).catch(() => {});
+          if (e && e.code === 'not_granted' && ++ttsDeny >= 2 && ttsSwapToBrowser()) tts.speak(t, { language: 'th', rate: SPEECH_RATE }).catch(() => {});
         });
       } catch (_) {}
     }
@@ -2115,7 +2116,7 @@
       if (tts) tts.stop();
       wrFinal = ''; wrPartial = '';
       dict.start().catch((e) => {
-        if (e && e.code === 'not_granted' && dictSwapToBrowser()) dict.start().catch(() => wrSetMeet(false));
+        if (e && e.code === 'not_granted' && ++dictDeny >= 2 && dictSwapToBrowser()) dict.start().catch(() => wrSetMeet(false));
         else wrSetMeet(false);
       });
     } else {
@@ -2168,6 +2169,7 @@
       }
     });
     d.onState(({ state }) => {
+      if (state === 'listening') dictDeny = 0;
       if (wrActive()) {
         if (state === 'listening') {
           wrSetState('listening');
@@ -2200,8 +2202,8 @@
     micFinal = '';
     dict.start().catch((e) => {
       if (e && e.code === 'not_granted') {
-        if (dictSwapToBrowser()) dict.start().catch(() => {});
-        else $('btn-mic').hidden = true;
+        if (++dictDeny >= 2 && dictSwapToBrowser()) dict.start().catch(() => {});
+        else $('status').textContent = 'หน้านี้ขออนุญาตใช้ไมค์ — กดไมค์อีกครั้งแล้วเลือก Allow';
       }
       else $('status').textContent = 'เริ่มฟังเสียงไม่ได้ — ลองอีกครั้ง';
     });
@@ -2234,6 +2236,7 @@
   function wireTts(t) {
     try { t.onLine(({ id }) => wrLitCards(wrLineMap[id] || [])); } catch (_) {}
     t.onState(({ state }) => {
+      if (state === 'speaking') ttsDeny = 0;
       ttsSpeaking = state === 'speaking';
       speakBtnUpdate();
       if (wrActive()) {
@@ -2266,8 +2269,8 @@
       await tts.speak(speechLines(lastResult).map((text) => ({ text, language: 'th', voice: SPEECH_VOICE, rate: SPEECH_RATE })));
     } catch (e) {
       if (e && e.code === 'not_granted') {
-        if (ttsSwapToBrowser()) { try { await tts.speak(speechLines(lastResult).map((text) => ({ text, language: 'th', rate: SPEECH_RATE }))); } catch (_) {} }
-        else $('btn-speak').hidden = true;
+        if (++ttsDeny >= 2 && ttsSwapToBrowser()) { try { await tts.speak(speechLines(lastResult).map((text) => ({ text, language: 'th', rate: SPEECH_RATE }))); } catch (_) {} }
+        else $('status').textContent = 'หน้านี้ขออนุญาตใช้เสียงอ่าน — กดฟังอีกครั้งแล้วเลือก Allow';
       }
       else if (e && e.code === 'busy') $('status').textContent = 'กำลังฟังไมค์อยู่ — หยุดไมค์ก่อนแล้วลองอีกครั้ง';
     }
@@ -2976,7 +2979,7 @@
       return { text: t, id: 'wr' + i, language: 'th', voice: wrVoice(), rate: SPEECH_RATE };
     });
     try { await tts.speak(lines); } catch (e) {
-      if (e && e.code === 'not_granted' && ttsSwapToBrowser()) { try { await tts.speak(lines); } catch (_) {} }
+      if (e && e.code === 'not_granted' && ++ttsDeny >= 2 && ttsSwapToBrowser()) { try { await tts.speak(lines); } catch (_) {} }
     }
     wrLitCards([]);
     if (wrState === 'speaking') wrSetState('idle');
@@ -3534,7 +3537,7 @@
     if (tts) tts.stop();
     wrFinal = ''; wrPartial = '';
     dict.start().catch((e) => {
-      if (e && e.code === 'not_granted' && dictSwapToBrowser()) { dict.start().catch(() => wrSetState('idle')); return; }
+      if (e && e.code === 'not_granted' && ++dictDeny >= 2 && dictSwapToBrowser()) { dict.start().catch(() => wrSetState('idle')); return; }
       wrSetState('idle');
       wrAddMsg('ai', e && e.code === 'not_granted'
         ? 'ยังไม่อนุญาตใช้ไมค์ให้หน้านี้ — ลองกดไมค์อีกครั้งแล้วกด Allow'

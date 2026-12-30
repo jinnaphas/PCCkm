@@ -2127,6 +2127,8 @@
     }
   }
   function dictSwapToBrowser() {
+    /* ใน claude.ai หน้านี้อยู่ใน iframe ที่บล็อกไมค์ของเบราว์เซอร์ — ไมค์เบราว์เซอร์ใช้ได้เฉพาะหน้าที่เปิดตรง (เช่น GitHub Pages) */
+    if (window.claude && window.claude.use) return false;
     const b = makeBrowserDict();
     if (!b) return false;
     dict = b;
@@ -2135,8 +2137,8 @@
     return true;
   }
   (async () => {
-    dict = window.claude && window.claude.use ? await window.claude.use('dictation') : null;
-    if (!dict) dict = makeBrowserDict();
+    try { dict = window.claude && window.claude.use ? await window.claude.use('dictation') : null; } catch (_) { dict = null; }
+    if (!dict && !(window.claude && window.claude.use)) dict = makeBrowserDict();
     if (!dict) {
       $('btn-mic').hidden = true;
       $('wr-btn-mic').hidden = true;
@@ -2245,22 +2247,48 @@
       }
     });
   }
+  let ttsBrowserInst = null, ttsClaudeInst = null;
+  function ttsChipShow(extra) {
+    const c = $('wr-chip-voice');
+    c.innerHTML = tts
+      ? (tts.isBrowser ? 'เสียงตอบ <b>เบราว์เซอร์</b> ⇄' : 'เสียงตอบ <b>Claude</b> ⇄') + (extra || '')
+      : 'เสียงตอบ <b>ปิด (ข้อความ)</b>';
+    c.title = 'คลิกเพื่อสลับเครื่องเสียง Claude ↔ เบราว์เซอร์';
+  }
   function ttsSwapToBrowser() {
-    const b = makeBrowserTts();
-    if (!b) return false;
-    tts = b;
-    wireTts(tts);
-    $('wr-chip-voice').innerHTML = 'เสียงตอบ <b>พร้อม (เสียงเบราว์เซอร์)</b>';
+    if (!ttsBrowserInst) {
+      ttsBrowserInst = makeBrowserTts();
+      if (ttsBrowserInst) wireTts(ttsBrowserInst);
+    }
+    if (!ttsBrowserInst) return false;
+    if (tts && tts !== ttsBrowserInst) { try { tts.stop(); } catch (_) {} }
+    tts = ttsBrowserInst;
+    ttsChipShow();
+    $('btn-speak').hidden = false;
+    return true;
+  }
+  async function ttsSwapToClaude() {
+    if (!ttsClaudeInst) {
+      try { ttsClaudeInst = window.claude && window.claude.use ? await window.claude.use('tts') : null; } catch (_) { ttsClaudeInst = null; }
+      if (ttsClaudeInst) wireTts(ttsClaudeInst);
+    }
+    if (!ttsClaudeInst) return false;
+    if (tts && tts !== ttsClaudeInst) { try { tts.stop(); } catch (_) {} }
+    ttsDeny = 0;
+    tts = ttsClaudeInst;
+    ttsChipShow();
     $('btn-speak').hidden = false;
     return true;
   }
   (async () => {
-    tts = window.claude && window.claude.use ? await window.claude.use('tts') : null;
-    if (!tts) tts = makeBrowserTts();
-    $('wr-chip-voice').innerHTML = tts
-      ? (tts.isBrowser ? 'เสียงตอบ <b>พร้อม (เสียงเบราว์เซอร์)</b>' : 'เสียงตอบ <b>พร้อม</b>')
-      : 'เสียงตอบ <b>ปิด (ข้อความ)</b>';
-    if (tts) wireTts(tts);
+    if (!(await ttsSwapToClaude()) && !ttsSwapToBrowser()) $('wr-chip-voice').innerHTML = 'เสียงตอบ <b>ปิด (ข้อความ)</b>';
+    const c = $('wr-chip-voice');
+    c.style.cursor = 'pointer';
+    c.onclick = async () => {
+      if (tts && !tts.isBrowser) { if (ttsSwapToBrowser()) wrSpeakLine('สลับเป็นเสียงเบราว์เซอร์แล้วครับ'); }
+      else if (await ttsSwapToClaude()) wrSpeakLine('สลับเป็นเสียง Claude แล้วครับ');
+      else ttsChipShow(' <small>· เสียง Claude ไม่เปิดให้บัญชีนี้</small>');
+    };
   })();
   $('btn-speak').onclick = async () => {
     if (!tts || !lastResult) return;
@@ -3540,7 +3568,7 @@
       if (e && e.code === 'not_granted' && ++dictDeny >= 2 && dictSwapToBrowser()) { dict.start().catch(() => wrSetState('idle')); return; }
       wrSetState('idle');
       wrAddMsg('ai', e && e.code === 'not_granted'
-        ? 'ยังไม่อนุญาตใช้ไมค์ให้หน้านี้ — ลองกดไมค์อีกครั้งแล้วกด Allow'
+        ? 'ยังไม่ได้รับอนุญาตใช้ไมค์ — มองหากล่องขออนุญาตแล้วกด Allow · ถ้าไม่ขึ้น ปิดหน้านี้แล้วเปิดใหม่อีกครั้ง'
         : 'เริ่มฟังไม่ได้ — ลองใหม่ หรือพิมพ์คำถามแทน');
     });
   }

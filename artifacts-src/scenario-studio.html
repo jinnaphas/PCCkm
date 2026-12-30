@@ -630,6 +630,74 @@
   .wr-deep-btn { background: none; border: 1px solid var(--wracc2); color: var(--wracc);
     border-radius: 12px; padding: 11px 16px; font: inherit; font-weight: 600; cursor: pointer; flex: 0 0 auto; }
   .wr-deep-btn:hover { border-color: var(--wracc); }
+  .wr-conf { display: inline-block; margin-top: 8px; font-size: 12px; border-radius: 999px;
+    padding: 3px 10px; border: 1px solid; }
+  .wr-conf-high { color: #7bd88f; border-color: rgba(123,216,143,.5); background: rgba(123,216,143,.08); }
+  .wr-conf-mid { color: #ffd27a; border-color: rgba(255,210,122,.5); background: rgba(255,210,122,.08); }
+  .wr-conf-low { color: #ff8a80; border-color: rgba(255,138,128,.5); background: rgba(255,138,128,.08); }
+  .wr-route { margin-top: 8px; border: 1px dashed var(--wracc2); border-radius: 12px; padding: 10px 12px; font-size: 13px; }
+  .wr-route-t { font-weight: 700; }
+  .wr-route-w { opacity: .75; margin-top: 3px; }
+  .wr-rt { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+  .wr-rt-p { border-left: 3px solid var(--wracc); padding: 6px 10px; background: rgba(255,255,255,.03);
+    border-radius: 0 10px 10px 0; }
+  .wr-rt-p b { display: block; margin-bottom: 3px; font-size: 12.5px; }
+  .wr-rt-p div { line-height: 1.65; }
+  .wr-rt-s { border: 1px solid var(--wracc2); border-radius: 12px; padding: 10px 12px; background: rgba(34,211,184,.06); }
+  .wr-rt-s b { display: block; margin-bottom: 4px; }
+  .hud-root { position: fixed; inset: 0; z-index: 80; overflow: auto; background: #070d0c; color: #d9efe9;
+    padding: 22px clamp(14px, 4vw, 42px); font-size: 14px; }
+  .hud-top { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: .14em; color: #22d3b8; }
+  .hud-top small { opacity: .6; letter-spacing: .1em; }
+  #hud-upd { margin-left: auto; font-weight: 400; font-size: 12px; opacity: .6; letter-spacing: 0; }
+  #hud-exit { font: inherit; background: none; border: 1px solid #0e6e63; color: #22d3b8; border-radius: 999px;
+    padding: 5px 16px; cursor: pointer; letter-spacing: 0; }
+  .hud-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 18px 0; }
+  .hud-card { background: #0b1513; border: 1px solid #1b2f2b; border-radius: 14px; padding: 14px 16px; }
+  .hud-k { font-size: 12px; color: #5f7a74; margin-bottom: 4px; }
+  .hud-card b { font-size: 26px; }
+  .hud-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
+  .hud-sec { background: #0b1513; border: 1px solid #1b2f2b; border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; }
+  .hud-sec h3 { margin: 0 0 10px; font-size: 13.5px; color: #9db8b1; font-weight: 700; }
+  .hud-bar { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
+  .hud-bar-l { flex: 0 0 44%; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hud-bar-t { flex: 1; height: 10px; background: #101d1a; border-radius: 999px; overflow: hidden; }
+  .hud-bar-f { height: 100%; background: #22d3b8; border-radius: 999px; }
+  .hud-bar-n { flex: 0 0 34px; text-align: right; font-size: 12.5px; color: #9db8b1; }
+  .hud-recent-row { display: flex; gap: 10px; padding: 6px 0; border-bottom: 1px dashed #1b2f2b; font-size: 12.5px; }
+  .hud-recent-t { color: #5f7a74; flex: 0 0 92px; }
+  .hud-recent-q { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hud-note { font-size: 11.5px; color: #5f7a74; }
+  .wrdoa { position: fixed; inset: 0; z-index: 90; background: rgba(8,14,11,.55); backdrop-filter: blur(3px);
+    display: flex; align-items: center; justify-content: center; padding: 18px; }
+  .wrdoa-box { width: min(620px, 96vw); max-height: 88vh; overflow: auto; background: var(--wrbg, #101b15);
+    border: 1px solid var(--wracc2); border-radius: 16px; padding: 18px 20px; box-shadow: 0 10px 40px rgba(0,0,0,.45); }
+  .wrdoa-head { font-weight: 800; font-size: 15px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .wrdoa-head button { background: none; border: none; color: inherit; font-size: 16px; cursor: pointer; }
+  .wrdoa-grid { display: flex; flex-direction: column; gap: 10px; font-size: 13px; }
+  .wrdoa-grid label { display: flex; flex-direction: column; gap: 4px; }
+  .wrdoa-grid select, .wrdoa-grid input[type="text"] { font: inherit; padding: 8px 10px; border-radius: 9px;
+    border: 1px solid var(--wracc2); background: rgba(255,255,255,.05); color: inherit; }
+  .wrdoa-checks { display: flex; flex-direction: column; gap: 6px; }
+  .wrdoa-checks label { flex-direction: row; align-items: center; gap: 8px; }
+  #wrdoa-go { font: inherit; font-weight: 700; padding: 10px; border-radius: 10px; cursor: pointer;
+    border: 1px solid var(--wracc); background: var(--wracc); color: #0c1410; }
+  #wrdoa-go:disabled { opacity: .6; cursor: wait; }
+  .wrdoa-foot { font-size: 11.5px; opacity: .7; margin: 6px 0 0; }
+  .wrdoa-wait { padding: 10px 0; opacity: .85; }
+  .wrdoa-out { margin-top: 14px; border-top: 1px dashed var(--wracc2); padding-top: 12px; font-size: 13px; }
+  .wrdoa-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0; }
+  .wrdoa-step { border: 1px solid var(--wracc2); border-radius: 10px; padding: 6px 10px; display: inline-flex;
+    flex-direction: column; align-items: center; min-width: 54px; }
+  .wrdoa-step b { font-size: 13px; }
+  .wrdoa-step small { opacity: .75; font-size: 11px; }
+  .wrdoa-arrow { opacity: .6; }
+  .wrdoa-sec-t { font-weight: 700; margin-top: 10px; }
+  .wrdoa-ul { margin: 4px 0 0; padding-left: 20px; }
+  .wrdoa-ul li { margin: 3px 0; line-height: 1.6; }
+  .wrdoa-ul.warn li { color: #ffd27a; }
+  .wr-route-copy { margin-top: 8px; background: none; border: 1px solid var(--wracc2); color: var(--wracc);
+    border-radius: 999px; padding: 5px 12px; cursor: pointer; font: inherit; font-size: 12.5px; }
   @media (max-width: 820px) {
     .wr-main { flex-direction: column; min-height: 0; }
     .wr-orb-zone { flex: 0 0 auto; padding: 10px; gap: 8px; }
@@ -872,6 +940,7 @@
     <div class="actions" style="margin-top:18px">
       <button class="ghost" id="btn-speak" hidden>🔊 ฟังสรุปผล</button>
       <button class="ghost" id="btn-report" hidden>⬇️ รายงาน A4 (เปิดไฟล์แล้วพิมพ์เป็น PDF)</button>
+      <button class="ghost" id="btn-agenda" hidden>📑 ร่างวาระเข้าบอร์ด</button>
       <button class="ghost" id="btn-keep" hidden>💾 บันทึกเก็บไว้อ่านย้อนหลัง</button>
     </div>
     <div class="save-box" id="save-box" hidden>
@@ -905,6 +974,25 @@
 </div>
 
 
+<div class="hud-root" id="hud-root" hidden>
+  <header class="hud-top">📊 WAR ROOM HUD <small>· LIVE</small>
+    <span id="hud-upd"></span>
+    <button id="hud-exit" type="button">ออกจาก HUD</button></header>
+  <div class="hud-grid">
+    <div class="hud-card"><div class="hud-k">คำถามวันนี้</div><b id="hud-today">–</b></div>
+    <div class="hud-card"><div class="hud-k">7 วันล่าสุด</div><b id="hud-week">–</b></div>
+    <div class="hud-card"><div class="hud-k">👍 / 👎 (7 วัน)</div><b id="hud-fb">–</b></div>
+    <div class="hud-card"><div class="hud-k">Gap — คลังไม่มีคำตอบ</div><b id="hud-gap">–</b></div>
+  </div>
+  <div class="hud-cols">
+    <section class="hud-sec"><h3>คำถามราย Persona (7 วัน)</h3><div id="hud-fns"></div></section>
+    <section class="hud-sec"><h3>Paradigm ที่ถูกใช้บ่อย (7 วัน)</h3><div id="hud-pids"></div></section>
+  </div>
+  <section class="hud-sec"><h3>ระดับความมั่นใจของคำตอบ (7 วัน)</h3><div id="hud-conf"></div></section>
+  <section class="hud-sec"><h3>คำถามล่าสุด</h3><div id="hud-recent"></div></section>
+  <p class="hud-note">ข้อมูลจาก qlog ของหน้านี้ — คำถามพนักงานอาจมีข้อมูลภายใน ใช้เพื่อการดูแลระบบเท่านั้น ห้ามนำไปเผยแพร่ภายนอก</p>
+</div>
+
 <div class="wr-root" id="wr-root" data-state="idle" hidden>
   <header class="wr-topbar">
     <span class="wr-brand">PCC WAR ROOM <small>· PARADIGM ASSISTANT</small></span>
@@ -912,6 +1000,7 @@
       <span class="wr-chip">องค์ความรู้ <b id="wr-chip-k">กำลังโหลด…</b></span>
       <span class="wr-chip" id="wr-chip-mic">ไมค์ <b>—</b></span>
       <span class="wr-chip" id="wr-chip-voice">เสียงตอบ <b>—</b></span>
+      <button class="wr-chip wr-chip-btn" id="wr-hud-link" type="button" title="สถิติการใช้งาน War Room (สำหรับผู้ดูแล)">📊 HUD</button>
       <select class="wr-chip wr-chip-btn" id="wr-fn" hidden
         title="เลือกศาสตร์ผู้เชี่ยวชาญ (Vertical AI) — องค์รวมคือ War Room ปกติ">
         <option value="all">🧭 องค์รวม</option>
@@ -1203,6 +1292,44 @@
       <div class="wr-kiosk-answer" id="wr-kiosk-answer"></div>
       <p class="wr-hint">แตะวงแหวน หรือกด <b>Space</b> แล้วถามได้เลย — ผู้ช่วยรู้จัก Paradigm ทั้ง <b id="wr-k-count">72</b> เรื่องของ PCC</p>
       <div class="ptrail" id="wr-ptrail" hidden><span class="ptrail-label">🧭 เส้นทางความรู้ของการประชุมนี้</span></div>
+      <div class="wrdoa" id="wrdoa" hidden>
+        <div class="wrdoa-box">
+          <div class="wrdoa-head">🛂 DOA Navigator — เช็กเส้นทางอนุมัติ
+            <button type="button" id="wrdoa-x" aria-label="ปิด">✕</button></div>
+          <div class="wrdoa-grid">
+            <label>บริษัทที่ทำรายการ
+              <select id="wrdoa-co">
+                <option value="PCC (บริษัทแม่)">PCC (บริษัทแม่)</option>
+                <option value="บริษัทย่อยในกลุ่ม">บริษัทย่อยในกลุ่ม</option>
+              </select></label>
+            <label>ประเภทเรื่องที่จะขออนุมัติ
+              <select id="wrdoa-type">
+                <option>งบประมาณ / ปรับแก้งบลงทุน (Capex)</option>
+                <option>ได้มา/จำหน่ายสินทรัพย์ (ที่ดิน อาคาร เครื่องจักร เงินลงทุน ซอฟต์แวร์)</option>
+                <option>กู้ยืม / ให้กู้ยืม ภายในกลุ่ม</option>
+                <option>วงเงินสินเชื่อ / ค้ำประกัน กับสถาบันการเงิน</option>
+                <option>รายการเกี่ยวโยง / รายการระหว่างกัน</option>
+                <option>จัดซื้อจัดจ้าง (PO)</option>
+                <option>ค่าใช้จ่ายดำเนินงาน / เบิกตามงบ</option>
+                <option>ว่าจ้างผู้เชี่ยวชาญ / ที่ปรึกษา</option>
+                <option>งานบุคคล (ว่าจ้าง โยกย้าย แต่งตั้ง ล่วงเวลา)</option>
+                <option>คู่ค้า JV / Consortium / MOU</option>
+                <option>อื่นๆ (ระบุในช่องรายละเอียด)</option>
+              </select></label>
+            <label>มูลค่ารายการรวมภาษี (บาท)
+              <input id="wrdoa-amt" type="text" inputmode="decimal" placeholder="เช่น 64900000 — เว้นว่างได้ถ้าไม่มีวงเงิน"></label>
+            <label>รายละเอียดเพิ่มเติม
+              <input id="wrdoa-note" type="text" placeholder="เช่น ซื้อที่ดิน 2 แปลงจากบุคคลภายนอก"></label>
+            <div class="wrdoa-checks">
+              <label><input type="checkbox" id="wrdoa-grp"> คู่สัญญาเป็นบริษัทในกลุ่ม</label>
+              <label><input type="checkbox" id="wrdoa-rel"> อาจมีบุคคลเกี่ยวโยง (กรรมการ / ผู้ถือหุ้นใหญ่ / ผู้บริหาร)</label>
+            </div>
+            <button type="button" id="wrdoa-go">วิเคราะห์เส้นทางอนุมัติ</button>
+            <p class="wrdoa-foot">ผลอิงตาราง Cor-DOA + Com-DOA ฉบับย่อในคลัง — ก่อนเสนอวาระจริงต้องยืนยันฉบับเต็มกับ Compliance เสมอ</p>
+          </div>
+          <div class="wrdoa-out" id="wrdoa-out" hidden></div>
+        </div>
+      </div>
     </div>
     <aside class="wr-panel">
       <div class="wr-panel-head">บทสนทนา
@@ -1228,6 +1355,7 @@
     <input id="wr-ask" type="text" placeholder="หรือพิมพ์คำถามที่นี่…" autocomplete="off">
     <button class="wr-send" id="wr-btn-send" type="button">ถาม</button>
     <button class="wr-deep-btn" id="wr-deep" type="button" title="นำบทสนทนาไปใส่เป็นโจทย์ใน Scenario Studio">🧭 วิเคราะห์เต็มรูปแบบจากบทสนทนานี้</button>
+    <button class="wr-deep-btn" id="wr-doa-open" type="button" title="เช็กเส้นทางอนุมัติตามตาราง Cor-DOA + Com-DOA">🛂 DOA Navigator</button>
   </footer>
 </div>
 
@@ -1502,6 +1630,7 @@
       $('status').textContent = 'เสร็จแล้ว — ใช้เวลา ' + Math.round((Date.now() - t0) / 1000) + ' วินาที';
       $('btn-copy').hidden = false;
       $('btn-report').hidden = !downloads;
+      $('btn-agenda').hidden = !downloads;
       $('btn-keep').hidden = !db;
       $('btn-speak').hidden = !tts;
       $('save-box').hidden = true;
@@ -2088,6 +2217,7 @@
       renderResult(e.data);
       $('btn-copy').hidden = false;
       $('btn-report').hidden = !downloads;
+      $('btn-agenda').hidden = !downloads;
       $('btn-keep').hidden = true;
       $('btn-speak').hidden = !tts;
       $('save-box').hidden = true;
@@ -2150,6 +2280,7 @@
   $('btn-keep').onclick = () => { $('save-box').hidden = !$('save-box').hidden; };
   $('save-go').onclick = saveEntry;
   $('btn-report').onclick = downloadReport;
+  $('btn-agenda').onclick = downloadAgenda;
   $('hist-filter').onchange = renderHistory;
   $('hist-q').oninput = (ev) => { histQ = ev.target.value; renderHistory(); };
 
@@ -2252,6 +2383,64 @@
       });
     } catch (_) { /* อ่านคลังไม่ได้ — ซ่อนไว้เฉยๆ */ }
   })();
+
+  /* ---------- Jarvis เฟส 1: เอกสารร่างโดย AI (A4 + ลายน้ำ) ---------- */
+  function aiDocShell(title, bodyHtml) {
+    return ['<!doctype html><html lang="th"><head><meta charset="utf-8">',
+      '<meta name="viewport" content="width=device-width, initial-scale=1">',
+      '<title>', escA(title), '</title><style>',
+      ':root { color-scheme: light; }',
+      'body { font-family: "Sarabun", "Noto Sans Thai", -apple-system, "Segoe UI", sans-serif;',
+      '  background: #f1f3f2; color: #1c2a24; margin: 0; padding: 24px 12px; }',
+      '.page { max-width: 760px; margin: 0 auto; background: #fff; border-radius: 10px;',
+      '  padding: 48px 56px; box-shadow: 0 2px 14px rgba(0,0,0,.08); }',
+      '.wm { border: 1.5px dashed #c0392b; color: #c0392b; border-radius: 8px; padding: 9px 14px;',
+      '  font-size: 13px; font-weight: 700; margin-bottom: 22px; }',
+      'h1 { font-size: 20px; margin: 0 0 4px; } .meta { color: #5c6f66; font-size: 13px; margin-bottom: 18px; }',
+      'h2 { font-size: 15px; margin: 20px 0 6px; border-bottom: 1px solid #e3e8e5; padding-bottom: 4px; }',
+      'p, li { font-size: 14px; line-height: 1.75; } ul { margin: 6px 0; padding-left: 22px; }',
+      '.chain { background: #f4f8f6; border-radius: 8px; padding: 10px 14px; font-weight: 600; }',
+      '.toolbar { max-width: 760px; margin: 0 auto 14px; text-align: right; }',
+      '.toolbar button { font: inherit; padding: 8px 18px; border-radius: 8px; border: 1px solid #2f6f4f;',
+      '  background: #2f6f4f; color: #fff; cursor: pointer; }',
+      '@media print { body { background: #fff; padding: 0; } .page { box-shadow: none; border-radius: 0; padding: 0; }',
+      '  .toolbar { display: none; } @page { size: A4; margin: 18mm; } }',
+      '</style></head><body>',
+      '<div class="toolbar"><button onclick="print()">🖨 พิมพ์ / บันทึกเป็น PDF</button></div>',
+      '<div class="page">',
+      '<div class="wm">⚠️ เอกสารฉบับร่างโดย AI (PCC War Room / Scenario Studio) — ต้องตรวจสอบกับ Compliance และผู้รับผิดชอบจริงก่อนนำไปใช้ · ตัวเลขและข้อ DOA ให้ยืนยันกับตารางฉบับเต็ม</div>',
+      bodyHtml,
+      '</div></body></html>'].join('');
+  }
+  function aiDocSlug(t) {
+    return (String(t || '').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').slice(0, 60)) || 'ai-draft';
+  }
+  async function downloadAgenda() {
+    if (!lastResult || !downloads) return;
+    const d = lastResult;
+    const dateStr = new Date().toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' });
+    const li = (xs) => (Array.isArray(xs) && xs.length) ? '<ul>' + xs.map((x) => '<li>' + escA(String(x)) + '</li>').join('') + '</ul>' : '';
+    const opts = Array.isArray(d.options) ? d.options : [];
+    const B = [];
+    B.push('<h1>ร่างวาระเสนอที่ประชุม</h1>');
+    B.push('<div class="meta">เรื่อง: ' + escA(d.title || 'ผลการวิเคราะห์ Scenario') + ' · วันที่ร่าง: ' + escA(dateStr) + '</div>');
+    B.push('<h2>๑. สรุปเรื่องและความเป็นมา</h2><p>' + escA(String((d.analysis && d.analysis.summary) || (lastMeta && lastMeta.problem) || '')) + '</p>');
+    if (opts.length) {
+      B.push('<h2>๒. ทางเลือกที่เสนอ</h2>');
+      opts.forEach((o, i) => {
+        B.push('<p><b>ทางเลือกที่ ' + (i + 1) + ' (' + escA(String(o.level || '')) + '): ' + escA(String(o.name || '')) + '</b><br>'
+          + escA(String(o.summary || '')) + '<br><i>งบลงทุน: ' + escA(String(o.investment || '-')) + ' · กรอบเวลา: ' + escA(String(o.timeframe || '-')) + '</i></p>');
+      });
+    }
+    B.push('<h2>๓. ประเด็นที่ต้องตรวจสอบก่อนตัดสินใจ</h2>' + (li(d.verification) || '<p>-</p>'));
+    B.push('<h2>๔. ข้อเสนอเพื่อพิจารณา</h2><p>จึงเรียนมาเพื่อโปรดพิจารณาเลือกแนวทาง และมอบหมายผู้รับผิดชอบดำเนินการตามอำนาจอนุมัติใน Cor-DOA / Com-DOA ที่เกี่ยวข้อง</p>');
+    try {
+      await downloads.save({ filename: 'วาระ-' + aiDocSlug(d.title) + '.html', data: aiDocShell('ร่างวาระ: ' + (d.title || ''), B.join('')) });
+      $('status').textContent = 'บันทึกร่างวาระแล้ว — เปิดไฟล์ ตรวจแก้ แล้วพิมพ์เป็น PDF ได้ (เอกสารมีลายน้ำร่างโดย AI)';
+    } catch (_) {
+      $('status').textContent = 'ยังไม่ได้บันทึกไฟล์ — ลองกดอีกครั้งแล้วกดยืนยัน';
+    }
+  }
 
   /* ================= War Room mode (#warroom) ================= */
   let wrState = 'idle', wrTurns = [], wrCtl = null;
@@ -2394,6 +2583,24 @@
     b.textContent = '🖼 แชร์เป็นการ์ดภาพ';
     b.onclick = () => wrShareCard(q, a, ids);
     row.appendChild(b);
+    if (downloads && sampleFn) {
+      const md = document.createElement('button');
+      md.type = 'button';
+      md.textContent = '📄 ร่าง Memo ขออนุมัติ';
+      md.onclick = () => wrDraftMemo(md, q, a, ids);
+      row.appendChild(md);
+    }
+    if (sampleFn) {
+      const rt = document.createElement('button');
+      rt.type = 'button';
+      rt.textContent = '🤝 ความเห็นโต๊ะกลม';
+      rt.title = 'ให้ผู้เชี่ยวชาญ 3 ศาสตร์ที่เกี่ยวข้องที่สุดออกความเห็นแล้วสรุปมติ';
+      rt.onclick = async () => {
+        rt.disabled = true; rt.textContent = '🤝 โต๊ะกลมกำลังประชุม…';
+        try { await wrRoundTable(q, a); } finally { rt.textContent = '🤝 ความเห็นโต๊ะกลม'; rt.disabled = false; }
+      };
+      row.appendChild(rt);
+    }
     holder.appendChild(row);
   }
 
@@ -2458,7 +2665,7 @@
       '- วิเคราะห์เชิงโครงสร้าง ไม่โทษตัวบุคคล',
       wrConsultLine(),
       '- ถ้าผู้ใช้แนบรูปภาพหรือไฟล์ ให้อ่านและอ้างอิงเนื้อหานั้นในการตอบโดยตรง',
-      '- ปิดท้ายคำตอบด้วย 3 บรรทัดนี้เสมอ (ระบบใช้ภายใน จะถูกตัดออกก่อนอ่านเสียง): บรรทัดแรก [[PARADIGMS: id1, id2]] ใส่ id ของ Paradigm ที่อ้างในคำตอบ 1-3 ตัว ใช้ id จากรายการองค์ความรู้เท่านั้น ห้ามแต่งเอง · บรรทัดที่สอง [[NEXT: คำถามต่อยอด 1 | คำถามต่อยอด 2 | คำถามต่อยอด 3]] คำถามสั้นไม่เกิน 12 คำต่อข้อ ที่ผู้บริหารน่าจะอยากถามต่อจากคำตอบนี้ · บรรทัดที่สาม [[MOOD: joy]] ถ้าคำตอบเป็นโอกาส ข่าวดี หรือเชิงบวก, [[MOOD: serious]] ถ้าเป็นความเสี่ยง คำเตือน หรือเรื่องที่ต้องระวังจริงจัง, [[MOOD: neutral]] นอกเหนือจากนั้น'
+      '- ปิดท้ายคำตอบด้วย 3 บรรทัดนี้เสมอ (ระบบใช้ภายใน จะถูกตัดออกก่อนอ่านเสียง): บรรทัดแรก [[PARADIGMS: id1, id2]] ใส่ id ของ Paradigm ที่อ้างในคำตอบ 1-3 ตัว ใช้ id จากรายการองค์ความรู้เท่านั้น ห้ามแต่งเอง · บรรทัดที่สอง [[NEXT: คำถามต่อยอด 1 | คำถามต่อยอด 2 | คำถามต่อยอด 3]] คำถามสั้นไม่เกิน 12 คำต่อข้อ ที่ผู้บริหารน่าจะอยากถามต่อจากคำตอบนี้ · บรรทัดที่สาม [[MOOD: joy]] ถ้าคำตอบเป็นโอกาส ข่าวดี หรือเชิงบวก, [[MOOD: serious]] ถ้าเป็นความเสี่ยง คำเตือน หรือเรื่องที่ต้องระวังจริงจัง, [[MOOD: neutral]] นอกเหนือจากนั้น · บรรทัดที่สี่ เฉพาะเมื่อจำเป็น [[ROUTE: ตำแหน่งผู้รับผิดชอบ | ประเด็นที่ต้องให้ยืนยัน]] ใส่เมื่อเรื่องนั้นต้องการการยืนยันหรือการตัดสินใจจากคนจริง เช่น การตีความ DOA กรณีก้ำกึ่ง ข้อกฎหมาย ตัวเลขที่ไม่มีในคลัง หรือเรื่องเกินอำนาจของที่ปรึกษา AI — ระบุเป็นตำแหน่งงานหรือหน่วยงานเท่านั้น เช่น เลขานุการบริษัท หน่วยงาน Compliance ผู้สอบบัญชี ห้ามใส่ชื่อบุคคล ถ้าไม่เข้าเงื่อนไขไม่ต้องใส่บรรทัดนี้'
     ].join('\n');
   }
   /* ---------- การ์ด Paradigm บนจอ War Room ---------- */
@@ -2479,6 +2686,14 @@
       g.split('|').forEach((x) => { x = x.trim(); if (x) nexts.push(x.slice(0, 90)); });
       return '';
     });
+    let route = null;
+    clean = clean.replace(/\[\[\s*ROUTE\s*:([^\]]*)\]\]/gi, (m, g) => {
+      const seg = g.split('|');
+      const to = (seg[0] || '').trim().slice(0, 120);
+      const what = seg.slice(1).join('|').trim().slice(0, 300);
+      if (to) route = { to, what };
+      return '';
+    });
     let mood = 'neutral';
     clean = clean.replace(/\[\[\s*MOOD\s*:\s*([a-z]+)\s*\]\]/gi, (m, g) => {
       const v = g.toLowerCase();
@@ -2494,7 +2709,7 @@
       });
       ids = [...new Set(ids)];
     }
-    return { clean, ids: ids.slice(0, 3), nexts: nexts.slice(0, 3), mood };
+    return { clean, ids: ids.slice(0, 3), nexts: nexts.slice(0, 3), mood, route };
   }
   /* ---------- เสียง sync การ์ด + ปุ่มถามต่อ (War Room) ---------- */
   let wrLineMap = {};
@@ -2706,12 +2921,13 @@
     empty.appendChild(rowEl);
   }
   /* Knowledge Gap Radar: log คำถาม-คำตอบโหมด War Room ลง db (collection qlog) */
-  function wrLogQA(q, a, ids) {
+  function wrLogQA(q, a, ids, conf, route) {
     if (!db) return null;
     const gap = !ids.length || /ไม่มีในคลัง|ไม่พบองค์ความรู้|ยังไม่มีองค์ความรู้|ยังไม่มี Paradigm|นอกเหนือจากคลัง/.test(a);
     const id = 'q-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
     const row = { q: String(q).slice(0, 500), a: String(a).slice(0, 1500), pids: ids.slice(0, 8),
-      gap, helpful: null, seen: false, fn: wrFn, ts: Date.now() };
+      gap, helpful: null, seen: false, fn: wrFn, ts: Date.now(),
+      conf: conf || null, routed: route ? route.to : null };
     try { db.doc('qlog/' + id).set(row).catch(() => {}); } catch (_) { return null; }
     return id;
   }
@@ -2734,6 +2950,203 @@
     };
     row.append(mk('👍 ตอบดี', true), mk('👎 ยังไม่ครบ', false));
     holder.appendChild(row);
+  }
+
+  /* ---------- Jarvis เฟส 1: Confidence Meter + Expert Router ---------- */
+  const WR_HEDGE = /ไม่ขอคาดเดา|ไม่คาดเดาให้|ไม่ฟันธง|เชิงหลักการเท่านั้น|ให้เป็นหลักการ|ยังไม่มีเอกสาร|ยังไม่เห็นในคลัง|ไม่มีรายละเอียด[^.]{0,20}ในมือ|ฉบับย่อไม่ได้ระบุ|ไม่ได้ระบุชัด|ต้องตรวจกับประกาศฉบับจริง|ตอบแทนไม่ได้/;
+  function wrConfLevel(clean, ids) {
+    if (!ids.length || /ไม่มีในคลัง|ไม่พบองค์ความรู้|ยังไม่มีองค์ความรู้|ยังไม่มี Paradigm|นอกเหนือจากคลัง/.test(clean)) return 'low';
+    if (WR_HEDGE.test(clean)) return 'mid';
+    return 'high';
+  }
+  const WR_CONF_META = {
+    high: { icon: '🟢', label: 'อ้างอิงคลังความรู้ PCC', tip: 'คำตอบอิง Paradigm ในคลังโดยตรง — ก่อนใช้จริงยังควรยืนยันฉบับล่าสุดตามที่คำตอบแนะนำ' },
+    mid: { icon: '🟡', label: 'หลักการทั่วไป — ยืนยันก่อนใช้', tip: 'บางส่วนคลังไม่ได้ระบุชัด ผู้ช่วยตอบเชิงหลักการ — ยืนยันกับหน่วยงานที่รับผิดชอบก่อนตัดสินใจ' },
+    low: { icon: '🔴', label: 'นอกคลังความรู้ — อย่าใช้ตัดสินใจ', tip: 'คลังยังไม่มีองค์ความรู้เรื่องนี้ — ปรึกษาผู้เชี่ยวชาญตัวจริง และส่งเอกสารเข้าคลังเพื่อให้ตอบได้ครั้งหน้า' }
+  };
+  function wrAddConf(holder, level) {
+    if (!holder) return;
+    const m = WR_CONF_META[level] || WR_CONF_META.mid;
+    const chip = el('div', 'wr-conf wr-conf-' + level, m.icon + ' ' + m.label);
+    chip.title = m.tip;
+    holder.appendChild(chip);
+  }
+  const WR_ROUTE_DEFAULT = {
+    all: 'เลขานุการบริษัท หรือหน่วยงาน Compliance',
+    'corporate-secretary': 'เลขานุการบริษัท / หน่วยงาน Compliance',
+    'finance-capital': 'ผู้บริหารสายการเงิน',
+    'business-manager': 'ผู้บริหารสายธุรกิจที่ดูแลเรื่องนั้น',
+    'human-resources': 'หน่วยงานทรัพยากรบุคคล',
+    strategy: 'ผู้บริหารสายกลยุทธ์และพัฒนาธุรกิจ',
+    'risk-governance-compliance': 'หน่วยงานบริหารกฎหมาย ความเสี่ยง และการกำกับดูแล'
+  };
+  function wrAddRoute(holder, route, level, q, a, ids) {
+    if (!holder) return;
+    if (!route && level !== 'low') return;
+    const to = (route && route.to) || WR_ROUTE_DEFAULT[wrFn] || WR_ROUTE_DEFAULT.all;
+    const what = (route && route.what) || 'ยืนยันคำตอบและรายละเอียดก่อนนำไปใช้จริง';
+    const card = el('div', 'wr-route');
+    card.appendChild(el('div', 'wr-route-t', '🤝 เรื่องนี้ควรยืนยันกับ: ' + to));
+    card.appendChild(el('div', 'wr-route-w', 'ประเด็น: ' + what));
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'wr-route-copy';
+    b.textContent = '📋 คัดลอกใบสรุปส่งต่อ';
+    b.onclick = async () => {
+      const m = WR_CONF_META[level] || WR_CONF_META.mid;
+      const pnames = ids.map((pid) => (K.paradigms[pid] && K.paradigms[pid].title) || pid);
+      const L = ['[ใบสรุปส่งต่อจาก PCC War Room]', 'เรียน: ' + to,
+        'วันที่: ' + new Date().toLocaleString('th-TH'), '',
+        'คำถามจากพนักงาน:', String(q), '',
+        'คำตอบเบื้องต้นจาก AI (' + m.icon + ' ' + m.label + '):', String(a).slice(0, 900), '',
+        'ประเด็นที่ขอให้ยืนยัน: ' + what];
+      if (pnames.length) L.push('Paradigm อ้างอิง: ' + pnames.join(', '));
+      L.push('', 'หมายเหตุ: ใบสรุปนี้ร่างโดย AI — โปรดตรวจสอบก่อนใช้อ้างอิง');
+      try {
+        await navigator.clipboard.writeText(L.join('\n'));
+        b.textContent = '✅ คัดลอกแล้ว — วางส่งให้ผู้รับผิดชอบได้เลย';
+      } catch (_) { b.textContent = 'คัดลอกอัตโนมัติไม่ได้ — เลือกข้อความแล้วคัดลอกเอง'; }
+    };
+    card.appendChild(b);
+    holder.appendChild(card);
+  }
+
+  /* ---------- Jarvis เฟส 1: DOA Navigator ---------- */
+  function wrdoaPrompt(facts) {
+    const ps = (K && K.paradigms) || {};
+    const cor = (ps['corporate-doa'] && ps['corporate-doa'].principle) || 'ไม่มีข้อมูล';
+    const com = (ps['company-doa-pcc'] && ps['company-doa-pcc'].principle) || 'ไม่มีข้อมูล';
+    return ['คุณคือผู้ช่วยตรวจเส้นทางอนุมัติตามตารางอำนาจดำเนินการ (DOA) ของกลุ่ม PCC',
+      'องค์ความรู้ (ฉบับย่อเพื่อการเรียนรู้):',
+      '=== Cor-DOA (ระดับกลุ่ม) ===', cor,
+      '=== Com-DOA ของ PCC (ระดับบริษัท) ===', com,
+      '',
+      'ข้อเท็จจริงของรายการที่ขอให้ตรวจ:', facts,
+      '',
+      'หน้าที่: ไล่ลำดับตารางให้ถูกต้อง — เริ่มจาก Cor-DOA ก่อนเสมอ ถ้ารายการระบุ = Com-DOA หรือมูลค่าต่ำกว่าเกณฑ์ล่างของ Cor-DOA จึงไล่ต่อใน Com-DOA (ใช้ Com-DOA ของ PCC เฉพาะเมื่อผู้ทำรายการคือ PCC — ถ้าเป็นบริษัทย่อย ให้ระบุว่าขั้นปลายอยู่ที่ Com-DOA ของบริษัทย่อยนั้นซึ่งไม่อยู่ในคลังนี้)',
+      'ตอบเป็น JSON ล้วนเท่านั้น ไม่มีข้อความอื่น ไม่มี markdown ตามโครงสร้างนี้:',
+      '{"clauses":["Cor-DOA ข้อ 1.3.2 ..."],"steps":[{"who":"EC","code":"ห","label":"เห็นชอบ"}],"prechecks":["..."],"warnings":["..."],"missing":["ข้อเท็จจริงที่ควรยืนยันเพิ่ม"],"confidence":"in-library หรือ needs-compliance"}',
+      'กติกา: steps เรียงตามลำดับจริง ส ห1 ห2 ห อ ท และแทรกแถว AC ด้วย code สทก หรือ สทล ถ้าตารางกำหนด · ทุก clause บอกว่ามาจากตารางไหนและเลขข้ออะไร · ถ้าข้อเท็จจริงไม่พอ เลือกเส้นทางที่เข้มงวดที่สุดและใส่สิ่งที่ขาดใน missing · confidence เป็น needs-compliance เมื่อมีการตีความ นับรวมรายการ หรือข้อมูลไม่ครบ · ห้ามใส่ชื่อบุคคลจริง'
+    ].join('\n');
+  }
+  let wrdoaLast = null;
+  async function wrdoaRun() {
+    if (!sampleFn) return;
+    const btn = $('wrdoa-go');
+    const out = $('wrdoa-out');
+    const amtRaw = $('wrdoa-amt').value.replace(/[^\d.]/g, '');
+    const amt = amtRaw ? Number(amtRaw) : null;
+    const facts = ['บริษัทผู้ทำรายการ: ' + $('wrdoa-co').value,
+      'ประเภทเรื่อง: ' + $('wrdoa-type').value,
+      'มูลค่ารวมภาษี: ' + (amt ? amt.toLocaleString('th-TH') + ' บาท' : 'ไม่ระบุ / ไม่มีวงเงิน'),
+      'คู่สัญญาเป็นบริษัทในกลุ่ม: ' + ($('wrdoa-grp').checked ? 'ใช่' : 'ไม่ใช่/ไม่ทราบ'),
+      'อาจมีบุคคลเกี่ยวโยง: ' + ($('wrdoa-rel').checked ? 'ใช่/ไม่แน่ใจ — ให้พิจารณาหมวดรายการเกี่ยวโยงด้วย' : 'ไม่มีเท่าที่ทราบ'),
+      'รายละเอียดเพิ่มเติม: ' + ($('wrdoa-note').value.trim() || '-')].join('\n');
+    btn.disabled = true;
+    btn.textContent = 'กำลังไล่ตาราง DOA…';
+    out.hidden = false;
+    out.replaceChildren(el('div', 'wrdoa-wait', '🛂 กำลังตรวจกับ Cor-DOA → Com-DOA …'));
+    try {
+      const d = await sampleFn.json(wrdoaPrompt(facts), { cache: false });
+      wrdoaLast = { d, facts };
+      wrdoaRender(d, facts);
+    } catch (_) {
+      out.replaceChildren(el('div', 'wrdoa-wait', 'วิเคราะห์ไม่สำเร็จ — ลองกดอีกครั้ง'));
+    }
+    btn.disabled = false;
+    btn.textContent = 'วิเคราะห์เส้นทางอนุมัติ';
+  }
+  function wrdoaRender(d, facts) {
+    const out = $('wrdoa-out');
+    out.hidden = false;
+    out.replaceChildren();
+    const conf = d && d.confidence === 'in-library' ? 'high' : 'mid';
+    const confLabel = conf === 'high' ? '🟢 อิงตารางในคลังโดยตรง' : '🟡 มีการตีความ — ยืนยัน Compliance ก่อนเสนอ';
+    out.appendChild(el('div', 'wr-conf wr-conf-' + conf, confLabel));
+    const steps = (d && Array.isArray(d.steps)) ? d.steps : [];
+    if (steps.length) {
+      const flow = el('div', 'wrdoa-flow');
+      steps.forEach((s, i) => {
+        if (i) flow.appendChild(el('span', 'wrdoa-arrow', '→'));
+        const chip = el('span', 'wrdoa-step');
+        chip.appendChild(el('b', '', String(s.who || '')));
+        chip.appendChild(el('small', '', String(s.code || '') + ' ' + String(s.label || '')));
+        flow.appendChild(chip);
+      });
+      out.appendChild(flow);
+    }
+    const sec = (title, items, cls) => {
+      if (!Array.isArray(items) || !items.length) return;
+      out.appendChild(el('div', 'wrdoa-sec-t', title));
+      const ul = document.createElement('ul');
+      ul.className = 'wrdoa-ul' + (cls ? ' ' + cls : '');
+      items.forEach((x) => { const li = document.createElement('li'); li.textContent = String(x); ul.appendChild(li); });
+      out.appendChild(ul);
+    };
+    sec('📌 ข้อ DOA ที่เกี่ยวข้อง', d.clauses);
+    sec('✅ เช็กให้ครบก่อนเสนอวาระ', d.prechecks);
+    sec('⚠️ ข้อควรระวัง', d.warnings, 'warn');
+    sec('❓ ข้อเท็จจริงที่ควรยืนยันเพิ่ม', d.missing, 'warn');
+    if (downloads) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'wr-route-copy';
+      b.textContent = '🖨 บันทึกใบ Pre-check (เปิดแล้วพิมพ์เป็น PDF)';
+      b.onclick = () => wrdoaSave(d, facts, b);
+      out.appendChild(b);
+    }
+    out.appendChild(el('p', 'wrdoa-foot', 'ผลนี้อิงตารางฉบับย่อ — เกณฑ์วงเงินทุกจุดต้องยืนยันกับตารางฉบับเต็มที่ Compliance ก่อนเสนอจริง'));
+  }
+  async function wrdoaSave(d, facts, btn) {
+    const li = (xs) => (Array.isArray(xs) && xs.length) ? '<ul>' + xs.map((x) => '<li>' + escA(String(x)) + '</li>').join('') + '</ul>' : '<p>-</p>';
+    const chain = (Array.isArray(d.steps) ? d.steps : []).map((s) => String(s.who || '') + ' (' + String(s.code || '') + ' ' + String(s.label || '') + ')').join(' → ');
+    const B = ['<h1>ใบตรวจเส้นทางอนุมัติ (DOA Pre-check)</h1>',
+      '<div class="meta">วันที่ตรวจ: ' + escA(new Date().toLocaleString('th-TH')) + '</div>',
+      '<h2>ข้อเท็จจริงของรายการ</h2><p>' + escA(facts).replace(/\n/g, '<br>') + '</p>',
+      '<h2>เส้นทางอนุมัติ</h2><p class="chain">' + escA(chain || '-') + '</p>',
+      '<h2>ข้อ DOA ที่เกี่ยวข้อง</h2>' + li(d.clauses),
+      '<h2>เช็กให้ครบก่อนเสนอวาระ</h2>' + li(d.prechecks),
+      '<h2>ข้อควรระวัง</h2>' + li(d.warnings),
+      '<h2>ข้อเท็จจริงที่ควรยืนยันเพิ่ม</h2>' + li(d.missing)].join('');
+    try {
+      await downloads.save({ filename: 'doa-precheck.html', data: aiDocShell('DOA Pre-check', B) });
+      btn.textContent = '✅ บันทึกแล้ว — เปิดไฟล์เพื่อพิมพ์';
+    } catch (_) { btn.textContent = 'ยังไม่ได้บันทึก — ลองอีกครั้ง'; }
+  }
+  $('wr-doa-open').onclick = () => { $('wrdoa').hidden = false; };
+  $('wrdoa-x').onclick = () => { $('wrdoa').hidden = true; };
+  $('wrdoa-go').onclick = wrdoaRun;
+
+  /* ---------- Jarvis เฟส 1: ร่าง Memo ขออนุมัติจากบทสนทนา ---------- */
+  async function wrDraftMemo(btn, q, a, ids) {
+    if (!downloads || !sampleFn) return;
+    btn.disabled = true;
+    btn.textContent = '📄 กำลังร่าง Memo…';
+    const ps = (K && K.paradigms) || {};
+    const doaCtx = ['Cor-DOA: ' + (((ps['corporate-doa'] || {}).principle) || '').slice(0, 6000),
+      'Com-DOA PCC: ' + (((ps['company-doa-pcc'] || {}).principle) || '').slice(0, 6000)].join('\n');
+    const prompt = ['คุณคือผู้ช่วยร่างบันทึกข้อความ (Memo) ขออนุมัติภายในของกลุ่ม PCC',
+      'บริบทตาราง DOA (ฉบับย่อ):', doaCtx, '',
+      'บทสนทนาปรึกษาใน War Room:', 'คำถาม: ' + q, 'คำตอบที่ปรึกษา AI: ' + a, '',
+      'ร่าง Memo ขออนุมัติจากเรื่องนี้ ตอบเป็น JSON ล้วน: {"subject":"เรื่อง","to":"เรียน (ตำแหน่งผู้มีอำนาจตามสาย DOA)","sections":[{"h":"หัวข้อ","body":"เนื้อหา"}],"doa":["ข้อ DOA ที่อ้างอิง"],"chain":"สายเห็นชอบ-อนุมัติโดยย่อ"}',
+      'ให้มีหัวข้อ: ความเป็นมา, ข้อเท็จจริงและวงเงิน, ข้อพิจารณาตาม DOA, ข้อเสนอเพื่อพิจารณาอนุมัติ · ใช้ตำแหน่งงานเท่านั้น ห้ามใส่ชื่อบุคคล · ตัวเลขที่ไม่แน่ใจให้เว้นเป็นช่องว่างให้ผู้ใช้เติม เช่น ________'].join('\n');
+    try {
+      const m = await sampleFn.json(prompt, { cache: false });
+      const B = ['<h1>บันทึกข้อความ (ร่าง)</h1>',
+        '<div class="meta">เรื่อง: ' + escA(String(m.subject || '')) + '<br>เรียน: ' + escA(String(m.to || '')) + '<br>วันที่ร่าง: ' + escA(new Date().toLocaleDateString('th-TH', { year: 'numeric', month: 'long', day: 'numeric' })) + '</div>'];
+      (Array.isArray(m.sections) ? m.sections : []).forEach((s) => {
+        B.push('<h2>' + escA(String(s.h || '')) + '</h2><p>' + escA(String(s.body || '')).replace(/\n/g, '<br>') + '</p>');
+      });
+      if (Array.isArray(m.doa) && m.doa.length) B.push('<h2>ข้อ DOA ที่อ้างอิง</h2><ul>' + m.doa.map((x) => '<li>' + escA(String(x)) + '</li>').join('') + '</ul>');
+      if (m.chain) B.push('<h2>สายเห็นชอบ-อนุมัติ</h2><p class="chain">' + escA(String(m.chain)) + '</p>');
+      await downloads.save({ filename: 'memo-' + aiDocSlug(m.subject) + '.html', data: aiDocShell('ร่าง Memo: ' + (m.subject || ''), B.join('')) });
+      btn.textContent = '✅ บันทึกร่าง Memo แล้ว';
+    } catch (_) {
+      btn.textContent = '📄 ร่างไม่สำเร็จ — ลองอีกครั้ง';
+      btn.disabled = false;
+      return;
+    }
+    btn.disabled = false;
   }
 
   /* ---------- Persona switch: เดินเข้า + ทักทาย + เสียงประจำศาสตร์ ---------- */
@@ -2852,7 +3265,7 @@
       const text = res.text;
       const sources = res.sources || [];
       wrClearAtts();
-      const { clean, ids, nexts, mood } = wrExtractPids(text);
+      const { clean, ids, nexts, mood, route } = wrExtractPids(text);
       $('wr-root').dataset.mood = mood;
       wrTurns.push({ role: 'assistant', content: clean });
       bubble.textContent = clean;
@@ -2861,7 +3274,10 @@
       wrShowSuggestions(nexts, bubble.parentElement);
       wrShowSources(bubble.parentElement, sources);
       wrAddShareBtn(bubble.parentElement, q, clean, ids);
-      wrAddFeedback(bubble.parentElement, wrLogQA(q, clean, ids));
+      const conf = wrConfLevel(clean, ids);
+      wrAddConf(bubble.parentElement, conf);
+      wrAddRoute(bubble.parentElement, route, conf, q, clean, ids);
+      wrAddFeedback(bubble.parentElement, wrLogQA(q, clean, ids, conf, route));
       if (tts) await wrSpeakSynced(clean, ids);
       else wrSetState('idle');
       wrMeetResume(700);
@@ -2936,10 +3352,154 @@
     }, 150);
   };
 
+  /* ---------- Jarvis เฟส 1: โต๊ะกลมผู้เชี่ยวชาญ (Multi-Persona Round Table) ---------- */
+  const WR_RT_TINT = { 'corporate-secretary': '#a78bfa', 'finance-capital': '#f2c94c', 'business-manager': '#64b5f6',
+    'human-resources': '#81c784', strategy: '#f06292', 'risk-governance-compliance': '#4db6ac' };
+  function wrRtPrompt(q, a) {
+    const pp = (PERSONAS && PERSONAS.personas) || {};
+    const blocks = Object.entries(pp).map(([id, p]) => {
+      const deep = ((p.paradigms && p.paradigms.deep) || []).slice(0, 6)
+        .map((pid) => (K.paradigms[pid] && K.paradigms[pid].title) || pid).join(', ');
+      return id + ' :: ' + (p.emoji || '') + ' ' + (p.name || '') + ' :: ' + String(p.role || '').slice(0, 220) + ' :: Paradigm เด่น: ' + deep;
+    }).join('\n');
+    return ['คุณคือผู้ดำเนินการประชุมโต๊ะกลมผู้เชี่ยวชาญของ PCC War Room',
+      'รายชื่อผู้เชี่ยวชาญ (id :: ชื่อ :: บทบาท :: Paradigm เด่น):', blocks, '',
+      'องค์ความรู้ Paradigm ของ PCC (id | ชื่อ | หลักการ):', paradigmLines(), '',
+      'โจทย์จากผู้ใช้: ' + q,
+      a ? 'คำตอบเดี่ยวที่ให้ไปแล้ว (ต่อยอดได้ ไม่ต้องทวนซ้ำ): ' + String(a).slice(0, 1200) : '', '',
+      'เลือกผู้เชี่ยวชาญ 3 คนที่เกี่ยวข้องกับโจทย์ที่สุด แล้วให้แต่ละคนออกความเห็นจากมุมศาสตร์ของตัวเอง คนละไม่เกิน 80 คำ ภาษาพูดเรียบง่าย อ้างชื่อ Paradigm แทรกในเนื้อหา แล้วปิดท้ายด้วยมติสังเคราะห์ไม่เกิน 100 คำ ชี้ข้อสรุปร่วม จุดที่เห็นต่าง และขั้นถัดไปที่ควรทำ ไม่พาดพิงตัวบุคคล',
+      'รูปแบบคำตอบ เคร่งครัดตามนี้เท่านั้น:',
+      '[[P: id]]', 'ความเห็น...', '[[P: id]]', 'ความเห็น...', '[[P: id]]', 'ความเห็น...', '[[SYNTH]]', 'มติสังเคราะห์...'
+    ].filter((x) => x !== '').join('\n');
+  }
+  async function wrRoundTable(q, a) {
+    if (!sampleFn || !K) return;
+    if (tts) tts.stop();
+    const bubble = wrAddMsg('ai', '🤝 โต๊ะกลมผู้เชี่ยวชาญกำลังประชุม…');
+    wrSetState('thinking');
+    try {
+      const res = await sampleFn([{ role: 'user', content: wrRtPrompt(q, a) }], { cache: false });
+      const text = res.text || '';
+      const sp = text.split(/\[\[\s*SYNTH\s*\]\]/i);
+      const synth = (sp[1] || '').trim();
+      bubble.textContent = '';
+      const wrap = el('div', 'wr-rt');
+      const re = /\[\[\s*P\s*:\s*([a-z\-]+)\s*\]\]([\s\S]*?)(?=\[\[|$)/g;
+      let m, count = 0;
+      while ((m = re.exec(sp[0] || '')) && count < 4) {
+        const pid = m[1].trim();
+        const body = m[2].trim();
+        if (!body) continue;
+        const p = (PERSONAS && PERSONAS.personas && PERSONAS.personas[pid]) || null;
+        const box = el('div', 'wr-rt-p');
+        box.style.borderLeftColor = WR_RT_TINT[pid] || 'var(--wracc)';
+        box.appendChild(el('b', '', (p && p.emoji ? p.emoji + ' ' : '') + ((p && p.name) || pid)));
+        box.appendChild(el('div', '', body));
+        wrap.appendChild(box);
+        count++;
+      }
+      if (synth) {
+        const sb = el('div', 'wr-rt-s');
+        sb.appendChild(el('b', '', '🧩 มติโต๊ะกลม'));
+        sb.appendChild(el('div', '', synth));
+        wrap.appendChild(sb);
+      }
+      if (!count && !synth) bubble.textContent = text.trim() || 'โต๊ะกลมไม่ตอบ — ลองอีกครั้ง';
+      else bubble.appendChild(wrap);
+      const ids = wrExtractPids(text).ids;
+      wrShowCards(ids);
+      wrAddFeedback(bubble.parentElement, wrLogQA('[โต๊ะกลม] ' + q, synth || text.slice(0, 1200), ids, null, null));
+      wrScroll();
+      if (tts && synth) {
+        wrSetState('speaking');
+        try { await tts.speak(synth.slice(0, 1800), { language: 'th', rate: SPEECH_RATE }); } catch (_) {}
+      }
+      wrSetState('idle');
+    } catch (_) {
+      bubble.textContent = 'โต๊ะกลมขัดข้อง — ลองอีกครั้ง';
+      wrSetState('idle');
+    }
+  }
+
+  /* ---------- Jarvis เฟส 1: HUD Dashboard (#hud) ---------- */
+  let hudRows = [], hudSub = false;
+  function hudStart() {
+    if (hudSub || !db) { hudRender(); return; }
+    hudSub = true;
+    try {
+      db.collection('qlog').orderBy('ts', 'desc').limit(400).onSnapshot((snap) => {
+        hudRows = snap.docs.map((s) => s.data());
+        hudRender();
+      });
+    } catch (_) {}
+  }
+  function hudBar(holder, label, n, max) {
+    const row = el('div', 'hud-bar');
+    row.appendChild(el('span', 'hud-bar-l', label));
+    const track = el('div', 'hud-bar-t');
+    const fill = el('div', 'hud-bar-f');
+    fill.style.width = (max ? Math.max(4, Math.round(n / max * 100)) : 0) + '%';
+    track.appendChild(fill);
+    row.appendChild(track);
+    row.appendChild(el('span', 'hud-bar-n', String(n)));
+    holder.appendChild(row);
+  }
+  function hudRender() {
+    if ($('hud-root').hidden) return;
+    const day0 = new Date(); day0.setHours(0, 0, 0, 0);
+    const wk = Date.now() - 7 * 864e5;
+    const today = hudRows.filter((r) => (r.ts || 0) >= day0.getTime());
+    const week = hudRows.filter((r) => (r.ts || 0) >= wk);
+    $('hud-today').textContent = today.length;
+    $('hud-week').textContent = week.length;
+    $('hud-fb').textContent = week.filter((r) => r.helpful === true).length + ' / ' + week.filter((r) => r.helpful === false).length;
+    $('hud-gap').textContent = week.filter((r) => r.gap).length;
+    const fns = {};
+    week.forEach((r) => { const f = r.fn || 'all'; fns[f] = (fns[f] || 0) + 1; });
+    const fnHolder = $('hud-fns'); fnHolder.replaceChildren();
+    const fvals = Object.values(fns);
+    const fmax = fvals.length ? Math.max.apply(null, fvals) : 1;
+    Object.entries(fns).sort((a, b) => b[1] - a[1]).forEach(([f, n]) => {
+      const meta = histFnMeta(f);
+      hudBar(fnHolder, meta.emoji + ' ' + meta.short, n, fmax);
+    });
+    if (!fvals.length) fnHolder.textContent = 'ยังไม่มีข้อมูลใน 7 วันนี้';
+    const pc = {};
+    week.forEach((r) => (r.pids || []).forEach((pid) => { pc[pid] = (pc[pid] || 0) + 1; }));
+    const pidHolder = $('hud-pids'); pidHolder.replaceChildren();
+    const top = Object.entries(pc).sort((a, b) => b[1] - a[1]).slice(0, 8);
+    const pmax = top.length ? top[0][1] : 1;
+    top.forEach(([pid, n]) => hudBar(pidHolder, ((K && K.paradigms[pid] && K.paradigms[pid].title) || pid).slice(0, 38), n, pmax));
+    if (!top.length) pidHolder.textContent = 'ยังไม่มีข้อมูล';
+    const cc = { high: 0, mid: 0, low: 0, none: 0 };
+    week.forEach((r) => { cc[(r.conf && cc[r.conf] !== undefined) ? r.conf : 'none']++; });
+    const ch = $('hud-conf'); ch.replaceChildren();
+    const cmax = Math.max(1, cc.high, cc.mid, cc.low, cc.none);
+    hudBar(ch, '🟢 อ้างอิงคลัง', cc.high, cmax);
+    hudBar(ch, '🟡 หลักการทั่วไป', cc.mid, cmax);
+    hudBar(ch, '🔴 นอกคลัง', cc.low, cmax);
+    if (cc.none) hudBar(ch, '◽ ก่อนมีระบบวัด', cc.none, cmax);
+    const rec = $('hud-recent'); rec.replaceChildren();
+    hudRows.slice(0, 10).forEach((r) => {
+      const line = el('div', 'hud-recent-row');
+      line.appendChild(el('span', 'hud-recent-t', new Date(r.ts || 0).toLocaleString('th-TH', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })));
+      line.appendChild(el('span', 'hud-recent-f', histFnMeta(r.fn || 'all').emoji));
+      line.appendChild(el('span', 'hud-recent-q', String(r.q || '').slice(0, 90)));
+      rec.appendChild(line);
+    });
+    $('hud-upd').textContent = 'อัปเดต ' + new Date().toLocaleTimeString('th-TH');
+  }
+  $('hud-exit').onclick = () => { location.hash = ''; };
+  $('wr-hud-link').onclick = () => { location.hash = 'hud'; };
+
   function wrSyncMode() {
-    const on = location.hash.replace(/^#/, '') === 'warroom';
+    const h = location.hash.replace(/^#/, '');
+    const on = h === 'warroom';
+    const hudOn = h === 'hud';
     $('wr-root').hidden = !on;
-    document.documentElement.style.overflow = on ? 'hidden' : '';
+    $('hud-root').hidden = !hudOn;
+    if (hudOn) hudStart();
+    document.documentElement.style.overflow = (on || hudOn) ? 'hidden' : '';
     if (!on) {
       if (wrState === 'listening' && dict) dict.stop();
       if (tts && wrState === 'speaking') tts.stop();
